@@ -66,6 +66,12 @@ Tous sont des pièces « Extended » [L]. Le capteur limite la précision, pas l
 
 15 V est trop juste : 14,55 V au plus bas, pour une charge au plomb jusqu’à 14,7 V, limitée à 2,1 A ([PS-1270](https://dgs.dc.gov/sites/default/files/dc/sites/dgs/event_content/attachments/J.6I%20Power%20Sonic%201270.pdf) [L]). Le BQ24650 accepte 5 à 28 V en entrée [L]. Pire cas estimé à 46,5 W, calcul sur la page du site [D].
 
+**Caractéristiques pour la carte et les plans** : dans `composants/composants.json`, avec une fiche par valeur [L]. Les fiches se contredisent sur trois points :
+
+- DSS-M15S bloqué à 6 V : 1,8 A selon GoTronic, 1,4 A selon DFRobot. Retenu : 1,8 A.
+- Capteur de 1 kg : section de 15 × 14,2 mm dans le texte, de 12,7 × 12,7 mm sur le plan. À mesurer.
+- Pololu 4756 : 10 kg·cm en instantané selon GoTronic, mais 10 en continu et 25 en instantané selon [Pololu](https://www.pololu.com/file/0J1736/pololu-37d-metal-gearmotors-rev-1-2.pdf), qui conseille 25 % du courant bloqué au plus.
+
 **Énergie, estimation [D].** Wi-Fi connecté : 38 à 40 mA en moyenne ([Espressif](https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32s3/api-guides/low-power-mode/low-power-mode-wifi.html)). Toute la carte comptée à 1 W, soit 24 Wh par jour ; un repas de 6 portions, 2 Wh.
 
 | Batterie | 2 repas par jour (28 Wh) | 6 repas par jour (36 Wh) |
@@ -122,5 +128,7 @@ Livraison [GoTronic](https://www.gotronic.fr/page/livraison) : offerte dès 180 
 2. Un devis de Sculpteo, une fois les pièces dessinées.
 3. Le port de Persicaner vers la France et sa quantité minimale.
 4. Le prix du bac à croquettes et des articles marqués [X].
+
+5. Les caractéristiques marquées « non trouvée » sur la page : à mesurer sur les pièces.
 
 Les prix GoTronic et Wattuneed des composants retenus et de leurs remplaçants ont été relus le 15 décembre 2026 : aucun n’a changé.

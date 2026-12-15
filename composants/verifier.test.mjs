@@ -5,6 +5,19 @@ import {test} from 'node:test';
 
 import {erreurs} from './verifier.mjs';
 
+const valeur = (texte = '12 V') => ({valeur: texte, fiches: ['fiche-1']});
+const technique = (champs = {}) => ({
+  tension: valeur(),
+  courantNormal: valeur('0,2 A'),
+  courantMax: valeur('5 A'),
+  commande: valeur('pont en H'),
+  connecteur: valeur('6 contacts'),
+  cotes: valeur('37 × 95 mm'),
+  masse: valeur('210 g'),
+  fixation: valeur('6 vis M3'),
+  ...champs,
+});
+const ecarts = (champs = {}) => ({carte: 'Aucun', plans: 'Plus court de 5 mm', ...champs});
 const article = (champs = {}) => ({
   reference: 'R-1',
   vendeur: 'Vendeur',
@@ -14,13 +27,14 @@ const article = (champs = {}) => ({
   date: '2026-12-15',
   ...champs,
 });
+const remplacant = (champs = {}) => article({reference: 'R-2', ecarts: ecarts(), ...champs});
 const composant = (champs = {}) => ({
   ...article(),
   id: 'moteur',
   groupe: 'Moteurs',
   fonction: 'Faire tourner',
   critique: true,
-  remplacants: [article({reference: 'R-2'})],
+  remplacants: [remplacant()],
   ...champs,
 });
 const livraison = (champs = {}) => ({
@@ -43,6 +57,8 @@ const donnees = (composants, totalEur, champs = {}) => ({
   composants,
   livraisons: [livraison()],
   matieres: [matiere()],
+  techniques: {'R-1': technique(), 'R-2': technique()},
+  fiches: [{id: 'fiche-1', nom: 'Fiche du moteur', lien: 'https://exemple.fr/fiche.pdf'}],
   impression: {tarifMinEurCm3: 0.5, tarifMaxEurCm3: 1.5},
   repereEur: 350,
   totalEur,
@@ -115,7 +131,7 @@ test('dire si la pièce est critique est obligatoire', () => {
 });
 
 test('un remplaçant incomplet est refusé', () => {
-  const incomplet = composant({remplacants: [article({reference: 'R-2', lien: undefined})]});
+  const incomplet = composant({remplacants: [remplacant({lien: undefined})]});
   assert.match(erreurs(donnees([incomplet], 10.1))[0], /R-2.*lien/);
 });
 
@@ -169,4 +185,52 @@ test('la livraison de chaque vendeur entre dans le total', () => {
 
 test('un repère de budget absent est refusé', () => {
   refuse(donnees([composant()], 10.1, {repereEur: undefined}), /repereEur/);
+});
+
+const CHAMPS_TECHNIQUES = [
+  'tension', 'courantNormal', 'courantMax', 'commande', 'connecteur', 'cotes', 'masse', 'fixation',
+];
+for (const champ of CHAMPS_TECHNIQUES) {
+  test(`un composant ou un remplaçant sans ${champ} est refusé`, () => {
+    const incomplet = technique({[champ]: undefined});
+    for (const reference of ['R-1', 'R-2']) {
+      const techniques = {'R-1': technique(), 'R-2': technique(), [reference]: incomplet};
+      refuse(donnees([composant()], 10.1, {techniques}), new RegExp(`${reference} : ${champ}`));
+    }
+  });
+}
+
+test('un composant sans aucune caractéristique est refusé, sauf au contact des croquettes', () => {
+  refuse(donnees([composant()], 10.1, {techniques: {'R-2': technique()}}), /R-1 : tension/);
+  assert.deepEqual(erreurs(donnees([imprimee()], 50, {totalMaxEur: 150, techniques: {}})), []);
+});
+
+test('une valeur non trouvée s’écrit null, jamais par un texte vide', () => {
+  const avec = (masse) => donnees([composant()], 10.1, {techniques: {'R-1': technique({masse}), 'R-2': technique()}});
+  assert.deepEqual(erreurs(avec({valeur: null})), []);
+  refuse(avec({valeur: ''}), /masse/);
+  refuse(avec({valeur: ' ', fiches: ['fiche-1']}), /masse/);
+  refuse(avec({fiches: ['fiche-1']}), /masse/);
+});
+
+test('une valeur trouvée doit renvoyer à une fiche décrite', () => {
+  const masse = (fiches) => technique({masse: {valeur: '210 g', fiches}});
+  const avec = (fiches) => donnees([composant()], 10.1, {techniques: {'R-1': masse(fiches), 'R-2': technique()}});
+  for (const fiches of [undefined, [], ['inconnue'], ['fiche-1', 'inconnue']]) refuse(avec(fiches), /masse.*fiche/);
+});
+
+test('une fiche incomplète, en double ou sans https est refusée', () => {
+  const fiche = {id: 'fiche-1', nom: 'Fiche', lien: 'https://exemple.fr/f.pdf'};
+  const avec = (fiches) => donnees([composant()], 10.1, {fiches});
+  refuse(avec([{...fiche, nom: undefined}]), /fiche-1.*nom/);
+  refuse(avec([{...fiche, lien: 'exemple.fr'}]), /fiche-1.*lien/);
+  refuse(avec([fiche, fiche]), /fiche-1.*deux fois/);
+});
+
+test('un remplaçant doit dire ce qu’il change pour la carte et pour les plans', () => {
+  for (const champ of ['carte', 'plans']) {
+    const muet = remplacant({ecarts: ecarts({[champ]: undefined})});
+    refuse(donnees([composant({remplacants: [muet]})], 10.1), new RegExp(`R-2.*${champ}`));
+  }
+  refuse(donnees([composant({remplacants: [remplacant({ecarts: undefined})]})], 10.1), /R-2.*carte/);
 });

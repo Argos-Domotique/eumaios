@@ -10,9 +10,12 @@
 | `prixMaxEur` | le haut d’une fourchette, sur un prix `estime` seulement ; `prixEur` en est le bas |
 | `statut` | `verifie` : prix lu sur la page du vendeur ; `estime` ; `compris` : livré avec `comprisDans`, à 0 € |
 | `remplacants` | les mêmes champs d’article, et une `note` sur ce qui change |
+| `ecarts` | sur un remplaçant : ce qu’il change pour la `carte` et pour les `plans`, ou « Aucun » |
 | `repliSansPiece` | un repli qui ne s’achète pas |
 | `matiere` | l’`id` d’une entrée de `matieres`, obligatoire dans le groupe « Au contact des croquettes », remplaçants compris |
 | `volumeCm3`, `forme` | pièce imprimée : la forme simple comptée et son volume. Le prix doit valoir ce volume × `impression` |
+| `techniques` | par `reference` : `tension`, `courantNormal`, `courantMax`, `commande`, `connecteur`, `cotes`, `masse`, `fixation`. Chacun a une `valeur` et ses `fiches` ; `valeur: null` s’affiche « non trouvée ». Obligatoire pour tout article, remplaçants compris, hors du groupe « Au contact des croquettes » |
+| `fiches` | les fiches techniques citées : `id`, `nom`, `lien`. Leur rang est le numéro affiché |
 | `matieres` | ce que le fabricant déclare (`declare`) et ce qui reste à confirmer (`aConfirmer`) |
 | `impression` | les tarifs bas et haut, en € TTC par cm³ |
 | `livraisons` | une ligne par vendeur retenu, 0 € si elle est offerte |

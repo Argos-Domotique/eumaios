@@ -19,7 +19,11 @@
           "prixEur": 26.3,
           "statut": "verifie",
           "date": "2026-12-15",
-          "note": "moins de couple : 3 kg·cm conseillés au lieu de 10"
+          "note": "moins de couple : 3 kg·cm conseillés au lieu de 10",
+          "ecarts": {
+            "carte": "7 A bloqué au lieu de 5,5 A ; encodeur à alimenter en 4,5 V au moins ; même connecteur, mais ordre des fils à vérifier",
+            "plans": "Mêmes trous et même axe ; environ 5 mm plus court"
+          }
         }
       ]
     },
@@ -42,7 +46,11 @@
           "prixEur": 25.7,
           "statut": "verifie",
           "date": "2026-12-15",
-          "note": "moteur pas à pas, à acheter avec le capteur à effet Hall"
+          "note": "moteur pas à pas, à acheter avec le capteur à effet Hall",
+          "ecarts": {
+            "carte": "Un pilote de moteur pas à pas de 0,9 A par phase au lieu d’un signal PWM, et le capteur à effet Hall, faute de retour de position",
+            "plans": "Bride carrée NEMA 17 au lieu de 2 pattes ; axe lisse de 5 mm au lieu de 25 dents ; 280 g au lieu de 46 g"
+          }
         },
         {
           "reference": "KY003HMS (A3141)",
@@ -51,7 +59,11 @@
           "prixEur": 3.3,
           "statut": "verifie",
           "date": "2026-12-15",
-          "note": "capteur à effet Hall, qui repère le départ du 17HM15-0904S"
+          "note": "capteur à effet Hall, qui repère le départ du 17HM15-0904S",
+          "ecarts": {
+            "carte": "Une entrée de plus, avec résistance de rappel ; sous 5 V, vérifier que le signal ne dépasse pas 3,3 V",
+            "plans": "Une place de 29 × 15 × 7 mm près du bec, et un aimant sur le bec"
+          }
         }
       ]
     },
@@ -73,7 +85,11 @@
           "lien": "https://www.gotronic.fr/art-servomoteur-20kg-180-47639.htm",
           "prixEur": 17.2,
           "statut": "verifie",
-          "date": "2026-12-15"
+          "date": "2026-12-15",
+          "ecarts": {
+            "carte": "3 A bloqué au lieu de 1,8 A ; impulsions de 400 à 2 550 µs ; pas de retour de position, donc microrupteur indispensable",
+            "plans": "Corps d’environ 40 mm, comme le premier, mais pattes à relever ; 170° de course au lieu de 270°"
+          }
         }
       ]
     },
@@ -109,7 +125,11 @@
           "prixEur": 9.5,
           "statut": "verifie",
           "date": "2026-12-15",
-          "note": "vendu sans convertisseur"
+          "note": "vendu sans convertisseur",
+          "ecarts": {
+            "carte": "Couleurs des fils de signal inversées : vert + et blanc −. Vendu sans convertisseur, qui est livré avec le capteur de 1 kg",
+            "plans": "55,25 mm de long au lieu de 80 ; 2 trous M5 au lieu de 2 M4 et 2 M5"
+          }
         }
       ]
     },
@@ -133,7 +153,11 @@
           "prixEur": 3,
           "statut": "estime",
           "date": "2026-12-15",
-          "note": "2,63 $ affichés par JLCPCB, arrondis ; puce à poser sur la carte"
+          "note": "2,63 $ affichés par JLCPCB, arrondis ; puce à poser sur la carte",
+          "ecarts": {
+            "carte": "La puce se soude sur la carte, avec ses composants, au lieu d’un module branché",
+            "plans": "Plus de module à loger"
+          }
         }
       ]
     },
@@ -170,7 +194,11 @@
           "prixEur": 10.5,
           "statut": "verifie",
           "date": "2026-12-15",
-          "note": "épaisseur de paroi non indiquée"
+          "note": "épaisseur de paroi non indiquée",
+          "ecarts": {
+            "carte": "S’alimente en 3,3 V, alors que le SEN0204 demande 5 V et une adaptation de son signal ; 3 contacts Dupont au lieu d’un PH de 2 mm",
+            "plans": "Plat, avec 2 trous de vis, au lieu d’un cylindre de Ø 29 mm"
+          }
         }
       ]
     },
@@ -192,7 +220,11 @@
           "lien": "https://www.wattuneed.com/fr/batteries-lithium/6752-batterie-lithium-powerbrick-pb1275-75-ah-128-v-lifepo4-0712971137790.html",
           "prixEur": 94.12,
           "statut": "verifie",
-          "date": "2026-12-15"
+          "date": "2026-12-15",
+          "ecarts": {
+            "carte": "Cosses de 6,35 mm au lieu de 4,8 ; charge à 14,4 V sans maintien à 13,5 V ; jamais de charge sous 0 °C",
+            "plans": "Aucun pour le logement : même base, 2 mm de moins en hauteur ; 1,1 kg de moins"
+          }
         }
       ]
     },
@@ -215,7 +247,11 @@
           "prixEur": 29.9,
           "statut": "verifie",
           "date": "2026-12-15",
-          "note": "fiche de 5,5 × 2,5 mm au lieu de 5,5 × 2,1 mm"
+          "note": "fiche de 5,5 × 2,5 mm au lieu de 5,5 × 2,1 mm",
+          "ecarts": {
+            "carte": "Une embase de 5,5 × 2,5 mm au lieu de 5,5 × 2,1 ; jusqu’à 19,76 V en entrée",
+            "plans": "Aucun dans le module ; bloc plus grand, posé dehors"
+          }
         }
       ]
     },
@@ -363,6 +399,1064 @@
           "note": "6,69 € hors taxes dans un extrait de recherche, TVA de 20 % ajoutée ; plus dur"
         }
       ]
+    }
+  ],
+  "techniques": {
+    "Pololu 4756": {
+      "tension": {
+        "valeur": "12 V ; encodeur : 3,5 à 20 V",
+        "fiches": [
+          "pololu-fiche"
+        ]
+      },
+      "courantNormal": {
+        "valeur": "0,2 A à vide ; 0,74 A au meilleur rendement (6 kg·cm)",
+        "fiches": [
+          "pololu-fiche"
+        ]
+      },
+      "courantMax": {
+        "valeur": "5,5 A bloqué ; Pololu conseille de rester sous 25 %, soit environ 1,4 A",
+        "fiches": [
+          "pololu-fiche"
+        ]
+      },
+      "commande": {
+        "valeur": "Deux sens et vitesse réglable (pont en H, PWM) ; encodeur à 2 voies, 64 comptes par tour de moteur, sorties de 0 V à sa tension d’alimentation, 10 mA au plus",
+        "fiches": [
+          "pololu-fiche"
+        ]
+      },
+      "connecteur": {
+        "valeur": "6 contacts femelles au pas de 2,54 mm, fils de 20 cm",
+        "fiches": [
+          "pololu-fiche"
+        ]
+      },
+      "cotes": {
+        "valeur": "Ø 36,8 × 72,6 mm, plus 22 mm d’axe ; axe de Ø 6 mm à méplat, décalé de 7 mm du centre",
+        "fiches": [
+          "pololu-plan"
+        ]
+      },
+      "masse": {
+        "valeur": "190 à 210 g",
+        "fiches": [
+          "pololu-fiche"
+        ]
+      },
+      "fixation": {
+        "valeur": "6 trous M3 sur un cercle de 31 mm ; vis enfoncées de 3 mm au plus selon GoTronic",
+        "fiches": [
+          "pololu-plan",
+          "pololu-vendeur"
+        ]
+      }
+    },
+    "37Y3530-131": {
+      "tension": {
+        "valeur": "12 V ; encodeur : 4,5 à 24 V",
+        "fiches": [
+          "37y-vendeur",
+          "37y-plan"
+        ]
+      },
+      "courantNormal": {
+        "valeur": "0,4 A à vide ; courant à 3 kg·cm non trouvé",
+        "fiches": [
+          "37y-vendeur"
+        ]
+      },
+      "courantMax": {
+        "valeur": "7 A bloqué",
+        "fiches": [
+          "37y-vendeur"
+        ]
+      },
+      "commande": {
+        "valeur": "Deux sens et vitesse réglable (pont en H, PWM) ; encodeur annoncé à 16 impulsions par tour de moteur",
+        "fiches": [
+          "37y-vendeur"
+        ]
+      },
+      "connecteur": {
+        "valeur": "6 contacts femelles au pas de 2,54 mm ; ordre des fils non trouvé",
+        "fiches": [
+          "37y-vendeur"
+        ]
+      },
+      "cotes": {
+        "valeur": "Ø 37 × 90 mm, dont 16 mm d’axe ; axe de Ø 6 mm à méplat, décalé de 7 mm du centre",
+        "fiches": [
+          "37y-vendeur",
+          "37y-plan"
+        ]
+      },
+      "masse": {
+        "valeur": "205 g",
+        "fiches": [
+          "37y-vendeur"
+        ]
+      },
+      "fixation": {
+        "valeur": "6 trous M3 sur un cercle de 31 mm ; vis enfoncées de 3 mm au plus",
+        "fiches": [
+          "37y-plan",
+          "37y-vendeur"
+        ]
+      }
+    },
+    "DSS-M15S-FB": {
+      "tension": {
+        "valeur": "4,8 à 7,2 V",
+        "fiches": [
+          "dss-fiche"
+        ]
+      },
+      "courantNormal": {
+        "valeur": "À 6 V : 4 mA en veille, 80 mA au repos ; en charge : non trouvé",
+        "fiches": [
+          "dss-fiche"
+        ]
+      },
+      "courantMax": {
+        "valeur": "À 6 V, bloqué : 1,8 A selon GoTronic, 1,4 A selon DFRobot ; compter 1,8 A",
+        "fiches": [
+          "dss-vendeur",
+          "dss-fiche"
+        ]
+      },
+      "commande": {
+        "valeur": "PWM de servomoteur, 50 à 330 Hz, 500 à 2 500 µs sur 270° ; retour de position analogique de 0 à 3,3 V",
+        "fiches": [
+          "dss-fiche"
+        ]
+      },
+      "connecteur": {
+        "valeur": "JR, fils de 300 mm ; 4 fils : masse, alimentation, commande, retour",
+        "fiches": [
+          "dss-vendeur",
+          "dss-fiche"
+        ]
+      },
+      "cotes": {
+        "valeur": "53,6 × 19,6 × 44,9 mm, pattes et axe compris ; corps de 39,6 mm ; axe à 25 dents, à 10 mm du bord",
+        "fiches": [
+          "dss-plan",
+          "dss-fiche"
+        ]
+      },
+      "masse": {
+        "valeur": "46 g",
+        "fiches": [
+          "dss-vendeur"
+        ]
+      },
+      "fixation": {
+        "valeur": "4 trous de Ø 4,1 mm, entraxes de 49,5 × 10 mm",
+        "fiches": [
+          "dss-plan"
+        ]
+      }
+    },
+    "17HM15-0904S": {
+      "tension": {
+        "valeur": "5,4 V par phase ; pilote à courant limité",
+        "fiches": [
+          "17hm-vendeur"
+        ]
+      },
+      "courantNormal": {
+        "valeur": "0,9 A par phase",
+        "fiches": [
+          "17hm-fiche"
+        ]
+      },
+      "courantMax": {
+        "valeur": "0,9 A par phase : le pilote le limite, même bloqué",
+        "fiches": [
+          "17hm-fiche"
+        ]
+      },
+      "commande": {
+        "valeur": "Pas à pas bipolaire, 400 pas par tour ; aucun retour de position",
+        "fiches": [
+          "17hm-vendeur"
+        ]
+      },
+      "connecteur": {
+        "valeur": "4 fils nus de 300 mm (noir A+, vert A−, rouge B+, bleu B−)",
+        "fiches": [
+          "17hm-fiche"
+        ]
+      },
+      "cotes": {
+        "valeur": "42,3 × 42,3 × 40 mm, plus 22 mm d’axe ; axe de Ø 5 mm",
+        "fiches": [
+          "17hm-fiche"
+        ]
+      },
+      "masse": {
+        "valeur": "280 g",
+        "fiches": [
+          "17hm-vendeur"
+        ]
+      },
+      "fixation": {
+        "valeur": "4 trous M3 (NEMA 17), entraxe de 31 mm, 4,5 mm de profondeur au moins",
+        "fiches": [
+          "17hm-fiche"
+        ]
+      }
+    },
+    "KY003HMS (A3141)": {
+      "tension": {
+        "valeur": "5 V selon GoTronic ; le guide le branche aussi en 3,3 V",
+        "fiches": [
+          "hall-vendeur",
+          "hall-guide"
+        ]
+      },
+      "courantNormal": {
+        "valeur": null
+      },
+      "courantMax": {
+        "valeur": null
+      },
+      "commande": {
+        "valeur": "Tout ou rien : la sortie passe à 0 devant un aimant ; résistance de rappel à prévoir",
+        "fiches": [
+          "hall-guide"
+        ]
+      },
+      "connecteur": {
+        "valeur": "3 broches : signal, alimentation, masse ; pas non trouvé",
+        "fiches": [
+          "hall-vendeur"
+        ]
+      },
+      "cotes": {
+        "valeur": "29 × 15 × 7 mm",
+        "fiches": [
+          "hall-vendeur"
+        ]
+      },
+      "masse": {
+        "valeur": null
+      },
+      "fixation": {
+        "valeur": null
+      }
+    },
+    "SER0030": {
+      "tension": {
+        "valeur": "5 à 7,4 V",
+        "fiches": [
+          "ser0030-fiche"
+        ]
+      },
+      "courantNormal": {
+        "valeur": null
+      },
+      "courantMax": {
+        "valeur": "3 A bloqué, à 7,4 V selon GoTronic, à 8,5 V selon DFRobot ; à 6 V : non trouvé",
+        "fiches": [
+          "ser0030-vendeur",
+          "ser0030-fiche"
+        ]
+      },
+      "commande": {
+        "valeur": "PWM de servomoteur, 400 à 2 550 µs sur 170°, signal de 3 à 5 V ; aucun retour de position",
+        "fiches": [
+          "ser0030-fiche"
+        ]
+      },
+      "connecteur": {
+        "valeur": "JR, 3 fils de 300 mm",
+        "fiches": [
+          "ser0030-vendeur"
+        ]
+      },
+      "cotes": {
+        "valeur": "40 × 40 × 20 mm ; axe à 25 dents",
+        "fiches": [
+          "ser0030-vendeur"
+        ]
+      },
+      "masse": {
+        "valeur": "65 g",
+        "fiches": [
+          "ser0030-fiche"
+        ]
+      },
+      "fixation": {
+        "valeur": "4 trous M4 avec la coque standard, ou étriers en U fournis ; entraxes non trouvés",
+        "fiches": [
+          "ser0030-vendeur"
+        ]
+      }
+    },
+    "MS12R": {
+      "tension": {
+        "valeur": "Contact sec : 250 V alternatifs au plus",
+        "fiches": [
+          "ms12r-vendeur"
+        ]
+      },
+      "courantNormal": {
+        "valeur": "Aucun : simple contact ; courant minimal non trouvé",
+        "fiches": [
+          "ms12r-vendeur"
+        ]
+      },
+      "courantMax": {
+        "valeur": "12 A dans le contact",
+        "fiches": [
+          "ms12r-vendeur"
+        ]
+      },
+      "commande": {
+        "valeur": "Contact inverseur : commun, ouvert et fermé au repos",
+        "fiches": [
+          "ms12r-plan"
+        ]
+      },
+      "connecteur": {
+        "valeur": "3 cosses Faston, 4,8 ou 6,35 mm selon l’arrivage",
+        "fiches": [
+          "ms12r-vendeur"
+        ]
+      },
+      "cotes": {
+        "valeur": "27,8 × 10,3 × 15,9 mm, hors cosses et levier à roulette",
+        "fiches": [
+          "ms12r-plan"
+        ]
+      },
+      "masse": {
+        "valeur": null
+      },
+      "fixation": {
+        "valeur": "2 trous de Ø 3,1 mm, entraxes de 22,2 × 10,3 mm",
+        "fiches": [
+          "ms12r-plan"
+        ]
+      }
+    },
+    "SEN-HX711-01, 1 kg": {
+      "tension": {
+        "valeur": "Celle que fournit le convertisseur (E+ et E−) ; maximum non trouvé",
+        "fiches": [
+          "hx711-guide"
+        ]
+      },
+      "courantNormal": {
+        "valeur": null
+      },
+      "courantMax": {
+        "valeur": null
+      },
+      "commande": {
+        "valeur": "Pont de jauges, lu par le convertisseur ; sensibilité non trouvée",
+        "fiches": [
+          "hx711-guide"
+        ]
+      },
+      "connecteur": {
+        "valeur": "4 fils nus de 25 cm : rouge E+, noir E−, blanc A+, vert A−",
+        "fiches": [
+          "hx711-guide",
+          "hx711-fiche"
+        ]
+      },
+      "cotes": {
+        "valeur": "80 × 15 × 14,2 mm dans le texte, 80 × 12,7 × 12,7 mm sur le plan : à mesurer",
+        "fiches": [
+          "hx711-fiche"
+        ]
+      },
+      "masse": {
+        "valeur": "33,5 g",
+        "fiches": [
+          "hx711-fiche"
+        ]
+      },
+      "fixation": {
+        "valeur": "2 trous M4 à un bout, 2 trous M5 à l’autre, à 5 et 20 mm du bord",
+        "fiches": [
+          "hx711-fiche"
+        ]
+      }
+    },
+    "CZL635, 5 kg": {
+      "tension": {
+        "valeur": "5 V",
+        "fiches": [
+          "czl-fiche"
+        ]
+      },
+      "courantNormal": {
+        "valeur": "Environ 4,4 mA, calculé : 5 V ÷ 1 130 Ω",
+        "fiches": [
+          "czl-fiche"
+        ]
+      },
+      "courantMax": {
+        "valeur": null
+      },
+      "commande": {
+        "valeur": "Pont de jauges, 1 mV/V, lu par le convertisseur",
+        "fiches": [
+          "czl-fiche"
+        ]
+      },
+      "connecteur": {
+        "valeur": "4 fils nus de 55 cm : rouge +, noir masse, vert signal +, blanc signal −",
+        "fiches": [
+          "czl-fiche",
+          "czl-vendeur"
+        ]
+      },
+      "cotes": {
+        "valeur": "55,25 × 12,7 × 12,7 mm",
+        "fiches": [
+          "czl-plan"
+        ]
+      },
+      "masse": {
+        "valeur": null
+      },
+      "fixation": {
+        "valeur": "2 trous M5, entraxe de 40 mm",
+        "fiches": [
+          "czl-plan"
+        ]
+      }
+    },
+    "HX711": {
+      "tension": {
+        "valeur": "2,6 à 5,25 V",
+        "fiches": [
+          "hx711-fiche"
+        ]
+      },
+      "courantNormal": {
+        "valeur": null
+      },
+      "courantMax": {
+        "valeur": "Moins de 1,5 mA",
+        "fiches": [
+          "hx711-fiche"
+        ]
+      },
+      "commande": {
+        "valeur": "Liaison série à 2 fils (DT et SCK)",
+        "fiches": [
+          "hx711-fiche",
+          "hx711-guide"
+        ]
+      },
+      "connecteur": {
+        "valeur": "4 broches à souder vers la carte, au pas non trouvé ; pastilles à souder vers le capteur",
+        "fiches": [
+          "hx711-fiche"
+        ]
+      },
+      "cotes": {
+        "valeur": "34,2 × 20 × 3 mm, broches non comprises",
+        "fiches": [
+          "hx711-fiche"
+        ]
+      },
+      "masse": {
+        "valeur": null
+      },
+      "fixation": {
+        "valeur": "2 trous visibles sur la photo ; diamètre et position non trouvés",
+        "fiches": [
+          "hx711-fiche"
+        ]
+      }
+    },
+    "ADS1232IPWR": {
+      "tension": {
+        "valeur": "2,7 à 5,3 V, analogique et numérique",
+        "fiches": [
+          "ads1232-fiche"
+        ]
+      },
+      "courantNormal": {
+        "valeur": "1,4 mA sous 5 V, au gain de 128",
+        "fiches": [
+          "ads1232-fiche"
+        ]
+      },
+      "courantMax": {
+        "valeur": "2,6 mA sous 5 V, au gain de 128",
+        "fiches": [
+          "ads1232-fiche"
+        ]
+      },
+      "commande": {
+        "valeur": "Liaison série à 2 fils (DRDY/DOUT et SCLK), plus une broche de mise en veille",
+        "fiches": [
+          "ads1232-fiche"
+        ]
+      },
+      "connecteur": {
+        "valeur": "Puce à souder, boîtier TSSOP-24",
+        "fiches": [
+          "ads1232-fiche"
+        ]
+      },
+      "cotes": {
+        "valeur": "7,8 × 6,4 mm, sur la carte",
+        "fiches": [
+          "ads1232-fiche"
+        ]
+      },
+      "masse": {
+        "valeur": null
+      },
+      "fixation": {
+        "valeur": "Soudée sur la carte",
+        "fiches": [
+          "ads1232-fiche"
+        ]
+      }
+    },
+    "VL53L4CD (ADA5396)": {
+      "tension": {
+        "valeur": "3,3 à 5 V",
+        "fiches": [
+          "vl53-vendeur"
+        ]
+      },
+      "courantNormal": {
+        "valeur": "Environ 19 mA selon GoTronic ; 22 mA pour la puce seule selon ST",
+        "fiches": [
+          "vl53-vendeur",
+          "vl53-fiche"
+        ]
+      },
+      "courantMax": {
+        "valeur": "40 mA en pointe, pour la puce seule",
+        "fiches": [
+          "vl53-fiche"
+        ]
+      },
+      "commande": {
+        "valeur": "I2C, adresse 0x29",
+        "fiches": [
+          "vl53-vendeur"
+        ]
+      },
+      "connecteur": {
+        "valeur": "Stemma QT / Qwiic, ou pastilles au pas de 2,54 mm",
+        "fiches": [
+          "vl53-vendeur"
+        ]
+      },
+      "cotes": {
+        "valeur": "25,5 × 17,7 × 4,6 mm",
+        "fiches": [
+          "vl53-module"
+        ]
+      },
+      "masse": {
+        "valeur": "1,8 g",
+        "fiches": [
+          "vl53-module"
+        ]
+      },
+      "fixation": {
+        "valeur": "4 trous de 2,5 mm, entraxes de 20,3 × 12,7 mm",
+        "fiches": [
+          "vl53-plan"
+        ]
+      }
+    },
+    "SEN0204": {
+      "tension": {
+        "valeur": "5 à 24 V",
+        "fiches": [
+          "sen0204-fiche"
+        ]
+      },
+      "courantNormal": {
+        "valeur": "5 mA",
+        "fiches": [
+          "sen0204-fiche"
+        ]
+      },
+      "courantMax": {
+        "valeur": "Non trouvé pour le capteur ; sa sortie fournit 50 mA au plus",
+        "fiches": [
+          "sen0204-fiche"
+        ]
+      },
+      "commande": {
+        "valeur": "Tout ou rien ; l’état haut vaut la tension d’alimentation, donc 5 V au moins",
+        "fiches": [
+          "sen0204-fiche"
+        ]
+      },
+      "connecteur": {
+        "valeur": "3 contacts PH au pas de 2 mm, côté carte",
+        "fiches": [
+          "sen0204-schema"
+        ]
+      },
+      "cotes": {
+        "valeur": "Capteur : Ø 29 × 18 mm ; platine : 28 × 28 × 8 mm",
+        "fiches": [
+          "sen0204-vendeur"
+        ]
+      },
+      "masse": {
+        "valeur": null
+      },
+      "fixation": {
+        "valeur": "Plaqué contre la paroi, de 13 mm au plus ; moyen de fixation non trouvé",
+        "fiches": [
+          "sen0204-vendeur"
+        ]
+      }
+    },
+    "SEN0715": {
+      "tension": {
+        "valeur": "3,3 à 5 V",
+        "fiches": [
+          "sen0715-fiche"
+        ]
+      },
+      "courantNormal": {
+        "valeur": "5 mA",
+        "fiches": [
+          "sen0715-fiche"
+        ]
+      },
+      "courantMax": {
+        "valeur": "7 mA ; sa sortie fournit 100 mA au plus",
+        "fiches": [
+          "sen0715-fiche"
+        ]
+      },
+      "commande": {
+        "valeur": "Tout ou rien ; tension de l’état haut non trouvée",
+        "fiches": [
+          "sen0715-fiche"
+        ]
+      },
+      "connecteur": {
+        "valeur": "3 contacts femelles séparés (Dupont), câble de 50 cm",
+        "fiches": [
+          "sen0715-vendeur"
+        ]
+      },
+      "cotes": {
+        "valeur": "34 × 27,5 × 6,1 mm, sortie du câble comprise",
+        "fiches": [
+          "sen0715-plan"
+        ]
+      },
+      "masse": {
+        "valeur": null
+      },
+      "fixation": {
+        "valeur": "2 trous de Ø 2,8 mm, entraxe de 26 mm, ou collé ; paroi de 15 mm au plus",
+        "fiches": [
+          "sen0715-plan",
+          "sen0715-fiche"
+        ]
+      }
+    },
+    "Power-Sonic PS-1270, plomb 12 V 7 Ah": {
+      "tension": {
+        "valeur": "12 V ; charge jusqu’à 14,4 à 14,7 V, maintien de 13,5 à 13,8 V",
+        "fiches": [
+          "ps1270-fiche"
+        ]
+      },
+      "courantNormal": {
+        "valeur": "Charge : 2,1 A au plus",
+        "fiches": [
+          "ps1270-fiche"
+        ]
+      },
+      "courantMax": {
+        "valeur": "Décharge : 21 A pendant 7 minutes, 70 A pendant 10 secondes",
+        "fiches": [
+          "ps1270-fiche"
+        ]
+      },
+      "commande": {
+        "valeur": "Aucune ; aucune protection interne mentionnée",
+        "fiches": [
+          "ps1270-fiche"
+        ]
+      },
+      "connecteur": {
+        "valeur": "2 cosses Faston de 4,8 mm",
+        "fiches": [
+          "ps1270-vendeur"
+        ]
+      },
+      "cotes": {
+        "valeur": "151 × 65 × 94 mm, 98 mm avec les cosses",
+        "fiches": [
+          "ps1270-fiche"
+        ]
+      },
+      "masse": {
+        "valeur": "2,17 kg",
+        "fiches": [
+          "ps1270-vendeur"
+        ]
+      },
+      "fixation": {
+        "valeur": "Aucun trou sur le plan : à caler dans un logement",
+        "fiches": [
+          "ps1270-fiche"
+        ]
+      }
+    },
+    "PowerBrick+ LiFePO4 12,8 V 7,5 Ah": {
+      "tension": {
+        "valeur": "12,8 V ; charge à 14,4 V ± 0,2 V",
+        "fiches": [
+          "powerbrick-fiche"
+        ]
+      },
+      "courantNormal": {
+        "valeur": "Charge : 7,5 A, 10 A au plus ; décharge : 15 A en continu",
+        "fiches": [
+          "powerbrick-fiche"
+        ]
+      },
+      "courantMax": {
+        "valeur": "Décharge : 20 A pendant moins de 30 secondes",
+        "fiches": [
+          "powerbrick-fiche"
+        ]
+      },
+      "commande": {
+        "valeur": "Aucune ; protection interne qui coupe à 14,8 V ± 0,1 V et à 10 V",
+        "fiches": [
+          "powerbrick-fiche"
+        ]
+      },
+      "connecteur": {
+        "valeur": "2 cosses Faston de 6,35 mm",
+        "fiches": [
+          "powerbrick-fiche"
+        ]
+      },
+      "cotes": {
+        "valeur": "151 × 65 × 92 mm",
+        "fiches": [
+          "powerbrick-fiche"
+        ]
+      },
+      "masse": {
+        "valeur": "1,08 kg",
+        "fiches": [
+          "powerbrick-fiche"
+        ]
+      },
+      "fixation": {
+        "valeur": "Aucun trou sur le plan : à caler dans un logement",
+        "fiches": [
+          "powerbrick-fiche"
+        ]
+      }
+    },
+    "Mean Well GST60A18-P1J, 18 V 60 W": {
+      "tension": {
+        "valeur": "18 V ± 3 %, soit 17,46 à 18,54 V",
+        "fiches": [
+          "gst60-fiche"
+        ]
+      },
+      "courantNormal": {
+        "valeur": "Fournit de 0 à 3,33 A",
+        "fiches": [
+          "gst60-fiche"
+        ]
+      },
+      "courantMax": {
+        "valeur": "Fournit 3,33 A, soit 60 W",
+        "fiches": [
+          "gst60-fiche"
+        ]
+      },
+      "commande": {
+        "valeur": "Aucune",
+        "fiches": [
+          "gst60-fiche"
+        ]
+      },
+      "connecteur": {
+        "valeur": "Fiche de 5,5 × 2,1 mm, longue de 11 mm, positif au centre ; câble de 1,5 m",
+        "fiches": [
+          "gst60-fiche"
+        ]
+      },
+      "cotes": {
+        "valeur": "125 × 50 × 31,5 mm, hors du module",
+        "fiches": [
+          "gst60-fiche"
+        ]
+      },
+      "masse": {
+        "valeur": "305 g",
+        "fiches": [
+          "gst60-fiche"
+        ]
+      },
+      "fixation": {
+        "valeur": "Posé hors du module ; aucun trou de fixation mentionné",
+        "fiches": [
+          "gst60-fiche"
+        ]
+      }
+    },
+    "Mean Well GST90A19-P1M, 19 V 90 W": {
+      "tension": {
+        "valeur": "19 V ± 4 %, soit 18,24 à 19,76 V",
+        "fiches": [
+          "gst90-fiche"
+        ]
+      },
+      "courantNormal": {
+        "valeur": "Fournit de 0 à 4,74 A",
+        "fiches": [
+          "gst90-fiche"
+        ]
+      },
+      "courantMax": {
+        "valeur": "Fournit 4,74 A, soit 90 W",
+        "fiches": [
+          "gst90-fiche"
+        ]
+      },
+      "commande": {
+        "valeur": "Aucune",
+        "fiches": [
+          "gst90-fiche"
+        ]
+      },
+      "connecteur": {
+        "valeur": "Fiche de 5,5 × 2,5 mm, longue de 11 mm ; câble de 1,2 m",
+        "fiches": [
+          "gst90-fiche"
+        ]
+      },
+      "cotes": {
+        "valeur": "145 × 60 × 32 mm, hors du module",
+        "fiches": [
+          "gst90-fiche"
+        ]
+      },
+      "masse": {
+        "valeur": "450 g",
+        "fiches": [
+          "gst90-fiche"
+        ]
+      },
+      "fixation": {
+        "valeur": "Posé hors du module ; aucun trou de fixation mentionné",
+        "fiches": [
+          "gst90-fiche"
+        ]
+      }
+    }
+  },
+  "fiches": [
+    {
+      "id": "pololu-fiche",
+      "nom": "Pololu, série 37D",
+      "lien": "https://www.pololu.com/file/0J1736/pololu-37d-metal-gearmotors-rev-1-2.pdf"
+    },
+    {
+      "id": "pololu-plan",
+      "nom": "Pololu, plan 37D",
+      "lien": "https://www.pololu.com/file/0J1069/37d-metal-gearmotor-dimensions.pdf"
+    },
+    {
+      "id": "pololu-vendeur",
+      "nom": "GoTronic, Pololu 4756",
+      "lien": "https://www.gotronic.fr/art-motoreducteur-encodeur-4756-28114.htm"
+    },
+    {
+      "id": "37y-vendeur",
+      "nom": "GoTronic, 37Y3530-131",
+      "lien": "https://www.gotronic.fr/art-motoreducteur-encodeur-37y3530-131-20604.htm"
+    },
+    {
+      "id": "37y-plan",
+      "nom": "Plan du 37Y3530-131",
+      "lien": "https://www.gotronic.fr/pj2-dimensions-37y3530-131-32200-3573.pdf"
+    },
+    {
+      "id": "dss-vendeur",
+      "nom": "GoTronic, DSS-M15S",
+      "lien": "https://www.gotronic.fr/art-servomoteur-270-dss-m15s-fb-31454.htm"
+    },
+    {
+      "id": "dss-fiche",
+      "nom": "DFRobot, SER0044",
+      "lien": "https://wiki.dfrobot.com/ser0044/"
+    },
+    {
+      "id": "dss-plan",
+      "nom": "Plan du SER0044",
+      "lien": "https://dfimg.dfrobot.com/wiki/17618/SER0044_dss-m15s-270-metal-servo-module_dimension_V1.0.pdf"
+    },
+    {
+      "id": "17hm-vendeur",
+      "nom": "GoTronic, 17HM15-0904S",
+      "lien": "https://www.gotronic.fr/art-moteur-17hm15-0904s-23049.htm"
+    },
+    {
+      "id": "17hm-fiche",
+      "nom": "Fiche du 17HM15-0904S",
+      "lien": "https://www.gotronic.fr/pj2-fiche-technique-17hm15-0904s-31119-2571.pdf"
+    },
+    {
+      "id": "hall-vendeur",
+      "nom": "GoTronic, KY003HMS",
+      "lien": "https://www.gotronic.fr/art-capteur-a-effet-hall-a3141-ky003hms-29150.htm"
+    },
+    {
+      "id": "hall-guide",
+      "nom": "Joy-IT, guide du KY-003",
+      "lien": "https://www.gotronic.fr/pj2-guide-d-utilisation-sen-ky003-36260-1932.pdf"
+    },
+    {
+      "id": "ser0030-vendeur",
+      "nom": "GoTronic, SER0030",
+      "lien": "https://www.gotronic.fr/art-servomoteur-20kg-180-47639.htm"
+    },
+    {
+      "id": "ser0030-fiche",
+      "nom": "DFRobot, SER0030",
+      "lien": "https://www.dfrobot.com/product-833.html"
+    },
+    {
+      "id": "ms12r-vendeur",
+      "nom": "GoTronic, MS12R",
+      "lien": "https://www.gotronic.fr/art-microrupteur-ms12r-71.htm"
+    },
+    {
+      "id": "ms12r-plan",
+      "nom": "Plan du MS12R",
+      "lien": "https://www.gotronic.fr/pj2-dimensions-microrupteur-ms12r-07198-599.pdf"
+    },
+    {
+      "id": "hx711-fiche",
+      "nom": "Joy-IT, SEN-HX711-01",
+      "lien": "https://www.gotronic.fr/pj2-fiche-technique-sen-hx711-35790a-3053.pdf"
+    },
+    {
+      "id": "hx711-guide",
+      "nom": "Joy-IT, guide du SEN-HX711",
+      "lien": "https://www.gotronic.fr/pj2-guide-d-utilisation-sen-hx711-37590-2718.pdf"
+    },
+    {
+      "id": "czl-fiche",
+      "nom": "Phidgets, CZL635 5 kg",
+      "lien": "https://www.gotronic.fr/pj2-fiche-technique-capteur-de-force-5-kg-czl635-5-25556-459.pdf"
+    },
+    {
+      "id": "czl-vendeur",
+      "nom": "GoTronic, CZL635 5 kg",
+      "lien": "https://www.gotronic.fr/art-capteur-de-force-5-kg-czl635-5-17599.htm"
+    },
+    {
+      "id": "czl-plan",
+      "nom": "Plan du CZL635",
+      "lien": "https://www.gotronic.fr/pj2-dimensions-techniques-capteur-de-force-5-kg-czl635-5-25556-1853.pdf"
+    },
+    {
+      "id": "ads1232-fiche",
+      "nom": "TI, ADS1232",
+      "lien": "https://www.ti.com/lit/ds/symlink/ads1232.pdf"
+    },
+    {
+      "id": "vl53-vendeur",
+      "nom": "GoTronic, VL53L4CD",
+      "lien": "https://www.gotronic.fr/art-capteur-de-distance-vl53l4cd-ada5396-35216.htm"
+    },
+    {
+      "id": "vl53-fiche",
+      "nom": "ST, VL53L4CD",
+      "lien": "https://www.st.com/resource/en/datasheet/vl53l4cd.pdf"
+    },
+    {
+      "id": "vl53-module",
+      "nom": "Adafruit 5396",
+      "lien": "https://www.adafruit.com/product/5396"
+    },
+    {
+      "id": "vl53-plan",
+      "nom": "Adafruit, dessin de la carte",
+      "lien": "https://github.com/adafruit/Adafruit-VL53L4CD-PCB"
+    },
+    {
+      "id": "sen0204-vendeur",
+      "nom": "GoTronic, SEN0204",
+      "lien": "https://www.gotronic.fr/art-capteur-de-niveau-gravity-sen0204-25154.htm"
+    },
+    {
+      "id": "sen0204-fiche",
+      "nom": "DFRobot, SEN0204",
+      "lien": "https://wiki.dfrobot.com/SEN0204/"
+    },
+    {
+      "id": "sen0204-schema",
+      "nom": "Schéma de la platine SEN0204",
+      "lien": "https://dfimg.dfrobot.com/wiki/20159/SEN0204_gravity-non-contact-digital-liquid-level-sensor_schematics_1.0.pdf"
+    },
+    {
+      "id": "sen0715-fiche",
+      "nom": "DFRobot, SEN0715",
+      "lien": "https://wiki.dfrobot.com/sen0715/"
+    },
+    {
+      "id": "sen0715-vendeur",
+      "nom": "GoTronic, SEN0715",
+      "lien": "https://www.gotronic.fr/art-capteur-niv--capa-compact-49745.htm"
+    },
+    {
+      "id": "sen0715-plan",
+      "nom": "Plan du SEN0715",
+      "lien": "https://dfimg.dfrobot.com/wiki/23793/SEN0715_liquid-level-sensor_dimension_V1.0.jpg"
+    },
+    {
+      "id": "ps1270-vendeur",
+      "nom": "GoTronic, PS-1270",
+      "lien": "https://www.gotronic.fr/art-batterie-ps1270gb-5655.htm"
+    },
+    {
+      "id": "ps1270-fiche",
+      "nom": "Power-Sonic, PS-1270",
+      "lien": "https://dgs.dc.gov/sites/default/files/dc/sites/dgs/event_content/attachments/J.6I%20Power%20Sonic%201270.pdf"
+    },
+    {
+      "id": "powerbrick-fiche",
+      "nom": "PowerTech, PowerBrick+ 7,5 Ah",
+      "lien": "https://www.wattuneed.com/fr/?controller=attachment&id_attachment=2343"
+    },
+    {
+      "id": "gst60-fiche",
+      "nom": "Mean Well, GST60A",
+      "lien": "https://www.meanwell.com/Upload/PDF/GST60A/GST60A-SPEC.PDF"
+    },
+    {
+      "id": "gst90-fiche",
+      "nom": "Mean Well, GST90A",
+      "lien": "https://www.meanwell.com/Upload/PDF/GST90A/GST90A-SPEC.PDF"
     }
   ],
   "matieres": [

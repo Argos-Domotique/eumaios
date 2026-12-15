@@ -9,3 +9,7 @@
 .remplacant + .remplacant {
   margin-top: 0.5rem;
 }
+
+.source {
+  margin-left: 0.2rem;
+}

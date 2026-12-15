@@ -15,9 +15,23 @@ type Article = Prix & {
   lien: string;
   date: string;
   note?: string;
+  ecarts?: {carte: string; plans: string};
 };
 
-type Livraison = Omit<Article, 'reference'>;
+/** `valeur: null` : cherchée dans les fiches, non trouvée. */
+type Valeur = {valeur: string | null; fiches?: string[]};
+
+type Champ =
+  | 'tension'
+  | 'courantNormal'
+  | 'courantMax'
+  | 'commande'
+  | 'connecteur'
+  | 'cotes'
+  | 'masse'
+  | 'fixation';
+
+type Livraison = Omit<Article, 'reference' | 'ecarts'>;
 
 type Composant = Article & {
   id: string;
@@ -41,6 +55,8 @@ type Matiere = {
 const composants = donnees.composants as Composant[];
 const livraisons = donnees.livraisons as Livraison[];
 const matieres = donnees.matieres as Matiere[];
+const techniques = donnees.techniques as Record<string, Record<Champ, Valeur>>;
+const fiches = donnees.fiches;
 const imprimees = composants.filter((c) => c.volumeCm3 !== undefined);
 // Pas de [...new Set()] : le build du site le compile en un tableau d’un seul élément.
 const groupes = Array.from(new Set(composants.map((c) => c.groupe)));
@@ -74,6 +90,147 @@ function Remplacants({composant: c}: {composant: Composant}): ReactNode {
       {r.note && <> : {r.note}</>}
     </div>
   ));
+}
+
+const CHAMPS_CARTE: [Champ, string][] = [
+  ['tension', 'Tension'],
+  ['courantNormal', 'Courant normal'],
+  ['courantMax', 'Courant maximal'],
+  ['commande', 'Commande ou signal'],
+  ['connecteur', 'Connecteur'],
+];
+const CHAMPS_PLANS: [Champ, string][] = [
+  ['cotes', 'Cotes'],
+  ['masse', 'Masse'],
+  ['fixation', 'Fixation'],
+];
+
+// Une ligne par référence : le même servomoteur sert au bec et à la pesée.
+const lignesTechniques = Object.keys(techniques).map((reference) => ({
+  reference,
+  retenuPour: composants.filter((c) => c.reference === reference).map((c) => c.fonction),
+  remplace: composants.filter((c) => c.remplacants.some((r) => r.reference === reference)).map((c) => c.reference),
+}));
+
+// Une valeur ne se sépare ni de son unité ni de sa ponctuation en fin de ligne.
+const insecable = (texte: string) =>
+  texte.replace(/ (?=[;:%»×])/g, '\u00a0').replace(/([\d×«±]) (?=\S)/g, '$1\u00a0');
+
+function Mesure({valeur, fiches: citees = []}: Valeur): ReactNode {
+  if (valeur === null) return <em>non trouvée</em>;
+  return (
+    <>
+      {insecable(valeur)}
+      {citees.map((id) => {
+        const rang = fiches.findIndex((f) => f.id === id);
+        return (
+          <sup key={id} className={styles.source}>
+            <a
+              href={fiches[rang].lien}
+              title={fiches[rang].nom}
+              aria-label={`Source : ${fiches[rang].nom}`}
+              target="_blank"
+              rel="noopener noreferrer">
+              {rang + 1}
+            </a>
+          </sup>
+        );
+      })}
+    </>
+  );
+}
+
+function TableauTechnique({champs}: {champs: [Champ, string][]}): ReactNode {
+  return (
+    <div className="tableau-large">
+      <table>
+        <thead>
+          <tr>
+            <th>Composant</th>
+            {champs.map(([champ, titre]) => (
+              <th key={champ}>{titre}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {lignesTechniques.map(({reference, retenuPour, remplace}) => (
+            <tr key={reference}>
+              <td>
+                <strong>{reference}</strong>
+                <br />
+                {retenuPour.length ? retenuPour.join(' ; ') : `Remplaçant : ${remplace.join(' ; ')}`}
+              </td>
+              {champs.map(([champ]) => (
+                <td key={champ}>
+                  <Mesure {...techniques[reference][champ]} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** Ce que la carte doit alimenter, commander et lire. */
+export function TableauCarte(): ReactNode {
+  return <TableauTechnique champs={CHAMPS_CARTE} />;
+}
+
+/** Ce que les plans doivent loger et fixer. */
+export function TableauPlans(): ReactNode {
+  return <TableauTechnique champs={CHAMPS_PLANS} />;
+}
+
+/** Ce qu’un remplaçant changerait dans la carte ou dans les plans. */
+export function TableauEcarts(): ReactNode {
+  return (
+    <div className="tableau-large">
+      <table>
+        <thead>
+          <tr>
+            <th>Retenu</th>
+            <th>Remplaçant</th>
+            <th>Ce qui change pour la carte</th>
+            <th>Ce qui change pour les plans</th>
+          </tr>
+        </thead>
+        <tbody>
+          {composants.flatMap((c) =>
+            c.remplacants
+              .filter((r) => r.ecarts)
+              .map((r) => (
+                <tr key={`${c.id} ${r.reference}`}>
+                  <td>{c.reference}</td>
+                  <td>{r.reference}</td>
+                  <td>{r.ecarts!.carte}</td>
+                  <td>{r.ecarts!.plans}</td>
+                </tr>
+              )),
+          )}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** Les fiches, dans l’ordre des numéros affichés par les tableaux. */
+export function ListeFiches(): ReactNode {
+  return (
+    <details>
+      <summary>Les {fiches.length} fiches techniques, par numéro</summary>
+      <ol>
+        {fiches.map((f) => (
+          <li key={f.id}>
+            <a href={f.lien} target="_blank" rel="noopener noreferrer">
+              {f.nom}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </details>
+  );
 }
 
 /** Les matières au contact des croquettes : ce que le fabricant déclare, ce qui reste à confirmer. */

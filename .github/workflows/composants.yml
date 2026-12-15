@@ -1,8 +1,8 @@
 name: Composants
 
 # Lance les tests de la liste des composants (composants/) : échoue si un
-# composant est incomplet, si une pièce critique n’a pas de remplaçant ou si le
-# total est faux.
+# composant ou ses caractéristiques techniques sont incomplets, si une pièce
+# critique n’a pas de remplaçant ou si le total est faux.
 
 on:
   pull_request:

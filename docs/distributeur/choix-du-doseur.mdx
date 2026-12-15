@@ -3,7 +3,14 @@ sidebar_position: 1.5
 title: Choix du doseur et des composants
 ---
 
-import TableauComposants, {TableauImpression, TableauMatieres} from '@site/src/components/TableauComposants';
+import TableauComposants, {
+  ListeFiches,
+  TableauCarte,
+  TableauEcarts,
+  TableauImpression,
+  TableauMatieres,
+  TableauPlans,
+} from '@site/src/components/TableauComposants';
 
 # Choix du doseur et des composants
 
@@ -153,7 +160,61 @@ Il reste **hors du module** : aucun 230 V n’y entre. Il doit charger la batter
 
 Il reste 13,5 W de marge, soit 22 % de la puissance du bloc. Le bec et la pesée ne bougent pas pendant que le doseur tourne : leurs deux servomoteurs bloqués ensemble prendraient 25,4 W (6 V × 1,8 A chacun, rendement de 85 %), moins que le doseur.
 
-Les limites de 1 A et de 2 A, les rendements et les 3 W de la carte sont des **estimations**, que la carte électronique devra respecter ou corriger. Sans limite, le moteur du doseur bloqué prendrait 5,5 A, soit 66 W : plus que le bloc.
+Les limites de 1 A et de 2 A, les rendements et les 3 W de la carte sont des **estimations**, que la carte électronique devra respecter ou corriger. Sans limite, le moteur du doseur bloqué prendrait 5,5 A, soit 66 W : plus que le bloc. Les 2 A ne conviennent qu’à un effort bref : Pololu conseille de rester [sous 25 % du courant bloqué](https://www.pololu.com/file/0J1736/pololu-37d-metal-gearmotors-rev-1-2.pdf), soit environ 1,4 A.
+
+## Pour dessiner la carte et les plans
+
+Les caractéristiques de chaque composant et de son remplaçant, lues dans les fiches le 15 décembre 2026. Le petit numéro ouvre la fiche. « Non trouvée » veut dire cherchée, mais absente des fiches lues : à mesurer sur la pièce. Les pièces imprimées et les palettes n’y sont pas : les plans les dessineront.
+
+### Ce que la carte doit alimenter et commander
+
+<TableauCarte />
+
+Ce que ces valeurs imposent, pour une puce ESP32-S3 dont les entrées n’acceptent que 3,3 V :
+
+- **Trois tensions** en plus des 12 V du doseur : environ 6 V pour les servomoteurs, 5 V pour l’encodeur et le SEN0204, 3,3 V pour les autres capteurs.
+- **Deux signaux à abaisser** à 3,3 V : ceux de l’encodeur et du SEN0204, qui montent à leur tension d’alimentation.
+- **3 A disponibles en 6 V**, pour accepter aussi le SER0030. Un seul servomoteur bouge à la fois.
+- **Une limite de courant réglable** pour le doseur : 1,4 A en continu, 2 A par moments.
+
+### Ce que les plans doivent loger
+
+<TableauPlans />
+
+Prévoir aussi la place des connecteurs, des câbles et du démontage. Le bloc secteur reste dehors.
+
+### Ce qu’un remplaçant changerait
+
+<TableauEcarts />
+
+<ListeFiches />
+
+### Le circuit de charge
+
+Il est sur la carte et doit accepter les deux batteries. Le circuit envisagé est le [BQ24650](https://www.ti.com/lit/ds/symlink/bq24650.pdf), prévu par son fabricant pour le plomb et la LiFePO4.
+
+| Contrainte | Plomb PS-1270 | LiFePO4 PowerBrick+ |
+| --- | --- | --- |
+| Tension de charge | 14,4 à 14,7 V, puis arrêt ou maintien | 14,4 V ± 0,2 V |
+| Maintien permanent | 13,5 à 13,8 V | aucun demandé par la fiche |
+| Courant de charge | 2,1 A au plus | 7,5 A, 10 A au plus |
+| Température de charge | −20 à 50 °C | 0 à 60 °C |
+| Protection interne | aucune mentionnée | coupe à 14,8 V ± 0,1 V et à 10 V |
+| Cosses | Faston de 4,8 mm | Faston de 6,35 mm |
+
+Sources : fiches de la [PS-1270](https://dgs.dc.gov/sites/default/files/dc/sites/dgs/event_content/attachments/J.6I%20Power%20Sonic%201270.pdf) et de la [PowerBrick+](https://www.wattuneed.com/fr/?controller=attachment&id_attachment=2343), et page de [GoTronic](https://www.gotronic.fr/art-batterie-ps1270gb-5655.htm) pour les cosses de la PS-1270.
+
+La carte devra donc :
+
+- **accepter de 17,46 à 19,76 V en entrée**, du bloc de 18 V au plus bas à celui de 19 V au plus haut ; le BQ24650 admet 5 à 28 V ;
+- **recevoir la fiche du bloc** : 5,5 × 2,1 mm, positif au centre ; celui de 19 V a une fiche de 5,5 × 2,5 mm ;
+- **charger à 1 A** (notre estimation), ce que les deux batteries acceptent ;
+- **changer de tension selon la batterie** : 13,5 à 13,8 V en permanence pour le plomb, 14,4 V pour la LiFePO4. Le BQ24650 ne règle qu’une tension, par deux résistances : prévoir un choix sur la carte, impossible à confondre ;
+- **ne jamais dépasser 14,6 V avec la LiFePO4** : les 14,7 V permis au plomb atteignent le seuil où sa protection peut couper ;
+- **mesurer la température** de la batterie, pour ne pas charger la LiFePO4 sous 0 °C ;
+- **alimenter le module sans fausser la charge** : le BQ24650 décide de la fin de charge d’après le courant, et abandonne après 30 minutes si une batterie très vide ne remonte pas. Ce que consomme le module ne doit pas passer pour du courant de charge ;
+- **couper avant la décharge profonde du plomb**, qui ne se protège pas seul ; le seuil reste à choisir ;
+- **porter un fusible près de la batterie** : la PS-1270 peut fournir 70 A pendant 10 secondes.
 
 ## Les matières au contact des croquettes
 
