@@ -29,6 +29,18 @@ Nourrir des chiens et des chats demande une présence à chaque repas. Eumaios g
 - **Électronique** : un ESP32-S3, sur une **carte commandée assemblée chez JLCPCB, prévue dès le départ**. Le banc d’essai se fait donc avec la vraie carte. Pour éviter d’en recommander une si l’essai change un moteur ou un capteur : tout sur connecteurs, des sorties de réserve et de la marge de puissance. ~~Modules du commerce câblés à la main d’abord~~ : écarté par le propriétaire.
 - **Même structure que [thyra](https://github.com/Argos-Domotique/thyra) pour tout** : le site, le montage, la commande des cartes JLCPCB et le rangement du dépôt (ci-dessous).
 
+## Décidé le 15 décembre 2026 (grilling de `choix-doseur`)
+
+Spec : [`docs/specs/choix-doseur.md`](specs/choix-doseur.md). Sources : `docs/dev/recherches/`.
+
+- **Priorités** : ne pas se bloquer, ne jamais servir trop, se nettoyer, être précis, coûter peu, être silencieux.
+- **Doseur : une roue à palettes souples**, la grosse vis en repli ([ADR 0002](adr/0002-une-roue-a-palettes-souples.md)). Choisi sur dossier, à éprouver au `banc-essai`.
+- **Croquettes jusqu’à 20 mm.**
+- **Pesée basculante, 250 g au plus par versement** ; ± 5 g par portion, l’écart étant reporté sur le repas suivant.
+- **Gamelles en arc de cercle devant le module**, dos au mur, pour un bec mû par un servomoteur.
+- **Bloc secteur hors du module**, environ 15 à 19 V : jamais de 230 V à l’intérieur. **Batterie au plomb 12 V 7 Ah** rechargée par la carte, pour au moins 24 heures. ~~Piles à changer~~ : écartées, la recharge doit être automatique.
+- **Budget** : un repère de 350 € pour le doseur, la pesée, le bec, les moteurs, les capteurs et la batterie. Ce n’est pas le coût du distributeur entier.
+
 ## La structure, reprise de thyra
 
 Porter les composants de thyra (branche de développement la plus récente) au lieu de les réinterpréter, et comparer les deux pages en captures avant de dire que c’est fait.
@@ -60,9 +72,10 @@ Ces 10 animaux ensemble boivent environ 6 à 8 L par jour : le bidon de 10 L se 
 
 ## Ouvert à ce jour
 
-- **Le doseur** : roue à palettes, vis sans fin ou autre, et sa matière (`choix-doseur`).
-- **Des croquettes de tailles différentes**, du chat au grand chien, dans un même doseur (`choix-doseur`, `banc-essai`).
-- **La place de 6 gamelles autour du bec**, pour des chats comme pour de grands chiens (`plans-distributeur`).
+- **La preuve du doseur** : aucune source ne montre une roue à palettes souples avec des croquettes de 20 mm (`banc-essai`).
+- **Des croquettes de tailles différentes**, du chat au grand chien, dans un même doseur (`banc-essai`).
+- **Le silicone des palettes** : une source alimentaire abordable (`choix-doseur`).
+- **La distance et la hauteur des 6 gamelles devant le bec**, pour des chats comme pour de grands chiens (`plans-distributeur`).
 - **La mise à disposition d’un circuit nu ou d’un câblage à la main**, comme dans thyra, en plus de la carte assemblée (`carte-electronique`).
 - **Le poids réel des chiens et la densité des croquettes** : ils changent l’autonomie, pas la conception.
 
