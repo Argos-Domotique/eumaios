@@ -23,6 +23,10 @@ Tous les moteurs prennent leur énergie sur ``V_MOTEURS``, derrière un seul
 interrupteur (``Q8``). Le contact « doseur en place » le tient fermé ; ouvert ou
 débranché, il coupe tout, sans passer par le programme.
 
+Les capteurs reçoivent 3,3 V, sauf le capteur d’eau SEN0204, en 5 V. Les
+contacts ferment vers la masse : un fil coupé se lit « ouvert ». L’horloge
+(``U16``) a sa propre pile, que rien d’autre ne vide.
+
 La carte n’a été ni commandée ni essayée (version ``banc-essai``).
 """
 
@@ -158,7 +162,7 @@ AFFECTATION_ESP32: dict[str, tuple[str, str]] = {
     "GPIO5": ("RESERVE_COURANT", "Courant du moteur de réserve (ADC1)"),
     "GPIO6": ("RETOUR_BEC", "Position du bec (ADC1)"),
     "GPIO7": ("RETOUR_BASCULE", "Position de la pesée (ADC1)"),
-    "GPIO8": ("SDA", "I2C, données : extenseur U13"),
+    "GPIO8": ("SDA", "I2C, données : extenseur, horloge, niveau du réservoir, réserve"),
     "GPIO9": ("SCL", "I2C, horloge"),
     "GPIO15": ("DOSEUR_MARCHE", "Vitesse du doseur (PWM ; 0 : frein)"),
     "GPIO16": ("DOSEUR_LIMITE", "Limite de courant du doseur (PWM filtré)"),
@@ -171,6 +175,10 @@ AFFECTATION_ESP32: dict[str, tuple[str, str]] = {
     "GPIO14": ("BEC", "Servomoteur du bec, ou pas du moteur pas à pas qui le remplace"),
     "GPIO21": ("BASCULE", "Servomoteur de la pesée"),
     "GPIO47": ("SERVO_RESERVE", "Servomoteur de réserve"),
+    "GPIO39": ("POIDS_SCK", "Horloge des deux convertisseurs de poids (au repos : 0)"),
+    "GPIO40": ("POIDS_DT", "Poids, puce HX711 de la carte (0 : mesure prête)"),
+    "GPIO41": ("POIDS_EXTERNE", "Poids, convertisseur externe en repli (0 : mesure prête)"),
+    "GPIO42": ("BOUTON", "Bouton en façade (0 : appuyé)"),
 }
 
 # Les commandes lentes passent par un extenseur I2C (U13) : l’ESP32-S3 n’a pas
@@ -186,6 +194,13 @@ AFFECTATION_EXTENSION: dict[str, tuple[str, str]] = {
     "P06": ("PAS_SENS", "Sens du moteur pas à pas"),
     "P07": ("LECTURE_CONTACT", "Doseur en place (1 : oui)"),
     "P10": ("EFFET_HALL", "Capteur à effet Hall du bec (0 : aimant devant)"),
+    "P11": ("FIN_BASCULE", "Pesée revenue en place (0 : oui)"),
+    "P12": ("NIVEAU_EAU", "Capteur du niveau d’eau"),
+    "P13": ("VOYANT_ROUGE", "Voyant, rouge (1 : allumé)"),
+    "P14": ("VOYANT_VERT", "Voyant, vert (1 : allumé)"),
+    "P15": ("VOYANT_BLEU", "Voyant, bleu (1 : allumé)"),
+    "P16": ("CONTACT_RESERVE_1", "Contact de réserve 1 (0 : fermé)"),
+    "P17": ("CONTACT_RESERVE_2", "Contact de réserve 2 (0 : fermé)"),
 }
 
 # Le 3,3 V de la DevKitC-1 reste seul : la carte fait le sien (U6).
@@ -207,6 +222,8 @@ RAIL_6V, RAILS_BAS = "6 V des servomoteurs", "5 V et 3,3 V"
 COUPURE, EXTENSEUR = "Coupure des moteurs", "Extenseur de broches"
 MOTEUR_DOSEUR, MOTEUR_RESERVE = "Moteur du doseur", "Moteur de réserve"
 SERVOMOTEURS, PAS_A_PAS, RESERVE_12V = "Servomoteurs", "Moteur pas à pas, en repli", "Sortie 12 V de réserve"
+POIDS, NIVEAUX, CONTACTS = "Capteur de poids", "Niveaux et prise I2C", "Contacts et bouton"
+HORLOGE, VOYANT = "Horloge", "Voyant tricolore"
 
 
 def _sortie_moteur(nom: str, bloc: str, u: int, q: int, r: int, c: int, j: int) -> tuple[Composant, ...]:
@@ -281,6 +298,24 @@ def _extenseur() -> Composant:
                    ("GND", "GND"), *((f"P1{i}", port(f"P1{i}"), "droite") for i in range(8)),
                    ("A0", "GND", "droite"), ("SCL", "SCL", "droite"), ("SDA", "SDA", "droite"),
                    ("VCC", "+3V3", "droite"), article="TCA9535", puce=True, note="adresse I2C 0x20")
+
+
+def _contact(j: int, r: int, c: int, signal: str, nom: str, role: str) -> tuple[Composant, ...]:
+    """Une entrée de contact, fermée vers la masse : 3 mA dans le contact, puis
+    un filtre de 1 ms qui protège aussi la broche."""
+    fil = f"{signal}_FIL"
+    return (
+        _module(f"J{j}", nom, role, CONTACTS, ("1", fil, "droite"), ("2", "GND", "droite"), article="Bornier 2"),
+        _r(f"R{r}", "1k", f"{role} : courant du contact", CONTACTS, "+3V3", fil),
+        _r(f"R{r + 1}", "10k", f"{role} : filtre et protection", CONTACTS, fil, signal),
+        _c(f"C{c}", "100n", f"{role} : filtre", CONTACTS, signal),
+    )
+
+
+def _prise_i2c(reference: str, role: str) -> Composant:
+    """L’ordre des contacts est celui de Qwiic et Stemma QT."""
+    return _module(reference, "Prise I2C Qwiic", role, NIVEAUX, ("0 V", "GND", "droite"), ("3,3 V", "+3V3", "droite"),
+                   ("SDA", "SDA", "droite"), ("SCL", "SCL", "droite"), article="Prise Qwiic")
 
 
 COMPOSANTS: tuple[Composant, ...] = (
@@ -499,12 +534,81 @@ COMPOSANTS: tuple[Composant, ...] = (
     _c("C91", "100n", "Extenseur : alimentation", EXTENSEUR, "+3V3"),
     _r("R98", "4k7", "I2C : rappel", EXTENSEUR, "+3V3", "SDA"),
     _r("R99", "4k7", "I2C : rappel", EXTENSEUR, "+3V3", "SCL"),
+
+    # --- Capteur de poids ---
+    _module("J15", "Bornier du capteur de poids", "Les quatre fils nus du capteur de poids", POIDS,
+            ("E+", "POIDS_ALIM", "droite"), ("E−", "GND", "droite"), ("A+", "POIDS_PLUS", "droite"),
+            ("A−", "POIDS_MOINS", "droite"), article="Bornier 4"),
+    _module("U15", "HX711", "Lit le capteur de poids", POIDS,
+            ("VSUP", "+3V3"), ("BASE", None), ("AVDD", "POIDS_ALIM"), ("VFB", "GND"), ("AGND", "GND"),
+            ("VBG", "POIDS_VBG"), ("INA−", "POIDS_MOINS_LU"), ("INA+", "POIDS_PLUS_LU"),
+            ("INB−", "GND", "droite"), ("INB+", "GND", "droite"), ("PD_SCK", "POIDS_SCK", "droite"),
+            ("DOUT", "POIDS_DT", "droite"), ("XO", None, "droite"), ("XI", "GND", "droite"),
+            ("RATE", "GND", "droite"), ("DVDD", "+3V3", "droite"), article="HX711", puce=True,
+            note="régulateur interne inutilisé, 10 mesures par seconde"),
+    _r("R100", "10", "Capteur de poids : filtre d’alimentation", POIDS, "+3V3", "POIDS_ALIM"),
+    _c("C100", "10µ 25V", "Capteur de poids : filtre d’alimentation", POIDS, "POIDS_ALIM"),
+    _c("C101", "100n", "Capteur de poids : alimentation, au plus près", POIDS, "POIDS_ALIM"),
+    _c("C102", "100n", "HX711 : alimentation, au plus près", POIDS, "+3V3"),
+    _c("C103", "100n", "HX711 : référence", POIDS, "POIDS_VBG"),
+    _r("R101", "510", "Signal du poids : filtre", POIDS, "POIDS_PLUS", "POIDS_PLUS_LU"),
+    _r("R102", "510", "Signal du poids : filtre", POIDS, "POIDS_MOINS", "POIDS_MOINS_LU"),
+    _c("C104", "100n", "Signal du poids : filtre", POIDS, "POIDS_PLUS_LU", "POIDS_MOINS_LU"),
+    _r("R103", "10k", "Sans programme : convertisseurs en marche", POIDS, "POIDS_SCK", "GND"),
+    _module("J16", "Convertisseur externe", "Repli de la puce HX711", POIDS, ("0 V", "GND", "droite"),
+            ("3,3 V", "+3V3", "droite"), ("DT", "POIDS_EXTERNE_BRUT", "droite"),
+            ("SCK", "POIDS_SCK_EXTERNE", "droite"), article="Broches 4"),
+    _r("R104", "510", "Convertisseur externe : protège l’horloge", POIDS, "POIDS_SCK", "POIDS_SCK_EXTERNE"),
+    _r("R105", "510", "Convertisseur externe : protège la broche", POIDS, "POIDS_EXTERNE_BRUT", "POIDS_EXTERNE"),
+    _r("R106", "10k", "Convertisseur externe absent : pas de mesure", POIDS, "+3V3", "POIDS_EXTERNE"),
+
+    # --- Niveaux ---
+    _prise_i2c("J18", "Niveau du réservoir"),
+    _prise_i2c("J25", "Réserve"),
+    _c("C105", "10µ 25V", "Prises I2C : réserve", NIVEAUX, "+3V3"),
+    _module("J19", "Niveau d’eau, 5 V", "Capteur d’eau SEN0204", NIVEAUX, ("SIGNAL", "NIVEAU_EAU_BRUT", "droite"),
+            ("5 V", "+5V", "droite"), ("0 V", "GND", "droite"), article="Broches 3"),
+    _module("J20", "Niveau d’eau, 3,3 V", "Capteur d’eau SEN0715, en repli", NIVEAUX,
+            ("SIGNAL", "NIVEAU_EAU_BRUT", "droite"), ("3,3 V", "+3V3", "droite"), ("0 V", "GND", "droite"),
+            article="Broches 3"),
+    _r("R107", "10k", "Niveau d’eau : protège l’extenseur", NIVEAUX, "NIVEAU_EAU_BRUT", "NIVEAU_EAU"),
+    _r("R108", "100k", "Capteur d’eau débranché : bidon vide", NIVEAUX, "NIVEAU_EAU", "GND"),
+    _c("C106", "100n", "Niveau d’eau : filtre", NIVEAUX, "NIVEAU_EAU"),
+
+    # --- Contacts ---
+    *_contact(17, 110, 110, "FIN_BASCULE", "Bornier de fin de bascule", "Pesée revenue en place"),
+    *_contact(22, 112, 111, "BOUTON", "Bornier du bouton", "Bouton en façade"),
+    *_contact(23, 114, 112, "CONTACT_RESERVE_1", "Bornier de réserve 1", "Contact de réserve 1"),
+    *_contact(24, 116, 113, "CONTACT_RESERVE_2", "Bornier de réserve 2", "Contact de réserve 2"),
+
+    # --- Horloge ---
+    _module("U16", "DS3231SN", "Garde l’heure sans Wi-Fi ni courant", HORLOGE,
+            ("32KHZ", None), ("VCC", "+3V3"), ("INT", None), ("RST", None),
+            *((f"NC{i}", "GND") for i in range(5, 9)), *((f"NC{i}", "GND", "droite") for i in range(9, 13)),
+            ("GND", "GND", "droite"), ("VBAT", "PILE", "droite"), ("SDA", "SDA", "droite"),
+            ("SCL", "SCL", "droite"), article="DS3231SN", puce=True, note="adresse I2C 0x68, quartz intégré"),
+    _module("BT2", "Support CR2032", "Pile de l’horloge, achetée à part", HORLOGE,
+            ("+", "PILE", "droite"), ("−", "GND", "droite"), article="Support de pile"),
+    _c("C130", "100n", "Horloge : alimentation", HORLOGE, "+3V3"),
+    _c("C131", "100n", "Horloge : pile", HORLOGE, "PILE"),
+
+    # --- Voyant ---
+    _module("J21", "Bornier du voyant", "Voyant tricolore en façade, à anode commune", VOYANT,
+            ("5 V", "+5V", "droite"), ("ROUGE", "VOYANT_ROUGE_FIL", "droite"), ("VERT", "VOYANT_VERT_FIL", "droite"),
+            ("BLEU", "VOYANT_BLEU_FIL", "droite"), article="Bornier 4"),
+    *(c for i, couleur in enumerate(("ROUGE", "VERT", "BLEU")) for c in (
+        _nmos(f"Q{13 + i}", f"Voyant, {couleur.lower()}", VOYANT, f"VOYANT_{couleur}", f"VOYANT_{couleur}_TIRAGE"),
+        _r(f"R{130 + 2 * i}", "510", f"Voyant, {couleur.lower()} : courant", VOYANT, f"VOYANT_{couleur}_FIL",
+           f"VOYANT_{couleur}_TIRAGE"),
+        _r(f"R{131 + 2 * i}", "10k", f"Voyant, {couleur.lower()} : éteint sans programme", VOYANT,
+           f"VOYANT_{couleur}", "GND"))),
 )
 
 # Ce qui se branche sur la carte. ``pieces`` : les références de
 # composants/composants.json, replis compris. ``moteur`` : coupé quand le doseur
 # est retiré. ``alimente_par`` : le connecteur qui porte l’énergie de la pièce.
-# Les tensions et les courants fournis sont dans ``moteurs.alimentation``.
+# Les tensions et les courants fournis sont dans ``moteurs.alimentation`` et
+# ``capteurs.alimentation``.
 _MOTEURS_CONTINUS = ("Pololu 4756", "37Y3530-131")
 _SENS_MOTEUR = ("Pololu : rouge sur M1, puis noir, vert, bleu, jaune et blanc sur B. "
                 "37Y3530-131 : ordre des fils non publié, à relever avant de brancher")
@@ -539,6 +643,29 @@ CONNECTEURS = (
      "moteur": True, "alimente_par": "J9", "reserve": True, "sens": _SENS_SERVO},
     {"reference": "J14", "branche": "Réserve : une charge en 12 V", "moteur": True, "alimente_par": "J14",
      "reserve": True, "sens": "+ sur 12 V, − sur 0 V"},
+    {"reference": "J15", "branche": "Capteur de poids", "pieces": ("SEN-HX711-01, 1 kg", "CZL635, 5 kg"),
+     "sens": "Rouge sur E+, noir sur E−. Capteur de 1 kg : blanc sur A+, vert sur A−. CZL635 : vert sur A+, "
+             "blanc sur A−"},
+    {"reference": "J16", "branche": "Convertisseur de poids externe, seulement si la puce HX711 ne convient pas",
+     "pieces": ("Grove HX711 (101020712)",),
+     "sens": "GND sur 0 V, VCC sur 3,3 V, DOUT sur DT, PSCK sur SCK. Le capteur de poids se visse alors sur ce "
+             "module, pas sur J15"},
+    {"reference": "J17", "branche": "Contact de fin de bascule", "pieces": ("MS12R",),
+     "sens": "Commun et contact ouvert au repos ; les deux fils se valent"},
+    {"reference": "J18", "branche": "Capteur du niveau du réservoir", "pieces": ("VL53L4CD (ADA5396)",),
+     "sens": "Un seul sens possible"},
+    {"reference": "J19", "branche": "Capteur du niveau d’eau, en 5 V", "pieces": ("SEN0204",),
+     "sens": "Sortie OUT, VCC et GND de sa platine sur SIGNAL, 5 V et 0 V"},
+    {"reference": "J20", "branche": "Capteur du niveau d’eau, en 3,3 V", "pieces": ("SEN0715",),
+     "sens": "Noir sur SIGNAL, marron sur 3,3 V, bleu sur 0 V. Jamais avec J19"},
+    {"reference": "J21", "branche": "Voyant tricolore en façade",
+     "sens": "Fil commun sur 5 V : il faut un voyant à anode commune (+ commun). Puis rouge, vert et bleu"},
+    {"reference": "J22", "branche": "Bouton en façade", "sens": "Les deux fils se valent"},
+    {"reference": "BT2", "branche": "Pile CR2032 de l’horloge", "sens": "Face marquée + vers le contact +"},
+    {"reference": "J23", "branche": "Réserve : un contact", "reserve": True, "sens": "Les deux fils se valent"},
+    {"reference": "J24", "branche": "Réserve : un contact", "reserve": True, "sens": "Les deux fils se valent"},
+    {"reference": "J25", "branche": "Réserve : un capteur I2C en 3,3 V", "reserve": True,
+     "sens": "Prise Qwiic ou Stemma QT, un seul sens possible"},
 )
 
 

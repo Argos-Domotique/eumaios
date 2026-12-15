@@ -125,9 +125,8 @@
           "prixEur": 9.5,
           "statut": "verifie",
           "date": "2026-12-15",
-          "note": "vendu sans convertisseur",
           "ecarts": {
-            "carte": "Couleurs des fils de signal inversées : vert + et blanc −. Vendu sans convertisseur, qui est livré avec le capteur de 1 kg",
+            "carte": "Couleurs des fils de signal inversées : vert + et blanc −",
             "plans": "55,25 mm de long au lieu de 80 ; 2 trous M5 au lieu de 2 M4 et 2 M5"
           }
         }
@@ -136,27 +135,27 @@
     {
       "id": "convertisseur-poids",
       "groupe": "Capteurs",
-      "fonction": "Lire le capteur de poids",
+      "fonction": "Lire le capteur de poids : puce posée sur la carte",
       "critique": true,
       "reference": "HX711",
-      "vendeur": "GoTronic",
-      "lien": "https://www.gotronic.fr/art-capteur-de-force-1-kg-ampli-hx711-01-34888.htm",
+      "vendeur": "JLCPCB",
+      "lien": "https://jlcpcb.com/partdetail/C6705483",
       "prixEur": 0,
       "statut": "compris",
       "date": "2026-12-15",
-      "comprisDans": "capteur-poids",
+      "comprisDans": "carte",
       "remplacants": [
         {
-          "reference": "ADS1232IPWR",
-          "vendeur": "JLCPCB",
-          "lien": "https://jlcpcb.com/partdetail/C27919",
-          "prixEur": 3,
-          "statut": "estime",
+          "reference": "Grove HX711 (101020712)",
+          "vendeur": "GoTronic",
+          "lien": "https://www.gotronic.fr/art-amplificateur-hx711-grove-101020712-31346.htm",
+          "prixEur": 5.9,
+          "statut": "verifie",
           "date": "2026-12-15",
-          "note": "2,63 $ affichés par JLCPCB, arrondis ; puce à poser sur la carte",
+          "note": "convertisseur externe, à brancher sur la carte",
           "ecarts": {
-            "carte": "La puce se soude sur la carte, avec ses composants, au lieu d’un module branché",
-            "plans": "Plus de module à loger"
+            "carte": "Aucun : il se branche sur son propre connecteur, J16",
+            "plans": "Un module de 40 × 20 × 7 mm à loger"
           }
         }
       ]
@@ -840,93 +839,90 @@
     },
     "HX711": {
       "tension": {
-        "valeur": "2,6 à 5,25 V",
+        "valeur": "2,6 à 5,5 V",
         "fiches": [
-          "hx711-fiche"
+          "hx711-puce"
         ]
       },
       "courantNormal": {
-        "valeur": null
+        "valeur": "1,5 mA",
+        "fiches": [
+          "hx711-puce"
+        ]
       },
       "courantMax": {
-        "valeur": "Moins de 1,5 mA",
-        "fiches": [
-          "hx711-fiche"
-        ]
+        "valeur": null
       },
       "commande": {
         "valeur": "Liaison série à 2 fils (DT et SCK)",
         "fiches": [
-          "hx711-fiche",
-          "hx711-guide"
+          "hx711-puce"
         ]
       },
       "connecteur": {
-        "valeur": "4 broches à souder vers la carte, au pas non trouvé ; pastilles à souder vers le capteur",
+        "valeur": "Puce posée sur la carte, boîtier SOP-16 ; le capteur se visse sur un bornier",
         "fiches": [
-          "hx711-fiche"
+          "hx711-puce"
         ]
       },
       "cotes": {
-        "valeur": "34,2 × 20 × 3 mm, broches non comprises",
+        "valeur": "Sur la carte : rien à loger",
         "fiches": [
-          "hx711-fiche"
+          "hx711-puce"
         ]
       },
       "masse": {
         "valeur": null
       },
       "fixation": {
-        "valeur": "2 trous visibles sur la photo ; diamètre et position non trouvés",
+        "valeur": "Soudée par le fabricant de la carte",
         "fiches": [
-          "hx711-fiche"
+          "hx711-puce"
         ]
       }
     },
-    "ADS1232IPWR": {
+    "Grove HX711 (101020712)": {
       "tension": {
-        "valeur": "2,7 à 5,3 V, analogique et numérique",
+        "valeur": "2,6 à 5,5 V",
         "fiches": [
-          "ads1232-fiche"
+          "grove-hx711-vendeur",
+          "grove-hx711-fiche"
         ]
       },
       "courantNormal": {
-        "valeur": "1,4 mA sous 5 V, au gain de 128",
-        "fiches": [
-          "ads1232-fiche"
-        ]
+        "valeur": null
       },
       "courantMax": {
-        "valeur": "2,6 mA sous 5 V, au gain de 128",
+        "valeur": "Moins de 1,5 mA, sans le capteur",
         "fiches": [
-          "ads1232-fiche"
+          "grove-hx711-fiche"
         ]
       },
       "commande": {
-        "valeur": "Liaison série à 2 fils (DRDY/DOUT et SCLK), plus une broche de mise en veille",
+        "valeur": "Liaison série à 2 fils (DOUT et PSCK)",
         "fiches": [
-          "ads1232-fiche"
+          "grove-hx711-fiche"
         ]
       },
       "connecteur": {
-        "valeur": "Puce à souder, boîtier TSSOP-24",
+        "valeur": "Prise Grove à 4 contacts vers la carte ; bornier à vis vers le capteur : rien à souder",
         "fiches": [
-          "ads1232-fiche"
+          "grove-hx711-fiche"
         ]
       },
       "cotes": {
-        "valeur": "7,8 × 6,4 mm, sur la carte",
+        "valeur": "40 × 20 × 7 mm",
         "fiches": [
-          "ads1232-fiche"
+          "grove-hx711-vendeur"
         ]
       },
       "masse": {
         "valeur": null
       },
       "fixation": {
-        "valeur": "Soudée sur la carte",
+        "valeur": "Trous visibles sur la photo ; diamètre et position non trouvés",
         "fiches": [
-          "ads1232-fiche"
+          "grove-hx711-fiche"
         ]
       }
     },
@@ -1384,9 +1380,19 @@
       "lien": "https://www.gotronic.fr/pj2-dimensions-techniques-capteur-de-force-5-kg-czl635-5-25556-1853.pdf"
     },
     {
-      "id": "ads1232-fiche",
-      "nom": "TI, ADS1232",
-      "lien": "https://www.ti.com/lit/ds/symlink/ads1232.pdf"
+      "id": "hx711-puce",
+      "nom": "Avia, HX711",
+      "lien": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/73/HX711.pdf"
+    },
+    {
+      "id": "grove-hx711-vendeur",
+      "nom": "GoTronic, Grove HX711",
+      "lien": "https://www.gotronic.fr/art-amplificateur-hx711-grove-101020712-31346.htm"
+    },
+    {
+      "id": "grove-hx711-fiche",
+      "nom": "Seeed, Grove HX711",
+      "lien": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4091/101020712_Web.pdf"
     },
     {
       "id": "vl53-vendeur",

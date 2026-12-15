@@ -1,7 +1,9 @@
 """Les articles du catalogue de JLCPCB que le fabricant posera, et leur précision.
 
 Stock lu sur le catalogue du fabricant à ``DATE_RELEVE`` ; la page de chaque
-article est ``Article.page``. Rien n’a été commandé.
+article est ``Article.page``. Rien n’a été commandé. ``stock_a_confirmer`` : le
+nombre vient d’une copie non datée des pages de JLCPCB ou de LCSC, la plus
+basse trouvée ; à relire avant de commander.
 """
 
 from __future__ import annotations
@@ -23,6 +25,7 @@ class Article:
     tolerance: float = 0.0  # résistances : écart à 25 °C
     derive_ppm: float = 0.0  # résistances : dérive par °C
     fiche: str = ""
+    stock_a_confirmer: bool = False
     remplacant: str = ""    # même forme, mêmes broches ; ou la mention qu’il n’y en a pas
 
     @property
@@ -73,6 +76,13 @@ ARTICLES: dict[str, Article] = {
                          remplacant="SN74LVC2G17DCKR de TI, dont la fiche est citée ici : mêmes broches, stock non relevé"),
     "TCA9535": Article("C130204", "TCA9535PWR", "TSSOP-24", 6211, fiche=_TI + "tca9535.pdf",
                        remplacant="TCA9555PWR (C465732), mêmes broches"),
+    "HX711": Article("C6705483", "HX711", "SOP-16", 185755,
+                     fiche="https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/73/HX711.pdf",
+                     remplacant="aucun de même forme chez un autre fabricant ; même puce sous un autre article "
+                                "(C43656), ou un convertisseur externe sur J16"),
+    "DS3231SN": Article("C9866", "DS3231SN#T&R", "SOIC-16 large", 2262, stock_a_confirmer=True,
+                        fiche="https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231.pdf",
+                        remplacant="DS3231S#T&R (C2651514), mêmes broches, stock non relevé"),
     "2N7002": Article("C8545", "2N7002", "SOT-23", 4841707, True),
     # Diodes
     "SK56B": Article("C135499", "SK56B-LTP", "SMB", 28337),
@@ -127,6 +137,8 @@ ARTICLES: dict[str, Article] = {
     "Broches 3": Article("C7430359", "DS1021-1x3SF11-B", "traversant, pas 2,54", 50162),
     "Broches 4": Article("C2691448", "PZ254V-11-04P", "traversant, pas 2,54", 784151),
     "Broches 6": Article("C190819", "Z-211-0611-0021-001", "traversant, pas 2,54", 3414),
+    "Prise Qwiic": Article("C160404", "SM04B-SRSS-TB(LF)(SN)", "JST SH, pas 1", 2885, stock_a_confirmer=True),
+    "Support de pile": Article("C7498148", "XDCR-2032-603", "CMS, pile CR2032", 1655, stock_a_confirmer=True),
     "Support 8": Article("C42431840", "PM2.54-1X8PM-H85", "traversant, pas 2,54", 14952),
     "Cavalier": Article("C32713268", "HX PZ2.54-1x2P ZZ", "traversant, pas 2,54", 115607),
 }

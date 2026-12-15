@@ -134,6 +134,20 @@ test('un lien, un statut, une date ou un prix mal formés sont refusés', () => 
   }
 });
 
+test('la puce HX711 est sur la carte, et son repli est un convertisseur externe à brancher', () => {
+  const c = publiee.composants.find((x) => x.id === 'convertisseur-poids');
+  assert.deepEqual([c.reference, c.statut, c.comprisDans], ['HX711', 'compris', 'carte']);
+  assert.match(c.fonction, /sur la carte/);
+  assert.equal(c.remplacants.length, 1);
+  assert.match(c.remplacants[0].note, /externe/);
+  assert.match(publiee.techniques[c.remplacants[0].reference].connecteur.valeur, /rien à souder/);
+});
+
+test('une pièce comprise dans la carte ne demande pas de livraison à part', () => {
+  const puce = composant({id: 'puce', prixEur: 0, statut: 'compris', comprisDans: 'carte', vendeur: 'Fabricant'});
+  assert.deepEqual(erreurs(donnees([composant(), puce], 10.1)), []);
+});
+
 test('un prix de 0 € est accepté seulement si l’article est compris dans un autre', () => {
   const compris = (comprisDans) => composant({id: 'puce', prixEur: 0, statut: 'compris', comprisDans});
   assert.deepEqual(erreurs(donnees([composant(), compris('moteur')], 10.1)), []);

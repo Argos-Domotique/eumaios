@@ -17,6 +17,7 @@ ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
 
 import bilan  # noqa: E402
+import capteurs  # noqa: E402
 import carte  # noqa: E402
 import energie  # noqa: E402
 import kicad  # noqa: E402
@@ -46,21 +47,22 @@ def _puces() -> list[dict]:
         "page": ARTICLES[cle].page,
         "fiche": ARTICLES[cle].fiche,
         "stock": ARTICLES[cle].stock,
+        "stock_a_confirmer": ARTICLES[cle].stock_a_confirmer,
         "remplacant": ARTICLES[cle].remplacant,
     } for cle, composants in modeles.items()]
 
 
 def _connecteurs() -> list[dict]:
-    """Chaque connecteur et, pour un moteur, ce que la carte lui fournit."""
+    """Chaque connecteur et, pour un moteur ou un capteur, ce que la carte lui fournit."""
     lignes = []
     for c in carte.CONNECTEURS:
-        a = moteurs.alimentation(c["reference"])
+        a = moteurs.alimentation(c["reference"]) or capteurs.alimentation(c["reference"])
         lignes.append({
             "reference": c["reference"], "branche": c["branche"], "pieces": list(c.get("pieces", ())),
             "moteur": c.get("moteur", False), "reserve": c.get("reserve", False), "sens": c["sens"],
             "broches": [b.nom for b in carte.composant(c["reference"]).broches],
             "fournit": a and {"texte": a.texte, "mini_V": round(a.mini_V, 2), "maxi_V": round(a.maxi_V, 2),
-                              "courant_A": round(a.courant_A, 2)},
+                              "courant_A": round(a.courant_A, 4)},
         })
     return lignes
 
@@ -93,6 +95,15 @@ def donnees() -> dict:
         ],
         "broches_extenseur": [{"broche": broche, "signal": reseau, "usage": usage}
                               for broche, (reseau, usage) in carte.AFFECTATION_EXTENSION.items()],
+        "adresses_i2c": [{"composant": nom, "adresse": f"0x{adresse:02X}"}
+                         for nom, adresse in capteurs.ADRESSES_I2C.items()],
+        "consommation": {
+            "postes": [{"poste": p.nom, "tension": p.rail, "courant_mA": round(p.courant_A * 1000, 1)}
+                       for p in capteurs.CONSOMMATIONS],
+            "totaux_mA": {rail: round(capteurs.courant_total(rail) * 1000) for rail in ("5 V", "3,3 V")},
+        },
+        "horloge": {"pile_ans": round(capteurs.duree_de_la_pile_ans(), 1),
+                    "derive_s_par_an": round(capteurs.derive_s_par_an())},
         "entree_V": list(energie.ENTREE_V),
         "charge": {
             "courant_A": _plage(energie.courant_de_charge()),
@@ -122,9 +133,9 @@ def donnees() -> dict:
         "tensions": [
             {"nom": "6 V", "usage": "Servomoteurs du bec et de la pesée", "tension_V": _plage(energie.tension_6v()),
              "courant_A": round(energie.courant_disponible_6v(), 1)},
-            {"nom": "5 V", "usage": "ESP32-S3, encodeur du doseur, capteur d’eau",
+            {"nom": "5 V", "usage": "ESP32-S3, encodeurs, capteur d’eau, voyant",
              "tension_V": _plage(energie.tension_5v()), "courant_A": 3.0},
-            {"nom": "3,3 V", "usage": "Autres capteurs", "tension_V": _plage(energie.tension_3v3()),
+            {"nom": "3,3 V", "usage": "Autres capteurs, horloge", "tension_V": _plage(energie.tension_3v3()),
              "courant_A": 0.6},
         ],
         "bilan": {

@@ -48,12 +48,13 @@ Spec : [`docs/specs/carte-electronique.md`](specs/carte-electronique.md).
 
 - **Une seule carte, commandée assemblée** ([ADR 0003](adr/0003-une-seule-carte-assemblee.md)) : ni circuit nu ni câblage à la main, contrairement à thyra. 120 × 100 mm au plus, avec un ESP32-S3 DevKitC-1 enfiché. Repère de 150 € pour deux cartes livrées.
 - **Rien à souder ni à sertir** : prise d’origine de chaque composant, ou bornier à vis. Tous les replis de `choix-doseur` se branchent, et des sorties de réserve restent libres.
-- **La puce HX711 est sur la carte** ; le module livré avec le capteur de poids ne sert pas.
+- **La puce HX711 est sur la carte** ; le module livré avec le capteur de poids ne sert pas. Repli : un convertisseur externe sur son connecteur (Grove HX711), à la place de la puce ADS1232.
+- **Horloge** : un DS3231 et sa pile CR2032 ; environ une minute d’écart par an. **Voyant** à anode commune.
 - **Contact « doseur en place »** : ouvert, il coupe tous les moteurs par le circuit, sans passer par le programme.
 - **Batterie** : charge à 13,6 V par défaut ; un cavalier passe à 14,4 V, pour la LiFePO4 seulement. Coupée à 11,3 V, rebranchée vers 12,9 V au retour du secteur.
 - **Secteur ou batterie : deux diodes**, sans commande. Le module prend son énergie avant le chargeur (BQ24650), qui ne mesure donc que la batterie. Calculs et tests : [`electronique/`](../electronique/README.md).
 - **Moteur du doseur** : 2 A réglés par le programme, 3 A au plus par le circuit (DRV8701P ; le DRV8874, plus simple, n’avait que 498 pièces en stock).
-- **Commandes lentes sur un extenseur I2C** (TCA9535) : l’ESP32-S3 n’a pas assez de broches. Il en reste 4 libres et 7 sur l’extenseur, pour les capteurs.
+- **Commandes lentes sur un extenseur I2C** (TCA9535) : l’ESP32-S3 n’a pas assez de broches. ~~Il en reste 4 libres et 7 sur l’extenseur, pour les capteurs~~ : les capteurs les ont toutes prises. La prise I2C de réserve accepte un second extenseur.
 - **Rien n’est acheté dans cette version** : la carte est achetée et essayée au `banc-essai`.
 
 ## La structure, reprise de thyra

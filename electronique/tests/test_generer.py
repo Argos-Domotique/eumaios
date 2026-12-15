@@ -113,11 +113,39 @@ def test_la_page_liste_chaque_connecteur_avec_sa_piece_et_son_sens(donnees):
     for champ in ("c.branche", "c.pieces", "c.fournit", "c.sens"):
         assert champ in tableau
     assert {c["reference"] for c in donnees["connecteurs"]} == {c["reference"] for c in carte.CONNECTEURS}
-    for c in donnees["connecteurs"]:
-        assert (c["fournit"] is not None) == bool(c["moteur"] or c["pieces"]), c["reference"]
+    # L’énergie, la sécurité, les cavaliers et la pile ont leurs propres sections.
+    sans_fourniture = {"J1", "J2", "J3", "J4", "JP1", "JP2", "BT2"}
+    assert {c["reference"] for c in donnees["connecteurs"] if c["fournit"] is None} == sans_fourniture
     # Aucun connecteur posé n’est oublié ; J11 est la deuxième rangée du support J10.
     poses = {c.reference for c in carte.COMPOSANTS if c.reference.startswith("J")}
     assert poses - {c["reference"] for c in donnees["connecteurs"]} == {"J11"}
+
+
+def test_la_page_montre_les_capteurs_les_broches_et_la_consommation(donnees):
+    page = (DISTRIBUTEUR / "schema-electronique.mdx").read_text("utf-8")
+    for attendu in ("## Lire les capteurs", "## Garder l’heure", "## Le voyant et le bouton", "<Consommation />",
+                    "<BrochesEsp32 />", "<BrochesExtenseur />", "(pathname:///electronique/carte.json)"):
+        assert attendu in page, attendu
+    consommation = donnees["consommation"]
+    en_3v3 = sum(p["courant_mA"] for p in consommation["postes"] if p["tension"] == "3,3 V")
+    assert consommation["totaux_mA"]["3,3 V"] == pytest.approx(en_3v3, abs=1)
+    assert {a["adresse"] for a in donnees["adresses_i2c"]} == {"0x20", "0x29", "0x68"}
+    # Le programme relit les broches : toutes celles de l’ESP32-S3 et de l’extenseur y sont.
+    assert len(donnees["broches_extenseur"]) == 16
+    assert donnees["horloge"]["pile_ans"] >= 5 and "au moins 5 ans" in page
+    assert donnees["horloge"]["derive_s_par_an"] < 120
+
+
+def test_la_page_du_choix_dit_que_le_hx711_est_sur_la_carte():
+    texte = (DISTRIBUTEUR / "choix-du-doseur.mdx").read_text("utf-8")
+    assert "**La puce HX711 est sur [la carte](./schema-electronique.mdx)**" in texte
+    assert "convertisseur externe" in texte
+
+
+def test_les_stocks_a_confirmer_sont_signales(donnees):
+    composants = (generer.DEPOT / "docs-site/src/components/CarteElectronique.tsx").read_text("utf-8")
+    assert "stock_a_confirmer" in composants
+    assert [p["modele"] for p in donnees["puces"] if p["stock_a_confirmer"]] == ["DS3231SN#T&R"]
 
 
 def test_les_pages_citent_le_plafond_de_3_amperes(donnees):

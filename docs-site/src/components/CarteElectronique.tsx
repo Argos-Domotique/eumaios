@@ -220,7 +220,10 @@ export function Recharge(): ReactNode {
 export function ListePuces(): ReactNode {
   return (
     <>
-      <p>Stock lu chez JLCPCB le {jour(carte.date_releve)}.</p>
+      <p>
+        Stock lu chez JLCPCB le {jour(carte.date_releve)}. « À confirmer » : lu dans une copie non datée de la page, à
+        relire avant de commander.
+      </p>
       <Defilement>
         <table>
           <thead>
@@ -244,7 +247,10 @@ export function ListePuces(): ReactNode {
                 <td>
                   <a href={p.page}>{p.article}</a>
                 </td>
-                <td className={styles.nombre}>{nombre(p.stock, 0)}</td>
+                <td className={styles.nombre}>
+                  {nombre(p.stock, 0)}
+                  {p.stock_a_confirmer && ' (à confirmer)'}
+                </td>
                 <td>{p.remplacant}</td>
               </tr>
             ))}
@@ -252,6 +258,65 @@ export function ListePuces(): ReactNode {
         </table>
       </Defilement>
     </>
+  );
+}
+
+/** Ce que chaque capteur et chaque puce prend au plus, et ce que la carte peut fournir. */
+export function Consommation(): ReactNode {
+  const {postes, totaux_mA: totaux} = carte.consommation;
+  const disponible = (nom: string) => carte.tensions.find((t) => t.nom === nom)?.courant_A ?? 0;
+  return (
+    <Defilement>
+      <table>
+        <thead>
+          <tr>
+            <th>Ce qui consomme</th>
+            <th>Tension</th>
+            <th>Courant au plus</th>
+          </tr>
+        </thead>
+        <tbody>
+          {postes.map((p) => (
+            <tr key={p.poste}>
+              <td>{p.poste}</td>
+              <td>{p.tension}</td>
+              <td className={styles.nombre}>{nombre(p.courant_mA, 0)} mA</td>
+            </tr>
+          ))}
+          <tr>
+            <td>
+              <strong>Total en 3,3 V</strong>, sur {nombre(disponible('3,3 V') * 1000, 0)} mA disponibles
+            </td>
+            <td>3,3 V</td>
+            <td className={styles.nombre}>
+              <strong>{nombre(totaux['3,3 V'], 0)} mA</strong>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Total en 5 V</strong>, 3,3 V compris, sur {nombre(disponible('5 V') * 1000, 0)} mA disponibles
+            </td>
+            <td>5 V</td>
+            <td className={styles.nombre}>
+              <strong>{nombre(totaux['5 V'], 0)} mA</strong>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </Defilement>
+  );
+}
+
+/** Les adresses déjà prises sur le bus I2C. */
+export function AdressesI2c(): ReactNode {
+  return (
+    <ul>
+      {carte.adresses_i2c.map((a) => (
+        <li key={a.adresse}>
+          <code>{a.adresse}</code> : {a.composant}
+        </li>
+      ))}
+    </ul>
   );
 }
 

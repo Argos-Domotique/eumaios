@@ -220,7 +220,7 @@ def test_le_bec_et_la_bascule_ont_chacun_leur_connecteur(achats):
 
 
 def test_la_reserve_a_ses_trois_sorties():
-    references = {c["reference"] for c in CONNECTEURS if c.get("reserve")}
+    references = {c["reference"] for c in CONNECTEURS if c.get("reserve") and c.get("moteur")}
     assert references == {"J6", "J9", "J14"}
     assert composant("J14").broche("12 V").reseau == "+12V_RESERVE"
 

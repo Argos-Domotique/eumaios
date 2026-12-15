@@ -3,11 +3,11 @@ sidebar_position: 6
 title: Schéma électronique
 ---
 
-import {Autonomie, BilanPuissance, BrochesEsp32, BrochesExtenseur, Charge, Connecteurs, ListePuces, Recharge, Tensions} from '@site/src/components/CarteElectronique';
+import {AdressesI2c, Autonomie, BilanPuissance, BrochesEsp32, BrochesExtenseur, Charge, Connecteurs, Consommation, ListePuces, Recharge, Tensions} from '@site/src/components/CarteElectronique';
 
 # Schéma électronique
 
-Comment la carte reçoit le courant, charge la batterie et commande les moteurs. Les capteurs s’ajouteront à ce schéma. Deux étiquettes de même nom sont reliées ; une croix marque une broche libre.
+Comment la carte reçoit le courant, charge la batterie, commande les moteurs et lit les capteurs. Deux étiquettes de même nom sont reliées ; une croix marque une broche libre.
 
 :::warning[Jamais essayée]
 
@@ -15,9 +15,9 @@ Cette carte n’a été ni commandée ni essayée. Tout ce qui suit vient de cal
 
 :::
 
-![Le schéma électronique de l’alimentation et des moteurs](/electronique/schema-electronique.svg)
+![Le schéma électronique de la carte : alimentation, moteurs et capteurs](/electronique/schema-electronique.svg)
 
-[Télécharger le schéma (PDF, A1)](pathname:///electronique/schema-electronique.pdf) · [Ouvrir le SVG](pathname:///electronique/schema-electronique.svg) · [Les données de la carte (JSON)](pathname:///electronique/carte.json)
+[Télécharger le schéma (PDF, A0)](pathname:///electronique/schema-electronique.pdf) · [Ouvrir le SVG](pathname:///electronique/schema-electronique.svg) · [Les données de la carte (JSON)](pathname:///electronique/carte.json)
 
 ## Comment l’énergie circule
 
@@ -54,6 +54,28 @@ Un contact sent que le doseur est en place. Quand vous le retirez, le contact s�
 | **Réserve** | une sortie identique à celle du doseur, un servomoteur et une sortie 12 V |
 
 **Le doseur ne dépasse jamais 3 A.** Le programme règle la limite, 2 A prévus. S’il se trompe, le circuit l’arrête quand même sous 3 A, même avec toutes ses pièces à leur pire valeur.
+
+## Lire les capteurs
+
+| Ce que la carte lit | Comment |
+| --- | --- |
+| **Le poids** | les quatre fils nus du capteur se vissent sur J15 ; la puce HX711, sur la carte, les lit 10 fois par seconde |
+| **Le niveau du réservoir** | le capteur de distance se branche sur J18, par un cordon Qwiic |
+| **Le niveau d’eau** | J19 donne 5 V au SEN0204 ; J20 donne 3,3 V au SEN0715 de repli. N’en branchez qu’un |
+| **La fin de bascule** | un contact sur J17, fermé quand la pesée est revenue en place |
+| **Réserve** | deux contacts (J23, J24) et une prise I2C (J25) |
+
+**Le module HX711 livré avec le capteur de poids ne sert pas.** Si la puce de la carte ne convient pas, un convertisseur externe se branche sur J16, et le capteur se visse sur lui.
+
+**Un fil débranché ne trompe pas la carte** : un contact coupé se lit « ouvert », et un capteur d’eau absent comme un bidon vide.
+
+## Garder l’heure
+
+Une horloge à part garde l’heure **sans Wi-Fi, sans secteur et sans batterie**, grâce à une pile CR2032 achetée à part. La pile tient au moins 5 ans (estimation), même carte éteinte. L’horloge dérive d’environ une minute par an ; le Wi-Fi la remettra à l’heure.
+
+## Le voyant et le bouton
+
+Ils se placent en façade, au bout d’un câble vissé sur J21 (voyant) et J22 (bouton). Choisissez un voyant tricolore **à anode commune** (un seul fil +) : un modèle à cathode commune ne s’allumerait pas. Au démarrage, il reste éteint jusqu’à ce que le programme l’allume.
 
 ## Le cavalier de la batterie
 
@@ -119,6 +141,15 @@ Le 3,3 V de la DevKitC-1 n’est pas relié à celui de la carte : deux régulat
 </details>
 
 <details>
+<summary>Ce que consomment la carte et ses capteurs</summary>
+
+Le pire cas, sans les moteurs : tout consomme en même temps, replis compris.
+
+<Consommation />
+
+</details>
+
+<details>
 <summary>Le détail du circuit</summary>
 
 - **Entrée** : 17,46 à 19,76 V, du bloc de 18 V au plus bas à celui de 19 V au plus haut. Q1 arrête une inversion, D1 écrête les pointes.
@@ -132,6 +163,10 @@ Le 3,3 V de la DevKitC-1 n’est pas relié à celui de la carte : deux régulat
 - **Courant mesuré** : le signal est une moyenne, nulle pendant le freinage. Le programme la divise par la part de temps où le moteur est alimenté.
 - **Sans programme** : les résistances de rappel freinent les moteurs, arrêtent le pilote pas à pas et éteignent la sortie 12 V.
 - **Pas à pas** : il prend la commande du servomoteur du bec (GPIO14). Ne branchez pas les deux.
+- **Poids** : le [HX711](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/73/HX711.pdf) et le capteur partagent le 3,3 V, filtré par R100 et C100 : une variation de tension ne change pas le poids lu. Le convertisseur externe partage son horloge (GPIO39) et a sa propre entrée (GPIO41).
+- **Contacts** : 3 mA les traversent, puis un filtre de 1 ms efface une partie des rebonds. Le programme fera le reste.
+- **Niveau d’eau** : le signal monte à 5 V avec le SEN0204. Il va à l’extenseur, qui admet 5,5 V, jamais à l’ESP32-S3.
+- **Horloge** : le [DS3231](https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231.pdf) passe seul sur sa pile. Rien d’autre n’y est relié.
 - **Mesures** : la tension de la batterie (GPIO1) et la présence du secteur (GPIO2) sont divisées pour rester sous 3,3 V, même avec le bloc de 19 V au plus haut.
 
 </details>
@@ -152,7 +187,11 @@ L’ESP32-S3 n’a pas assez de broches : un extenseur porte les commandes lente
 
 <BrochesExtenseur />
 
-Les autres broches seront affectées avec les capteurs.
+Toutes les broches utilisables sont prises. Pour en ajouter, branchez un second extenseur sur la prise I2C de réserve (J25). Adresses déjà prises :
+
+<AdressesI2c />
+
+Le programme relira ces broches et les connecteurs dans [carte.json](pathname:///electronique/carte.json).
 
 </details>
 
@@ -163,6 +202,9 @@ Les autres broches seront affectées avec les capteurs.
 - La durée de recharge suppose que le plomb prend 1 A jusqu’à 60 %, puis de moins en moins.
 - Le plafond de 3 A suppose que le moteur a au moins 0,5 mH d’inductance : aucun fabricant ne la publie.
 - Les 1 W de moyenne comptent des moteurs au repos : le programme devra cesser d’envoyer le signal des servomoteurs entre deux repas. Chacun passe alors de 80 mA à 4 mA.
+- La sortie du SEN0715 doit monter à 2,6 V au moins : sa fiche ne donne pas cette tension.
+- Le SEN0204 est annoncé à partir de 5 V ; la carte lui donne de 4,8 à 5,2 V au pire cas.
+- La précision de la pesée : le bruit de la puce est négligeable devant 5 g, mais le bac, les moteurs et les vibrations comptent plus.
 - L’ordre des fils du moteur de remplacement 37Y3530-131 n’est pas publié.
 - Un moteur qui force fait baisser la batterie un instant : presque vide, elle peut être coupée un peu plus tôt.
 

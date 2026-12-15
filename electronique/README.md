@@ -10,8 +10,9 @@ Ne retouche pas un fichier KiCad à la main : change la source et régénère (l
 | `catalogue.py` | L’article JLCPCB de chaque pièce, son stock daté, sa précision, sa fiche et le remplaçant de chaque puce. |
 | `energie.py` | Ce que l’alimentation garantit au pire cas : tensions et courant de charge, température, coupure basse, passage sur batterie, mesures, 6 V, 5 V et 3,3 V. Calculé depuis les valeurs de `carte.py`. |
 | `moteurs.py` | Ce que la carte garantit aux moteurs : limite de courant, coupure quand le doseur est retiré, signaux sous 3,3 V, tension et courant de chaque connecteur. |
+| `capteurs.py` | Ce que la carte garantit aux capteurs, à l’horloge, au voyant et au bouton : tensions, signaux lus, durée de la pile, consommation en 5 V et 3,3 V. |
 | `bilan.py` | Les estimations : puissance prise au bloc, autonomie, recharge. |
-| `kicad.py` | Écrit le schéma (A1, une étiquette de réseau par broche) et sa bibliothèque. Deux générations donnent le même fichier. |
+| `kicad.py` | Écrit le schéma (A0, une étiquette de réseau par broche) et sa bibliothèque. Deux générations donnent le même fichier. |
 | `generer.py` | Écrit le projet KiCad et `docs-site/static/electronique/carte.json`, que lit la page [Schéma électronique](../docs/distributeur/schema-electronique.mdx). |
 | `exporter.py` | Exporte le schéma en PDF et en SVG. `--verifier` lance l’ERC et compare aux exports commités. |
 

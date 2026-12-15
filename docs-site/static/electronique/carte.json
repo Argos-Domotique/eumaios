@@ -282,6 +282,242 @@
         "maxi_V": 12.42,
         "courant_A": 1.0
       }
+    },
+    {
+      "reference": "J15",
+      "branche": "Capteur de poids",
+      "pieces": [
+        "SEN-HX711-01, 1 kg",
+        "CZL635, 5 kg"
+      ],
+      "moteur": false,
+      "reserve": false,
+      "sens": "Rouge sur E+, noir sur E−. Capteur de 1 kg : blanc sur A+, vert sur A−. CZL635 : vert sur A+, blanc sur A−",
+      "broches": [
+        "E+",
+        "E−",
+        "A+",
+        "A−"
+      ],
+      "fournit": {
+        "texte": "3,3 V filtrés ; lu par la puce HX711 de la carte",
+        "mini_V": 3.19,
+        "maxi_V": 3.29,
+        "courant_A": 0.005
+      }
+    },
+    {
+      "reference": "J16",
+      "branche": "Convertisseur de poids externe, seulement si la puce HX711 ne convient pas",
+      "pieces": [
+        "Grove HX711 (101020712)"
+      ],
+      "moteur": false,
+      "reserve": false,
+      "sens": "GND sur 0 V, VCC sur 3,3 V, DOUT sur DT, PSCK sur SCK. Le capteur de poids se visse alors sur ce module, pas sur J15",
+      "broches": [
+        "0 V",
+        "3,3 V",
+        "DT",
+        "SCK"
+      ],
+      "fournit": {
+        "texte": "3,3 V",
+        "mini_V": 3.25,
+        "maxi_V": 3.35,
+        "courant_A": 0.02
+      }
+    },
+    {
+      "reference": "J17",
+      "branche": "Contact de fin de bascule",
+      "pieces": [
+        "MS12R"
+      ],
+      "moteur": false,
+      "reserve": false,
+      "sens": "Commun et contact ouvert au repos ; les deux fils se valent",
+      "broches": [
+        "1",
+        "2"
+      ],
+      "fournit": {
+        "texte": "Lit un contact : 3,3 V, 3 mA",
+        "mini_V": 3.25,
+        "maxi_V": 3.35,
+        "courant_A": 0.0034
+      }
+    },
+    {
+      "reference": "J18",
+      "branche": "Capteur du niveau du réservoir",
+      "pieces": [
+        "VL53L4CD (ADA5396)"
+      ],
+      "moteur": false,
+      "reserve": false,
+      "sens": "Un seul sens possible",
+      "broches": [
+        "0 V",
+        "3,3 V",
+        "SDA",
+        "SCL"
+      ],
+      "fournit": {
+        "texte": "3,3 V et I2C",
+        "mini_V": 3.25,
+        "maxi_V": 3.35,
+        "courant_A": 0.05
+      }
+    },
+    {
+      "reference": "J19",
+      "branche": "Capteur du niveau d’eau, en 5 V",
+      "pieces": [
+        "SEN0204"
+      ],
+      "moteur": false,
+      "reserve": false,
+      "sens": "Sortie OUT, VCC et GND de sa platine sur SIGNAL, 5 V et 0 V",
+      "broches": [
+        "SIGNAL",
+        "5 V",
+        "0 V"
+      ],
+      "fournit": {
+        "texte": "5 V",
+        "mini_V": 4.8,
+        "maxi_V": 5.18,
+        "courant_A": 0.02
+      }
+    },
+    {
+      "reference": "J20",
+      "branche": "Capteur du niveau d’eau, en 3,3 V",
+      "pieces": [
+        "SEN0715"
+      ],
+      "moteur": false,
+      "reserve": false,
+      "sens": "Noir sur SIGNAL, marron sur 3,3 V, bleu sur 0 V. Jamais avec J19",
+      "broches": [
+        "SIGNAL",
+        "3,3 V",
+        "0 V"
+      ],
+      "fournit": {
+        "texte": "3,3 V",
+        "mini_V": 3.25,
+        "maxi_V": 3.35,
+        "courant_A": 0.02
+      }
+    },
+    {
+      "reference": "J21",
+      "branche": "Voyant tricolore en façade",
+      "pieces": [],
+      "moteur": false,
+      "reserve": false,
+      "sens": "Fil commun sur 5 V : il faut un voyant à anode commune (+ commun). Puis rouge, vert et bleu",
+      "broches": [
+        "5 V",
+        "ROUGE",
+        "VERT",
+        "BLEU"
+      ],
+      "fournit": {
+        "texte": "5 V ; 3 à 7 mA par couleur, résistances comprises",
+        "mini_V": 4.8,
+        "maxi_V": 5.18,
+        "courant_A": 0.0202
+      }
+    },
+    {
+      "reference": "J22",
+      "branche": "Bouton en façade",
+      "pieces": [],
+      "moteur": false,
+      "reserve": false,
+      "sens": "Les deux fils se valent",
+      "broches": [
+        "1",
+        "2"
+      ],
+      "fournit": {
+        "texte": "Lit un contact : 3,3 V, 3 mA",
+        "mini_V": 3.25,
+        "maxi_V": 3.35,
+        "courant_A": 0.0034
+      }
+    },
+    {
+      "reference": "BT2",
+      "branche": "Pile CR2032 de l’horloge",
+      "pieces": [],
+      "moteur": false,
+      "reserve": false,
+      "sens": "Face marquée + vers le contact +",
+      "broches": [
+        "+",
+        "−"
+      ],
+      "fournit": null
+    },
+    {
+      "reference": "J23",
+      "branche": "Réserve : un contact",
+      "pieces": [],
+      "moteur": false,
+      "reserve": true,
+      "sens": "Les deux fils se valent",
+      "broches": [
+        "1",
+        "2"
+      ],
+      "fournit": {
+        "texte": "Lit un contact : 3,3 V, 3 mA",
+        "mini_V": 3.25,
+        "maxi_V": 3.35,
+        "courant_A": 0.0034
+      }
+    },
+    {
+      "reference": "J24",
+      "branche": "Réserve : un contact",
+      "pieces": [],
+      "moteur": false,
+      "reserve": true,
+      "sens": "Les deux fils se valent",
+      "broches": [
+        "1",
+        "2"
+      ],
+      "fournit": {
+        "texte": "Lit un contact : 3,3 V, 3 mA",
+        "mini_V": 3.25,
+        "maxi_V": 3.35,
+        "courant_A": 0.0034
+      }
+    },
+    {
+      "reference": "J25",
+      "branche": "Réserve : un capteur I2C en 3,3 V",
+      "pieces": [],
+      "moteur": false,
+      "reserve": true,
+      "sens": "Prise Qwiic ou Stemma QT, un seul sens possible",
+      "broches": [
+        "0 V",
+        "3,3 V",
+        "SDA",
+        "SCL"
+      ],
+      "fournit": {
+        "texte": "3,3 V et I2C, 50 mA au plus",
+        "mini_V": 3.25,
+        "maxi_V": 3.35,
+        "courant_A": 0.05
+      }
     }
   ],
   "puces": [
@@ -303,6 +539,7 @@
       "page": "https://jlcpcb.com/partdetail/C16072",
       "fiche": "https://www.aosmd.com/pdfs/datasheet/AO4407A.pdf",
       "stock": 32608,
+      "stock_a_confirmer": false,
       "remplacant": "AO4407C (C469397), mêmes broches"
     },
     {
@@ -317,6 +554,7 @@
       "page": "https://jlcpcb.com/partdetail/C53712",
       "fiche": "https://www.ti.com/lit/ds/symlink/bq24650.pdf",
       "stock": 5700,
+      "stock_a_confirmer": false,
       "remplacant": "aucun de même forme chez un autre fabricant ; même puce en petite bobine : BQ24650RVAT (C2876745)"
     },
     {
@@ -339,6 +577,7 @@
       "page": "https://jlcpcb.com/partdetail/C477943",
       "fiche": "https://www.aosmd.com/pdfs/datasheet/AO4882.pdf",
       "stock": 4717,
+      "stock_a_confirmer": false,
       "remplacant": "AO4828 (C357835), mêmes broches"
     },
     {
@@ -353,6 +592,7 @@
       "page": "https://jlcpcb.com/partdetail/C33002",
       "fiche": "https://www.ti.com/lit/ds/symlink/tps3700.pdf",
       "stock": 10394,
+      "stock_a_confirmer": false,
       "remplacant": "aucun de même forme ; même puce en petite bobine : TPS3700DDCT (C702147)"
     },
     {
@@ -367,6 +607,7 @@
       "page": "https://jlcpcb.com/partdetail/C841384",
       "fiche": "https://www.ti.com/lit/ds/symlink/lmr33630.pdf",
       "stock": 10193,
+      "stock_a_confirmer": false,
       "remplacant": "LMR33640DDDAR (C1852154), 4 A, mêmes broches"
     },
     {
@@ -383,6 +624,7 @@
       "page": "https://jlcpcb.com/partdetail/C3200405",
       "fiche": "https://www.ti.com/lit/ds/symlink/tps62933.pdf",
       "stock": 13878,
+      "stock_a_confirmer": false,
       "remplacant": "TPS62933FDRLR (C5219272), mêmes broches"
     },
     {
@@ -397,6 +639,7 @@
       "page": "https://jlcpcb.com/partdetail/C23380830",
       "fiche": "https://www.diodes.com/assets/Datasheets/AP2112.pdf",
       "stock": 93494,
+      "stock_a_confirmer": false,
       "remplacant": "TPAP2112K-3.3TRG1 (C3021085), mêmes broches"
     },
     {
@@ -413,6 +656,7 @@
       "page": "https://jlcpcb.com/partdetail/C114178",
       "fiche": "https://www.ti.com/lit/ds/symlink/drv8701.pdf",
       "stock": 2649,
+      "stock_a_confirmer": false,
       "remplacant": "aucun de même forme chez un autre fabricant ; le DRV8701E a les mêmes broches mais une autre commande"
     },
     {
@@ -429,6 +673,7 @@
       "page": "https://jlcpcb.com/partdetail/C485072",
       "fiche": "https://www.ti.com/lit/ds/symlink/sn74lvc00a.pdf",
       "stock": 5529,
+      "stock_a_confirmer": false,
       "remplacant": "toute porte 74LVC00A en SO-14, mêmes broches ; aucune autre relevée en stock"
     },
     {
@@ -445,6 +690,7 @@
       "page": "https://jlcpcb.com/partdetail/C80500",
       "fiche": "https://www.ti.com/lit/ds/symlink/sn74lvc2g17.pdf",
       "stock": 14626,
+      "stock_a_confirmer": false,
       "remplacant": "SN74LVC2G17DCKR de TI, dont la fiche est citée ici : mêmes broches, stock non relevé"
     },
     {
@@ -459,7 +705,38 @@
       "page": "https://jlcpcb.com/partdetail/C130204",
       "fiche": "https://www.ti.com/lit/ds/symlink/tca9535.pdf",
       "stock": 6211,
+      "stock_a_confirmer": false,
       "remplacant": "TCA9555PWR (C465732), mêmes broches"
+    },
+    {
+      "references": [
+        "U15"
+      ],
+      "modele": "HX711",
+      "roles": [
+        "Lit le capteur de poids"
+      ],
+      "article": "C6705483",
+      "page": "https://jlcpcb.com/partdetail/C6705483",
+      "fiche": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/73/HX711.pdf",
+      "stock": 185755,
+      "stock_a_confirmer": false,
+      "remplacant": "aucun de même forme chez un autre fabricant ; même puce sous un autre article (C43656), ou un convertisseur externe sur J16"
+    },
+    {
+      "references": [
+        "U16"
+      ],
+      "modele": "DS3231SN#T&R",
+      "roles": [
+        "Garde l’heure sans Wi-Fi ni courant"
+      ],
+      "article": "C9866",
+      "page": "https://jlcpcb.com/partdetail/C9866",
+      "fiche": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231.pdf",
+      "stock": 2262,
+      "stock_a_confirmer": true,
+      "remplacant": "DS3231S#T&R (C2651514), mêmes broches, stock non relevé"
     }
   ],
   "composants": [
@@ -1722,6 +1999,324 @@
       "valeur": "4k7",
       "role": "I2C : rappel",
       "article": "C23162"
+    },
+    {
+      "reference": "J15",
+      "valeur": "Bornier du capteur de poids",
+      "role": "Les quatre fils nus du capteur de poids",
+      "article": "C2915641"
+    },
+    {
+      "reference": "U15",
+      "valeur": "HX711",
+      "role": "Lit le capteur de poids",
+      "article": "C6705483"
+    },
+    {
+      "reference": "R100",
+      "valeur": "10",
+      "role": "Capteur de poids : filtre d’alimentation",
+      "article": "C22859"
+    },
+    {
+      "reference": "C100",
+      "valeur": "10µ 25V",
+      "role": "Capteur de poids : filtre d’alimentation",
+      "article": "C15850"
+    },
+    {
+      "reference": "C101",
+      "valeur": "100n",
+      "role": "Capteur de poids : alimentation, au plus près",
+      "article": "C14663"
+    },
+    {
+      "reference": "C102",
+      "valeur": "100n",
+      "role": "HX711 : alimentation, au plus près",
+      "article": "C14663"
+    },
+    {
+      "reference": "C103",
+      "valeur": "100n",
+      "role": "HX711 : référence",
+      "article": "C14663"
+    },
+    {
+      "reference": "R101",
+      "valeur": "510",
+      "role": "Signal du poids : filtre",
+      "article": "C23193"
+    },
+    {
+      "reference": "R102",
+      "valeur": "510",
+      "role": "Signal du poids : filtre",
+      "article": "C23193"
+    },
+    {
+      "reference": "C104",
+      "valeur": "100n",
+      "role": "Signal du poids : filtre",
+      "article": "C14663"
+    },
+    {
+      "reference": "R103",
+      "valeur": "10k",
+      "role": "Sans programme : convertisseurs en marche",
+      "article": "C25804"
+    },
+    {
+      "reference": "J16",
+      "valeur": "Convertisseur externe",
+      "role": "Repli de la puce HX711",
+      "article": "C2691448"
+    },
+    {
+      "reference": "R104",
+      "valeur": "510",
+      "role": "Convertisseur externe : protège l’horloge",
+      "article": "C23193"
+    },
+    {
+      "reference": "R105",
+      "valeur": "510",
+      "role": "Convertisseur externe : protège la broche",
+      "article": "C23193"
+    },
+    {
+      "reference": "R106",
+      "valeur": "10k",
+      "role": "Convertisseur externe absent : pas de mesure",
+      "article": "C25804"
+    },
+    {
+      "reference": "J18",
+      "valeur": "Prise I2C Qwiic",
+      "role": "Niveau du réservoir",
+      "article": "C160404"
+    },
+    {
+      "reference": "J25",
+      "valeur": "Prise I2C Qwiic",
+      "role": "Réserve",
+      "article": "C160404"
+    },
+    {
+      "reference": "C105",
+      "valeur": "10µ 25V",
+      "role": "Prises I2C : réserve",
+      "article": "C15850"
+    },
+    {
+      "reference": "J19",
+      "valeur": "Niveau d’eau, 5 V",
+      "role": "Capteur d’eau SEN0204",
+      "article": "C7430359"
+    },
+    {
+      "reference": "J20",
+      "valeur": "Niveau d’eau, 3,3 V",
+      "role": "Capteur d’eau SEN0715, en repli",
+      "article": "C7430359"
+    },
+    {
+      "reference": "R107",
+      "valeur": "10k",
+      "role": "Niveau d’eau : protège l’extenseur",
+      "article": "C25804"
+    },
+    {
+      "reference": "R108",
+      "valeur": "100k",
+      "role": "Capteur d’eau débranché : bidon vide",
+      "article": "C25803"
+    },
+    {
+      "reference": "C106",
+      "valeur": "100n",
+      "role": "Niveau d’eau : filtre",
+      "article": "C14663"
+    },
+    {
+      "reference": "J17",
+      "valeur": "Bornier de fin de bascule",
+      "role": "Pesée revenue en place",
+      "article": "C2915639"
+    },
+    {
+      "reference": "R110",
+      "valeur": "1k",
+      "role": "Pesée revenue en place : courant du contact",
+      "article": "C21190"
+    },
+    {
+      "reference": "R111",
+      "valeur": "10k",
+      "role": "Pesée revenue en place : filtre et protection",
+      "article": "C25804"
+    },
+    {
+      "reference": "C110",
+      "valeur": "100n",
+      "role": "Pesée revenue en place : filtre",
+      "article": "C14663"
+    },
+    {
+      "reference": "J22",
+      "valeur": "Bornier du bouton",
+      "role": "Bouton en façade",
+      "article": "C2915639"
+    },
+    {
+      "reference": "R112",
+      "valeur": "1k",
+      "role": "Bouton en façade : courant du contact",
+      "article": "C21190"
+    },
+    {
+      "reference": "R113",
+      "valeur": "10k",
+      "role": "Bouton en façade : filtre et protection",
+      "article": "C25804"
+    },
+    {
+      "reference": "C111",
+      "valeur": "100n",
+      "role": "Bouton en façade : filtre",
+      "article": "C14663"
+    },
+    {
+      "reference": "J23",
+      "valeur": "Bornier de réserve 1",
+      "role": "Contact de réserve 1",
+      "article": "C2915639"
+    },
+    {
+      "reference": "R114",
+      "valeur": "1k",
+      "role": "Contact de réserve 1 : courant du contact",
+      "article": "C21190"
+    },
+    {
+      "reference": "R115",
+      "valeur": "10k",
+      "role": "Contact de réserve 1 : filtre et protection",
+      "article": "C25804"
+    },
+    {
+      "reference": "C112",
+      "valeur": "100n",
+      "role": "Contact de réserve 1 : filtre",
+      "article": "C14663"
+    },
+    {
+      "reference": "J24",
+      "valeur": "Bornier de réserve 2",
+      "role": "Contact de réserve 2",
+      "article": "C2915639"
+    },
+    {
+      "reference": "R116",
+      "valeur": "1k",
+      "role": "Contact de réserve 2 : courant du contact",
+      "article": "C21190"
+    },
+    {
+      "reference": "R117",
+      "valeur": "10k",
+      "role": "Contact de réserve 2 : filtre et protection",
+      "article": "C25804"
+    },
+    {
+      "reference": "C113",
+      "valeur": "100n",
+      "role": "Contact de réserve 2 : filtre",
+      "article": "C14663"
+    },
+    {
+      "reference": "U16",
+      "valeur": "DS3231SN",
+      "role": "Garde l’heure sans Wi-Fi ni courant",
+      "article": "C9866"
+    },
+    {
+      "reference": "BT2",
+      "valeur": "Support CR2032",
+      "role": "Pile de l’horloge, achetée à part",
+      "article": "C7498148"
+    },
+    {
+      "reference": "C130",
+      "valeur": "100n",
+      "role": "Horloge : alimentation",
+      "article": "C14663"
+    },
+    {
+      "reference": "C131",
+      "valeur": "100n",
+      "role": "Horloge : pile",
+      "article": "C14663"
+    },
+    {
+      "reference": "J21",
+      "valeur": "Bornier du voyant",
+      "role": "Voyant tricolore en façade, à anode commune",
+      "article": "C2915641"
+    },
+    {
+      "reference": "Q13",
+      "valeur": "2N7002",
+      "role": "Voyant, rouge",
+      "article": "C8545"
+    },
+    {
+      "reference": "R130",
+      "valeur": "510",
+      "role": "Voyant, rouge : courant",
+      "article": "C23193"
+    },
+    {
+      "reference": "R131",
+      "valeur": "10k",
+      "role": "Voyant, rouge : éteint sans programme",
+      "article": "C25804"
+    },
+    {
+      "reference": "Q14",
+      "valeur": "2N7002",
+      "role": "Voyant, vert",
+      "article": "C8545"
+    },
+    {
+      "reference": "R132",
+      "valeur": "510",
+      "role": "Voyant, vert : courant",
+      "article": "C23193"
+    },
+    {
+      "reference": "R133",
+      "valeur": "10k",
+      "role": "Voyant, vert : éteint sans programme",
+      "article": "C25804"
+    },
+    {
+      "reference": "Q15",
+      "valeur": "2N7002",
+      "role": "Voyant, bleu",
+      "article": "C8545"
+    },
+    {
+      "reference": "R134",
+      "valeur": "510",
+      "role": "Voyant, bleu : courant",
+      "article": "C23193"
+    },
+    {
+      "reference": "R135",
+      "valeur": "10k",
+      "role": "Voyant, bleu : éteint sans programme",
+      "article": "C25804"
     }
   ],
   "broches_esp32": [
@@ -1777,7 +2372,7 @@
       "broche": "GPIO8",
       "connecteur": "J1-12",
       "signal": "SDA",
-      "usage": "I2C, données : extenseur U13"
+      "usage": "I2C, données : extenseur, horloge, niveau du réservoir, réserve"
     },
     {
       "broche": "GPIO3",
@@ -1854,26 +2449,26 @@
     {
       "broche": "GPIO42",
       "connecteur": "J3-6",
-      "signal": null,
-      "usage": "libre"
+      "signal": "BOUTON",
+      "usage": "Bouton en façade (0 : appuyé)"
     },
     {
       "broche": "GPIO41",
       "connecteur": "J3-7",
-      "signal": null,
-      "usage": "libre"
+      "signal": "POIDS_EXTERNE",
+      "usage": "Poids, convertisseur externe en repli (0 : mesure prête)"
     },
     {
       "broche": "GPIO40",
       "connecteur": "J3-8",
-      "signal": null,
-      "usage": "libre"
+      "signal": "POIDS_DT",
+      "usage": "Poids, puce HX711 de la carte (0 : mesure prête)"
     },
     {
       "broche": "GPIO39",
       "connecteur": "J3-9",
-      "signal": null,
-      "usage": "libre"
+      "signal": "POIDS_SCK",
+      "usage": "Horloge des deux convertisseurs de poids (au repos : 0)"
     },
     {
       "broche": "GPIO38",
@@ -1987,8 +2582,134 @@
       "broche": "P10",
       "signal": "EFFET_HALL",
       "usage": "Capteur à effet Hall du bec (0 : aimant devant)"
+    },
+    {
+      "broche": "P11",
+      "signal": "FIN_BASCULE",
+      "usage": "Pesée revenue en place (0 : oui)"
+    },
+    {
+      "broche": "P12",
+      "signal": "NIVEAU_EAU",
+      "usage": "Capteur du niveau d’eau"
+    },
+    {
+      "broche": "P13",
+      "signal": "VOYANT_ROUGE",
+      "usage": "Voyant, rouge (1 : allumé)"
+    },
+    {
+      "broche": "P14",
+      "signal": "VOYANT_VERT",
+      "usage": "Voyant, vert (1 : allumé)"
+    },
+    {
+      "broche": "P15",
+      "signal": "VOYANT_BLEU",
+      "usage": "Voyant, bleu (1 : allumé)"
+    },
+    {
+      "broche": "P16",
+      "signal": "CONTACT_RESERVE_1",
+      "usage": "Contact de réserve 1 (0 : fermé)"
+    },
+    {
+      "broche": "P17",
+      "signal": "CONTACT_RESERVE_2",
+      "usage": "Contact de réserve 2 (0 : fermé)"
     }
   ],
+  "adresses_i2c": [
+    {
+      "composant": "Extenseur de broches (U13)",
+      "adresse": "0x20"
+    },
+    {
+      "composant": "Niveau du réservoir (VL53L4CD, J18)",
+      "adresse": "0x29"
+    },
+    {
+      "composant": "Horloge (U16)",
+      "adresse": "0x68"
+    }
+  ],
+  "consommation": {
+    "postes": [
+      {
+        "poste": "ESP32-S3, Wi-Fi en émission (estimation)",
+        "tension": "5 V",
+        "courant_mA": 360.0
+      },
+      {
+        "poste": "Encodeurs du doseur et de la réserve",
+        "tension": "5 V",
+        "courant_mA": 22.0
+      },
+      {
+        "poste": "Capteur à effet Hall et contact du doseur",
+        "tension": "5 V",
+        "courant_mA": 12.0
+      },
+      {
+        "poste": "Voyant, trois couleurs allumées",
+        "tension": "5 V",
+        "courant_mA": 20.2
+      },
+      {
+        "poste": "Capteur d’eau SEN0204",
+        "tension": "5 V",
+        "courant_mA": 5.0
+      },
+      {
+        "poste": "Capteur de poids et sa puce HX711",
+        "tension": "3,3 V",
+        "courant_mA": 5.7
+      },
+      {
+        "poste": "Convertisseur de poids externe, en repli",
+        "tension": "3,3 V",
+        "courant_mA": 5.7
+      },
+      {
+        "poste": "Niveau du réservoir VL53L4CD",
+        "tension": "3,3 V",
+        "courant_mA": 40.0
+      },
+      {
+        "poste": "Capteur d’eau SEN0715, en repli",
+        "tension": "3,3 V",
+        "courant_mA": 7.0
+      },
+      {
+        "poste": "Quatre contacts fermés : bascule, bouton et réserve",
+        "tension": "3,3 V",
+        "courant_mA": 13.6
+      },
+      {
+        "poste": "Horloge, extenseur et autres puces (estimation)",
+        "tension": "3,3 V",
+        "courant_mA": 15.0
+      },
+      {
+        "poste": "Pilote pas à pas, en repli (estimation)",
+        "tension": "3,3 V",
+        "courant_mA": 8.0
+      },
+      {
+        "poste": "Prise I2C de réserve, à ne pas dépasser",
+        "tension": "3,3 V",
+        "courant_mA": 50.0
+      }
+    ],
+    "totaux_mA": {
+      "5 V": 564,
+      "3,3 V": 145
+    }
+  },
+  "horloge": {
+    "pile_ans": 5.7,
+    "derive_s_par_an": 63
+  },
   "entree_V": [
     17.46,
     19.76
@@ -2067,7 +2788,7 @@
     },
     {
       "nom": "5 V",
-      "usage": "ESP32-S3, encodeur du doseur, capteur d’eau",
+      "usage": "ESP32-S3, encodeurs, capteur d’eau, voyant",
       "tension_V": {
         "nominal": 4.99,
         "mini": 4.8,
@@ -2077,7 +2798,7 @@
     },
     {
       "nom": "3,3 V",
-      "usage": "Autres capteurs",
+      "usage": "Autres capteurs, horloge",
       "tension_V": {
         "nominal": 3.3,
         "mini": 3.25,

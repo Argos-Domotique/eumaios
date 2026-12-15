@@ -5,6 +5,8 @@
 
 import {CHAMPS_CARTE, CHAMPS_PLANS} from './champs.mjs';
 
+// Un article « compris » l’est dans un autre de la liste, ou dans la carte électronique.
+const CARTE = 'carte';
 const STATUTS = ['verifie', 'estime', 'compris'];
 const CHAMPS_TECHNIQUES = [...CHAMPS_CARTE, ...CHAMPS_PLANS].map(([champ]) => champ);
 const centimes = (euros) => Math.round(euros * 100);
@@ -82,8 +84,8 @@ export function erreurs(liste) {
     trouvees.push(...manques(c, ['id', 'groupe', 'fonction'], nom));
     if (c.id && ids.indexOf(c.id) !== i) trouvees.push(`${nom} : id présent deux fois`);
     trouvees.push(...erreursArticle(c, nom, regles));
-    if (c.statut === 'compris' && (c.comprisDans === c.id || !ids.includes(c.comprisDans))) {
-      trouvees.push(`${nom} : comprisDans doit nommer un autre composant`);
+    if (c.statut === 'compris' && (c.comprisDans === c.id || ![...ids, CARTE].includes(c.comprisDans))) {
+      trouvees.push(`${nom} : comprisDans doit nommer un autre composant, ou la carte`);
     }
     if (typeof c.critique !== 'boolean') trouvees.push(`${nom} : critique doit valoir true ou false`);
     const remplacants = c.remplacants ?? [];
@@ -117,7 +119,7 @@ export function erreurs(liste) {
     // 0 € est permis : certains vendeurs offrent la livraison.
     if (!(Number.isFinite(l.prixEur) && l.prixEur >= 0)) trouvees.push(`${nom} : prixEur absent ou négatif`);
   }
-  for (const vendeur of new Set(composants.map((c) => c.vendeur).filter(Boolean))) {
+  for (const vendeur of new Set(composants.filter((c) => c.comprisDans !== CARTE).map((c) => c.vendeur).filter(Boolean))) {
     const lignes = livraisons.filter((l) => l.vendeur === vendeur).length;
     if (lignes !== 1) trouvees.push(`livraison : une ligne attendue pour ${vendeur}, ${lignes} trouvée(s)`);
   }

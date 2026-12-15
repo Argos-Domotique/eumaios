@@ -1,7 +1,7 @@
 """Écrit le schéma KiCad (``.kicad_sch``) depuis ``carte.py``. Porté de thyra
 (``electronique/kicad.py``, branche ``version/firmware-porte``).
 
-Un seul feuillet, de format A1. Chaque composant est dessiné dans son bloc ; chaque broche
+Un seul feuillet, de format A0. Chaque composant est dessiné dans son bloc ; chaque broche
 reçoit un bout de fil et une étiquette au nom de son réseau : KiCad relie les
 étiquettes de même nom. Une broche sans réseau reçoit une croix (non
 connectée). Les identifiants (UUID) sont tirés des références : deux
@@ -24,10 +24,10 @@ PAS = 2.54
 POLICE = 1.27
 FIL = 2 * PAS  # longueur du bout de fil entre une broche et son étiquette
 
-TITRE = "Eumaios : alimentation, charge de la batterie et moteurs"
+TITRE = "Eumaios : alimentation, moteurs et capteurs"
 SOCIETE = "Argos-Domotique"
 REVISION = "1"
-PAPIER, LARGEUR_PAPIER, HAUTEUR_PAPIER = "A1", 841, 594
+PAPIER, LARGEUR_PAPIER, HAUTEUR_PAPIER = "A0", 1189, 841
 COMMENTAIRES = (
     "Généré par electronique/generer.py depuis electronique/carte.py : ne pas éditer à la main.",
     "Carte ni commandée ni essayée : à éprouver au banc d’essai.",
@@ -247,6 +247,11 @@ BLOCS = {
     "Moteur du doseur": (15.24, 373.38, 3, 91.44),
     "Moteur de réserve": (294.64, 373.38, 3, 91.44),
     "Servomoteurs": (586.74, 396.24, 3, 76.2),
+    "Capteur de poids": (840.74, 20.32, 3, 81.28),
+    "Niveaux et prise I2C": (840.74, 154.94, 3, 81.28),
+    "Contacts et bouton": (840.74, 228.6, 3, 81.28),
+    "Horloge": (840.74, 340.36, 3, 81.28),
+    "Voyant tricolore": (840.74, 420.37, 3, 81.28),
 }
 NOTES = (15.24, 548.64)  # coin haut gauche du bloc de notes
 
@@ -261,6 +266,8 @@ def notes() -> list[str]:
         "Tous les moteurs passent par Q8 : contact J4 ouvert ou débranché, V_MOTEURS est coupé sans programme. JP2 remplace le contact.",
         "Doseur et réserve : 3 A au plus, tolérances comprises, même avec LIMITE à fond. MARCHE à 0 : frein.",
         "R10, R11, R20 et R21 à 0,1 % ; les autres résistances à 1 %.",
+        "Contacts J17, J22, J23 et J24 : fermés vers la masse ; un fil coupé se lit « ouvert ». J19 ou J20, jamais les deux.",
+        "U15 et J16 partagent l’horloge POIDS_SCK ; chacun a sa sortie. La pile de BT2 n’alimente que U16.",
         "BT1, F1, PS1 et RT1 sont hors de la carte ; U1 s’y enfiche. J10 et J11 : support vide pour un pilote pas à pas.",
     ]
     return lignes + [f"{c.reference} ({c.valeur}) : {c.note}." for c in COMPOSANTS if c.note]
