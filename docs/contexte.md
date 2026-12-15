@@ -42,6 +42,18 @@ Spec : [`docs/specs/choix-doseur.md`](specs/choix-doseur.md). Sources : `docs/de
 - **Matières au contact des croquettes** : PA12 alimentaire de Sculpteo (repli Oceanz) pour la roue, son carter, le bac de la pesée et le bec ; silicone de Persicaner pour les palettes. Aucune commande avant d’avoir reçu leurs déclarations.
 - **Budget** : un repère de 350 € pour le doseur, la pesée, le bec, les moteurs, les capteurs et la batterie. Ce n’est pas le coût du distributeur entier. Le total estimé le dépasse : 478 à 971 €, surtout à cause des pièces imprimées.
 
+## Décidé le 15 décembre 2026 (grilling de `carte-electronique`)
+
+Spec : [`docs/specs/carte-electronique.md`](specs/carte-electronique.md).
+
+- **Une seule carte, commandée assemblée** ([ADR 0003](adr/0003-une-seule-carte-assemblee.md)) : ni circuit nu ni câblage à la main, contrairement à thyra. 120 × 100 mm au plus, avec un ESP32-S3 DevKitC-1 enfiché. Repère de 150 € pour deux cartes livrées.
+- **Rien à souder ni à sertir** : prise d’origine de chaque composant, ou bornier à vis. Tous les replis de `choix-doseur` se branchent, et des sorties de réserve restent libres.
+- **La puce HX711 est sur la carte** ; le module livré avec le capteur de poids ne sert pas.
+- **Contact « doseur en place »** : ouvert, il coupe tous les moteurs par le circuit, sans passer par le programme.
+- **Batterie** : charge à 13,6 V par défaut ; un cavalier passe à 14,4 V, pour la LiFePO4 seulement.
+- **Moteur du doseur** : 2 A réglés par le programme, 3 A au plus par le circuit.
+- **Rien n’est acheté dans cette version** : la carte est achetée et essayée au `banc-essai`.
+
 ## La structure, reprise de thyra
 
 Porter les composants de thyra (branche de développement la plus récente) au lieu de les réinterpréter, et comparer les deux pages en captures avant de dire que c’est fait.
@@ -78,7 +90,7 @@ Ces 10 animaux ensemble boivent environ 6 à 8 L par jour : le bidon de 10 L se 
 - **Le contact de plusieurs jours avec le PA12 imprimé** : les fabricants n’ont essayé qu’un contact court. À demander à Sculpteo avant toute commande ; la demande est prête sur la page « Choix du doseur et des composants ».
 - **Le prix des pièces imprimées** : à réduire au dessin, puis à confirmer par un devis (`plans-distributeur`).
 - **La distance et la hauteur des 6 gamelles devant le bec**, pour des chats comme pour de grands chiens (`plans-distributeur`).
-- **La mise à disposition d’un circuit nu ou d’un câblage à la main**, comme dans thyra, en plus de la carte assemblée (`carte-electronique`).
+- **La preuve de la carte** : jamais commandée ni essayée, comme celles de thyra (`banc-essai`).
 - **Le poids réel des chiens et la densité des croquettes** : ils changent l’autonomie, pas la conception.
 
 ## L’écosystème ArgOS
