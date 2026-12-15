@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="titre">
+  <title id="titre">Eumaios</title>
+  <!-- Un chien de profil et un chat de face devant lui, au-dessus de leurs croquettes, aux couleurs du thème. -->
+  <path fill="#3c3844" d="M28 51L28 20C28 10 35 4 42 5C47 6 50 9 51 15L59 18C63 20 62 27 58 29C55 30 51 30 49 30C47 36 48 44 51 51Z"/>
+  <path fill="#c4473a" d="M37 6C29 7 27 17 30 26C32 31 37 30 38 24C39 18 42 10 37 6Z"/>
+  <circle cx="46" cy="15" r="2.2" fill="#ffffff"/>
+  <circle cx="46.6" cy="15" r="1.1" fill="#2c2930"/>
+  <path fill="#c4473a" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" d="M4 23L13 29C16 28 20 28 23 29L32 23L33 38C33 46 26 51 18 51C10 51 3 46 3 38Z"/>
+  <circle cx="11.500" cy="38" r="2.4" fill="#ffffff"/>
+  <circle cx="24.500" cy="38" r="2.4" fill="#ffffff"/>
+  <circle cx="11.800" cy="38" r="1.2" fill="#2c2930"/>
+  <circle cx="24.200" cy="38" r="1.2" fill="#2c2930"/>
+  <path fill="#2c2930" d="M15.800 42.500L20.200 42.500L18 45Z"/>
+  <g fill="#e0a33a"><circle cx="18" cy="58" r="4"/><circle cx="30" cy="58" r="4"/><circle cx="42" cy="58" r="4"/></g>
+</svg>

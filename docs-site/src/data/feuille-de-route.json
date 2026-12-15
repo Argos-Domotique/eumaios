@@ -1,0 +1,15 @@
+{
+  "versions": [
+    {
+      "version": null,
+      "titre": "Plans du distributeur",
+      "resume": "Le propriétaire voit son distributeur avant de le construire : la vue 3D, les plans cotés, la liste d’achat chiffrée et le montage étape par étape, en images, sont publiés sur la…",
+      "href": "/docs/feuille-de-route/plans-distributeur",
+      "slug": "plans-distributeur",
+      "etat": "ouvrable",
+      "attend": [],
+      "prochaine": true
+    }
+  ],
+  "plusTard": []
+}
