@@ -2,14 +2,155 @@
   "versions": [
     {
       "version": null,
-      "titre": "Plans du distributeur",
-      "resume": "Le propriétaire voit son distributeur avant de le construire : la vue 3D, les plans cotés, la liste d’achat chiffrée et le montage étape par étape, en images, sont publiés sur la…",
-      "href": "/docs/feuille-de-route/plans-distributeur",
-      "slug": "plans-distributeur",
+      "titre": "Choisir le doseur et les composants",
+      "resume": "Le propriétaire sait comment les croquettes seront dosées et pesées : un comparatif mène au choix du doseur, de la pesée, du bec pivotant, des moteurs, des capteurs, de la…",
+      "href": "/docs/feuille-de-route/choix-doseur",
+      "slug": "choix-doseur",
       "etat": "ouvrable",
       "attend": [],
       "prochaine": true
+    },
+    {
+      "version": null,
+      "titre": "Carte électronique",
+      "resume": "Le propriétaire peut commander la carte du distributeur déjà assemblée chez JLCPCB : le schéma, les fichiers à envoyer, le devis et la commande pas à pas en images sont publiés,…",
+      "href": "/docs/feuille-de-route/carte-electronique",
+      "slug": "carte-electronique",
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Choisir le doseur et les composants",
+          "href": "/docs/feuille-de-route/choix-doseur"
+        }
+      ],
+      "prochaine": false
+    },
+    {
+      "version": null,
+      "titre": "Plans du distributeur",
+      "resume": "Le propriétaire voit son distributeur avant de le construire : la vue 3D, les plans cotés, la liste des pièces chiffrée, le catalogue de quincaillerie et une première notice de…",
+      "href": "/docs/feuille-de-route/plans-distributeur",
+      "slug": "plans-distributeur",
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Choisir le doseur et les composants",
+          "href": "/docs/feuille-de-route/choix-doseur"
+        },
+        {
+          "titre": "Carte électronique",
+          "href": "/docs/feuille-de-route/carte-electronique"
+        }
+      ],
+      "prochaine": false
+    },
+    {
+      "version": null,
+      "titre": "Banc d’essai",
+      "resume": "Avant de construire le distributeur entier, le doseur, la pesée et le bec, commandés par la vraie carte, prouvent que de vraies croquettes tombent au bon poids dans la bonne…",
+      "href": "/docs/feuille-de-route/banc-essai",
+      "slug": "banc-essai",
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Carte électronique",
+          "href": "/docs/feuille-de-route/carte-electronique"
+        },
+        {
+          "titre": "Plans du distributeur",
+          "href": "/docs/feuille-de-route/plans-distributeur"
+        }
+      ],
+      "prochaine": false
+    },
+    {
+      "version": null,
+      "titre": "Guide de montage",
+      "resume": "Le propriétaire construit le distributeur entier pas à pas, sur le site ou en PDF : la première notice est corrigée après l’essai et complétée du câblage, de la batterie et du…",
+      "href": "/docs/feuille-de-route/guide-montage",
+      "slug": "guide-montage",
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Banc d’essai",
+          "href": "/docs/feuille-de-route/banc-essai"
+        }
+      ],
+      "prochaine": false
+    },
+    {
+      "version": null,
+      "titre": "Programme autonome",
+      "resume": "Le distributeur sert les repas à l’heure, même sans Wi-Fi ni courant : il pèse la portion de chaque gamelle, réessaie en cas de blocage, rattrape un repas manqué sans jamais le…",
+      "href": "/docs/feuille-de-route/programme-autonome",
+      "slug": "programme-autonome",
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Carte électronique",
+          "href": "/docs/feuille-de-route/carte-electronique"
+        },
+        {
+          "titre": "Banc d’essai",
+          "href": "/docs/feuille-de-route/banc-essai"
+        }
+      ],
+      "prochaine": false
+    },
+    {
+      "version": null,
+      "titre": "Page de réglages",
+      "resume": "Depuis son téléphone, sur le Wi-Fi de la maison et sans internet, le propriétaire règle les heures, les grammes et le maximum par jour, sert un repas et voit l’état du…",
+      "href": "/docs/feuille-de-route/page-reglages",
+      "slug": "page-reglages",
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Programme autonome",
+          "href": "/docs/feuille-de-route/programme-autonome"
+        }
+      ],
+      "prochaine": false
+    },
+    {
+      "version": null,
+      "titre": "Mise en service",
+      "resume": "Le distributeur construit nourrit les animaux de la maison : il tourne d’abord deux semaines sous surveillance, le temps de vérifier les portions, les blocages et que chacun…",
+      "href": "/docs/feuille-de-route/mise-en-service",
+      "slug": "mise-en-service",
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Guide de montage",
+          "href": "/docs/feuille-de-route/guide-montage"
+        },
+        {
+          "titre": "Page de réglages",
+          "href": "/docs/feuille-de-route/page-reglages"
+        }
+      ],
+      "prochaine": false
+    },
+    {
+      "version": null,
+      "titre": "Connexion à ArgOS",
+      "resume": "Depuis ArgOS, le propriétaire voit les repas servis et le niveau des réserves, change les réglages et reçoit une alerte en cas de blocage, de réservoir vide ou de manque d’eau.…",
+      "href": "/docs/feuille-de-route/connexion-argos",
+      "slug": "connexion-argos",
+      "etat": "bloquee",
+      "attend": [
+        {
+          "titre": "Mise en service",
+          "href": "/docs/feuille-de-route/mise-en-service"
+        }
+      ],
+      "prochaine": false
     }
   ],
-  "plusTard": []
+  "plusTard": [
+    "Gamelle réservée à un animal",
+    "Eau raccordée au robinet",
+    "Usage en extérieur",
+    "Caméra sur les gamelles"
+  ]
 }

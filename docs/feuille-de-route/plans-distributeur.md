@@ -1,13 +1,13 @@
 ---
 sidebar_label: "Plans du distributeur"
-sidebar_position: 1
+sidebar_position: 3
 ---
 
 # Plans du distributeur
 
 > Extrait de la feuille de route.
 
-**État.** Ouvrable.
+**État.** Bloquée : il reste [Choisir le doseur et les composants](./choix-doseur.md) et [Carte électronique](./carte-electronique.md).
 
 **Nom.** `plans-distributeur`
 
@@ -15,13 +15,16 @@ sidebar_position: 1
 
 **N° prévu.** Aucun (pas de Release).
 
-**Objectif.** Le propriétaire voit son distributeur avant de le construire : la vue 3D, les plans cotés, la liste d’achat chiffrée et le montage étape par étape, en images, sont publiés sur la documentation, dans la même forme que thyra.
+**Objectif.** Le propriétaire voit son distributeur avant de le construire : la vue 3D, les plans cotés, la liste des pièces chiffrée, le catalogue de quincaillerie et une première notice de montage, une image par étape, sont publiés dans la même forme que thyra. Le réservoir de 40 L, les 6 gamelles, la carte, la batterie et le bloc d’eau y ont leur place.
 
-**Bloquée par.** Aucune.
+**Bloquée par.**
 
-**À trancher au grilling.** Les animaux à nourrir, la taille du réservoir, la précision des portions, le mécanisme de dosage et la façon de fabriquer les pièces.
+- [Choisir le doseur et les composants](./choix-doseur.md) — le doseur, la pesée et le bec à dessiner ne sont pas encore choisis.
+- [Carte électronique](./carte-electronique.md) — la taille de la carte et la place de ses connecteurs ne sont pas encore fixées.
+
+**À trancher au grilling.** La place des 6 gamelles autour du bec, et leur hauteur pour des chats ou de grands chiens.
 
 **Hors périmètre.**
 
-- Le programme qui sert les repas → version à planifier.
-- La connexion à ArgOS → version à planifier.
+- La notice définitive → `guide-montage`.
+- L’eau raccordée au robinet → Plus tard.

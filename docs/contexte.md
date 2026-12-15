@@ -8,18 +8,63 @@
 
 ## Pourquoi ce projet
 
-Nourrir un chien ou un chat demande une présence à chaque repas. Eumaios garde une réserve de croquettes remplie à l’avance et sert les repas prévus chaque jour.
+Nourrir des chiens et des chats demande une présence à chaque repas. Eumaios garde une réserve de croquettes remplie à l’avance et sert les repas prévus chaque jour.
 
-## Décidé le 15 décembre 2026
+## Décidé le 15 décembre 2026 (grilling)
 
-- **Chiens et chats**, avec des croquettes.
-- **Un réservoir rempli à l’avance et des distributions quotidiennes programmées.**
 - **Le nom Eumaios** : Eumée, le serviteur d’Ulysse, a nourri les quatre chiens qui gardent sa cour (*Odyssée*, chant XIV).
-- **Même forme que les autres appareils d’ArgOS** : même site, jusqu’au guide de montage étape par étape, en images, repris de thyra.
+- **Un modèle unique pour chiens et chats**, jusqu’à 10 animaux par module. Le propriétaire choisit combien de modules il construit ; le développement n’en dépend pas.
+- **Un type de croquettes par module.** Les chats ont besoin d’un aliment pour chat, riche en taurine : le site le dit.
+- **Jusqu’à 6 gamelles, une seule pesée et un bec pivotant** ([ADR 0001](adr/0001-une-seule-pesee-et-un-bec-pivotant.md)). Précision visée : environ 5 g, à vérifier.
+- **Pas de gamelle réservée à un animal** : la lecture de puce est dans « Plus tard ».
+- **À l’intérieur, au sec.**
+- **Réservoir de 40 L**, environ 14 kg. Objectif : au moins 7 jours pour 6 chats et 4 chiens ; moins pour 10 grands chiens (tableau plus bas). À ne pas remplir pour plus de 2 à 3 semaines, pour garder les croquettes fraîches.
+- **Deux repas par jour par défaut, réglables de 1 à 6**, en grammes par gamelle et par repas, avec un maximum par gamelle et par jour, réglable.
+- **L’eau dans un bloc séparé**, pour garder croquettes et électronique au sec : bidon amovible de 10 L, remplissage par gravité sans moteur ni courant, capteur de niveau bas.
+- **Prise de courant et batterie de secours** : une coupure ne fait sauter aucun repas.
+- **Blocage** : le doseur recule, réessaie 3 fois, s’arrête, allume un voyant et le signale sur la page. **Repas manqué** : servi s’il a moins de 2 heures de retard, sinon sauté. Jamais de double portion.
+- **Wi-Fi de la maison** : le module rejoint un réseau existant et n’en crée jamais. Le nom et le mot de passe du réseau se donnent par USB, depuis une page du site, comme l’installation du programme de thyra. Les repas continuent sans Wi-Fi.
+- **Page de réglages sans code par défaut** ; un code facultatif limite les changements. Un bouton sur l’appareil sert un repas à la main.
+- **Pièces** : le doseur imprimé en 3D par un service, dans une matière adaptée au contact alimentaire ; le reste du commerce. Le propriétaire n’a pas à imprimer lui-même.
+- **Électronique** : un ESP32-S3, sur une **carte commandée assemblée chez JLCPCB, prévue dès le départ**. Le banc d’essai se fait donc avec la vraie carte. Pour éviter d’en recommander une si l’essai change un moteur ou un capteur : tout sur connecteurs, des sorties de réserve et de la marge de puissance. ~~Modules du commerce câblés à la main d’abord~~ : écarté par le propriétaire.
+- **Même structure que [thyra](https://github.com/Argos-Domotique/thyra) pour tout** : le site, le montage, la commande des cartes JLCPCB et le rangement du dépôt (ci-dessous).
+
+## La structure, reprise de thyra
+
+Porter les composants de thyra (branche de développement la plus récente) au lieu de les réinterpréter, et comparer les deux pages en captures avant de dire que c’est fait.
+
+| Page du site | Comme dans thyra | Remplie par |
+| --- | --- | --- |
+| Vue 3D, Plans, Liste des pièces chiffrée, Catalogue de quincaillerie | `Vue3D`, `ApercusPlans`, `TableauPieces`, `CatalogueQuincaillerie` | `plans-distributeur` |
+| Schéma électronique | modules, bornier, consommation | `carte-electronique` |
+| Cartes électroniques | fichiers à envoyer, devis, commande JLCPCB pas à pas en images (`CommanderPasAPas`) | `carte-electronique` |
+| Monter le distributeur | étapes et sous-étapes, une image chacune, cotes numérotées, cartes Pièces et Visserie, notice PDF (`NoticeMontage`) | `plans-distributeur`, puis `guide-montage` |
+| Installer et régler le programme | installation et réglages par USB depuis le site (`InstallerProgramme`) | `programme-autonome` |
+| Utiliser le distributeur | mise en route, bouton, voyant, défauts | `programme-autonome`, puis `page-reglages` |
+| Contrat d’API | contrat unique dont les tableaux sont générés | `page-reglages` |
+
+Dossiers du dépôt, créés par la première version qui en a besoin : `modele/` (FreeCAD piloté par Python, un seul fichier de paramètres), `electronique/` (KiCad et fichiers de fabrication), `programme/`, `api/`. Les livrables générés vont sous `docs-site/static/` et la CI les vérifie.
+
+## Les quantités, en chiffres
+
+Repères : 60 g par jour pour un chat de 4 kg, 250 à 340 g pour un chien de 20 à 30 kg, environ 350 g de croquettes par litre (à mesurer), 50 à 70 ml d’eau par kg et par jour.
+
+| Animaux | Croquettes par jour | 7 jours | Autonomie avec 40 L |
+| --- | --- | --- | --- |
+| 6 chats | 0,4 kg | 7 L | 39 jours : ne pas remplir en entier |
+| 4 chiens de 20 à 30 kg | 1 à 1,4 kg | 20 à 27 L | 10 à 14 jours |
+| Les 10 ensemble | 1,4 à 1,7 kg | 27 à 34 L | 8 à 10 jours |
+| 10 chiens de 30 kg | 3,4 kg | 68 L | 4 jours |
+
+Ces 10 animaux ensemble boivent environ 6 à 8 L par jour : le bidon de 10 L se remplit chaque jour.
 
 ## Ouvert à ce jour
 
-Tout le reste : animaux à nourrir, réserve, portions, mécanisme, énergie, carte, fabrication. À trancher au grilling.
+- **Le doseur** : roue à palettes, vis sans fin ou autre, et sa matière (`choix-doseur`).
+- **Des croquettes de tailles différentes**, du chat au grand chien, dans un même doseur (`choix-doseur`, `banc-essai`).
+- **La place de 6 gamelles autour du bec**, pour des chats comme pour de grands chiens (`plans-distributeur`).
+- **La mise à disposition d’un circuit nu ou d’un câblage à la main**, comme dans thyra, en plus de la carte assemblée (`carte-electronique`).
+- **Le poids réel des chiens et la densité des croquettes** : ils changent l’autonomie, pas la conception.
 
 ## L’écosystème ArgOS
 

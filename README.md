@@ -2,28 +2,46 @@
 
 **Le distributeur de croquettes automatique d’ArgOS.**
 
-Eumaios nourrit les chiens et les chats : on remplit son réservoir à l’avance, on prévoit les repas de la journée, et il les sert seul. À terme, il rejoindra [ArgOS](https://github.com/Argos-Domotique/ArgOS), la plateforme domotique auto-hébergée.
+Eumaios nourrit les chiens et les chats : on remplit son réservoir à l’avance, on règle les repas de la journée, et il pèse puis sert la part de chaque gamelle. À terme, il rejoindra [ArgOS](https://github.com/Argos-Domotique/ArgOS), la plateforme domotique auto-hébergée.
 
 Le nom vient du grec *Εὔμαιος* : Eumée est le serviteur fidèle d’Ulysse. Au chant XIV de l’*Odyssée*, quatre chiens gardent sa cour, et c’est lui qui les a nourris.
 
 <!-- sync:avancement-feuille-de-route -->
 <p align="center">
-  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="docs/img/avancement-feuille-de-route.svg" alt="Feuille de route : 0 % (0 versions livrées sur 1, 1 restantes)" width="760" /></a>
+  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="docs/img/avancement-feuille-de-route.svg" alt="Feuille de route : 0 % (0 versions livrées sur 9, 9 restantes)" width="760" /></a>
 </p>
 <p align="center">
   <b>Ouvrable maintenant</b><br />
-  Plans du distributeur <i>(Prochaine)</i>
+  Choisir le doseur et les composants <i>(Prochaine)</i>
 </p>
 <p align="center">
   <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/ouvrables-1-1b6b3a?style=for-the-badge" alt="1 versions ouvrables" /></a>
-  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/bloqu%C3%A9es-0-1e3a5f?style=for-the-badge" alt="0 versions bloquées" /></a>
+  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/bloqu%C3%A9es-8-1e3a5f?style=for-the-badge" alt="8 versions bloquées" /></a>
   <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/feuille_de_route-%E2%86%92-0f2338?style=for-the-badge" alt="Toute la feuille de route" /></a>
 </p>
 <!-- /sync:avancement-feuille-de-route -->
 
 ## Où en est le projet
 
-Rien n’est encore dessiné ni construit : ce dépôt pose le cadre. Ce qui est décidé et ce qui reste ouvert : [`docs/contexte.md`](docs/contexte.md).
+Rien n’est encore dessiné ni construit : les choix de départ et la feuille de route sont posés. La prochaine version compare les façons de doser les croquettes.
+
+## Le distributeur en bref
+
+| Élément | Choix de départ |
+| --- | --- |
+| Animaux | Chiens ou chats, jusqu’à 10 par module, un type de croquettes par module |
+| Gamelles | Jusqu’à 6, servies l’une après l’autre par un bec pivotant |
+| Réservoir | 40 L, environ 14 kg |
+| Portions | Pesées, réglées en grammes pour chaque gamelle |
+| Repas | 2 par jour par défaut, réglables de 1 à 6 |
+| Eau | Un bloc séparé, bidon de 10 L rempli à la main |
+| Énergie | Prise de courant et batterie de secours |
+| Électronique | Une carte à commander assemblée chez JLCPCB |
+| Réglages | Depuis un téléphone, sur le Wi-Fi de la maison, sans internet |
+
+Les raisons de ces choix : [`docs/contexte.md`](docs/contexte.md). Le vocabulaire : [`docs/glossaire.md`](docs/glossaire.md).
+
+**Eumaios ne remplace pas une visite.** L’eau se remplit chaque jour quand les animaux sont nombreux, et personne n’est prévenu hors de la maison tant qu’il n’est pas relié à ArgOS.
 
 ## Démarrer
 

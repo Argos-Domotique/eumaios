@@ -5,14 +5,50 @@ title: Présentation
 
 # Présentation
 
-**Eumaios** est un **distributeur de croquettes automatique** pour chiens et chats. On remplit son réservoir à l’avance, on prévoit les repas de la journée, et il les sert seul.
+**Eumaios** est un **distributeur de croquettes automatique** pour chiens et chats. On remplit son réservoir à l’avance, on règle les repas de la journée, et il pèse puis sert la part de chaque gamelle.
 
 :::warning[En projet]
 
-Rien n’est encore dessiné ni construit. La taille du réservoir, les portions et les animaux prévus restent à décider.
+Rien n’est encore dessiné ni construit. Les valeurs ci-dessous sont celles de la conception : elles peuvent changer après les essais.
 
 :::
 
-À terme, il rejoindra [ArgOS](https://github.com/Argos-Domotique/ArgOS), la plateforme domotique auto-hébergée.
+## En bref
 
-Le nom vient du grec *Εὔμαιος* : Eumée est le serviteur fidèle d’Ulysse. Au chant XIV de l’*Odyssée*, quatre chiens gardent sa cour, et c’est lui qui les a nourris.
+| Élément | Prévu |
+| --- | --- |
+| Animaux | chiens ou chats, jusqu’à 10 par module |
+| Gamelles | jusqu’à 6 par module, servies l’une après l’autre |
+| Réservoir | 40 L, soit environ 14 kg de croquettes |
+| Portions | pesées, réglées en grammes pour chaque gamelle |
+| Repas | 2 par jour au départ, réglables de 1 à 6 |
+| Eau | un bloc séparé, avec un bidon de 10 L à remplir |
+| Énergie | prise de courant, avec une batterie de secours |
+| Réglages | depuis un téléphone, sur le Wi-Fi de la maison, sans internet |
+| Emplacement | à l’intérieur, au sec |
+
+## Un module par type de croquettes
+
+Toutes les gamelles d’un module reçoivent les mêmes croquettes. Pour des chiens et des chats, comptez deux modules : **un chat a besoin d’un aliment complet pour chat**. Les croquettes pour chien, même pour chiot, [le privent de taurine](https://kb.rspca.org.au/knowledge-base/what-should-i-feed-my-cat/), dont son cœur et sa vue ont besoin.
+
+## Ce qu’il ne remplace pas
+
+- **Une visite quotidienne reste nécessaire**, au moins pour l’eau : dix animaux peuvent boire 6 à 8 L par jour.
+- **Il ne sait pas qui mange.** Rien n’empêche un animal de finir la gamelle d’un autre.
+
+## Les pages
+
+- **[Vue 3D](./vue-3d)** : le distributeur en trois dimensions, que l’on tourne à la souris ou au doigt.
+- **[Plans](./plans)** : les plans cotés de chaque pièce à fabriquer.
+- **[Liste des pièces chiffrée](./liste-des-pieces)** : tout ce qu’il faut commander pour construire le distributeur, avec le prix et le vendeur de chaque article.
+- **[Catalogue de quincaillerie](./catalogue-de-quincaillerie)** : une fiche par article : ses cotes, sa matière et sa norme, pour l’acheter ailleurs s’il manque.
+- **[Schéma électronique](./schema-electronique)** : comment les moteurs, la pesée, l’alimentation et la batterie de secours se relient à la carte.
+- **[Cartes électroniques](./cartes-electroniques)** : la carte à commander déjà assemblée chez JLCPCB : les fichiers à envoyer, le devis et la commande pas à pas, en images.
+- **[Contrat d’API](./contrat-api)** : ce que le distributeur dit de lui et les demandes qu’il accepte, pour le relier à ArgOS ou à un autre système.
+- **[Installer et régler le programme](./installer-le-programme)** : installer le programme par un câble USB depuis cette page, puis donner au distributeur le Wi-Fi de la maison.
+- **[Utiliser le distributeur](./utiliser-le-distributeur)** : remplir le réservoir et le bidon d’eau, régler les repas, servir à la main, comprendre le voyant.
+- **[Monter le distributeur](./monter-le-distributeur)** : le montage, étape par étape, avec une image et les pièces nécessaires à chaque étape, et la notice à imprimer.
+
+## Le nom
+
+Du grec *Εὔμαιος* : Eumée est le serviteur fidèle d’Ulysse. Au chant XIV de l’*Odyssée*, quatre chiens gardent sa cour, et c’est lui qui les a nourris.
