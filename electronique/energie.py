@@ -204,7 +204,7 @@ def jours_apres_coupure(reserve_Ah: float) -> float:
 # --- Passage sur la batterie --------------------------------------------------------------------
 
 FUSIBLE_A = 5
-COURANT_DOSEUR_MAX_A = 3.0   # plafond du circuit moteur, à tenir par lui
+COURANT_DOSEUR_MAX_A = 3.0   # plafond du circuit moteur, tenu par lui : moteurs.limite_de_courant
 PUISSANCE_CARTE_POINTE_W = 3.0
 RENDEMENT_CARTE = 0.85
 ENTREE_MINI_6V_V = 7.0  # LMR33630 : 6,2 V / 0,95 de rapport cyclique, plus ses pertes sous 3 A
@@ -249,7 +249,8 @@ def tension_6v() -> Plage:
 def courant_disponible_6v() -> float:
     """Le plus petit de ce que la fiche annonce et de ce que la limite de
     courant laisse passer, bobine à + 20 %, batterie presque vide."""
-    entree, sortie = v_module_sur_batterie_mini(), tension_6v().nominal
+    entree = v_module_sur_batterie_mini() - COURANT_ANNONCE_6V_A * RDSON_AO4407A_OHM  # Q8
+    sortie = tension_6v().nominal
     ondulation = (entree - sortie) * sortie / entree / (FREQUENCE_6V_HZ * BOBINE_6V_H * 1.2)
     return min(COURANT_ANNONCE_6V_A, LIMITE_VALLEE_6V_A + ondulation / 2)
 
@@ -266,7 +267,7 @@ def tension_3v3() -> Plage:
 
 def _passages() -> dict[str, set[str]]:
     """Où le courant fort peut passer : diodes dans leur sens, transistors de
-    puissance, bobines, fusible et résistance de mesure."""
+    puissance, convertisseurs, bobines, fusible et résistances de mesure."""
     suites: dict[str, set[str]] = {}
 
     def relie(a, b, deux_sens=True):
@@ -280,8 +281,10 @@ def _passages() -> dict[str, set[str]]:
             relie(noms["A"], noms["K"], deux_sens=False)
         elif c.valeur == "AO4407A":
             relie(noms["S1"], noms["D1"])
-        elif c.reference == "Q2":
+        elif c.valeur == "AO4882":
             relie(noms["S2"], noms["D2"])  # dans l’autre sens, sa diode interne
+        elif c.valeur in ("LMR33630", "TPS62933"):
+            relie(noms["VIN"], noms["SW"], deux_sens=False)
         elif c.forme in ("L", "F") or (c.forme == "R" and c.article and ohms(c.valeur) < 1):
             relie(noms["1"], noms["2"])
     return suites

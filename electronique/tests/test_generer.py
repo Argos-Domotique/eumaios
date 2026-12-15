@@ -103,3 +103,30 @@ def test_les_donnees_viennent_des_calculs(donnees):
     assert donnees["charge"]["avec_cavalier_V"]["maxi"] == round(energie.tension_de_charge(True).maxi, 2)
     assert {b["broche"]: b["signal"] for b in donnees["broches_esp32"] if b["signal"]} == {
         g: r for g, (r, _) in carte.AFFECTATION_ESP32.items()}
+
+
+def test_la_page_liste_chaque_connecteur_avec_sa_piece_et_son_sens(donnees):
+    page = (DISTRIBUTEUR / "schema-electronique.mdx").read_text("utf-8")
+    composants = (generer.DEPOT / "docs-site/src/components/CarteElectronique.tsx").read_text("utf-8")
+    tableau = composants.split("export function Connecteurs(")[1].split("export function")[0]
+    assert "<Connecteurs />" in page
+    for champ in ("c.branche", "c.pieces", "c.fournit", "c.sens"):
+        assert champ in tableau
+    assert {c["reference"] for c in donnees["connecteurs"]} == {c["reference"] for c in carte.CONNECTEURS}
+    for c in donnees["connecteurs"]:
+        assert (c["fournit"] is not None) == bool(c["moteur"] or c["pieces"]), c["reference"]
+    # Aucun connecteur posé n’est oublié ; J11 est la deuxième rangée du support J10.
+    poses = {c.reference for c in carte.COMPOSANTS if c.reference.startswith("J")}
+    assert poses - {c["reference"] for c in donnees["connecteurs"]} == {"J11"}
+
+
+def test_les_pages_citent_le_plafond_de_3_amperes(donnees):
+    assert donnees["moteurs"]["limite_A"]["maxi"] < donnees["moteurs"]["plafond_A"] == 3
+    for nom in ("choix-du-doseur.mdx", "schema-electronique.mdx"):
+        assert "3 A" in (DISTRIBUTEUR / nom).read_text("utf-8")
+    assert "le circuit](./schema-electronique.mdx) empêche le moteur de dépasser **3 A**" in (
+        DISTRIBUTEUR / "choix-du-doseur.mdx").read_text("utf-8")
+    page = (DISTRIBUTEUR / "schema-electronique.mdx").read_text("utf-8")
+    limite = donnees["moteurs"]["limite_A"]
+    assert f"{_nombre(limite['nominal'])} A en valeur prévue" in page
+    assert f"de {_nombre(limite['mini'])} à {_nombre(limite['maxi'])} A au pire cas" in page

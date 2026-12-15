@@ -52,7 +52,8 @@ Spec : [`docs/specs/carte-electronique.md`](specs/carte-electronique.md).
 - **Contact « doseur en place »** : ouvert, il coupe tous les moteurs par le circuit, sans passer par le programme.
 - **Batterie** : charge à 13,6 V par défaut ; un cavalier passe à 14,4 V, pour la LiFePO4 seulement. Coupée à 11,3 V, rebranchée vers 12,9 V au retour du secteur.
 - **Secteur ou batterie : deux diodes**, sans commande. Le module prend son énergie avant le chargeur (BQ24650), qui ne mesure donc que la batterie. Calculs et tests : [`electronique/`](../electronique/README.md).
-- **Moteur du doseur** : 2 A réglés par le programme, 3 A au plus par le circuit.
+- **Moteur du doseur** : 2 A réglés par le programme, 3 A au plus par le circuit (DRV8701P ; le DRV8874, plus simple, n’avait que 498 pièces en stock).
+- **Commandes lentes sur un extenseur I2C** (TCA9535) : l’ESP32-S3 n’a pas assez de broches. Il en reste 4 libres et 7 sur l’extenseur, pour les capteurs.
 - **Rien n’est acheté dans cette version** : la carte est achetée et essayée au `banc-essai`.
 
 ## La structure, reprise de thyra

@@ -191,7 +191,7 @@ Ce que ces valeurs imposent, pour une puce ESP32-S3 dont les entrées n’accept
 - **Trois tensions** en plus des 12 V du doseur : environ 6 V pour les servomoteurs, 5 V pour l’encodeur et le SEN0204, 3,3 V pour les autres capteurs.
 - **Deux signaux à abaisser** à 3,3 V : ceux de l’encodeur et du SEN0204, qui montent à leur tension d’alimentation.
 - **3 A disponibles en 6 V**, pour accepter aussi le SER0030. Un seul servomoteur bouge à la fois.
-- **Une limite de courant réglable** pour le doseur : 1,4 A en continu, 2 A par moments.
+- **Une limite de courant réglable** pour le doseur : 1,4 A en continu, 2 A par moments. Le programme la règle ; [le circuit](./schema-electronique.mdx) empêche le moteur de dépasser **3 A**.
 
 ### Ce que les plans doivent loger
 

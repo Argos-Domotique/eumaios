@@ -19,6 +19,10 @@ L’énergie circule ainsi :
 la diode interne du transistor du chargeur jusqu’à ``V_MODULE``, et
 contournerait ``Q6``.
 
+Tous les moteurs prennent leur énergie sur ``V_MOTEURS``, derrière un seul
+interrupteur (``Q8``). Le contact « doseur en place » le tient fermé ; ouvert ou
+débranché, il coupe tout, sans passer par le programme.
+
 La carte n’a été ni commandée ni essayée (version ``banc-essai``).
 """
 
@@ -97,6 +101,22 @@ def _nmos(reference, role, bloc, grille, drain):
                    ("G", grille), ("S", "GND"), ("D", drain, "droite"), article="2N7002")
 
 
+def _ao4882(reference, role, bloc, s1, g1, d1, s2, g2, d2):
+    """AO4882, SO-8 : deux transistors N."""
+    return _module(reference, "AO4882", role, bloc,
+                   ("S2", s2), ("G2", g2), ("S1", s1), ("G1", g1),
+                   ("D1", d1, "droite"), ("D1 bis", d1, "droite"),
+                   ("D2", d2, "droite"), ("D2 bis", d2, "droite"), article="AO4882", puce=True)
+
+
+def _tps62933(reference, role, bloc, prefixe, entree, marche=None, note=""):
+    return _module(reference, "TPS62933", role, bloc,
+                   ("RT", None), ("EN", marche), ("VIN", entree), ("GND", "GND"),
+                   ("SW", f"{prefixe}_SW", "droite"), ("BST", f"{prefixe}_BST", "droite"),
+                   ("SS", f"{prefixe}_SS", "droite"), ("FB", f"{prefixe}_FB", "droite"),
+                   article="TPS62933", puce=True, note=note)
+
+
 # --- ESP32-S3 DevKitC-1 ------------------------------------------------------
 # Les deux connecteurs de la carte, broche par broche (documentation Espressif,
 # ESP32-S3-DevKitC-1 v1.1) : J1 à gauche, J3 à droite, USB en bas.
@@ -134,6 +154,38 @@ BROCHES_A_EVITER = {
 AFFECTATION_ESP32: dict[str, tuple[str, str]] = {
     "GPIO1": ("MESURE_BATTERIE", "Tension de la batterie (ADC1)"),
     "GPIO2": ("PRESENCE_SECTEUR", "Présence du secteur (ADC1)"),
+    "GPIO4": ("DOSEUR_COURANT", "Courant du doseur (ADC1)"),
+    "GPIO5": ("RESERVE_COURANT", "Courant du moteur de réserve (ADC1)"),
+    "GPIO6": ("RETOUR_BEC", "Position du bec (ADC1)"),
+    "GPIO7": ("RETOUR_BASCULE", "Position de la pesée (ADC1)"),
+    "GPIO8": ("SDA", "I2C, données : extenseur U13"),
+    "GPIO9": ("SCL", "I2C, horloge"),
+    "GPIO15": ("DOSEUR_MARCHE", "Vitesse du doseur (PWM ; 0 : frein)"),
+    "GPIO16": ("DOSEUR_LIMITE", "Limite de courant du doseur (PWM filtré)"),
+    "GPIO17": ("DOSEUR_ENCODEUR_A", "Encodeur du doseur, voie A"),
+    "GPIO18": ("DOSEUR_ENCODEUR_B", "Encodeur du doseur, voie B"),
+    "GPIO10": ("RESERVE_MARCHE", "Vitesse du moteur de réserve (PWM ; 0 : frein)"),
+    "GPIO11": ("RESERVE_LIMITE", "Limite de courant du moteur de réserve (PWM filtré)"),
+    "GPIO12": ("RESERVE_ENCODEUR_A", "Encodeur de réserve, voie A"),
+    "GPIO13": ("RESERVE_ENCODEUR_B", "Encodeur de réserve, voie B"),
+    "GPIO14": ("BEC", "Servomoteur du bec, ou pas du moteur pas à pas qui le remplace"),
+    "GPIO21": ("BASCULE", "Servomoteur de la pesée"),
+    "GPIO47": ("SERVO_RESERVE", "Servomoteur de réserve"),
+}
+
+# Les commandes lentes passent par un extenseur I2C (U13) : l’ESP32-S3 n’a pas
+# assez de broches. Au démarrage, toutes les siennes sont des entrées ; les
+# résistances de rappel gardent alors les moteurs arrêtés.
+AFFECTATION_EXTENSION: dict[str, tuple[str, str]] = {
+    "P00": ("DOSEUR_AVANT", "Sens du doseur : avant"),
+    "P01": ("DOSEUR_ARRIERE", "Sens du doseur : arrière"),
+    "P02": ("RESERVE_AVANT", "Sens du moteur de réserve : avant"),
+    "P03": ("RESERVE_ARRIERE", "Sens du moteur de réserve : arrière"),
+    "P04": ("MARCHE_12V", "Sortie 12 V de réserve (1 : allumée)"),
+    "P05": ("PAS_ARRET", "Pilote pas à pas (1 : arrêté)"),
+    "P06": ("PAS_SENS", "Sens du moteur pas à pas"),
+    "P07": ("LECTURE_CONTACT", "Doseur en place (1 : oui)"),
+    "P10": ("EFFET_HALL", "Capteur à effet Hall du bec (0 : aimant devant)"),
 }
 
 # Le 3,3 V de la DevKitC-1 reste seul : la carte fait le sien (U6).
@@ -152,6 +204,84 @@ def _esp32() -> Composant:
 
 SECTEUR, CHARGE, BATTERIE = "Bloc secteur", "Charge de la batterie", "Batterie et coupure basse"
 RAIL_6V, RAILS_BAS = "6 V des servomoteurs", "5 V et 3,3 V"
+COUPURE, EXTENSEUR = "Coupure des moteurs", "Extenseur de broches"
+MOTEUR_DOSEUR, MOTEUR_RESERVE = "Moteur du doseur", "Moteur de réserve"
+SERVOMOTEURS, PAS_A_PAS, RESERVE_12V = "Servomoteurs", "Moteur pas à pas, en repli", "Sortie 12 V de réserve"
+
+
+def _sortie_moteur(nom: str, bloc: str, u: int, q: int, r: int, c: int, j: int) -> tuple[Composant, ...]:
+    """Une sortie pour moteur à courant continu et son encodeur. Le doseur et la
+    réserve sont deux appels de cette fonction : les deux sorties sont identiques.
+
+    Les portes de U(u+1) font de ``MARCHE`` et des deux sens les commandes du
+    pont : ``MARCHE`` à 0 freine, quel que soit le sens. Les deux dernières
+    recopient ``LIMITE`` au niveau du 3,3 V de la carte, plus précis que celui
+    de la DevKitC-1 : c’est lui qui borne le courant."""
+    def n(suffixe):
+        return f"{nom}_{suffixe}"
+    return (
+        _module(f"J{j}", "Connecteur de moteur", "Moteur et son encodeur", bloc,
+                ("M1", n("M1"), "droite"), ("M2", n("M2"), "droite"), ("0 V", "GND", "droite"),
+                ("5 V", "+5V", "droite"), ("A", n("ENCODEUR_A_5V"), "droite"),
+                ("B", n("ENCODEUR_B_5V"), "droite"), article="Broches 6"),
+        _module(f"U{u}", "DRV8701P", "Commande le pont du moteur et limite son courant", bloc,
+                ("VM", "V_MOTEURS"), ("VCP", n("VCP")), ("CPH", n("CPH")), ("CPL", n("CPL")), ("GND", "GND"),
+                ("VREF", n("VREF")), ("AVDD", n("AVDD")), ("DVDD", n("DVDD")), ("nFAULT", None), ("SNSOUT", None),
+                ("SO", n("MESURE"), "droite"), ("IDRIVE", n("IDRIVE"), "droite"),
+                ("nSLEEP", "DOSEUR_EN_PLACE", "droite"), ("IN2", n("IN2"), "droite"), ("IN1", n("IN1"), "droite"),
+                ("GND bis", "GND", "droite"), ("GH1", n("GH1"), "droite"), ("SH1", n("M1"), "droite"),
+                ("GL1", n("GL1"), "droite"), ("SN", "GND", "droite"), ("SP", n("SHUNT"), "droite"),
+                ("GL2", n("GL2"), "droite"), ("SH2", n("M2"), "droite"), ("GH2", n("GH2"), "droite"),
+                ("EP", "GND", "droite"), article="DRV8701P", puce=True),
+        _module(f"U{u + 1}", "SN74LVC00A", "Sens et frein du moteur ; borne la consigne de courant", bloc,
+                ("1A", n("MARCHE")), ("1B", n("ARRIERE")), ("1Y", n("IN1")),
+                ("2A", n("MARCHE")), ("2B", n("AVANT")), ("2Y", n("IN2")), ("GND", "GND"),
+                ("3Y", n("LIMITE_INVERSE"), "droite"), ("3A", n("LIMITE"), "droite"), ("3B", n("LIMITE"), "droite"),
+                ("4Y", n("CONSIGNE"), "droite"), ("4A", n("LIMITE_INVERSE"), "droite"),
+                ("4B", n("LIMITE_INVERSE"), "droite"), ("VCC", "+3V3", "droite"), article="SN74LVC00A", puce=True),
+        _module(f"U{u + 2}", "74LVC2G17", "Abaisse à 3,3 V les signaux de l’encodeur", bloc,
+                ("1A", n("ENCODEUR_A_LU")), ("GND", "GND"), ("2A", n("ENCODEUR_B_LU")),
+                ("2Y", n("ENCODEUR_B"), "droite"), ("VCC", "+3V3", "droite"), ("1Y", n("ENCODEUR_A"), "droite"),
+                article="74LVC2G17", puce=True),
+        _ao4882(f"Q{q}", "Pont du moteur, borne M1", bloc, s1=n("SHUNT"), g1=n("GL1"), d1=n("M1"),
+                s2=n("M1"), g2=n("GH1"), d2="V_MOTEURS"),
+        _ao4882(f"Q{q + 1}", "Pont du moteur, borne M2", bloc, s1=n("SHUNT"), g1=n("GL2"), d1=n("M2"),
+                s2=n("M2"), g2=n("GH2"), d2="V_MOTEURS"),
+        _r(f"R{r}", "0R06", "Mesure du courant du moteur", bloc, n("SHUNT"), "GND"),
+        _r(f"R{r + 1}", "15k", "Courant limite : diviseur, haut", bloc, n("CONSIGNE"), n("VREF")),
+        _r(f"R{r + 2}", "100k", "Courant limite : diviseur, bas", bloc, n("VREF"), "GND"),
+        _r(f"R{r + 3}", "33k", "Vitesse de commutation du pont", bloc, n("IDRIVE"), "GND"),
+        _r(f"R{r + 4}", "10k", "Mesure du courant : filtre", bloc, n("MESURE"), n("COURANT")),
+        _r(f"R{r + 5}", "10k", "Encodeur A : rappel", bloc, "+5V", n("ENCODEUR_A_5V")),
+        _r(f"R{r + 6}", "10k", "Encodeur B : rappel", bloc, "+5V", n("ENCODEUR_B_5V")),
+        _r(f"R{r + 7}", "1k", "Encodeur A : protection", bloc, n("ENCODEUR_A_5V"), n("ENCODEUR_A_LU")),
+        _r(f"R{r + 8}", "1k", "Encodeur B : protection", bloc, n("ENCODEUR_B_5V"), n("ENCODEUR_B_LU")),
+        _r(f"R{r + 9}", "10k", "Sans programme : frein", bloc, n("MARCHE"), "GND"),
+        _r(f"R{r + 10}", "10k", "Sans programme : pas de courant", bloc, n("LIMITE"), "GND"),
+        _r(f"R{r + 11}", "10k", "Sans programme : pas de sens", bloc, n("AVANT"), "GND"),
+        _r(f"R{r + 12}", "10k", "Sans programme : pas de sens", bloc, n("ARRIERE"), "GND"),
+        _c(f"C{c}", "10µ 25V", "Courant limite : filtre", bloc, n("VREF")),
+        _c(f"C{c + 1}", "100n", "Mesure du courant : filtre", bloc, n("COURANT")),
+        _c(f"C{c + 2}", "1µ", "Pilote : pompe de charge", bloc, n("VCP"), "V_MOTEURS"),
+        _c(f"C{c + 3}", "100n", "Pilote : pompe de charge", bloc, n("CPH"), n("CPL")),
+        _c(f"C{c + 4}", "1µ", "Pilote : 4,8 V interne", bloc, n("AVDD")),
+        _c(f"C{c + 5}", "1µ", "Pilote : 3,3 V interne", bloc, n("DVDD")),
+        _c(f"C{c + 6}", "100n", "Pilote : alimentation, au plus près", bloc, "V_MOTEURS"),
+        _c(f"C{c + 7}", "10µ 50V", "Pont : alimentation", bloc, "V_MOTEURS"),
+        _c(f"C{c + 8}", "100n", "Portes : alimentation", bloc, "+3V3"),
+        _c(f"C{c + 9}", "100n", "Encodeur : alimentation de la puce", bloc, "+3V3"),
+    )
+
+
+def _extenseur() -> Composant:
+    def port(nom):
+        return AFFECTATION_EXTENSION.get(nom, (None,))[0]
+    return _module("U13", "TCA9535", "Seize broches de plus, pour les commandes lentes", EXTENSEUR,
+                   ("INT", None), ("A1", "GND"), ("A2", "GND"), *((f"P0{i}", port(f"P0{i}")) for i in range(8)),
+                   ("GND", "GND"), *((f"P1{i}", port(f"P1{i}"), "droite") for i in range(8)),
+                   ("A0", "GND", "droite"), ("SCL", "SCL", "droite"), ("SDA", "SDA", "droite"),
+                   ("VCC", "+3V3", "droite"), article="TCA9535", puce=True, note="adresse I2C 0x20")
+
 
 COMPOSANTS: tuple[Composant, ...] = (
     # --- Bloc secteur ---
@@ -181,11 +311,8 @@ COMPOSANTS: tuple[Composant, ...] = (
             ("REGN", "CHG_REGN", "droite"), ("LODRV", "CHG_BAS", "droite"), ("PH", "CHG_PH", "droite"),
             ("HIDRV", "CHG_HAUT", "droite"), ("BTST", "CHG_BTST", "droite"), ("EP", "GND", "droite"),
             article="BQ24650", puce=True),
-    _module("Q2", "AO4882", "Les deux interrupteurs du chargeur", CHARGE,
-            ("S2", "CHG_PH"), ("G2", "CHG_HAUT"), ("S1", "GND"), ("G1", "CHG_BAS"),
-            ("D1", "CHG_PH", "droite"), ("D1 bis", "CHG_PH", "droite"),
-            ("D2", "V_CHARGEUR", "droite"), ("D2 bis", "V_CHARGEUR", "droite"),
-            article="AO4882", puce=True),
+    _ao4882("Q2", "Les deux interrupteurs du chargeur", CHARGE,
+            s1="GND", g1="CHG_BAS", d1="CHG_PH", s2="CHG_PH", g2="CHG_HAUT", d2="V_CHARGEUR"),
     _r("R5", "10", "Chargeur : filtre d’alimentation", CHARGE, "V_CHARGEUR", "CHG_VCC"),
     _c("C4", "1µ", "Chargeur : filtre d’alimentation", CHARGE, "CHG_VCC"),
     _c("C5", "10µ 50V", "Chargeur : entrée", CHARGE, "V_CHARGEUR"),
@@ -253,11 +380,11 @@ COMPOSANTS: tuple[Composant, ...] = (
 
     # --- 6 V ---
     _module("U4", "LMR33630", "Fait le 6 V des servomoteurs, 3 A", RAIL_6V,
-            ("PGND", "GND"), ("VIN", "V_MODULE"), ("EN", "V_MODULE"), ("PG", None),
+            ("PGND", "GND"), ("VIN", "V_MOTEURS"), ("EN", "V_MOTEURS"), ("PG", None),
             ("FB", "6V_FB", "droite"), ("VCC", "6V_VCC", "droite"), ("BOOT", "6V_BOOT", "droite"),
             ("SW", "6V_SW", "droite"), ("EP", "GND", "droite"), article="LMR33630", puce=True),
-    _c("C18", "10µ 50V", "6 V : entrée", RAIL_6V, "V_MODULE"),
-    _c("C19", "220n", "6 V : entrée, au plus près", RAIL_6V, "V_MODULE"),
+    _c("C18", "10µ 50V", "6 V : entrée", RAIL_6V, "V_MOTEURS"),
+    _c("C19", "220n", "6 V : entrée, au plus près", RAIL_6V, "V_MOTEURS"),
     _c("C20", "1µ", "6 V : alimentation interne", RAIL_6V, "6V_VCC"),
     _c("C21", "100n", "6 V : amorçage", RAIL_6V, "6V_BOOT", "6V_SW"),
     _dipole("L2", "10µH 7 A", "6 V : bobine", "L", RAIL_6V, "6V_SW", "+6V"),
@@ -266,11 +393,8 @@ COMPOSANTS: tuple[Composant, ...] = (
     _r("R30", "20k", "Réglage du 6 V, bas", RAIL_6V, "6V_FB", "GND"),
 
     # --- 5 V et 3,3 V ---
-    _module("U5", "TPS62933", "Fait le 5 V : ESP32-S3 et capteurs", RAILS_BAS,
-            ("RT", None), ("EN", None), ("VIN", "V_MODULE"), ("GND", "GND"),
-            ("SW", "5V_SW", "droite"), ("BST", "5V_BST", "droite"), ("SS", "5V_SS", "droite"),
-            ("FB", "5V_FB", "droite"), article="TPS62933", puce=True,
-            note="RT libre : 500 kHz ; EN libre : toujours en marche"),
+    _tps62933("U5", "Fait le 5 V : ESP32-S3 et capteurs", RAILS_BAS, "5V", "V_MODULE",
+              note="RT libre : 500 kHz ; EN libre : toujours en marche"),
     _c("C26", "10µ 50V", "5 V : entrée", RAILS_BAS, "V_MODULE"),
     _c("C27", "100n", "5 V : entrée, au plus près", RAILS_BAS, "V_MODULE"),
     _c("C28", "100n", "5 V : amorçage", RAILS_BAS, "5V_BST", "5V_SW"),
@@ -288,14 +412,133 @@ COMPOSANTS: tuple[Composant, ...] = (
 
     # --- ESP32-S3 ---
     _esp32(),
+
+    # --- Coupure des moteurs ---
+    _module("J4", "Bornier du contact", "Contact « doseur en place », fermé quand le doseur est là", COUPURE,
+            ("1", "CONTACT_ALIM", "droite"), ("2", "DOSEUR_EN_PLACE", "droite"), article="Bornier 2"),
+    _module("JP2", "Cavalier du contact", "Remplace le contact au banc d’essai", COUPURE,
+            ("1", "CONTACT_ALIM", "droite"), ("2", "DOSEUR_EN_PLACE", "droite"), article="Cavalier"),
+    _r("R33", "510", "Contact : borne le courant si un fil touche la masse", COUPURE, "+5V", "CONTACT_ALIM"),
+    _r("R34", "2k2", "Contact ouvert : coupe", COUPURE, "DOSEUR_EN_PLACE", "GND"),
+    _c("C34", "100n", "Contact : ignore les rebonds", COUPURE, "DOSEUR_EN_PLACE"),
+    _r("R35", "100k", "Lecture du contact : empêche l’extenseur de le fausser", COUPURE, "DOSEUR_EN_PLACE",
+       "LECTURE_CONTACT"),
+    _nmos("Q7", "Commande Q8", COUPURE, "DOSEUR_EN_PLACE", "MOTEURS_TIRAGE"),
+    _r("R36", "100k", "Q8 reste ouvert sans contact", COUPURE, "V_MODULE", "MOTEURS_GRILLE"),
+    _r("R37", "39k", "Grille de Q8", COUPURE, "MOTEURS_GRILLE", "MOTEURS_TIRAGE"),
+    _pmos("Q8", "Seul passage vers tous les moteurs", COUPURE, "V_MODULE", "MOTEURS_GRILLE", "V_MOTEURS"),
+    _c("C35", "33n", "Remet les moteurs en tension en douceur", COUPURE, "MOTEURS_GRILLE", "V_MOTEURS"),
+    _c("C36", "100µ 35V", "Réserve des moteurs", COUPURE, "V_MOTEURS"),
+    _diode("D7", "SMBJ20A", "Écrête ce que renvoie un moteur freiné", COUPURE, "GND", "V_MOTEURS"),
+    _r("R38", "10k", "Vide la réserve des moteurs une fois coupés", COUPURE, "V_MOTEURS", "GND"),
+
+    # --- Moteurs à courant continu ---
+    *_sortie_moteur("DOSEUR", MOTEUR_DOSEUR, u=7, q=9, r=40, c=40, j=5),
+    *_sortie_moteur("RESERVE", MOTEUR_RESERVE, u=10, q=11, r=60, c=60, j=6),
+
+    # --- Servomoteurs ---
+    _module("J7", "Servomoteur du bec", "Bec pivotant", SERVOMOTEURS, ("0 V", "GND", "droite"),
+            ("6 V", "+6V", "droite"), ("SIGNAL", "BEC_SORTIE", "droite"), ("RETOUR", "RETOUR_BEC_BRUT", "droite"),
+            article="Broches 4"),
+    _module("J8", "Servomoteur de la pesée", "Basculement de la pesée", SERVOMOTEURS, ("0 V", "GND", "droite"),
+            ("6 V", "+6V", "droite"), ("SIGNAL", "BASCULE_SORTIE", "droite"),
+            ("RETOUR", "RETOUR_BASCULE_BRUT", "droite"), article="Broches 4"),
+    _module("J9", "Servomoteur de réserve", "Un servomoteur de plus au banc d’essai", SERVOMOTEURS,
+            ("0 V", "GND", "droite"), ("6 V", "+6V", "droite"), ("SIGNAL", "SERVO_RESERVE_SORTIE", "droite"),
+            article="Broches 3"),
+    *(c for i, (signal, role) in enumerate((("BEC", "Bec"), ("BASCULE", "Pesée"), ("SERVO_RESERVE", "Réserve")))
+      for c in (_r(f"R{80 + 2 * i}", "510", f"{role} : protège la broche", SERVOMOTEURS, signal, f"{signal}_SORTIE"),
+                _r(f"R{81 + 2 * i}", "10k", f"{role} : immobile sans programme", SERVOMOTEURS, signal, "GND"))),
+    *(c for i, (retour, role) in enumerate((("RETOUR_BEC", "Bec"), ("RETOUR_BASCULE", "Pesée")))
+      for c in (_r(f"R{86 + 2 * i}", "100k", f"{role}, position : diviseur, haut", SERVOMOTEURS, f"{retour}_BRUT",
+                   retour),
+                _r(f"R{87 + 2 * i}", "523k", f"{role}, position : diviseur, bas", SERVOMOTEURS, retour, "GND"),
+                _c(f"C{80 + i}", "100n", f"{role}, position : filtre", SERVOMOTEURS, retour))),
+    _c("C82", "100µ 35V", "Réserve des servomoteurs", SERVOMOTEURS, "+6V"),
+
+    # --- Moteur pas à pas ---
+    _module("J10", "Support du pilote, commande", "Support vide : rangée de EN à DIR", PAS_A_PAS,
+            ("EN", "PAS_ARRET", "droite"), ("MS1", "+3V3", "droite"), ("MS2", "+3V3", "droite"),
+            ("MS3", "+3V3", "droite"), ("RESET", "PAS_REVEIL", "droite"), ("SLEEP", "PAS_REVEIL", "droite"),
+            ("STEP", "BEC", "droite"), ("DIR", "PAS_SENS", "droite"), article="Support 8"),
+    _module("J11", "Support du pilote, puissance", "Support vide : rangée de VMOT à GND", PAS_A_PAS,
+            ("VMOT", "V_MOTEURS", "droite"), ("GND", "GND", "droite"), ("2B", "PAS_2B", "droite"),
+            ("2A", "PAS_2A", "droite"), ("1A", "PAS_1A", "droite"), ("1B", "PAS_1B", "droite"),
+            ("VDD", "+3V3", "droite"), ("GND bis", "GND", "droite"), article="Support 8",
+            note="pour un pilote A4988 ou DRV8825, qui se règle à 0,9 A par phase avant d’y brancher le moteur"),
+    _module("J12", "Bornier du pas à pas", "Les quatre fils du moteur pas à pas", PAS_A_PAS,
+            ("A+", "PAS_1A", "droite"), ("A−", "PAS_1B", "droite"), ("B+", "PAS_2A", "droite"),
+            ("B−", "PAS_2B", "droite"), article="Bornier 4"),
+    _r("R90", "10k", "Sans programme : pilote arrêté", PAS_A_PAS, "+3V3", "PAS_ARRET"),
+    _r("R91", "10k", "Pilote réveillé", PAS_A_PAS, "+3V3", "PAS_REVEIL"),
+    _r("R92", "10k", "Sens défini sans programme", PAS_A_PAS, "PAS_SENS", "GND"),
+    _c("C83", "100µ 35V", "Réserve du pilote, au plus près", PAS_A_PAS, "V_MOTEURS"),
+    _module("J13", "Capteur à effet Hall", "Repère le départ du bec", PAS_A_PAS, ("SIGNAL", "EFFET_HALL", "droite"),
+            ("5 V", "+5V", "droite"), ("0 V", "GND", "droite"), article="Broches 3"),
+    _r("R93", "10k", "Capteur à effet Hall : rappel", PAS_A_PAS, "+5V", "EFFET_HALL"),
+
+    # --- 12 V de réserve ---
+    _tps62933("U14", "Fait le 12 V de la sortie de réserve", RESERVE_12V, "12V", "V_MOTEURS",
+              "MARCHE_12V"),
+    _r("R94", "10k", "Sans programme : sortie éteinte", RESERVE_12V, "MARCHE_12V", "GND"),
+    _c("C84", "10µ 50V", "12 V : entrée", RESERVE_12V, "V_MOTEURS"),
+    _c("C85", "100n", "12 V : entrée, au plus près", RESERVE_12V, "V_MOTEURS"),
+    _c("C86", "100n", "12 V : amorçage", RESERVE_12V, "12V_BST", "12V_SW"),
+    _c("C87", "33n", "12 V : démarrage progressif", RESERVE_12V, "12V_SS"),
+    _dipole("L4", "10µH 7 A", "12 V : bobine", "L", RESERVE_12V, "12V_SW", "+12V_RESERVE"),
+    *(_c(f"C{n}", "22µ 25V", "12 V : sortie", RESERVE_12V, "+12V_RESERVE") for n in range(88, 91)),
+    _r("R95", "100k", "Réglage du 12 V, haut", RESERVE_12V, "+12V_RESERVE", "12V_FB_HAUT"),
+    _r("R96", "39k", "Réglage du 12 V, haut, appoint", RESERVE_12V, "12V_FB_HAUT", "12V_FB"),
+    _r("R97", "10k", "Réglage du 12 V, bas", RESERVE_12V, "12V_FB", "GND"),
+    _diode("D8", "SK56B", "Protège la sortie d’une charge bobinée", RESERVE_12V, "GND", "+12V_RESERVE"),
+    _module("J14", "Bornier 12 V de réserve", "Une charge de plus au banc d’essai", RESERVE_12V,
+            ("12 V", "+12V_RESERVE", "droite"), ("0 V", "GND", "droite"), article="Bornier 2"),
+
+    # --- Extenseur ---
+    _extenseur(),
+    _c("C91", "100n", "Extenseur : alimentation", EXTENSEUR, "+3V3"),
+    _r("R98", "4k7", "I2C : rappel", EXTENSEUR, "+3V3", "SDA"),
+    _r("R99", "4k7", "I2C : rappel", EXTENSEUR, "+3V3", "SCL"),
 )
 
-# Ce qui se branche sur la carte, dans ce ticket : l’énergie.
+# Ce qui se branche sur la carte. ``pieces`` : les références de
+# composants/composants.json, replis compris. ``moteur`` : coupé quand le doseur
+# est retiré. ``alimente_par`` : le connecteur qui porte l’énergie de la pièce.
+# Les tensions et les courants fournis sont dans ``moteurs.alimentation``.
+_MOTEURS_CONTINUS = ("Pololu 4756", "37Y3530-131")
+_SENS_MOTEUR = ("Pololu : rouge sur M1, puis noir, vert, bleu, jaune et blanc sur B. "
+                "37Y3530-131 : ordre des fils non publié, à relever avant de brancher")
+_SENS_SERVO = "Masse (noir ou marron) sur 0 V, rouge sur 6 V, commande sur SIGNAL"
+
 CONNECTEURS = (
     {"reference": "J1", "branche": "Bloc secteur", "sens": "Fiche de 5,5 × 2,1 mm, positif au centre"},
     {"reference": "J2", "branche": "Batterie, par son fusible", "sens": "+ et − marqués sur la carte"},
     {"reference": "J3", "branche": "Sonde de température de la batterie", "sens": "Les deux fils se valent"},
     {"reference": "JP1", "branche": "Cavalier", "sens": "Seulement avec une batterie LiFePO4"},
+    {"reference": "J4", "branche": "Contact « doseur en place »", "sens": "Les deux fils se valent"},
+    {"reference": "JP2", "branche": "Cavalier, à la place du contact",
+     "sens": "Au banc d’essai seulement : il supprime la sécurité"},
+    {"reference": "J5", "branche": "Moteur du doseur et son encodeur", "pieces": _MOTEURS_CONTINUS,
+     "moteur": True, "alimente_par": "J5", "sens": _SENS_MOTEUR},
+    {"reference": "J7", "branche": "Servomoteur du bec", "pieces": ("DSS-M15S-FB",),
+     "moteur": True, "alimente_par": "J7", "sens": f"{_SENS_SERVO}, quatrième fil sur RETOUR"},
+    {"reference": "J8", "branche": "Servomoteur de la pesée", "pieces": ("DSS-M15S-FB", "SER0030"),
+     "moteur": True, "alimente_par": "J8",
+     "sens": f"{_SENS_SERVO}, quatrième fil sur RETOUR. Le SER0030 n’en a pas : RETOUR reste vide"},
+    {"reference": "J10", "branche": "Pilote A4988 ou DRV8825, seulement pour le moteur pas à pas",
+     "moteur": True, "alimente_par": "J11",
+     "sens": "Sur J10 et J11 : EN du pilote sur EN, VMOT sur VMOT. À l’envers, il est détruit"},
+    {"reference": "J12", "branche": "Moteur pas à pas du bec", "pieces": ("17HM15-0904S",),
+     "moteur": True, "alimente_par": "J11",
+     "sens": "Noir sur A+, vert sur A−, rouge sur B+, bleu sur B−. Jamais carte allumée"},
+    {"reference": "J13", "branche": "Capteur à effet Hall du bec", "pieces": ("KY003HMS (A3141)",),
+     "sens": "Signal, alimentation et masse du capteur sur SIGNAL, 5 V et 0 V"},
+    {"reference": "J6", "branche": "Réserve : un moteur comme celui du doseur", "pieces": _MOTEURS_CONTINUS,
+     "moteur": True, "alimente_par": "J6", "reserve": True, "sens": "Comme J5"},
+    {"reference": "J9", "branche": "Réserve : un servomoteur", "pieces": ("SER0030",),
+     "moteur": True, "alimente_par": "J9", "reserve": True, "sens": _SENS_SERVO},
+    {"reference": "J14", "branche": "Réserve : une charge en 12 V", "moteur": True, "alimente_par": "J14",
+     "reserve": True, "sens": "+ sur 12 V, − sur 0 V"},
 )
 
 

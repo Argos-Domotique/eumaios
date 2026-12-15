@@ -1,7 +1,7 @@
 """Écrit le schéma KiCad (``.kicad_sch``) depuis ``carte.py``. Porté de thyra
 (``electronique/kicad.py``, branche ``version/firmware-porte``).
 
-Un seul feuillet, de format A2. Chaque composant est dessiné dans son bloc ; chaque broche
+Un seul feuillet, de format A1. Chaque composant est dessiné dans son bloc ; chaque broche
 reçoit un bout de fil et une étiquette au nom de son réseau : KiCad relie les
 étiquettes de même nom. Une broche sans réseau reçoit une croix (non
 connectée). Les identifiants (UUID) sont tirés des références : deux
@@ -24,10 +24,10 @@ PAS = 2.54
 POLICE = 1.27
 FIL = 2 * PAS  # longueur du bout de fil entre une broche et son étiquette
 
-TITRE = "Eumaios : alimentation et charge de la batterie"
+TITRE = "Eumaios : alimentation, charge de la batterie et moteurs"
 SOCIETE = "Argos-Domotique"
 REVISION = "1"
-PAPIER, LARGEUR_PAPIER, HAUTEUR_PAPIER = "A2", 594, 420
+PAPIER, LARGEUR_PAPIER, HAUTEUR_PAPIER = "A1", 841, 594
 COMMENTAIRES = (
     "Généré par electronique/generer.py depuis electronique/carte.py : ne pas éditer à la main.",
     "Carte ni commandée ni essayée : à éprouver au banc d’essai.",
@@ -240,8 +240,15 @@ BLOCS = {
     "6 V des servomoteurs": (15.24, 251.46, 2, 81.28),
     "5 V et 3,3 V": (198.12, 251.46, 2, 81.28),
     "ESP32-S3": (381.0, 251.46, 1, 101.6),
+    "Coupure des moteurs": (594.36, 20.32, 3, 76.2),
+    "Sortie 12 V de réserve": (594.36, 160.02, 3, 76.2),
+    "Extenseur de broches": (594.36, 284.48, 1, 88.9),
+    "Moteur pas à pas, en repli": (693.42, 284.48, 2, 66.04),
+    "Moteur du doseur": (15.24, 373.38, 3, 91.44),
+    "Moteur de réserve": (294.64, 373.38, 3, 91.44),
+    "Servomoteurs": (586.74, 396.24, 3, 76.2),
 }
-NOTES = (15.24, 368.3)  # coin haut gauche du bloc de notes
+NOTES = (15.24, 548.64)  # coin haut gauche du bloc de notes
 
 
 def notes() -> list[str]:
@@ -251,8 +258,10 @@ def notes() -> list[str]:
         "D2 et D6 se rejoignent sur V_MODULE : la tension la plus haute l’emporte, sans commande. Une coupure ne laisse aucun trou.",
         "Le module prend son énergie avant le chargeur : R8 ne mesure que le courant de la batterie.",
         "D3 empêche la batterie de remonter par le chargeur et de contourner Q6.",
+        "Tous les moteurs passent par Q8 : contact J4 ouvert ou débranché, V_MOTEURS est coupé sans programme. JP2 remplace le contact.",
+        "Doseur et réserve : 3 A au plus, tolérances comprises, même avec LIMITE à fond. MARCHE à 0 : frein.",
         "R10, R11, R20 et R21 à 0,1 % ; les autres résistances à 1 %.",
-        "BT1, F1, PS1 et RT1 sont hors de la carte ; U1 s’y enfiche.",
+        "BT1, F1, PS1 et RT1 sont hors de la carte ; U1 s’y enfiche. J10 et J11 : support vide pour un pilote pas à pas.",
     ]
     return lignes + [f"{c.reference} ({c.valeur}) : {c.note}." for c in COMPOSANTS if c.note]
 

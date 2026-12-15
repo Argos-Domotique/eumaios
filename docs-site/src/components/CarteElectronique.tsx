@@ -32,6 +32,8 @@ export function Connecteurs(): ReactNode {
           <tr>
             <th>Repère</th>
             <th>Ce qui s’y branche</th>
+            <th>Pièce</th>
+            <th>Ce que la carte fournit</th>
             <th>Sens</th>
           </tr>
         </thead>
@@ -40,6 +42,8 @@ export function Connecteurs(): ReactNode {
             <tr key={c.reference}>
               <td>{c.reference}</td>
               <td>{c.branche}</td>
+              <td>{c.pieces.length ? c.pieces.join(' ou ') : '–'}</td>
+              <td>{c.fournit ? c.fournit.texte : '–'}</td>
               <td>{c.sens}</td>
             </tr>
           ))}
@@ -248,6 +252,34 @@ export function ListePuces(): ReactNode {
         </table>
       </Defilement>
     </>
+  );
+}
+
+/** Les commandes lentes, qui passent par l’extenseur I2C. */
+export function BrochesExtenseur(): ReactNode {
+  return (
+    <Defilement>
+      <table>
+        <thead>
+          <tr>
+            <th>Broche de U13</th>
+            <th>Signal</th>
+            <th>Usage</th>
+          </tr>
+        </thead>
+        <tbody>
+          {carte.broches_extenseur.map((b) => (
+            <tr key={b.broche}>
+              <td>{b.broche}</td>
+              <td>
+                <code>{b.signal}</code>
+              </td>
+              <td>{b.usage}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Defilement>
   );
 }
 

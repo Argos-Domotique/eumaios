@@ -64,6 +64,15 @@ ARTICLES: dict[str, Article] = {
                        remplacant="AO4407C (C469397), mêmes broches"),
     "AO4882": Article("C477943", "AO4882", "SO-8", 4717, fiche=_AOS + "AO4882.pdf",
                       remplacant="AO4828 (C357835), mêmes broches"),
+    "DRV8701P": Article("C114178", "DRV8701PRGER", "VQFN-24 4×4", 2649, fiche=_TI + "drv8701.pdf",
+                        remplacant="aucun de même forme chez un autre fabricant ; le DRV8701E a les mêmes "
+                                   "broches mais une autre commande"),
+    "SN74LVC00A": Article("C485072", "SN74LVC00ADR", "SO-14", 5529, fiche=_TI + "sn74lvc00a.pdf",
+                          remplacant="toute porte 74LVC00A en SO-14, mêmes broches ; aucune autre relevée en stock"),
+    "74LVC2G17": Article("C80500", "74LVC2G17GW,125", "SOT-363", 14626, fiche=_TI + "sn74lvc2g17.pdf",
+                         remplacant="SN74LVC2G17DCKR de TI, dont la fiche est citée ici : mêmes broches, stock non relevé"),
+    "TCA9535": Article("C130204", "TCA9535PWR", "TSSOP-24", 6211, fiche=_TI + "tca9535.pdf",
+                       remplacant="TCA9555PWR (C465732), mêmes broches"),
     "2N7002": Article("C8545", "2N7002", "SOT-23", 4841707, True),
     # Diodes
     "SK56B": Article("C135499", "SK56B-LTP", "SMB", 28337),
@@ -81,16 +90,19 @@ ARTICLES: dict[str, Article] = {
     "16k 0,1%": _r01("C326732", "RT0603BRD0716KL", 14972),
     # Résistances à 1 %
     "0R04": Article("C5375473", "HoYLR2512-3W-40mR-1%", "2512", 37736, False, 0.01, 50),
+    "0R06": Article("C2985727", "HoLLR2512-3W-60mR-1%", "2512", 3863, False, 0.01, 50),
     "10": Article("C22859", "0603WAF100JT5E", "0603", 4912997, True, 0.01, 400),
     "510": _r1("C23193", "0603WAF5100T5E", 3413249, True),
     "1k": _r1("C21190", "0603WAF1001T5E", 32852192, True),
     "2k2": _r1("C4190", "0603WAF2201T5E", 5381492, True),
+    "4k7": _r1("C23162", "0603WAF4701T5E", 18531034, True),
     "5k1": _r1("C23186", "0603WAF5101T5E", 13603655, True),
     "10k": _r1("C25804", "0603WAF1002T5E", 43226550, True),
     "15k": _r1("C22809", "0603WAF1502T5E", 2612759, True),
     "19k1": _r1("C22897", "0603WAF1912T5E", 197697),
     "20k": _r1("C4184", "0603WAF2002T5E", 6470842, True),
     "22k": _r1("C31850", "0603WAF2202T5E", 2267385, True),
+    "33k": _r1("C4216", "0603WAF3302T5E", 2166242, True),  # stock relevé le 14 décembre 2026
     "39k": _r1("C23153", "0603WAF3902T5E", 614669, True),
     "100k": _r1("C25803", "0603WAF1003T5E", 17806382, True),
     "124k": _r1("C137800", "RC0603FR-07124KL", 8441),
@@ -111,5 +123,10 @@ ARTICLES: dict[str, Article] = {
     # Connecteurs
     "Prise du bloc": Article("C381116", "DC-005-5A-2.0", "traversant", 44793),
     "Bornier 2": Article("C2915639", "DB128V-5.08-2P-GN-S", "traversant, pas 5,08", 34500),
+    "Bornier 4": Article("C2915641", "DB128V-5.08-4P-GN-S", "traversant, pas 5,08", 47753),
+    "Broches 3": Article("C7430359", "DS1021-1x3SF11-B", "traversant, pas 2,54", 50162),
+    "Broches 4": Article("C2691448", "PZ254V-11-04P", "traversant, pas 2,54", 784151),
+    "Broches 6": Article("C190819", "Z-211-0611-0021-001", "traversant, pas 2,54", 3414),
+    "Support 8": Article("C42431840", "PM2.54-1X8PM-H85", "traversant, pas 2,54", 14952),
     "Cavalier": Article("C32713268", "HX PZ2.54-1x2P ZZ", "traversant, pas 2,54", 115607),
 }

@@ -6,22 +6,282 @@
     {
       "reference": "J1",
       "branche": "Bloc secteur",
-      "sens": "Fiche de 5,5 × 2,1 mm, positif au centre"
+      "pieces": [],
+      "moteur": false,
+      "reserve": false,
+      "sens": "Fiche de 5,5 × 2,1 mm, positif au centre",
+      "broches": [
+        "CENTRE",
+        "CORPS",
+        "CONTACT"
+      ],
+      "fournit": null
     },
     {
       "reference": "J2",
       "branche": "Batterie, par son fusible",
-      "sens": "+ et − marqués sur la carte"
+      "pieces": [],
+      "moteur": false,
+      "reserve": false,
+      "sens": "+ et − marqués sur la carte",
+      "broches": [
+        "+",
+        "−"
+      ],
+      "fournit": null
     },
     {
       "reference": "J3",
       "branche": "Sonde de température de la batterie",
-      "sens": "Les deux fils se valent"
+      "pieces": [],
+      "moteur": false,
+      "reserve": false,
+      "sens": "Les deux fils se valent",
+      "broches": [
+        "SONDE",
+        "0V"
+      ],
+      "fournit": null
     },
     {
       "reference": "JP1",
       "branche": "Cavalier",
-      "sens": "Seulement avec une batterie LiFePO4"
+      "pieces": [],
+      "moteur": false,
+      "reserve": false,
+      "sens": "Seulement avec une batterie LiFePO4",
+      "broches": [
+        "1",
+        "2"
+      ],
+      "fournit": null
+    },
+    {
+      "reference": "J4",
+      "branche": "Contact « doseur en place »",
+      "pieces": [],
+      "moteur": false,
+      "reserve": false,
+      "sens": "Les deux fils se valent",
+      "broches": [
+        "1",
+        "2"
+      ],
+      "fournit": null
+    },
+    {
+      "reference": "JP2",
+      "branche": "Cavalier, à la place du contact",
+      "pieces": [],
+      "moteur": false,
+      "reserve": false,
+      "sens": "Au banc d’essai seulement : il supprime la sécurité",
+      "broches": [
+        "1",
+        "2"
+      ],
+      "fournit": null
+    },
+    {
+      "reference": "J5",
+      "branche": "Moteur du doseur et son encodeur",
+      "pieces": [
+        "Pololu 4756",
+        "37Y3530-131"
+      ],
+      "moteur": true,
+      "reserve": false,
+      "sens": "Pololu : rouge sur M1, puis noir, vert, bleu, jaune et blanc sur B. 37Y3530-131 : ordre des fils non publié, à relever avant de brancher",
+      "broches": [
+        "M1",
+        "M2",
+        "0 V",
+        "5 V",
+        "A",
+        "B"
+      ],
+      "fournit": {
+        "texte": "12 V dans les deux sens, 2 A réglés, 3 A au plus ; encodeur en 5 V",
+        "mini_V": 10.06,
+        "maxi_V": 12.0,
+        "courant_A": 2.0
+      }
+    },
+    {
+      "reference": "J7",
+      "branche": "Servomoteur du bec",
+      "pieces": [
+        "DSS-M15S-FB"
+      ],
+      "moteur": true,
+      "reserve": false,
+      "sens": "Masse (noir ou marron) sur 0 V, rouge sur 6 V, commande sur SIGNAL, quatrième fil sur RETOUR",
+      "broches": [
+        "0 V",
+        "6 V",
+        "SIGNAL",
+        "RETOUR"
+      ],
+      "fournit": {
+        "texte": "6 V, 3 A pour les trois sorties",
+        "mini_V": 5.77,
+        "maxi_V": 6.23,
+        "courant_A": 3.0
+      }
+    },
+    {
+      "reference": "J8",
+      "branche": "Servomoteur de la pesée",
+      "pieces": [
+        "DSS-M15S-FB",
+        "SER0030"
+      ],
+      "moteur": true,
+      "reserve": false,
+      "sens": "Masse (noir ou marron) sur 0 V, rouge sur 6 V, commande sur SIGNAL, quatrième fil sur RETOUR. Le SER0030 n’en a pas : RETOUR reste vide",
+      "broches": [
+        "0 V",
+        "6 V",
+        "SIGNAL",
+        "RETOUR"
+      ],
+      "fournit": {
+        "texte": "6 V, 3 A pour les trois sorties",
+        "mini_V": 5.77,
+        "maxi_V": 6.23,
+        "courant_A": 3.0
+      }
+    },
+    {
+      "reference": "J10",
+      "branche": "Pilote A4988 ou DRV8825, seulement pour le moteur pas à pas",
+      "pieces": [],
+      "moteur": true,
+      "reserve": false,
+      "sens": "Sur J10 et J11 : EN du pilote sur EN, VMOT sur VMOT. À l’envers, il est détruit",
+      "broches": [
+        "EN",
+        "MS1",
+        "MS2",
+        "MS3",
+        "RESET",
+        "SLEEP",
+        "STEP",
+        "DIR"
+      ],
+      "fournit": {
+        "texte": "10 à 20 V au pilote, qui limite le courant ; 0,9 A par phase à régler",
+        "mini_V": 10.34,
+        "maxi_V": 19.76,
+        "courant_A": 1.0
+      }
+    },
+    {
+      "reference": "J12",
+      "branche": "Moteur pas à pas du bec",
+      "pieces": [
+        "17HM15-0904S"
+      ],
+      "moteur": true,
+      "reserve": false,
+      "sens": "Noir sur A+, vert sur A−, rouge sur B+, bleu sur B−. Jamais carte allumée",
+      "broches": [
+        "A+",
+        "A−",
+        "B+",
+        "B−"
+      ],
+      "fournit": {
+        "texte": "10 à 20 V au pilote, qui limite le courant ; 0,9 A par phase à régler",
+        "mini_V": 10.34,
+        "maxi_V": 19.76,
+        "courant_A": 1.0
+      }
+    },
+    {
+      "reference": "J13",
+      "branche": "Capteur à effet Hall du bec",
+      "pieces": [
+        "KY003HMS (A3141)"
+      ],
+      "moteur": false,
+      "reserve": false,
+      "sens": "Signal, alimentation et masse du capteur sur SIGNAL, 5 V et 0 V",
+      "broches": [
+        "SIGNAL",
+        "5 V",
+        "0 V"
+      ],
+      "fournit": {
+        "texte": "5 V",
+        "mini_V": 4.8,
+        "maxi_V": 5.18,
+        "courant_A": 0.1
+      }
+    },
+    {
+      "reference": "J6",
+      "branche": "Réserve : un moteur comme celui du doseur",
+      "pieces": [
+        "Pololu 4756",
+        "37Y3530-131"
+      ],
+      "moteur": true,
+      "reserve": true,
+      "sens": "Comme J5",
+      "broches": [
+        "M1",
+        "M2",
+        "0 V",
+        "5 V",
+        "A",
+        "B"
+      ],
+      "fournit": {
+        "texte": "12 V dans les deux sens, 2 A réglés, 3 A au plus ; encodeur en 5 V",
+        "mini_V": 10.06,
+        "maxi_V": 12.0,
+        "courant_A": 2.0
+      }
+    },
+    {
+      "reference": "J9",
+      "branche": "Réserve : un servomoteur",
+      "pieces": [
+        "SER0030"
+      ],
+      "moteur": true,
+      "reserve": true,
+      "sens": "Masse (noir ou marron) sur 0 V, rouge sur 6 V, commande sur SIGNAL",
+      "broches": [
+        "0 V",
+        "6 V",
+        "SIGNAL"
+      ],
+      "fournit": {
+        "texte": "6 V, 3 A pour les trois sorties",
+        "mini_V": 5.77,
+        "maxi_V": 6.23,
+        "courant_A": 3.0
+      }
+    },
+    {
+      "reference": "J14",
+      "branche": "Réserve : une charge en 12 V",
+      "pieces": [],
+      "moteur": true,
+      "reserve": true,
+      "sens": "+ sur 12 V, − sur 0 V",
+      "broches": [
+        "12 V",
+        "0 V"
+      ],
+      "fournit": {
+        "texte": "12 V allumés par le programme, 1 A ; environ 10 V sur batterie faible",
+        "mini_V": 9.84,
+        "maxi_V": 12.42,
+        "courant_A": 1.0
+      }
     }
   ],
   "puces": [
@@ -29,13 +289,15 @@
       "references": [
         "Q1",
         "Q4",
-        "Q6"
+        "Q6",
+        "Q8"
       ],
       "modele": "AO4407A",
       "roles": [
         "Arrête un bloc branché à l’envers",
         "Arrête une batterie branchée à l’envers",
-        "Coupe la batterie avant la décharge profonde"
+        "Coupe la batterie avant la décharge profonde",
+        "Seul passage vers tous les moteurs"
       ],
       "article": "C16072",
       "page": "https://jlcpcb.com/partdetail/C16072",
@@ -59,11 +321,19 @@
     },
     {
       "references": [
-        "Q2"
+        "Q2",
+        "Q9",
+        "Q10",
+        "Q11",
+        "Q12"
       ],
       "modele": "AO4882",
       "roles": [
-        "Les deux interrupteurs du chargeur"
+        "Les deux interrupteurs du chargeur",
+        "Pont du moteur, borne M1",
+        "Pont du moteur, borne M2",
+        "Pont du moteur, borne M1",
+        "Pont du moteur, borne M2"
       ],
       "article": "C477943",
       "page": "https://jlcpcb.com/partdetail/C477943",
@@ -101,11 +371,13 @@
     },
     {
       "references": [
-        "U5"
+        "U5",
+        "U14"
       ],
       "modele": "TPS62933DRLR",
       "roles": [
-        "Fait le 5 V : ESP32-S3 et capteurs"
+        "Fait le 5 V : ESP32-S3 et capteurs",
+        "Fait le 12 V de la sortie de réserve"
       ],
       "article": "C3200405",
       "page": "https://jlcpcb.com/partdetail/C3200405",
@@ -126,6 +398,68 @@
       "fiche": "https://www.diodes.com/assets/Datasheets/AP2112.pdf",
       "stock": 93494,
       "remplacant": "TPAP2112K-3.3TRG1 (C3021085), mêmes broches"
+    },
+    {
+      "references": [
+        "U7",
+        "U10"
+      ],
+      "modele": "DRV8701PRGER",
+      "roles": [
+        "Commande le pont du moteur et limite son courant",
+        "Commande le pont du moteur et limite son courant"
+      ],
+      "article": "C114178",
+      "page": "https://jlcpcb.com/partdetail/C114178",
+      "fiche": "https://www.ti.com/lit/ds/symlink/drv8701.pdf",
+      "stock": 2649,
+      "remplacant": "aucun de même forme chez un autre fabricant ; le DRV8701E a les mêmes broches mais une autre commande"
+    },
+    {
+      "references": [
+        "U8",
+        "U11"
+      ],
+      "modele": "SN74LVC00ADR",
+      "roles": [
+        "Sens et frein du moteur ; borne la consigne de courant",
+        "Sens et frein du moteur ; borne la consigne de courant"
+      ],
+      "article": "C485072",
+      "page": "https://jlcpcb.com/partdetail/C485072",
+      "fiche": "https://www.ti.com/lit/ds/symlink/sn74lvc00a.pdf",
+      "stock": 5529,
+      "remplacant": "toute porte 74LVC00A en SO-14, mêmes broches ; aucune autre relevée en stock"
+    },
+    {
+      "references": [
+        "U9",
+        "U12"
+      ],
+      "modele": "74LVC2G17GW,125",
+      "roles": [
+        "Abaisse à 3,3 V les signaux de l’encodeur",
+        "Abaisse à 3,3 V les signaux de l’encodeur"
+      ],
+      "article": "C80500",
+      "page": "https://jlcpcb.com/partdetail/C80500",
+      "fiche": "https://www.ti.com/lit/ds/symlink/sn74lvc2g17.pdf",
+      "stock": 14626,
+      "remplacant": "SN74LVC2G17DCKR de TI, dont la fiche est citée ici : mêmes broches, stock non relevé"
+    },
+    {
+      "references": [
+        "U13"
+      ],
+      "modele": "TCA9535PWR",
+      "roles": [
+        "Seize broches de plus, pour les commandes lentes"
+      ],
+      "article": "C130204",
+      "page": "https://jlcpcb.com/partdetail/C130204",
+      "fiche": "https://www.ti.com/lit/ds/symlink/tca9535.pdf",
+      "stock": 6211,
+      "remplacant": "TCA9555PWR (C465732), mêmes broches"
     }
   ],
   "composants": [
@@ -692,62 +1026,758 @@
       "valeur": "ESP32-S3 DevKitC-1",
       "role": "Microcontrôleur, enfiché : il porte le programme",
       "article": null
+    },
+    {
+      "reference": "J4",
+      "valeur": "Bornier du contact",
+      "role": "Contact « doseur en place », fermé quand le doseur est là",
+      "article": "C2915639"
+    },
+    {
+      "reference": "JP2",
+      "valeur": "Cavalier du contact",
+      "role": "Remplace le contact au banc d’essai",
+      "article": "C32713268"
+    },
+    {
+      "reference": "R33",
+      "valeur": "510",
+      "role": "Contact : borne le courant si un fil touche la masse",
+      "article": "C23193"
+    },
+    {
+      "reference": "R34",
+      "valeur": "2k2",
+      "role": "Contact ouvert : coupe",
+      "article": "C4190"
+    },
+    {
+      "reference": "C34",
+      "valeur": "100n",
+      "role": "Contact : ignore les rebonds",
+      "article": "C14663"
+    },
+    {
+      "reference": "R35",
+      "valeur": "100k",
+      "role": "Lecture du contact : empêche l’extenseur de le fausser",
+      "article": "C25803"
+    },
+    {
+      "reference": "Q7",
+      "valeur": "2N7002",
+      "role": "Commande Q8",
+      "article": "C8545"
+    },
+    {
+      "reference": "R36",
+      "valeur": "100k",
+      "role": "Q8 reste ouvert sans contact",
+      "article": "C25803"
+    },
+    {
+      "reference": "R37",
+      "valeur": "39k",
+      "role": "Grille de Q8",
+      "article": "C23153"
+    },
+    {
+      "reference": "Q8",
+      "valeur": "AO4407A",
+      "role": "Seul passage vers tous les moteurs",
+      "article": "C16072"
+    },
+    {
+      "reference": "C35",
+      "valeur": "33n",
+      "role": "Remet les moteurs en tension en douceur",
+      "article": "C21117"
+    },
+    {
+      "reference": "C36",
+      "valeur": "100µ 35V",
+      "role": "Réserve des moteurs",
+      "article": "C72478"
+    },
+    {
+      "reference": "D7",
+      "valeur": "SMBJ20A",
+      "role": "Écrête ce que renvoie un moteur freiné",
+      "article": "C151257"
+    },
+    {
+      "reference": "R38",
+      "valeur": "10k",
+      "role": "Vide la réserve des moteurs une fois coupés",
+      "article": "C25804"
+    },
+    {
+      "reference": "J5",
+      "valeur": "Connecteur de moteur",
+      "role": "Moteur et son encodeur",
+      "article": "C190819"
+    },
+    {
+      "reference": "U7",
+      "valeur": "DRV8701P",
+      "role": "Commande le pont du moteur et limite son courant",
+      "article": "C114178"
+    },
+    {
+      "reference": "U8",
+      "valeur": "SN74LVC00A",
+      "role": "Sens et frein du moteur ; borne la consigne de courant",
+      "article": "C485072"
+    },
+    {
+      "reference": "U9",
+      "valeur": "74LVC2G17",
+      "role": "Abaisse à 3,3 V les signaux de l’encodeur",
+      "article": "C80500"
+    },
+    {
+      "reference": "Q9",
+      "valeur": "AO4882",
+      "role": "Pont du moteur, borne M1",
+      "article": "C477943"
+    },
+    {
+      "reference": "Q10",
+      "valeur": "AO4882",
+      "role": "Pont du moteur, borne M2",
+      "article": "C477943"
+    },
+    {
+      "reference": "R40",
+      "valeur": "0R06",
+      "role": "Mesure du courant du moteur",
+      "article": "C2985727"
+    },
+    {
+      "reference": "R41",
+      "valeur": "15k",
+      "role": "Courant limite : diviseur, haut",
+      "article": "C22809"
+    },
+    {
+      "reference": "R42",
+      "valeur": "100k",
+      "role": "Courant limite : diviseur, bas",
+      "article": "C25803"
+    },
+    {
+      "reference": "R43",
+      "valeur": "33k",
+      "role": "Vitesse de commutation du pont",
+      "article": "C4216"
+    },
+    {
+      "reference": "R44",
+      "valeur": "10k",
+      "role": "Mesure du courant : filtre",
+      "article": "C25804"
+    },
+    {
+      "reference": "R45",
+      "valeur": "10k",
+      "role": "Encodeur A : rappel",
+      "article": "C25804"
+    },
+    {
+      "reference": "R46",
+      "valeur": "10k",
+      "role": "Encodeur B : rappel",
+      "article": "C25804"
+    },
+    {
+      "reference": "R47",
+      "valeur": "1k",
+      "role": "Encodeur A : protection",
+      "article": "C21190"
+    },
+    {
+      "reference": "R48",
+      "valeur": "1k",
+      "role": "Encodeur B : protection",
+      "article": "C21190"
+    },
+    {
+      "reference": "R49",
+      "valeur": "10k",
+      "role": "Sans programme : frein",
+      "article": "C25804"
+    },
+    {
+      "reference": "R50",
+      "valeur": "10k",
+      "role": "Sans programme : pas de courant",
+      "article": "C25804"
+    },
+    {
+      "reference": "R51",
+      "valeur": "10k",
+      "role": "Sans programme : pas de sens",
+      "article": "C25804"
+    },
+    {
+      "reference": "R52",
+      "valeur": "10k",
+      "role": "Sans programme : pas de sens",
+      "article": "C25804"
+    },
+    {
+      "reference": "C40",
+      "valeur": "10µ 25V",
+      "role": "Courant limite : filtre",
+      "article": "C15850"
+    },
+    {
+      "reference": "C41",
+      "valeur": "100n",
+      "role": "Mesure du courant : filtre",
+      "article": "C14663"
+    },
+    {
+      "reference": "C42",
+      "valeur": "1µ",
+      "role": "Pilote : pompe de charge",
+      "article": "C15849"
+    },
+    {
+      "reference": "C43",
+      "valeur": "100n",
+      "role": "Pilote : pompe de charge",
+      "article": "C14663"
+    },
+    {
+      "reference": "C44",
+      "valeur": "1µ",
+      "role": "Pilote : 4,8 V interne",
+      "article": "C15849"
+    },
+    {
+      "reference": "C45",
+      "valeur": "1µ",
+      "role": "Pilote : 3,3 V interne",
+      "article": "C15849"
+    },
+    {
+      "reference": "C46",
+      "valeur": "100n",
+      "role": "Pilote : alimentation, au plus près",
+      "article": "C14663"
+    },
+    {
+      "reference": "C47",
+      "valeur": "10µ 50V",
+      "role": "Pont : alimentation",
+      "article": "C13585"
+    },
+    {
+      "reference": "C48",
+      "valeur": "100n",
+      "role": "Portes : alimentation",
+      "article": "C14663"
+    },
+    {
+      "reference": "C49",
+      "valeur": "100n",
+      "role": "Encodeur : alimentation de la puce",
+      "article": "C14663"
+    },
+    {
+      "reference": "J6",
+      "valeur": "Connecteur de moteur",
+      "role": "Moteur et son encodeur",
+      "article": "C190819"
+    },
+    {
+      "reference": "U10",
+      "valeur": "DRV8701P",
+      "role": "Commande le pont du moteur et limite son courant",
+      "article": "C114178"
+    },
+    {
+      "reference": "U11",
+      "valeur": "SN74LVC00A",
+      "role": "Sens et frein du moteur ; borne la consigne de courant",
+      "article": "C485072"
+    },
+    {
+      "reference": "U12",
+      "valeur": "74LVC2G17",
+      "role": "Abaisse à 3,3 V les signaux de l’encodeur",
+      "article": "C80500"
+    },
+    {
+      "reference": "Q11",
+      "valeur": "AO4882",
+      "role": "Pont du moteur, borne M1",
+      "article": "C477943"
+    },
+    {
+      "reference": "Q12",
+      "valeur": "AO4882",
+      "role": "Pont du moteur, borne M2",
+      "article": "C477943"
+    },
+    {
+      "reference": "R60",
+      "valeur": "0R06",
+      "role": "Mesure du courant du moteur",
+      "article": "C2985727"
+    },
+    {
+      "reference": "R61",
+      "valeur": "15k",
+      "role": "Courant limite : diviseur, haut",
+      "article": "C22809"
+    },
+    {
+      "reference": "R62",
+      "valeur": "100k",
+      "role": "Courant limite : diviseur, bas",
+      "article": "C25803"
+    },
+    {
+      "reference": "R63",
+      "valeur": "33k",
+      "role": "Vitesse de commutation du pont",
+      "article": "C4216"
+    },
+    {
+      "reference": "R64",
+      "valeur": "10k",
+      "role": "Mesure du courant : filtre",
+      "article": "C25804"
+    },
+    {
+      "reference": "R65",
+      "valeur": "10k",
+      "role": "Encodeur A : rappel",
+      "article": "C25804"
+    },
+    {
+      "reference": "R66",
+      "valeur": "10k",
+      "role": "Encodeur B : rappel",
+      "article": "C25804"
+    },
+    {
+      "reference": "R67",
+      "valeur": "1k",
+      "role": "Encodeur A : protection",
+      "article": "C21190"
+    },
+    {
+      "reference": "R68",
+      "valeur": "1k",
+      "role": "Encodeur B : protection",
+      "article": "C21190"
+    },
+    {
+      "reference": "R69",
+      "valeur": "10k",
+      "role": "Sans programme : frein",
+      "article": "C25804"
+    },
+    {
+      "reference": "R70",
+      "valeur": "10k",
+      "role": "Sans programme : pas de courant",
+      "article": "C25804"
+    },
+    {
+      "reference": "R71",
+      "valeur": "10k",
+      "role": "Sans programme : pas de sens",
+      "article": "C25804"
+    },
+    {
+      "reference": "R72",
+      "valeur": "10k",
+      "role": "Sans programme : pas de sens",
+      "article": "C25804"
+    },
+    {
+      "reference": "C60",
+      "valeur": "10µ 25V",
+      "role": "Courant limite : filtre",
+      "article": "C15850"
+    },
+    {
+      "reference": "C61",
+      "valeur": "100n",
+      "role": "Mesure du courant : filtre",
+      "article": "C14663"
+    },
+    {
+      "reference": "C62",
+      "valeur": "1µ",
+      "role": "Pilote : pompe de charge",
+      "article": "C15849"
+    },
+    {
+      "reference": "C63",
+      "valeur": "100n",
+      "role": "Pilote : pompe de charge",
+      "article": "C14663"
+    },
+    {
+      "reference": "C64",
+      "valeur": "1µ",
+      "role": "Pilote : 4,8 V interne",
+      "article": "C15849"
+    },
+    {
+      "reference": "C65",
+      "valeur": "1µ",
+      "role": "Pilote : 3,3 V interne",
+      "article": "C15849"
+    },
+    {
+      "reference": "C66",
+      "valeur": "100n",
+      "role": "Pilote : alimentation, au plus près",
+      "article": "C14663"
+    },
+    {
+      "reference": "C67",
+      "valeur": "10µ 50V",
+      "role": "Pont : alimentation",
+      "article": "C13585"
+    },
+    {
+      "reference": "C68",
+      "valeur": "100n",
+      "role": "Portes : alimentation",
+      "article": "C14663"
+    },
+    {
+      "reference": "C69",
+      "valeur": "100n",
+      "role": "Encodeur : alimentation de la puce",
+      "article": "C14663"
+    },
+    {
+      "reference": "J7",
+      "valeur": "Servomoteur du bec",
+      "role": "Bec pivotant",
+      "article": "C2691448"
+    },
+    {
+      "reference": "J8",
+      "valeur": "Servomoteur de la pesée",
+      "role": "Basculement de la pesée",
+      "article": "C2691448"
+    },
+    {
+      "reference": "J9",
+      "valeur": "Servomoteur de réserve",
+      "role": "Un servomoteur de plus au banc d’essai",
+      "article": "C7430359"
+    },
+    {
+      "reference": "R80",
+      "valeur": "510",
+      "role": "Bec : protège la broche",
+      "article": "C23193"
+    },
+    {
+      "reference": "R81",
+      "valeur": "10k",
+      "role": "Bec : immobile sans programme",
+      "article": "C25804"
+    },
+    {
+      "reference": "R82",
+      "valeur": "510",
+      "role": "Pesée : protège la broche",
+      "article": "C23193"
+    },
+    {
+      "reference": "R83",
+      "valeur": "10k",
+      "role": "Pesée : immobile sans programme",
+      "article": "C25804"
+    },
+    {
+      "reference": "R84",
+      "valeur": "510",
+      "role": "Réserve : protège la broche",
+      "article": "C23193"
+    },
+    {
+      "reference": "R85",
+      "valeur": "10k",
+      "role": "Réserve : immobile sans programme",
+      "article": "C25804"
+    },
+    {
+      "reference": "R86",
+      "valeur": "100k",
+      "role": "Bec, position : diviseur, haut",
+      "article": "C25803"
+    },
+    {
+      "reference": "R87",
+      "valeur": "523k",
+      "role": "Bec, position : diviseur, bas",
+      "article": "C185324"
+    },
+    {
+      "reference": "C80",
+      "valeur": "100n",
+      "role": "Bec, position : filtre",
+      "article": "C14663"
+    },
+    {
+      "reference": "R88",
+      "valeur": "100k",
+      "role": "Pesée, position : diviseur, haut",
+      "article": "C25803"
+    },
+    {
+      "reference": "R89",
+      "valeur": "523k",
+      "role": "Pesée, position : diviseur, bas",
+      "article": "C185324"
+    },
+    {
+      "reference": "C81",
+      "valeur": "100n",
+      "role": "Pesée, position : filtre",
+      "article": "C14663"
+    },
+    {
+      "reference": "C82",
+      "valeur": "100µ 35V",
+      "role": "Réserve des servomoteurs",
+      "article": "C72478"
+    },
+    {
+      "reference": "J10",
+      "valeur": "Support du pilote, commande",
+      "role": "Support vide : rangée de EN à DIR",
+      "article": "C42431840"
+    },
+    {
+      "reference": "J11",
+      "valeur": "Support du pilote, puissance",
+      "role": "Support vide : rangée de VMOT à GND",
+      "article": "C42431840"
+    },
+    {
+      "reference": "J12",
+      "valeur": "Bornier du pas à pas",
+      "role": "Les quatre fils du moteur pas à pas",
+      "article": "C2915641"
+    },
+    {
+      "reference": "R90",
+      "valeur": "10k",
+      "role": "Sans programme : pilote arrêté",
+      "article": "C25804"
+    },
+    {
+      "reference": "R91",
+      "valeur": "10k",
+      "role": "Pilote réveillé",
+      "article": "C25804"
+    },
+    {
+      "reference": "R92",
+      "valeur": "10k",
+      "role": "Sens défini sans programme",
+      "article": "C25804"
+    },
+    {
+      "reference": "C83",
+      "valeur": "100µ 35V",
+      "role": "Réserve du pilote, au plus près",
+      "article": "C72478"
+    },
+    {
+      "reference": "J13",
+      "valeur": "Capteur à effet Hall",
+      "role": "Repère le départ du bec",
+      "article": "C7430359"
+    },
+    {
+      "reference": "R93",
+      "valeur": "10k",
+      "role": "Capteur à effet Hall : rappel",
+      "article": "C25804"
+    },
+    {
+      "reference": "U14",
+      "valeur": "TPS62933",
+      "role": "Fait le 12 V de la sortie de réserve",
+      "article": "C3200405"
+    },
+    {
+      "reference": "R94",
+      "valeur": "10k",
+      "role": "Sans programme : sortie éteinte",
+      "article": "C25804"
+    },
+    {
+      "reference": "C84",
+      "valeur": "10µ 50V",
+      "role": "12 V : entrée",
+      "article": "C13585"
+    },
+    {
+      "reference": "C85",
+      "valeur": "100n",
+      "role": "12 V : entrée, au plus près",
+      "article": "C14663"
+    },
+    {
+      "reference": "C86",
+      "valeur": "100n",
+      "role": "12 V : amorçage",
+      "article": "C14663"
+    },
+    {
+      "reference": "C87",
+      "valeur": "33n",
+      "role": "12 V : démarrage progressif",
+      "article": "C21117"
+    },
+    {
+      "reference": "L4",
+      "valeur": "10µH 7 A",
+      "role": "12 V : bobine",
+      "article": "C705343"
+    },
+    {
+      "reference": "C88",
+      "valeur": "22µ 25V",
+      "role": "12 V : sortie",
+      "article": "C12891"
+    },
+    {
+      "reference": "C89",
+      "valeur": "22µ 25V",
+      "role": "12 V : sortie",
+      "article": "C12891"
+    },
+    {
+      "reference": "C90",
+      "valeur": "22µ 25V",
+      "role": "12 V : sortie",
+      "article": "C12891"
+    },
+    {
+      "reference": "R95",
+      "valeur": "100k",
+      "role": "Réglage du 12 V, haut",
+      "article": "C25803"
+    },
+    {
+      "reference": "R96",
+      "valeur": "39k",
+      "role": "Réglage du 12 V, haut, appoint",
+      "article": "C23153"
+    },
+    {
+      "reference": "R97",
+      "valeur": "10k",
+      "role": "Réglage du 12 V, bas",
+      "article": "C25804"
+    },
+    {
+      "reference": "D8",
+      "valeur": "SK56B",
+      "role": "Protège la sortie d’une charge bobinée",
+      "article": "C135499"
+    },
+    {
+      "reference": "J14",
+      "valeur": "Bornier 12 V de réserve",
+      "role": "Une charge de plus au banc d’essai",
+      "article": "C2915639"
+    },
+    {
+      "reference": "U13",
+      "valeur": "TCA9535",
+      "role": "Seize broches de plus, pour les commandes lentes",
+      "article": "C130204"
+    },
+    {
+      "reference": "C91",
+      "valeur": "100n",
+      "role": "Extenseur : alimentation",
+      "article": "C14663"
+    },
+    {
+      "reference": "R98",
+      "valeur": "4k7",
+      "role": "I2C : rappel",
+      "article": "C23162"
+    },
+    {
+      "reference": "R99",
+      "valeur": "4k7",
+      "role": "I2C : rappel",
+      "article": "C23162"
     }
   ],
   "broches_esp32": [
     {
       "broche": "GPIO4",
       "connecteur": "J1-4",
-      "signal": null,
-      "usage": "libre"
+      "signal": "DOSEUR_COURANT",
+      "usage": "Courant du doseur (ADC1)"
     },
     {
       "broche": "GPIO5",
       "connecteur": "J1-5",
-      "signal": null,
-      "usage": "libre"
+      "signal": "RESERVE_COURANT",
+      "usage": "Courant du moteur de réserve (ADC1)"
     },
     {
       "broche": "GPIO6",
       "connecteur": "J1-6",
-      "signal": null,
-      "usage": "libre"
+      "signal": "RETOUR_BEC",
+      "usage": "Position du bec (ADC1)"
     },
     {
       "broche": "GPIO7",
       "connecteur": "J1-7",
-      "signal": null,
-      "usage": "libre"
+      "signal": "RETOUR_BASCULE",
+      "usage": "Position de la pesée (ADC1)"
     },
     {
       "broche": "GPIO15",
       "connecteur": "J1-8",
-      "signal": null,
-      "usage": "libre"
+      "signal": "DOSEUR_MARCHE",
+      "usage": "Vitesse du doseur (PWM ; 0 : frein)"
     },
     {
       "broche": "GPIO16",
       "connecteur": "J1-9",
-      "signal": null,
-      "usage": "libre"
+      "signal": "DOSEUR_LIMITE",
+      "usage": "Limite de courant du doseur (PWM filtré)"
     },
     {
       "broche": "GPIO17",
       "connecteur": "J1-10",
-      "signal": null,
-      "usage": "libre"
+      "signal": "DOSEUR_ENCODEUR_A",
+      "usage": "Encodeur du doseur, voie A"
     },
     {
       "broche": "GPIO18",
       "connecteur": "J1-11",
-      "signal": null,
-      "usage": "libre"
+      "signal": "DOSEUR_ENCODEUR_B",
+      "usage": "Encodeur du doseur, voie B"
     },
     {
       "broche": "GPIO8",
       "connecteur": "J1-12",
-      "signal": null,
-      "usage": "libre"
+      "signal": "SDA",
+      "usage": "I2C, données : extenseur U13"
     },
     {
       "broche": "GPIO3",
@@ -764,38 +1794,38 @@
     {
       "broche": "GPIO9",
       "connecteur": "J1-15",
-      "signal": null,
-      "usage": "libre"
+      "signal": "SCL",
+      "usage": "I2C, horloge"
     },
     {
       "broche": "GPIO10",
       "connecteur": "J1-16",
-      "signal": null,
-      "usage": "libre"
+      "signal": "RESERVE_MARCHE",
+      "usage": "Vitesse du moteur de réserve (PWM ; 0 : frein)"
     },
     {
       "broche": "GPIO11",
       "connecteur": "J1-17",
-      "signal": null,
-      "usage": "libre"
+      "signal": "RESERVE_LIMITE",
+      "usage": "Limite de courant du moteur de réserve (PWM filtré)"
     },
     {
       "broche": "GPIO12",
       "connecteur": "J1-18",
-      "signal": null,
-      "usage": "libre"
+      "signal": "RESERVE_ENCODEUR_A",
+      "usage": "Encodeur de réserve, voie A"
     },
     {
       "broche": "GPIO13",
       "connecteur": "J1-19",
-      "signal": null,
-      "usage": "libre"
+      "signal": "RESERVE_ENCODEUR_B",
+      "usage": "Encodeur de réserve, voie B"
     },
     {
       "broche": "GPIO14",
       "connecteur": "J1-20",
-      "signal": null,
-      "usage": "libre"
+      "signal": "BEC",
+      "usage": "Servomoteur du bec, ou pas du moteur pas à pas qui le remplace"
     },
     {
       "broche": "GPIO43",
@@ -890,14 +1920,14 @@
     {
       "broche": "GPIO47",
       "connecteur": "J3-17",
-      "signal": null,
-      "usage": "libre"
+      "signal": "SERVO_RESERVE",
+      "usage": "Servomoteur de réserve"
     },
     {
       "broche": "GPIO21",
       "connecteur": "J3-18",
-      "signal": null,
-      "usage": "libre"
+      "signal": "BASCULE",
+      "usage": "Servomoteur de la pesée"
     },
     {
       "broche": "GPIO20",
@@ -910,6 +1940,53 @@
       "connecteur": "J3-20",
       "signal": null,
       "usage": "USB natif (D−)"
+    }
+  ],
+  "broches_extenseur": [
+    {
+      "broche": "P00",
+      "signal": "DOSEUR_AVANT",
+      "usage": "Sens du doseur : avant"
+    },
+    {
+      "broche": "P01",
+      "signal": "DOSEUR_ARRIERE",
+      "usage": "Sens du doseur : arrière"
+    },
+    {
+      "broche": "P02",
+      "signal": "RESERVE_AVANT",
+      "usage": "Sens du moteur de réserve : avant"
+    },
+    {
+      "broche": "P03",
+      "signal": "RESERVE_ARRIERE",
+      "usage": "Sens du moteur de réserve : arrière"
+    },
+    {
+      "broche": "P04",
+      "signal": "MARCHE_12V",
+      "usage": "Sortie 12 V de réserve (1 : allumée)"
+    },
+    {
+      "broche": "P05",
+      "signal": "PAS_ARRET",
+      "usage": "Pilote pas à pas (1 : arrêté)"
+    },
+    {
+      "broche": "P06",
+      "signal": "PAS_SENS",
+      "usage": "Sens du moteur pas à pas"
+    },
+    {
+      "broche": "P07",
+      "signal": "LECTURE_CONTACT",
+      "usage": "Doseur en place (1 : oui)"
+    },
+    {
+      "broche": "P10",
+      "signal": "EFFET_HALL",
+      "usage": "Capteur à effet Hall du bec (0 : aimant devant)"
     }
   ],
   "entree_V": [
@@ -961,6 +2038,21 @@
   "mesures": {
     "batterie_au_plus_V": 3.09,
     "secteur_au_plus_V": 2.64
+  },
+  "moteurs": {
+    "limite_A": {
+      "nominal": 2.35,
+      "mini": 1.79,
+      "maxi": 2.88
+    },
+    "plafond_A": 3.0,
+    "consigne_2A": 0.85,
+    "coupure_ms": 35,
+    "sortie_12V": {
+      "nominal": 11.92,
+      "mini": 11.44,
+      "maxi": 12.42
+    }
   },
   "tensions": [
     {

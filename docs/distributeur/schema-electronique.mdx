@@ -3,11 +3,11 @@ sidebar_position: 6
 title: Schéma électronique
 ---
 
-import {Autonomie, BilanPuissance, BrochesEsp32, Charge, Connecteurs, ListePuces, Recharge, Tensions} from '@site/src/components/CarteElectronique';
+import {Autonomie, BilanPuissance, BrochesEsp32, BrochesExtenseur, Charge, Connecteurs, ListePuces, Recharge, Tensions} from '@site/src/components/CarteElectronique';
 
 # Schéma électronique
 
-Comment la carte reçoit le courant, charge la batterie et nourrit le reste du module. Les moteurs et les capteurs s’ajouteront à ce schéma. Deux étiquettes de même nom sont reliées ; une croix marque une broche libre.
+Comment la carte reçoit le courant, charge la batterie et commande les moteurs. Les capteurs s’ajouteront à ce schéma. Deux étiquettes de même nom sont reliées ; une croix marque une broche libre.
 
 :::warning[Jamais essayée]
 
@@ -15,9 +15,9 @@ Cette carte n’a été ni commandée ni essayée. Tout ce qui suit vient de cal
 
 :::
 
-![Le schéma électronique de l’alimentation](/electronique/schema-electronique.svg)
+![Le schéma électronique de l’alimentation et des moteurs](/electronique/schema-electronique.svg)
 
-[Télécharger le schéma (PDF, A2)](pathname:///electronique/schema-electronique.pdf) · [Ouvrir le SVG](pathname:///electronique/schema-electronique.svg) · [Les données de la carte (JSON)](pathname:///electronique/carte.json)
+[Télécharger le schéma (PDF, A1)](pathname:///electronique/schema-electronique.pdf) · [Ouvrir le SVG](pathname:///electronique/schema-electronique.svg) · [Les données de la carte (JSON)](pathname:///electronique/carte.json)
 
 ## Comment l’énergie circule
 
@@ -27,16 +27,37 @@ Cette carte n’a été ni commandée ni essayée. Tout ce qui suit vient de cal
 4. **Pendant une coupure, la batterie prend le relais aussitôt.** Rien ne bascule, aucun programme n’intervient : la carte ne redémarre pas.
 5. **Si la batterie se vide trop, la carte s’éteint** pour ne pas l’abîmer. Elle repart au retour du courant.
 6. **La carte fabrique les tensions dont le reste a besoin** : 6 V pour les servomoteurs, 5 V et 3,3 V pour l’ESP32-S3 et les capteurs.
+7. **Tous les moteurs passent par un seul interrupteur**, que le doseur en place tient fermé.
 
 ## Ce qui se branche
+
+Les remplaçants se branchent sur la même carte. Rien n’est à souder ni à sertir : les prises d’origine s’enfoncent, les fils nus se vissent. Si l’ordre des contacts ne convient pas (moteur 37Y3530-131, capteur à effet Hall), intercalez des cordons à broches vendus tout faits, **carte éteinte**.
 
 <Connecteurs />
 
 Un **fusible de 5 A** se place dans le câble, tout près de la batterie : il coupe si les fils se touchent. Une batterie branchée à l’envers est arrêtée par la carte, mais vérifiez toujours le + et le −.
 
-## Le cavalier
+## Retirer le doseur coupe les moteurs
 
-Le cavalier est un petit pont à enfoncer sur deux broches.
+Un contact sent que le doseur est en place. Quand vous le retirez, le contact s’ouvre et **le circuit coupe tous les moteurs en moins d’un dixième de seconde** : doseur, bec, pesée, moteur pas à pas et sorties de réserve. Le programme n’intervient pas, et ne peut pas l’empêcher. Un fil débranché ou coupé a le même effet.
+
+- **Au retour du doseur, les moteurs retrouvent leur courant.** Le programme lit ce contact : il devra attendre un ordre avant de repartir.
+- **Au banc d’essai**, un cavalier sur JP2 remplace le contact. Il supprime la sécurité : retirez-le avant d’utiliser le distributeur.
+
+## Commander les moteurs
+
+| Moteur | Ce que fait la carte |
+| --- | --- |
+| **Doseur** | le fait tourner dans les deux sens, règle sa vitesse, mesure son courant et lit son encodeur |
+| **Bec et pesée** | commande deux servomoteurs en 6 V et lit leur position |
+| **Moteur pas à pas**, si le servomoteur du bec ne convient pas | reçoit un pilote du commerce (A4988 ou DRV8825) sur un support vide, et un capteur à effet Hall |
+| **Réserve** | une sortie identique à celle du doseur, un servomoteur et une sortie 12 V |
+
+**Le doseur ne dépasse jamais 3 A.** Le programme règle la limite, 2 A prévus. S’il se trompe, le circuit l’arrête quand même sous 3 A, même avec toutes ses pièces à leur pire valeur.
+
+## Le cavalier de la batterie
+
+Le cavalier JP1 est un petit pont à enfoncer sur deux broches.
 
 | Batterie | Cavalier | Tension de charge |
 | --- | --- | --- |
@@ -105,6 +126,12 @@ Le 3,3 V de la DevKitC-1 n’est pas relié à celui de la carte : deux régulat
 - **Charge** : le [BQ24650](https://www.ti.com/lit/ds/symlink/bq24650.pdf) mesure son courant sur R8, qui ne voit que la batterie. Sans cavalier, sa fin de charge est désactivée : il maintient 13,6 V. Avec le cavalier, il s’arrête une fois la LiFePO4 pleine. Sous environ 10 V, il n’envoie que 0,1 A et abandonne après 30 minutes ; la coupure à 11,3 V évite d’en arriver là.
 - **D3** empêche la batterie de remonter par le chargeur jusqu’au module : sans elle, la coupure basse ne couperait rien.
 - **Coupure basse** : le [TPS3700](https://www.ti.com/lit/ds/symlink/tps3700.pdf) compare la batterie à sa référence et ouvre Q6. La carte éteinte prend encore environ 0,12 mA.
+- **Coupure des moteurs** : le contact J4 commande Q7, qui ferme Q8, seul passage entre `V_MODULE` et `V_MOTEURS`. Il endort aussi directement les pilotes U7 et U10. L’extenseur le lit à travers R35 et ne peut pas le forcer.
+- **Doseur** : le [DRV8701P](https://www.ti.com/lit/ds/symlink/drv8701.pdf) commande quatre transistors et coupe dès que le courant dans R40 atteint la consigne. Programme à fond, la limite vaut 2,4 A en valeur prévue, et de 1,8 à 2,9 A au pire cas : pour 2 A justes, le programme devra être étalonné.
+- **12 V du doseur** : le pont hache la tension de la carte, de 10 à 20 V. Le programme doit plafonner la vitesse à 12 V ÷ tension mesurée. Sur batterie presque vide, le moteur ne reçoit plus qu’environ 10 V.
+- **Courant mesuré** : le signal est une moyenne, nulle pendant le freinage. Le programme la divise par la part de temps où le moteur est alimenté.
+- **Sans programme** : les résistances de rappel freinent les moteurs, arrêtent le pilote pas à pas et éteignent la sortie 12 V.
+- **Pas à pas** : il prend la commande du servomoteur du bec (GPIO14). Ne branchez pas les deux.
 - **Mesures** : la tension de la batterie (GPIO1) et la présence du secteur (GPIO2) sont divisées pour rester sous 3,3 V, même avec le bloc de 19 V au plus haut.
 
 </details>
@@ -121,7 +148,11 @@ Le 3,3 V de la DevKitC-1 n’est pas relié à celui de la carte : deux régulat
 
 <BrochesEsp32 />
 
-Les autres broches seront affectées avec les moteurs et les capteurs.
+L’ESP32-S3 n’a pas assez de broches : un extenseur porte les commandes lentes.
+
+<BrochesExtenseur />
+
+Les autres broches seront affectées avec les capteurs.
 
 </details>
 
@@ -130,6 +161,9 @@ Les autres broches seront affectées avec les moteurs et les capteurs.
 
 - Les rendements, la consommation moyenne (1 W) et l’énergie d’un repas (2 Wh) sont des hypothèses.
 - La durée de recharge suppose que le plomb prend 1 A jusqu’à 60 %, puis de moins en moins.
+- Le plafond de 3 A suppose que le moteur a au moins 0,5 mH d’inductance : aucun fabricant ne la publie.
+- Les 1 W de moyenne comptent des moteurs au repos : le programme devra cesser d’envoyer le signal des servomoteurs entre deux repas. Chacun passe alors de 80 mA à 4 mA.
+- L’ordre des fils du moteur de remplacement 37Y3530-131 n’est pas publié.
 - Un moteur qui force fait baisser la batterie un instant : presque vide, elle peut être coupée un peu plus tôt.
 
 </details>

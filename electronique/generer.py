@@ -20,6 +20,7 @@ import bilan  # noqa: E402
 import carte  # noqa: E402
 import energie  # noqa: E402
 import kicad  # noqa: E402
+import moteurs  # noqa: E402
 from catalogue import ARTICLES, DATE_RELEVE  # noqa: E402
 
 DEPOT = ICI.parent
@@ -49,6 +50,21 @@ def _puces() -> list[dict]:
     } for cle, composants in modeles.items()]
 
 
+def _connecteurs() -> list[dict]:
+    """Chaque connecteur et, pour un moteur, ce que la carte lui fournit."""
+    lignes = []
+    for c in carte.CONNECTEURS:
+        a = moteurs.alimentation(c["reference"])
+        lignes.append({
+            "reference": c["reference"], "branche": c["branche"], "pieces": list(c.get("pieces", ())),
+            "moteur": c.get("moteur", False), "reserve": c.get("reserve", False), "sens": c["sens"],
+            "broches": [b.nom for b in carte.composant(c["reference"]).broches],
+            "fournit": a and {"texte": a.texte, "mini_V": round(a.mini_V, 2), "maxi_V": round(a.maxi_V, 2),
+                              "courant_A": round(a.courant_A, 2)},
+        })
+    return lignes
+
+
 def _recharge(batterie: str, cavalier: bool) -> dict:
     r = bilan.recharge(batterie, cavalier)
     return {"batterie": bilan.BATTERIES[batterie].nom, "cavalier": cavalier,
@@ -63,7 +79,7 @@ def donnees() -> dict:
         "avertissement": "Carte ni commandée ni essayée. Puissances, autonomies et durées : des estimations, "
                          "à mesurer au banc d’essai.",
         "date_releve": DATE_RELEVE,
-        "connecteurs": list(carte.CONNECTEURS),
+        "connecteurs": _connecteurs(),
         "puces": _puces(),
         "composants": [{"reference": c.reference, "valeur": c.valeur, "role": c.role,
                         "article": ARTICLES[c.article].code if c.article else None}
@@ -75,6 +91,8 @@ def donnees() -> dict:
                        else carte.BROCHES_A_EVITER.get(nom, "libre"))}
             for numero, nom in carte.ESP32_DEVKITC_1 if nom.startswith("GPIO")
         ],
+        "broches_extenseur": [{"broche": broche, "signal": reseau, "usage": usage}
+                              for broche, (reseau, usage) in carte.AFFECTATION_EXTENSION.items()],
         "entree_V": list(energie.ENTREE_V),
         "charge": {
             "courant_A": _plage(energie.courant_de_charge()),
@@ -93,6 +111,13 @@ def donnees() -> dict:
         "mesures": {
             "batterie_au_plus_V": round(energie.tension_mesuree("MESURE_BATTERIE", energie.ENTREE_V[1]).maxi, 2),
             "secteur_au_plus_V": round(energie.tension_mesuree("PRESENCE_SECTEUR", energie.ENTREE_V[1]).maxi, 2),
+        },
+        "moteurs": {
+            "limite_A": _plage(moteurs.limite_de_courant("DOSEUR", consigne=1)),
+            "plafond_A": energie.COURANT_DOSEUR_MAX_A,
+            "consigne_2A": round(moteurs.consigne_pour("DOSEUR", 2.0), 2),
+            "coupure_ms": round(moteurs.duree_de_coupure_s() * 1000),
+            "sortie_12V": _plage(moteurs.tension_12v()),
         },
         "tensions": [
             {"nom": "6 V", "usage": "Servomoteurs du bec et de la pesée", "tension_V": _plage(energie.tension_6v()),
