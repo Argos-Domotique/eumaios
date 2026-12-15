@@ -39,7 +39,8 @@ Spec : [`docs/specs/choix-doseur.md`](specs/choix-doseur.md). Sources : `docs/de
 - **Pesée basculante, 250 g au plus par versement** ; ± 5 g par portion, l’écart étant reporté sur le repas suivant.
 - **Gamelles en arc de cercle devant le module**, dos au mur, pour un bec mû par un servomoteur.
 - **Bloc secteur hors du module**, 18 V et 60 W (calcul sur la page « Choix du doseur et des composants ») : jamais de 230 V à l’intérieur. **Batterie au plomb 12 V 7 Ah** rechargée par la carte, pour au moins 24 heures. ~~Piles à changer~~ : écartées, la recharge doit être automatique.
-- **Budget** : un repère de 350 € pour le doseur, la pesée, le bec, les moteurs, les capteurs et la batterie. Ce n’est pas le coût du distributeur entier.
+- **Matières au contact des croquettes** : PA12 alimentaire de Sculpteo (repli Oceanz) pour la roue, son carter, le bac de la pesée et le bec ; silicone de Persicaner pour les palettes. Aucune commande avant d’avoir reçu leurs déclarations.
+- **Budget** : un repère de 350 € pour le doseur, la pesée, le bec, les moteurs, les capteurs et la batterie. Ce n’est pas le coût du distributeur entier. Le total estimé le dépasse : 478 à 971 €, surtout à cause des pièces imprimées.
 
 ## La structure, reprise de thyra
 
@@ -74,7 +75,8 @@ Ces 10 animaux ensemble boivent environ 6 à 8 L par jour : le bidon de 10 L se 
 
 - **La preuve du doseur** : aucune source ne montre une roue à palettes souples avec des croquettes de 20 mm (`banc-essai`).
 - **Des croquettes de tailles différentes**, du chat au grand chien, dans un même doseur (`banc-essai`).
-- **Le silicone des palettes** : une source alimentaire abordable (`choix-doseur`).
+- **Le contact de plusieurs jours avec le PA12 imprimé** : les fabricants n’ont essayé qu’un contact court. À demander à Sculpteo avant toute commande ; la demande est prête sur la page « Choix du doseur et des composants ».
+- **Le prix des pièces imprimées** : à réduire au dessin, puis à confirmer par un devis (`plans-distributeur`).
 - **La distance et la hauteur des 6 gamelles devant le bec**, pour des chats comme pour de grands chiens (`plans-distributeur`).
 - **La mise à disposition d’un circuit nu ou d’un câblage à la main**, comme dans thyra, en plus de la carte assemblée (`carte-electronique`).
 - **Le poids réel des chiens et la densité des croquettes** : ils changent l’autonomie, pas la conception.

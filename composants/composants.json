@@ -218,13 +218,229 @@
           "note": "fiche de 5,5 × 2,5 mm au lieu de 5,5 × 2,1 mm"
         }
       ]
+    },
+    {
+      "id": "roue",
+      "groupe": "Au contact des croquettes",
+      "fonction": "Porter les palettes (moyeu de la roue)",
+      "critique": true,
+      "reference": "PA12 alimentaire bleu, imprimé et poli",
+      "vendeur": "Sculpteo",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "matiere": "pa12-sculpteo",
+      "forme": "Tube de 50 mm de diamètre et 80 mm de long, paroi de 3 mm, et 6 porte-palettes de 10 × 80 × 6 mm",
+      "prixEur": 30.08,
+      "prixMaxEur": 96.0,
+      "statut": "estime",
+      "date": "2026-12-15",
+      "volumeCm3": 64,
+      "remplacants": [
+        {
+          "reference": "PA12 Food Grade Blue",
+          "vendeur": "Oceanz",
+          "lien": "https://www.oceanz.eu/en/3d-printing/materials/Oceanz-PA12-food-grade-blue/",
+          "matiere": "pa12-oceanz",
+          "prixEur": 30.08,
+          "prixMaxEur": 96.0,
+          "statut": "estime",
+          "date": "2026-12-15",
+          "volumeCm3": 64,
+          "note": "déclaration fournie avec chaque commande"
+        }
+      ]
+    },
+    {
+      "id": "carter-roue",
+      "groupe": "Au contact des croquettes",
+      "fonction": "Guider les croquettes autour de la roue (carter)",
+      "critique": true,
+      "reference": "PA12 alimentaire bleu, imprimé et poli",
+      "vendeur": "Sculpteo",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "matiere": "pa12-sculpteo",
+      "forme": "Tube de 130 mm de diamètre intérieur et 84 mm de long, fermé par 2 disques de 135 mm, paroi de 2,5 mm",
+      "prixEur": 74.73,
+      "prixMaxEur": 238.5,
+      "statut": "estime",
+      "date": "2026-12-15",
+      "volumeCm3": 159,
+      "remplacants": [
+        {
+          "reference": "PA12 Food Grade Blue",
+          "vendeur": "Oceanz",
+          "lien": "https://www.oceanz.eu/en/3d-printing/materials/Oceanz-PA12-food-grade-blue/",
+          "matiere": "pa12-oceanz",
+          "prixEur": 74.73,
+          "prixMaxEur": 238.5,
+          "statut": "estime",
+          "date": "2026-12-15",
+          "volumeCm3": 159,
+          "note": "déclaration fournie avec chaque commande"
+        }
+      ]
+    },
+    {
+      "id": "bac-pesee",
+      "groupe": "Au contact des croquettes",
+      "fonction": "Contenir la portion (bac de la pesée)",
+      "critique": true,
+      "reference": "PA12 alimentaire bleu, imprimé et poli",
+      "vendeur": "Sculpteo",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "matiere": "pa12-sculpteo",
+      "forme": "Boîte ouverte de 120 × 100 × 100 mm, paroi de 2 mm, soit 1,1 L",
+      "prixEur": 51.23,
+      "prixMaxEur": 163.5,
+      "statut": "estime",
+      "date": "2026-12-15",
+      "volumeCm3": 109,
+      "remplacants": [
+        {
+          "reference": "PA12 Food Grade Blue",
+          "vendeur": "Oceanz",
+          "lien": "https://www.oceanz.eu/en/3d-printing/materials/Oceanz-PA12-food-grade-blue/",
+          "matiere": "pa12-oceanz",
+          "prixEur": 51.23,
+          "prixMaxEur": 163.5,
+          "statut": "estime",
+          "date": "2026-12-15",
+          "volumeCm3": 109,
+          "note": "déclaration fournie avec chaque commande"
+        }
+      ]
+    },
+    {
+      "id": "bec",
+      "groupe": "Au contact des croquettes",
+      "fonction": "Verser dans la gamelle (bec pivotant)",
+      "critique": true,
+      "reference": "PA12 alimentaire bleu, imprimé et poli",
+      "vendeur": "Sculpteo",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "matiere": "pa12-sculpteo",
+      "forme": "Tube de 70 mm de diamètre intérieur et 250 mm de long, paroi de 2 mm",
+      "prixEur": 53.11,
+      "prixMaxEur": 169.5,
+      "statut": "estime",
+      "date": "2026-12-15",
+      "volumeCm3": 113,
+      "remplacants": [
+        {
+          "reference": "PA12 Food Grade Blue",
+          "vendeur": "Oceanz",
+          "lien": "https://www.oceanz.eu/en/3d-printing/materials/Oceanz-PA12-food-grade-blue/",
+          "matiere": "pa12-oceanz",
+          "prixEur": 53.11,
+          "prixMaxEur": 169.5,
+          "statut": "estime",
+          "date": "2026-12-15",
+          "volumeCm3": 113,
+          "note": "déclaration fournie avec chaque commande"
+        }
+      ]
+    },
+    {
+      "id": "palettes",
+      "groupe": "Au contact des croquettes",
+      "fonction": "Pousser les croquettes sans les broyer (palettes souples, à découper)",
+      "critique": true,
+      "reference": "EPSI02T40, silicone 2 mm, 40 Shore A, coupe de 1 200 × 250 mm",
+      "vendeur": "Persicaner",
+      "lien": "https://www.persicaner.at/produkt/silikonplatte-2mm-transparent/",
+      "matiere": "silicone-persicaner",
+      "prixEur": 31.86,
+      "statut": "estime",
+      "date": "2026-12-15",
+      "remplacants": [
+        {
+          "reference": "PPLSST60300020N, silicone 2 mm, 60 Shore A, 300 × 300 mm",
+          "vendeur": "Merefsa",
+          "lien": "https://www.merefsa.com/fr/produits/elastomere-de-silicone_kgr/plaques-et-feuilles-en-silicone-compact_pid18/articles/plaque-silicone-translucide-alimentaire-60-sh-5-300-mm-x-300-mm-x-2-mm-0.2-epaisseur-no-talc_id-PPLSST60300020N.html",
+          "matiere": "silicone-merefsa",
+          "prixEur": 8.03,
+          "statut": "estime",
+          "date": "2026-12-15",
+          "note": "6,69 € hors taxes dans un extrait de recherche, TVA de 20 % ajoutée ; plus dur"
+        }
+      ]
     }
   ],
-  "totalEur": 202.2,
+  "matieres": [
+    {
+      "id": "pa12-sculpteo",
+      "nom": "PA12 alimentaire bleu de Sculpteo",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "declare": "Règlements 1935/2004, 10/2011 et 2023/2006, tous types d’aliments ; contact chaud et court (essai OM3), sans stockage long ensuite ; pièces polies, paroi de 1,5 mm au moins ; déclaration de conformité annuelle sur demande",
+      "aConfirmer": "La déclaration elle-même ; des croquettes sèches et grasses qui restent plusieurs jours dans la roue ; la tenue aux lavages"
+    },
+    {
+      "id": "pa12-oceanz",
+      "nom": "PA12 Food Grade Blue d’Oceanz (repli)",
+      "lien": "https://www.oceanz.eu/en/3d-printing/materials/Oceanz-PA12-food-grade-blue/",
+      "declare": "Les mêmes règlements, tous types d’aliments ; contact chaud et court (essai OM3), sans stockage long ensuite ; déclaration de conformité avec chaque commande",
+      "aConfirmer": "Le contact de plusieurs jours, qu’Oceanz demande de discuter avant de commander ; le prix"
+    },
+    {
+      "id": "silicone-persicaner",
+      "nom": "Silicone translucide de Persicaner",
+      "lien": "https://www.persicaner.at/wp-content/uploads/2024/11/epsi_40_2024.pdf",
+      "declare": "Règlements 1935/2004 et 2023/2006, FDA 21 CFR 177.2600 ; la page de vente ajoute la recommandation allemande BfR XV et l’absence de BPA",
+      "aConfirmer": "La déclaration écrite, à demander ; la vente de 0,3 m² et la livraison en France ; le talc, à laver avant usage ; la tenue aux flexions et à la graisse"
+    },
+    {
+      "id": "silicone-merefsa",
+      "nom": "Silicone translucide de Merefsa (repli)",
+      "lien": "https://www.merefsa.com/fr/produits/elastomere-de-silicone_kgr/plaques-et-feuilles-en-silicone-compact_pid18/articles/plaque-silicone-translucide-alimentaire-60-sh-5-300-mm-x-300-mm-x-2-mm-0.2-epaisseur-no-talc_id-PPLSST60300020N.html",
+      "declare": "« Alimentaire », dans le nom de l’article ; page non ouverte, aucun règlement lu",
+      "aConfirmer": "Les règlements couverts, la déclaration, le prix TTC et la livraison"
+    }
+  ],
+  "impression": {
+    "tarifMinEurCm3": 0.47,
+    "tarifMaxEurCm3": 1.5
+  },
+  "livraisons": [
+    {
+      "vendeur": "GoTronic",
+      "lien": "https://www.gotronic.fr/page/livraison",
+      "prixEur": 0,
+      "statut": "verifie",
+      "date": "2026-12-15",
+      "note": "offerte dès 180 € d’achat, sinon 7,90 € au plus en France"
+    },
+    {
+      "vendeur": "BerryBase",
+      "lien": "https://www.berrybase.de/en/meanwell-gst60a18-p1j-switching-power-supply-18v-dc-3.33a-with-hollow-plug-5.5x2.1mm",
+      "prixEur": 9.9,
+      "statut": "verifie",
+      "date": "2026-12-15"
+    },
+    {
+      "vendeur": "Persicaner",
+      "lien": "https://www.persicaner.at/versandarten/",
+      "prixEur": 15,
+      "prixMaxEur": 30,
+      "statut": "estime",
+      "date": "2026-12-15",
+      "note": "sur demande pour la France ; 14,40 € vers l’Allemagne"
+    },
+    {
+      "vendeur": "Sculpteo",
+      "lien": "https://www.sculpteo.com/",
+      "prixEur": 10,
+      "prixMaxEur": 30,
+      "statut": "estime",
+      "date": "2026-12-15",
+      "note": "tarif non lu ; fourchette d’un guide pour un envoi dans l’Union européenne"
+    }
+  ],
+  "repereEur": 350,
+  "totalEur": 478.11,
+  "totalMaxEur": 971.46,
   "nonCompte": [
-    "La livraison : 9,90 € pour BerryBase vers la France ; celle de GoTronic dépend de la commande",
+    "Le réservoir, dont le modèle sera choisi avec les plans : 21 à 57 € pour les bacs de 40 L relevés, hors livraison",
     "Le cordon secteur du bloc (prise IEC C13), vendu à part : environ 8 € (estimation)",
-    "Les pièces au contact des croquettes : roue, palettes, pesée, bec et réservoir",
+    "Le polissage à la vapeur des pièces imprimées, en option",
     "La carte électronique, avec le circuit de charge et les commandes des moteurs",
     "Les câbles, les connecteurs, le fusible de la batterie et la visserie",
     "Le coffret, les gamelles et le bidon d’eau"

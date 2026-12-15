@@ -3,7 +3,7 @@ sidebar_position: 1.5
 title: Choix du doseur et des composants
 ---
 
-import TableauComposants from '@site/src/components/TableauComposants';
+import TableauComposants, {TableauImpression, TableauMatieres} from '@site/src/components/TableauComposants';
 
 # Choix du doseur et des composants
 
@@ -73,7 +73,7 @@ Le coût et le bruit n’ont donc pas pesé dans le choix : aucun chiffre ne per
 - Elle a peu de pièces et se lave facilement.
 - Une vis à la bonne taille serait encombrante : un [guide industriel](https://kwsmfg.com/wp-content/themes/va/pdf/SC-Eng-Guide-Bulk-Material-Characteristics.pdf) demande environ 23 cm de diamètre pour des morceaux de 19 mm.
 
-Ce qu’elle coûte : ses palettes s’usent, et il faut encore trouver un silicone alimentaire à bon prix.
+Ce qu’elle coûte : ses palettes s’usent. Une plaque de silicone alimentaire à environ 32 € permet d’en découper plusieurs jeux ([les matières](#les-matières-au-contact-des-croquettes)).
 
 ### Pourquoi garder la vis en repli
 
@@ -132,7 +132,7 @@ La version `banc-essai` essaiera le doseur, la pesée et le bec avec de vraies c
 
 ## Les composants
 
-Les moteurs, les capteurs et l’énergie. Les prix sont lus sur la page du vendeur le jour indiqué, hors livraison ; un prix **estimé** est signalé. Les matières au contact des croquettes arriveront sur cette page.
+Les moteurs, les capteurs, l’énergie et les pièces qui touchent les croquettes. Les prix sont lus sur la page du vendeur le jour indiqué ; un prix **estimé** est signalé. La livraison est comptée à part, une fois par vendeur.
 
 <TableauComposants />
 
@@ -154,6 +154,80 @@ Il reste **hors du module** : aucun 230 V n’y entre. Il doit charger la batter
 Il reste 13,5 W de marge, soit 22 % de la puissance du bloc. Le bec et la pesée ne bougent pas pendant que le doseur tourne : leurs deux servomoteurs bloqués ensemble prendraient 25,4 W (6 V × 1,8 A chacun, rendement de 85 %), moins que le doseur.
 
 Les limites de 1 A et de 2 A, les rendements et les 3 W de la carte sont des **estimations**, que la carte électronique devra respecter ou corriger. Sans limite, le moteur du doseur bloqué prendrait 5,5 A, soit 66 W : plus que le bloc.
+
+## Les matières au contact des croquettes
+
+Les règles européennes citées ici visent les aliments **pour humains**. Nous les prenons comme exigence pour les croquettes, faute de mieux. Une matière annoncée « alimentaire » ne suffit pas : seule une **déclaration de conformité** écrite engage le fabricant. Aucune n’a encore été reçue.
+
+<TableauMatieres />
+
+**Le point à éclaircir avant de commander.** Sculpteo et Oceanz ont essayé leur PA12 pour un contact court, **sans stockage long ensuite**. Cela convient au bac de la pesée et au bec, que les croquettes traversent. Dans la roue et son carter, elles peuvent attendre plusieurs jours entre deux remplissages : le fabricant doit dire si c’est couvert.
+
+### Le silicone des palettes
+
+Nous retenons la plaque de **2 mm, 40 Shore A** (souple) de Persicaner, en Autriche : 106,21 € TTC le m², soit **environ 32 €** pour une coupe de 1 200 × 250 mm. Avec des palettes de 80 × 50 mm, on en tire jusqu’à 72, soit 12 jeux de 6 : de quoi remplacer cette pièce d’usure. L’épaisseur et la dureté restent à choisir au banc d’essai.
+
+### Le réservoir : ce qu’il doit respecter
+
+Le modèle sera choisi avec les plans. Il devra :
+
+- être **vendu pour le contact alimentaire**, couvercle compris ;
+- avoir une **déclaration de conformité** aux règlements 1935/2004 et, pour un plastique, 10/2011 ;
+- couvrir des aliments **secs et gras**, stockés **longtemps à température ambiante** : une déclaration limitée au contact court ne suffit pas ;
+- garder cette garantie si on le **perce ou le découpe** : sinon, n’ajouter que des pièces elles-mêmes déclarées ;
+- se **vider et se laver** entièrement.
+
+Un bac « pour croquettes » ou « alimentaire » sans déclaration ne remplit pas cette exigence.
+
+### Le prix des pièces imprimées
+
+:::note[Une estimation, pas un devis]
+
+Les pièces ne sont pas dessinées. Nous avons compté des **formes simples de la même taille**, pleines, sans leurs ouvertures ni leurs fixations. Le vrai prix viendra de Sculpteo, une fois les plans faits.
+
+:::
+
+<TableauImpression />
+
+**Le calcul** : volume de matière × prix au cm³, de 0,47 à 1,50 € TTC.
+
+- **0,47 €** : [47 € pour une pièce de 100 cm³](https://imprimakers.com/fr/commander-impression-3d-en-ligne/) en PA12 **ordinaire**, chez un service espagnol. L’alimentaire poli coûtera sans doute plus.
+- **1,50 €** : le haut de la fourchette d’un [guide français](https://www.gsun3d-france.com/post/combien-co%C3%BBte-quel-est-le-prix-d-une-impression-3d-en-ligne-d%C3%A9cryptage-complet-pour-particuliers) pour ce procédé. Un [comparatif de novembre 2026](https://3dprintpick.com/sls-3d-printing-service) donne un ordre de grandeur voisin pour un PA12 alimentaire : 36,41 $ pour 22,5 cm³, soit 1,62 $ par cm³, hors livraison.
+
+Sculpteo ne publie pas de prix au cm³ que nous ayons pu lire. Ces pièces pèsent le plus lourd dans l’écart au budget : les alléger sera un objectif des plans.
+
+### La demande à envoyer à Sculpteo
+
+À envoyer **avant toute commande**, à l’adresse de leur fiche technique : contact@sculpteo.com. Le bouton en haut à droite du cadre copie le texte. Rien n’a été envoyé.
+
+```text title="Objet : PA12 alimentaire bleu – déclaration de conformité et prix"
+Bonjour,
+
+Je prépare un distributeur de croquettes pour chiens et chats, à usage
+domestique. Quatre pièces toucheraient les croquettes. Je pense les faire
+imprimer dans votre PA12 alimentaire bleu (Food Grade PA12 Blue), poli.
+
+L'usage prévu :
+- croquettes sèches et grasses, à température ambiante ;
+- contact de quelques minutes pour le bac de pesée et le bec ;
+- contact de plusieurs jours pour la roue et son carter, où les croquettes
+  attendent entre deux repas ;
+- lavage à l'eau tiède et au liquide vaisselle, au moins une fois par mois.
+
+Avant de commander, pourriez-vous :
+1. m'envoyer la déclaration de conformité en cours de validité (règlements
+   CE 1935/2004, UE 10/2011 et CE 2023/2006) ;
+2. me dire si elle couvre la pièce finie et polie, ou seulement la poudre ;
+3. me confirmer qu'elle couvre un contact de plusieurs jours avec un aliment
+   sec et gras : votre fiche cite l'essai OM3, sans stockage long ensuite ;
+4. me dire si le polissage à la vapeur est conseillé pour cet usage, et s'il
+   est couvert par la même déclaration ;
+5. me donner un ordre de prix TTC, livraison en France comprise, pour quatre
+   pièces d'environ 64, 109, 113 et 159 cm³ de matière, une de chaque ?
+   La plus grande tient dans 140 x 140 x 260 mm. Les fichiers suivront.
+
+Merci d'avance.
+```
 
 ## Les sources
 

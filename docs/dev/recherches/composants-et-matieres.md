@@ -79,22 +79,48 @@ Tous sont des pièces « Extended » [L]. Le capteur limite la précision, pas l
 | --- | --- |
 | PA12 MJF de HP | **Exclu** : [aucune matière 3D HP](https://www.sculpteo.com/wp-content/uploads/2026/07/02.HP203D20HR20PA1220Summary20of20Regulatory20Compliance20and20Environmental20Attributes_February20202320A4-5.pdf) n’est prévue pour le contact alimentaire [L] |
 | PA12 W de Weerg | 1935/2004 et 10/2011 : « NO » [L] |
-| [PA12 Blue SLS de Sculpteo](https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf) | Cite 1935/2004, 10/2011 et 2023/2006 ; poli, paroi de 1,5 mm au moins, 310 × 310 × 590 mm au plus ; déclaration annuelle sur demande [L] |
-| [PA12 Food Grade d’Oceanz](https://3dprintingindustry.com/news/oceanz-gains-european-food-grade-certification-175355/) | Certifié 1935/2004 selon la presse de 2020 ; état actuel non vérifié [L] |
+| [PA12 Blue SLS de Sculpteo](https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf) | Cite 1935/2004, 10/2011 et 2023/2006 ; poli, paroi de 1,5 mm au moins, 310 × 310 × 590 mm au plus ; déclaration annuelle sur demande ; essai OM3 : contact chaud et court, sans stockage long ensuite (fiche de janvier 2024) [L] |
+| [PA12 Food Grade Blue d’Oceanz](https://www.oceanz.eu/en/3d-printing/materials/Oceanz-PA12-food-grade-blue/) | 1935/2004, 10/2011 et 2023/2006 ; essai OM3, tous types d’aliments ; déclaration avec chaque commande ; 300 × 300 × 600 mm au plus ([fiche de juillet 2026](https://www.oceanz.eu/wp-content/uploads/2025/05/Oceanz_Datasheet_Food-grade_PA12-BLUE.pdf)) [L] |
 | [ePETG de FormFutura](https://www.formfutura.com/web/content/281457?download=true) | Les limites s’appliquent à la pièce finie : à vérifier par l’utilisateur [L] |
 | [Résines Formlabs](https://formlabs.com/eu/support/Are-Formlabs-resins-food-safe-or-biocompatible/) | Non approuvées pour l’alimentaire [L] |
 | PP, TPU et inox imprimés | Aucune déclaration exploitable trouvée |
 
 La déclaration d’un filament ne couvre pas la pièce imprimée.
 
-**Silicone.** Plaque RS 205-537, déclarée FDA et 1935/2004 : 463,67 € [X]. [RS 878-8578](https://fr.rs-online.com/web/p/plaques-en-caoutchouc/8788578), 600 × 600 × 3 mm : 120,84 € [X], mais FDA et WRAS seulement. Aucune option abordable trouvée.
+**Silicone.** Plaque RS 205-537, déclarée FDA et 1935/2004 : 463,67 € [X]. [RS 878-8578](https://fr.rs-online.com/web/p/plaques-en-caoutchouc/8788578), 600 × 600 × 3 mm : 120,84 € [X], mais FDA et WRAS seulement.
 
-**Réservoir.** [Fût PEHD de 60 L](https://www.hellopro.fr/fut-a-ouverture-totale-de-60-litres-2006858-8621696-produit.html) vendu comme alimentaire, 24,50 € [L]. [Bac à croquettes de 40 L](https://www.zoomalia.com/animalerie/conteneur-a-croquettes-pour-chien-optimus-40l-soit-14kg-p-120070.html), 19,99 € ou 39,99 € selon l’extrait [X], sans déclaration trouvée.
+| Plaque de 2 mm | Prix | Ce que dit le vendeur |
+| --- | --- | --- |
+| [Persicaner EPSI02T40](https://www.persicaner.at/produkt/silikonplatte-2mm-transparent/), 40 Shore A, retenue | 106,21 € TTC le m² [L] ; 0,3 m² : 31,86 € [D] | 1935/2004, 2023/2006, FDA 177.2600, BfR XV, sans BPA [L] ; [fiche](https://www.persicaner.at/wp-content/uploads/2024/11/epsi_40_2024.pdf) : 625 % d’allongement [L] |
+| [THS Straub](https://www.ths-straub.de/Technische-Gummiwaren/Silikon-Platten-und-Profile/Silikonplatten/Silikonplatte-2-mm-transparent-40-GRAD-ShA::22896.html), 40 Shore A | 127,18 € hors taxes le m² [L] | « lebensmittelecht », aucun règlement cité [L] |
+| Merefsa PPLSST60300020N, 60 Shore A, 300 × 300 mm, repli | 6,69 € hors taxes [X] | « alimentaire » [X] ; la page refuse la lecture automatique |
+
+Persicaner livre à 14,40 € en Allemagne et sur demande en France [L]. La quantité minimale n’est pas indiquée.
+
+**Réservoir.** [Fût PEHD de 60 L](https://www.hellopro.fr/fut-a-ouverture-totale-de-60-litres-2006858-8621696-produit.html) vendu comme alimentaire, 24,50 € [L]. [Bac à croquettes de 40 L](https://www.zoomalia.com/animalerie/conteneur-a-croquettes-pour-chien-optimus-40l-soit-14kg-p-120070.html), 19,99 € ou 39,99 € selon l’extrait [X], sans déclaration trouvée. [Bac incliné Plast Team de 40 L](https://www.boites-de-rangement.com/bac-de-rangement/4103-bac-de-rangement-couvercle-incline-40-l-plast-team.html), polypropylène, 21,48 € TTC, « convient à un usage alimentaire, pour aliments secs, croquettes pour animaux », sans règlement cité [L]. [Bac à ingrédients de 40 L](https://www.ops.fr/p-191-bac-a-ingredients-40l.html) en PEHD, 48,00 € TTC sans couvercle [L]. Autres bacs de 40 L : 55 à 57 € [X].
+
+Le règlement 1935/2004 vise les denrées alimentaires, dont l’aliment pour animaux ne fait pas partie : il sert ici d’exigence choisie [D].
+
+## Prix des pièces imprimées
+
+Aucun prix au cm³ de Sculpteo trouvé : ses pages refusent la lecture automatique.
+
+| Source | Prix | Par cm³ |
+| --- | --- | --- |
+| [Imprimakers](https://imprimakers.com/fr/commander-impression-3d-en-ligne/), PA12 ordinaire | environ 47 € TTC pour 100 cm³ [L] | 0,47 € |
+| [Gsun3D](https://www.gsun3d-france.com/post/combien-co%C3%BBte-quel-est-le-prix-d-une-impression-3d-en-ligne-d%C3%A9cryptage-complet-pour-particuliers), frittage (SLS) | fourchette générale [L] | 0,50 à 1,50 € |
+| [3dprintpick](https://3dprintpick.com/sls-3d-printing-service), « food-safe PA12 » par Craftcloud, novembre 2026 | 36,41 $ pour 22,5 cm³, et 23 $ de livraison [L] | 1,62 $ |
+| [Edufacturing](https://edufacturing.com/en/showroom/guide/sls-pa12), PA12 ordinaire | 0,10 à 0,30 €, plus 15 à 30 € par pièce [L] | non retenu : frais fixes à part |
+
+Retenu : 0,47 à 1,50 € par cm³ [D]. Livraison dans l’Union européenne : 10 à 30 € selon Edufacturing [L]. Les volumes sont dans `composants/composants.json`.
+
+Livraison [GoTronic](https://www.gotronic.fr/page/livraison) : offerte dès 180 € [L]. Le panier retenu fait 182,30 € : un article en moins, et elle coûte jusqu’à 7,90 €.
 
 ## Reste à chercher
 
-1. Une source de silicone alimentaire abordable.
-2. Une fourchette de prix des pièces imprimées et la déclaration de Sculpteo.
-3. Les prix marqués [X] : silicone et bac à croquettes. Le chargeur DRC-40A est écarté, son prix ne sert pas.
+1. Les déclarations de conformité de Sculpteo et de Persicaner, et la durée de contact qu’elles couvrent.
+2. Un devis de Sculpteo, une fois les pièces dessinées.
+3. Le port de Persicaner vers la France et sa quantité minimale.
+4. Le prix du bac à croquettes et des articles marqués [X].
 
 Les prix GoTronic et Wattuneed des composants retenus et de leurs remplaçants ont été relus le 15 décembre 2026 : aucun n’a changé.
