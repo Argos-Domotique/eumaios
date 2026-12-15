@@ -3,12 +3,133 @@ sidebar_position: 6
 title: Schéma électronique
 ---
 
+import {Autonomie, BilanPuissance, BrochesEsp32, Charge, Connecteurs, ListePuces, Recharge, Tensions} from '@site/src/components/CarteElectronique';
+
 # Schéma électronique
 
-Comment les moteurs, la pesée, l’alimentation et la batterie de secours se relient à la carte.
+Comment la carte reçoit le courant, charge la batterie et nourrit le reste du module. Les moteurs et les capteurs s’ajouteront à ce schéma. Deux étiquettes de même nom sont reliées ; une croix marque une broche libre.
 
-:::info[À venir]
+:::warning[Jamais essayée]
 
-Le schéma arrivera avec la carte électronique.
+Cette carte n’a été ni commandée ni essayée. Tout ce qui suit vient de calculs et des fiches des fabricants. Ne commandez rien avant le banc d’essai.
 
 :::
+
+![Le schéma électronique de l’alimentation](/electronique/schema-electronique.svg)
+
+[Télécharger le schéma (PDF, A2)](pathname:///electronique/schema-electronique.pdf) · [Ouvrir le SVG](pathname:///electronique/schema-electronique.svg) · [Les données de la carte (JSON)](pathname:///electronique/carte.json)
+
+## Comment l’énergie circule
+
+1. **Le bloc secteur** reste hors du module et envoie du 18 V à la carte. Branché à l’envers, il ne passe pas.
+2. **La carte sépare ce courant en deux** : une part pour le module, une part pour charger la batterie. Ce que le module consomme ne trompe donc pas le chargeur.
+3. **La batterie se charge seule**, et seulement si elle n’est ni trop froide ni trop chaude.
+4. **Pendant une coupure, la batterie prend le relais aussitôt.** Rien ne bascule, aucun programme n’intervient : la carte ne redémarre pas.
+5. **Si la batterie se vide trop, la carte s’éteint** pour ne pas l’abîmer. Elle repart au retour du courant.
+6. **La carte fabrique les tensions dont le reste a besoin** : 6 V pour les servomoteurs, 5 V et 3,3 V pour l’ESP32-S3 et les capteurs.
+
+## Ce qui se branche
+
+<Connecteurs />
+
+Un **fusible de 5 A** se place dans le câble, tout près de la batterie : il coupe si les fils se touchent. Une batterie branchée à l’envers est arrêtée par la carte, mais vérifiez toujours le + et le −.
+
+## Le cavalier
+
+Le cavalier est un petit pont à enfoncer sur deux broches.
+
+| Batterie | Cavalier | Tension de charge |
+| --- | --- | --- |
+| Plomb | **absent** | 13,6 V |
+| LiFePO4 | absent | 13,6 V : sans danger, mais elle ne se remplit pas tout à fait |
+| LiFePO4 | posé | 14,4 V |
+
+**Ne posez jamais le cavalier avec une batterie au plomb.** S’il est oublié ou perdu, la carte revient d’elle-même à 13,6 V.
+
+## Autonomie et recharge
+
+Des **estimations** : aucune batterie n’a été essayée.
+
+<Autonomie />
+
+<Recharge />
+
+La recharge ralentit à la fin, surtout celle du plomb à 13,6 V : c’est le prix d’un réglage sans danger.
+
+## Pourquoi la carte coupe la batterie à 11,3 V
+
+Une batterie au plomb vidée à fond s’abîme, et elle ne se protège pas seule. Son fabricant la considère vide à [10,5 V](https://dgs.dc.gov/sites/default/files/dc/sites/dgs/event_content/attachments/J.6I%20Power%20Sonic%201270.pdf). La carte coupe avant, à **11,3 V**, et jamais sous 11 V même si toutes ses pièces sont à leur pire valeur.
+
+Une fois coupée, la batterie remonte un peu d’elle-même. La carte attend donc le retour du secteur et environ 12,9 V pour la rebrancher, sinon elle s’allumerait et s’éteindrait sans fin.
+
+**Au premier branchement, branchez donc le bloc secteur** : sur une batterie neuve seule, la carte peut rester éteinte.
+
+<details>
+<summary>Les réglages et leurs pires cas</summary>
+
+Toutes les tolérances s’ajoutent ici dans le mauvais sens. La LiFePO4 ne doit jamais dépasser 14,6 V ; la PS-1270 au plomb accepte 13,5 à 13,8 V en permanence.
+
+<Charge />
+
+La fenêtre de température convient aux deux batteries : le plomb se charge de −20 à 50 °C, la LiFePO4 de 0 à 60 °C. Une sonde débranchée ou en court-circuit arrête la charge.
+
+</details>
+
+<details>
+<summary>Le bloc de 60 W suffit-il ?</summary>
+
+Le pire cas : le doseur force pendant que la batterie se recharge, avec un bloc à sa tension la plus basse.
+
+<BilanPuissance />
+
+Le programme limitera le doseur à 2 A. À 3 A, le plafond du circuit, **la marge disparaît presque**, et elle devient nulle avec le cavalier à 14,4 V. Si le bloc se coupait, la batterie prendrait le relais sans redémarrage.
+
+Les deux servomoteurs bloqués ensemble prendraient moins que le doseur. Ils ne bougent pas pendant qu’il tourne.
+
+</details>
+
+<details>
+<summary>Les tensions fabriquées</summary>
+
+<Tensions />
+
+Le 3,3 V de la DevKitC-1 n’est pas relié à celui de la carte : deux régulateurs reliés se combattraient.
+
+</details>
+
+<details>
+<summary>Le détail du circuit</summary>
+
+- **Entrée** : 17,46 à 19,76 V, du bloc de 18 V au plus bas à celui de 19 V au plus haut. Q1 arrête une inversion, D1 écrête les pointes.
+- **Relais** : D2 (secteur) et D6 (batterie) se rejoignent sur `V_MODULE` ; la tension la plus haute l’emporte. Au plus bas, la batterie y laisse encore 10,4 V, assez pour le 6 V et le 5 V.
+- **Charge** : le [BQ24650](https://www.ti.com/lit/ds/symlink/bq24650.pdf) mesure son courant sur R8, qui ne voit que la batterie. Sans cavalier, sa fin de charge est désactivée : il maintient 13,6 V. Avec le cavalier, il s’arrête une fois la LiFePO4 pleine. Sous environ 10 V, il n’envoie que 0,1 A et abandonne après 30 minutes ; la coupure à 11,3 V évite d’en arriver là.
+- **D3** empêche la batterie de remonter par le chargeur jusqu’au module : sans elle, la coupure basse ne couperait rien.
+- **Coupure basse** : le [TPS3700](https://www.ti.com/lit/ds/symlink/tps3700.pdf) compare la batterie à sa référence et ouvre Q6. La carte éteinte prend encore environ 0,12 mA.
+- **Mesures** : la tension de la batterie (GPIO1) et la présence du secteur (GPIO2) sont divisées pour rester sous 3,3 V, même avec le bloc de 19 V au plus haut.
+
+</details>
+
+<details>
+<summary>Les puces retenues</summary>
+
+<ListePuces />
+
+</details>
+
+<details>
+<summary>Les broches de l’ESP32-S3</summary>
+
+<BrochesEsp32 />
+
+Les autres broches seront affectées avec les moteurs et les capteurs.
+
+</details>
+
+<details>
+<summary>Ce qui reste à prouver</summary>
+
+- Les rendements, la consommation moyenne (1 W) et l’énergie d’un repas (2 Wh) sont des hypothèses.
+- La durée de recharge suppose que le plomb prend 1 A jusqu’à 60 %, puis de moins en moins.
+- Un moteur qui force fait baisser la batterie un instant : presque vide, elle peut être coupée un peu plus tôt.
+
+</details>

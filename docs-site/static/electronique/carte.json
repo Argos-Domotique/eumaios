@@ -1,0 +1,1122 @@
+{
+  "source": "electronique/carte.py",
+  "avertissement": "Carte ni commandée ni essayée. Puissances, autonomies et durées : des estimations, à mesurer au banc d’essai.",
+  "date_releve": "2026-12-15",
+  "connecteurs": [
+    {
+      "reference": "J1",
+      "branche": "Bloc secteur",
+      "sens": "Fiche de 5,5 × 2,1 mm, positif au centre"
+    },
+    {
+      "reference": "J2",
+      "branche": "Batterie, par son fusible",
+      "sens": "+ et − marqués sur la carte"
+    },
+    {
+      "reference": "J3",
+      "branche": "Sonde de température de la batterie",
+      "sens": "Les deux fils se valent"
+    },
+    {
+      "reference": "JP1",
+      "branche": "Cavalier",
+      "sens": "Seulement avec une batterie LiFePO4"
+    }
+  ],
+  "puces": [
+    {
+      "references": [
+        "Q1",
+        "Q4",
+        "Q6"
+      ],
+      "modele": "AO4407A",
+      "roles": [
+        "Arrête un bloc branché à l’envers",
+        "Arrête une batterie branchée à l’envers",
+        "Coupe la batterie avant la décharge profonde"
+      ],
+      "article": "C16072",
+      "page": "https://jlcpcb.com/partdetail/C16072",
+      "fiche": "https://www.aosmd.com/pdfs/datasheet/AO4407A.pdf",
+      "stock": 32608,
+      "remplacant": "AO4407C (C469397), mêmes broches"
+    },
+    {
+      "references": [
+        "U2"
+      ],
+      "modele": "BQ24650RVAR",
+      "roles": [
+        "Chargeur : 1 A, puis tension constante ; surveille la température"
+      ],
+      "article": "C53712",
+      "page": "https://jlcpcb.com/partdetail/C53712",
+      "fiche": "https://www.ti.com/lit/ds/symlink/bq24650.pdf",
+      "stock": 5700,
+      "remplacant": "aucun de même forme chez un autre fabricant ; même puce en petite bobine : BQ24650RVAT (C2876745)"
+    },
+    {
+      "references": [
+        "Q2"
+      ],
+      "modele": "AO4882",
+      "roles": [
+        "Les deux interrupteurs du chargeur"
+      ],
+      "article": "C477943",
+      "page": "https://jlcpcb.com/partdetail/C477943",
+      "fiche": "https://www.aosmd.com/pdfs/datasheet/AO4882.pdf",
+      "stock": 4717,
+      "remplacant": "AO4828 (C357835), mêmes broches"
+    },
+    {
+      "references": [
+        "U3"
+      ],
+      "modele": "TPS3700DDCR",
+      "roles": [
+        "Surveille la batterie et commande sa coupure"
+      ],
+      "article": "C33002",
+      "page": "https://jlcpcb.com/partdetail/C33002",
+      "fiche": "https://www.ti.com/lit/ds/symlink/tps3700.pdf",
+      "stock": 10394,
+      "remplacant": "aucun de même forme ; même puce en petite bobine : TPS3700DDCT (C702147)"
+    },
+    {
+      "references": [
+        "U4"
+      ],
+      "modele": "LMR33630ADDAR",
+      "roles": [
+        "Fait le 6 V des servomoteurs, 3 A"
+      ],
+      "article": "C841384",
+      "page": "https://jlcpcb.com/partdetail/C841384",
+      "fiche": "https://www.ti.com/lit/ds/symlink/lmr33630.pdf",
+      "stock": 10193,
+      "remplacant": "LMR33640DDDAR (C1852154), 4 A, mêmes broches"
+    },
+    {
+      "references": [
+        "U5"
+      ],
+      "modele": "TPS62933DRLR",
+      "roles": [
+        "Fait le 5 V : ESP32-S3 et capteurs"
+      ],
+      "article": "C3200405",
+      "page": "https://jlcpcb.com/partdetail/C3200405",
+      "fiche": "https://www.ti.com/lit/ds/symlink/tps62933.pdf",
+      "stock": 13878,
+      "remplacant": "TPS62933FDRLR (C5219272), mêmes broches"
+    },
+    {
+      "references": [
+        "U6"
+      ],
+      "modele": "AP2112K-3.3TRG1",
+      "roles": [
+        "Fait le 3,3 V des capteurs"
+      ],
+      "article": "C23380830",
+      "page": "https://jlcpcb.com/partdetail/C23380830",
+      "fiche": "https://www.diodes.com/assets/Datasheets/AP2112.pdf",
+      "stock": 93494,
+      "remplacant": "TPAP2112K-3.3TRG1 (C3021085), mêmes broches"
+    }
+  ],
+  "composants": [
+    {
+      "reference": "PS1",
+      "valeur": "Bloc secteur 18 V 60 W",
+      "role": "Hors du module : aucun 230 V n’entre dans le distributeur",
+      "article": null
+    },
+    {
+      "reference": "J1",
+      "valeur": "Prise 5,5 × 2,1 mm",
+      "role": "Reçoit la fiche du bloc secteur, positif au centre",
+      "article": "C381116"
+    },
+    {
+      "reference": "Q1",
+      "valeur": "AO4407A",
+      "role": "Arrête un bloc branché à l’envers",
+      "article": "C16072"
+    },
+    {
+      "reference": "R1",
+      "valeur": "100k",
+      "role": "Grille de Q1, haut",
+      "article": "C25803"
+    },
+    {
+      "reference": "R2",
+      "valeur": "100k",
+      "role": "Grille de Q1, bas",
+      "article": "C25803"
+    },
+    {
+      "reference": "D1",
+      "valeur": "SMBJ20A",
+      "role": "Écrête les pointes au branchement",
+      "article": "C151257"
+    },
+    {
+      "reference": "C1",
+      "valeur": "100µ 35V",
+      "role": "Amortit le branchement du bloc",
+      "article": "C72478"
+    },
+    {
+      "reference": "D2",
+      "valeur": "SK56B",
+      "role": "Du secteur vers le module",
+      "article": "C135499"
+    },
+    {
+      "reference": "D3",
+      "valeur": "SK56B",
+      "role": "Du secteur vers le chargeur ; empêche la batterie de contourner Q6",
+      "article": "C135499"
+    },
+    {
+      "reference": "R3",
+      "valeur": "100k",
+      "role": "Présence du secteur : diviseur, haut",
+      "article": "C25803"
+    },
+    {
+      "reference": "R4",
+      "valeur": "15k",
+      "role": "Présence du secteur : diviseur, bas",
+      "article": "C22809"
+    },
+    {
+      "reference": "C2",
+      "valeur": "100n",
+      "role": "Présence du secteur : filtre",
+      "article": "C14663"
+    },
+    {
+      "reference": "C3",
+      "valeur": "100µ 35V",
+      "role": "Réserve du module",
+      "article": "C72478"
+    },
+    {
+      "reference": "U2",
+      "valeur": "BQ24650",
+      "role": "Chargeur : 1 A, puis tension constante ; surveille la température",
+      "article": "C53712"
+    },
+    {
+      "reference": "Q2",
+      "valeur": "AO4882",
+      "role": "Les deux interrupteurs du chargeur",
+      "article": "C477943"
+    },
+    {
+      "reference": "R5",
+      "valeur": "10",
+      "role": "Chargeur : filtre d’alimentation",
+      "article": "C22859"
+    },
+    {
+      "reference": "C4",
+      "valeur": "1µ",
+      "role": "Chargeur : filtre d’alimentation",
+      "article": "C15849"
+    },
+    {
+      "reference": "C5",
+      "valeur": "10µ 50V",
+      "role": "Chargeur : entrée",
+      "article": "C13585"
+    },
+    {
+      "reference": "C6",
+      "valeur": "10µ 50V",
+      "role": "Chargeur : entrée",
+      "article": "C13585"
+    },
+    {
+      "reference": "R6",
+      "valeur": "124k",
+      "role": "Réduit la charge si le bloc faiblit : diviseur, haut",
+      "article": "C137800"
+    },
+    {
+      "reference": "R7",
+      "valeur": "10k",
+      "role": "Réduit la charge si le bloc faiblit : diviseur, bas",
+      "article": "C25804"
+    },
+    {
+      "reference": "C7",
+      "valeur": "1µ",
+      "role": "Chargeur : 6 V interne",
+      "article": "C15849"
+    },
+    {
+      "reference": "C8",
+      "valeur": "1µ",
+      "role": "Chargeur : référence 3,3 V",
+      "article": "C15849"
+    },
+    {
+      "reference": "D4",
+      "valeur": "B5819W",
+      "role": "Chargeur : amorçage",
+      "article": "C8598"
+    },
+    {
+      "reference": "C9",
+      "valeur": "100n",
+      "role": "Chargeur : amorçage",
+      "article": "C14663"
+    },
+    {
+      "reference": "L1",
+      "valeur": "15µ",
+      "role": "Chargeur : bobine",
+      "article": "C177243"
+    },
+    {
+      "reference": "R8",
+      "valeur": "0R04",
+      "role": "Mesure du courant de charge, celui de la batterie seule",
+      "article": "C5375473"
+    },
+    {
+      "reference": "C10",
+      "valeur": "100n",
+      "role": "Mesure du courant : filtre",
+      "article": "C14663"
+    },
+    {
+      "reference": "C11",
+      "valeur": "100n",
+      "role": "Mesure du courant : filtre",
+      "article": "C14663"
+    },
+    {
+      "reference": "C12",
+      "valeur": "10µ 50V",
+      "role": "Chargeur : sortie",
+      "article": "C13585"
+    },
+    {
+      "reference": "C13",
+      "valeur": "10µ 50V",
+      "role": "Chargeur : sortie",
+      "article": "C13585"
+    },
+    {
+      "reference": "R9",
+      "valeur": "1k",
+      "role": "Témoin de charge : courant",
+      "article": "C21190"
+    },
+    {
+      "reference": "D5",
+      "valeur": "LED verte",
+      "role": "Témoin de charge, sur la carte",
+      "article": "C2986030"
+    },
+    {
+      "reference": "R10",
+      "valeur": "200k",
+      "role": "Tension de charge : diviseur, haut",
+      "article": "C728585"
+    },
+    {
+      "reference": "C14",
+      "valeur": "22p",
+      "role": "Tension de charge : stabilité",
+      "article": "C1653"
+    },
+    {
+      "reference": "R11",
+      "valeur": "36k",
+      "role": "Tension de charge : diviseur, bas",
+      "article": "C136964"
+    },
+    {
+      "reference": "R12",
+      "valeur": "510",
+      "role": "Tension de charge : diviseur, appoint",
+      "article": "C23193"
+    },
+    {
+      "reference": "JP1",
+      "valeur": "Cavalier LiFePO4",
+      "role": "Absent : 13,6 V, pour les deux batteries. Présent : 14,4 V, LiFePO4 seulement",
+      "article": "C32713268"
+    },
+    {
+      "reference": "R13",
+      "valeur": "2k2",
+      "role": "Sans cavalier, garde 13,6 V",
+      "article": "C4190"
+    },
+    {
+      "reference": "Q3",
+      "valeur": "2N7002",
+      "role": "Avec le cavalier, ajoute R14",
+      "article": "C8545"
+    },
+    {
+      "reference": "R14",
+      "valeur": "523k",
+      "role": "Passe la charge de 13,6 à 14,4 V",
+      "article": "C185324"
+    },
+    {
+      "reference": "J3",
+      "valeur": "Bornier de la sonde",
+      "role": "Les deux fils de la sonde de température",
+      "article": "C2915639"
+    },
+    {
+      "reference": "RT1",
+      "valeur": "Sonde 103AT-2",
+      "role": "Collée à la batterie : 10 kΩ à 25 °C",
+      "article": null
+    },
+    {
+      "reference": "R15",
+      "valeur": "5k1",
+      "role": "Fenêtre de température : haut",
+      "article": "C23186"
+    },
+    {
+      "reference": "R16",
+      "valeur": "39k",
+      "role": "Fenêtre de température : bas",
+      "article": "C23153"
+    },
+    {
+      "reference": "BT1",
+      "valeur": "Batterie 12 V",
+      "role": "Plomb 12 V 7 Ah, ou LiFePO4 12,8 V",
+      "article": null
+    },
+    {
+      "reference": "F1",
+      "valeur": "Fusible 5 A",
+      "role": "Dans le câble, au ras de la batterie",
+      "article": null
+    },
+    {
+      "reference": "J2",
+      "valeur": "Bornier de la batterie",
+      "role": "Les deux fils de la batterie",
+      "article": "C2915639"
+    },
+    {
+      "reference": "Q4",
+      "valeur": "AO4407A",
+      "role": "Arrête une batterie branchée à l’envers",
+      "article": "C16072"
+    },
+    {
+      "reference": "R17",
+      "valeur": "1M",
+      "role": "Grille de Q4, haut",
+      "article": "C22935"
+    },
+    {
+      "reference": "R18",
+      "valeur": "1M",
+      "role": "Grille de Q4, bas",
+      "article": "C22935"
+    },
+    {
+      "reference": "U3",
+      "valeur": "TPS3700",
+      "role": "Surveille la batterie et commande sa coupure",
+      "article": "C33002"
+    },
+    {
+      "reference": "R19",
+      "valeur": "1k",
+      "role": "U3 : filtre d’alimentation",
+      "article": "C21190"
+    },
+    {
+      "reference": "C15",
+      "valeur": "100n",
+      "role": "U3 : filtre d’alimentation",
+      "article": "C14663"
+    },
+    {
+      "reference": "R20",
+      "valeur": "499k",
+      "role": "Seuil de coupure : diviseur, haut",
+      "article": "C515607"
+    },
+    {
+      "reference": "R21",
+      "valeur": "16k",
+      "role": "Seuil de coupure : diviseur, bas",
+      "article": "C326732"
+    },
+    {
+      "reference": "R22",
+      "valeur": "3M9",
+      "role": "Écarte la remise en marche de la coupure",
+      "article": "C141689"
+    },
+    {
+      "reference": "C16",
+      "valeur": "10µ 25V",
+      "role": "Ignore les creux brefs du démarrage d’un moteur",
+      "article": "C15850"
+    },
+    {
+      "reference": "R23",
+      "valeur": "1M",
+      "role": "Rappel de la commande de coupure",
+      "article": "C22935"
+    },
+    {
+      "reference": "Q5",
+      "valeur": "2N7002",
+      "role": "Commande Q6",
+      "article": "C8545"
+    },
+    {
+      "reference": "R24",
+      "valeur": "100k",
+      "role": "Q6 reste ouvert sans commande",
+      "article": "C25803"
+    },
+    {
+      "reference": "R25",
+      "valeur": "100k",
+      "role": "Grille de Q6",
+      "article": "C25803"
+    },
+    {
+      "reference": "Q6",
+      "valeur": "AO4407A",
+      "role": "Coupe la batterie avant la décharge profonde",
+      "article": "C16072"
+    },
+    {
+      "reference": "R26",
+      "valeur": "22k",
+      "role": "Ramène V_SECOURS à 0 V une fois coupé",
+      "article": "C31850"
+    },
+    {
+      "reference": "D6",
+      "valeur": "SK56B",
+      "role": "De la batterie vers le module",
+      "article": "C135499"
+    },
+    {
+      "reference": "R27",
+      "valeur": "1M",
+      "role": "Mesure de la batterie : diviseur, haut",
+      "article": "C22935"
+    },
+    {
+      "reference": "R28",
+      "valeur": "180k",
+      "role": "Mesure de la batterie : diviseur, bas",
+      "article": "C123419"
+    },
+    {
+      "reference": "C17",
+      "valeur": "100n",
+      "role": "Mesure de la batterie : filtre",
+      "article": "C14663"
+    },
+    {
+      "reference": "U4",
+      "valeur": "LMR33630",
+      "role": "Fait le 6 V des servomoteurs, 3 A",
+      "article": "C841384"
+    },
+    {
+      "reference": "C18",
+      "valeur": "10µ 50V",
+      "role": "6 V : entrée",
+      "article": "C13585"
+    },
+    {
+      "reference": "C19",
+      "valeur": "220n",
+      "role": "6 V : entrée, au plus près",
+      "article": "C64705"
+    },
+    {
+      "reference": "C20",
+      "valeur": "1µ",
+      "role": "6 V : alimentation interne",
+      "article": "C15849"
+    },
+    {
+      "reference": "C21",
+      "valeur": "100n",
+      "role": "6 V : amorçage",
+      "article": "C14663"
+    },
+    {
+      "reference": "L2",
+      "valeur": "10µH 7 A",
+      "role": "6 V : bobine",
+      "article": "C705343"
+    },
+    {
+      "reference": "C22",
+      "valeur": "22µ 25V",
+      "role": "6 V : sortie",
+      "article": "C12891"
+    },
+    {
+      "reference": "C23",
+      "valeur": "22µ 25V",
+      "role": "6 V : sortie",
+      "article": "C12891"
+    },
+    {
+      "reference": "C24",
+      "valeur": "22µ 25V",
+      "role": "6 V : sortie",
+      "article": "C12891"
+    },
+    {
+      "reference": "C25",
+      "valeur": "22µ 25V",
+      "role": "6 V : sortie",
+      "article": "C12891"
+    },
+    {
+      "reference": "R29",
+      "valeur": "100k",
+      "role": "Réglage du 6 V, haut",
+      "article": "C25803"
+    },
+    {
+      "reference": "R30",
+      "valeur": "20k",
+      "role": "Réglage du 6 V, bas",
+      "article": "C4184"
+    },
+    {
+      "reference": "U5",
+      "valeur": "TPS62933",
+      "role": "Fait le 5 V : ESP32-S3 et capteurs",
+      "article": "C3200405"
+    },
+    {
+      "reference": "C26",
+      "valeur": "10µ 50V",
+      "role": "5 V : entrée",
+      "article": "C13585"
+    },
+    {
+      "reference": "C27",
+      "valeur": "100n",
+      "role": "5 V : entrée, au plus près",
+      "article": "C14663"
+    },
+    {
+      "reference": "C28",
+      "valeur": "100n",
+      "role": "5 V : amorçage",
+      "article": "C14663"
+    },
+    {
+      "reference": "C29",
+      "valeur": "33n",
+      "role": "5 V : démarrage progressif",
+      "article": "C21117"
+    },
+    {
+      "reference": "L3",
+      "valeur": "6µ8",
+      "role": "5 V : bobine",
+      "article": "C57254"
+    },
+    {
+      "reference": "C30",
+      "valeur": "22µ 25V",
+      "role": "5 V : sortie",
+      "article": "C12891"
+    },
+    {
+      "reference": "C31",
+      "valeur": "22µ 25V",
+      "role": "5 V : sortie",
+      "article": "C12891"
+    },
+    {
+      "reference": "R31",
+      "valeur": "100k",
+      "role": "Réglage du 5 V, haut",
+      "article": "C25803"
+    },
+    {
+      "reference": "R32",
+      "valeur": "19k1",
+      "role": "Réglage du 5 V, bas",
+      "article": "C22897"
+    },
+    {
+      "reference": "U6",
+      "valeur": "AP2112K-3.3",
+      "role": "Fait le 3,3 V des capteurs",
+      "article": "C23380830"
+    },
+    {
+      "reference": "C32",
+      "valeur": "1µ",
+      "role": "3,3 V : entrée",
+      "article": "C15849"
+    },
+    {
+      "reference": "C33",
+      "valeur": "10µ 25V",
+      "role": "3,3 V : sortie",
+      "article": "C15850"
+    },
+    {
+      "reference": "U1",
+      "valeur": "ESP32-S3 DevKitC-1",
+      "role": "Microcontrôleur, enfiché : il porte le programme",
+      "article": null
+    }
+  ],
+  "broches_esp32": [
+    {
+      "broche": "GPIO4",
+      "connecteur": "J1-4",
+      "signal": null,
+      "usage": "libre"
+    },
+    {
+      "broche": "GPIO5",
+      "connecteur": "J1-5",
+      "signal": null,
+      "usage": "libre"
+    },
+    {
+      "broche": "GPIO6",
+      "connecteur": "J1-6",
+      "signal": null,
+      "usage": "libre"
+    },
+    {
+      "broche": "GPIO7",
+      "connecteur": "J1-7",
+      "signal": null,
+      "usage": "libre"
+    },
+    {
+      "broche": "GPIO15",
+      "connecteur": "J1-8",
+      "signal": null,
+      "usage": "libre"
+    },
+    {
+      "broche": "GPIO16",
+      "connecteur": "J1-9",
+      "signal": null,
+      "usage": "libre"
+    },
+    {
+      "broche": "GPIO17",
+      "connecteur": "J1-10",
+      "signal": null,
+      "usage": "libre"
+    },
+    {
+      "broche": "GPIO18",
+      "connecteur": "J1-11",
+      "signal": null,
+      "usage": "libre"
+    },
+    {
+      "broche": "GPIO8",
+      "connecteur": "J1-12",
+      "signal": null,
+      "usage": "libre"
+    },
+    {
+      "broche": "GPIO3",
+      "connecteur": "J1-13",
+      "signal": null,
+      "usage": "broche de démarrage (strapping)"
+    },
+    {
+      "broche": "GPIO46",
+      "connecteur": "J1-14",
+      "signal": null,
+      "usage": "broche de démarrage (strapping)"
+    },
+    {
+      "broche": "GPIO9",
+      "connecteur": "J1-15",
+      "signal": null,
+      "usage": "libre"
+    },
+    {
+      "broche": "GPIO10",
+      "connecteur": "J1-16",
+      "signal": null,
+      "usage": "libre"
+    },
+    {
+      "broche": "GPIO11",
+      "connecteur": "J1-17",
+      "signal": null,
+      "usage": "libre"
+    },
+    {
+      "broche": "GPIO12",
+      "connecteur": "J1-18",
+      "signal": null,
+      "usage": "libre"
+    },
+    {
+      "broche": "GPIO13",
+      "connecteur": "J1-19",
+      "signal": null,
+      "usage": "libre"
+    },
+    {
+      "broche": "GPIO14",
+      "connecteur": "J1-20",
+      "signal": null,
+      "usage": "libre"
+    },
+    {
+      "broche": "GPIO43",
+      "connecteur": "J3-2",
+      "signal": null,
+      "usage": "UART0 (console et programmation)"
+    },
+    {
+      "broche": "GPIO44",
+      "connecteur": "J3-3",
+      "signal": null,
+      "usage": "UART0 (console et programmation)"
+    },
+    {
+      "broche": "GPIO1",
+      "connecteur": "J3-4",
+      "signal": "MESURE_BATTERIE",
+      "usage": "Tension de la batterie (ADC1)"
+    },
+    {
+      "broche": "GPIO2",
+      "connecteur": "J3-5",
+      "signal": "PRESENCE_SECTEUR",
+      "usage": "Présence du secteur (ADC1)"
+    },
+    {
+      "broche": "GPIO42",
+      "connecteur": "J3-6",
+      "signal": null,
+      "usage": "libre"
+    },
+    {
+      "broche": "GPIO41",
+      "connecteur": "J3-7",
+      "signal": null,
+      "usage": "libre"
+    },
+    {
+      "broche": "GPIO40",
+      "connecteur": "J3-8",
+      "signal": null,
+      "usage": "libre"
+    },
+    {
+      "broche": "GPIO39",
+      "connecteur": "J3-9",
+      "signal": null,
+      "usage": "libre"
+    },
+    {
+      "broche": "GPIO38",
+      "connecteur": "J3-10",
+      "signal": null,
+      "usage": "LED RGB de la DevKitC-1 v1.1"
+    },
+    {
+      "broche": "GPIO37",
+      "connecteur": "J3-11",
+      "signal": null,
+      "usage": "PSRAM octale des modules N8R8"
+    },
+    {
+      "broche": "GPIO36",
+      "connecteur": "J3-12",
+      "signal": null,
+      "usage": "PSRAM octale des modules N8R8"
+    },
+    {
+      "broche": "GPIO35",
+      "connecteur": "J3-13",
+      "signal": null,
+      "usage": "PSRAM octale des modules N8R8"
+    },
+    {
+      "broche": "GPIO0",
+      "connecteur": "J3-14",
+      "signal": null,
+      "usage": "broche de démarrage (strapping)"
+    },
+    {
+      "broche": "GPIO45",
+      "connecteur": "J3-15",
+      "signal": null,
+      "usage": "broche de démarrage (strapping)"
+    },
+    {
+      "broche": "GPIO48",
+      "connecteur": "J3-16",
+      "signal": null,
+      "usage": "LED RGB de la DevKitC-1 v1.0"
+    },
+    {
+      "broche": "GPIO47",
+      "connecteur": "J3-17",
+      "signal": null,
+      "usage": "libre"
+    },
+    {
+      "broche": "GPIO21",
+      "connecteur": "J3-18",
+      "signal": null,
+      "usage": "libre"
+    },
+    {
+      "broche": "GPIO20",
+      "connecteur": "J3-19",
+      "signal": null,
+      "usage": "USB natif (D+)"
+    },
+    {
+      "broche": "GPIO19",
+      "connecteur": "J3-20",
+      "signal": null,
+      "usage": "USB natif (D−)"
+    }
+  ],
+  "entree_V": [
+    17.46,
+    19.76
+  ],
+  "charge": {
+    "courant_A": {
+      "nominal": 1.0,
+      "mini": 0.96,
+      "maxi": 1.04
+    },
+    "sans_cavalier_V": {
+      "nominal": 13.6,
+      "mini": 13.47,
+      "maxi": 13.76
+    },
+    "avec_cavalier_V": {
+      "nominal": 14.41,
+      "mini": 14.25,
+      "maxi": 14.56
+    },
+    "froid_C": {
+      "nominal": 4.8,
+      "mini": 1.6,
+      "maxi": 8.0
+    },
+    "chaud_C": {
+      "nominal": 46.5,
+      "mini": 44.4,
+      "maxi": 48.6
+    }
+  },
+  "coupure_basse": {
+    "coupure_V": {
+      "nominal": 11.3,
+      "mini": 11.02,
+      "maxi": 11.53
+    },
+    "remise_V": {
+      "nominal": 12.93,
+      "mini": 12.73,
+      "maxi": 13.12
+    },
+    "courant_apres_coupure_uA": 124,
+    "module_mini_V": 10.4
+  },
+  "fusible_A": 5,
+  "mesures": {
+    "batterie_au_plus_V": 3.09,
+    "secteur_au_plus_V": 2.64
+  },
+  "tensions": [
+    {
+      "nom": "6 V",
+      "usage": "Servomoteurs du bec et de la pesée",
+      "tension_V": {
+        "nominal": 6.0,
+        "mini": 5.77,
+        "maxi": 6.23
+      },
+      "courant_A": 3.0
+    },
+    {
+      "nom": "5 V",
+      "usage": "ESP32-S3, encodeur du doseur, capteur d’eau",
+      "tension_V": {
+        "nominal": 4.99,
+        "mini": 4.8,
+        "maxi": 5.18
+      },
+      "courant_A": 3.0
+    },
+    {
+      "nom": "3,3 V",
+      "usage": "Autres capteurs",
+      "tension_V": {
+        "nominal": 3.3,
+        "mini": 3.25,
+        "maxi": 3.35
+      },
+      "courant_A": 0.6
+    }
+  ],
+  "bilan": {
+    "bloc_W": 60,
+    "sans_cavalier": [
+      {
+        "courant_doseur_A": 2,
+        "postes": [
+          {
+            "poste": "Charge de la batterie",
+            "puissance_W": 16.5
+          },
+          {
+            "poste": "Moteur du doseur",
+            "puissance_W": 26.1
+          },
+          {
+            "poste": "Carte et Wi-Fi, en pointe",
+            "puissance_W": 3.6
+          }
+        ],
+        "total_W": 46.2,
+        "marge_W": 13.8
+      },
+      {
+        "courant_doseur_A": 3,
+        "postes": [
+          {
+            "poste": "Charge de la batterie",
+            "puissance_W": 16.5
+          },
+          {
+            "poste": "Moteur du doseur",
+            "puissance_W": 39.1
+          },
+          {
+            "poste": "Carte et Wi-Fi, en pointe",
+            "puissance_W": 3.6
+          }
+        ],
+        "total_W": 59.2,
+        "marge_W": 0.8
+      }
+    ],
+    "avec_cavalier": [
+      {
+        "courant_doseur_A": 2,
+        "postes": [
+          {
+            "poste": "Charge de la batterie",
+            "puissance_W": 17.4
+          },
+          {
+            "poste": "Moteur du doseur",
+            "puissance_W": 26.1
+          },
+          {
+            "poste": "Carte et Wi-Fi, en pointe",
+            "puissance_W": 3.6
+          }
+        ],
+        "total_W": 47.1,
+        "marge_W": 12.9
+      },
+      {
+        "courant_doseur_A": 3,
+        "postes": [
+          {
+            "poste": "Charge de la batterie",
+            "puissance_W": 17.4
+          },
+          {
+            "poste": "Moteur du doseur",
+            "puissance_W": 39.1
+          },
+          {
+            "poste": "Carte et Wi-Fi, en pointe",
+            "puissance_W": 3.6
+          }
+        ],
+        "total_W": 60.2,
+        "marge_W": -0.2
+      }
+    ],
+    "servomoteurs_bloques_W": 24.8
+  },
+  "autonomie": [
+    {
+      "batterie": "Plomb 12 V 7 Ah, retenue",
+      "part_utile": 0.5,
+      "jours": {
+        "2": 1.4,
+        "6": 1.1
+      }
+    },
+    {
+      "batterie": "LiFePO4 12,8 V 7,5 Ah, repli",
+      "part_utile": 0.8,
+      "jours": {
+        "2": 2.6,
+        "6": 2.0
+      }
+    }
+  ],
+  "recharge": [
+    {
+      "batterie": "Plomb 12 V 7 Ah, retenue",
+      "cavalier": false,
+      "depart": 0.5,
+      "fin": 0.95,
+      "duree_h": 8
+    },
+    {
+      "batterie": "LiFePO4 12,8 V 7,5 Ah, repli",
+      "cavalier": false,
+      "depart": 0.2,
+      "fin": 0.95,
+      "duree_h": 6
+    },
+    {
+      "batterie": "LiFePO4 12,8 V 7,5 Ah, repli",
+      "cavalier": true,
+      "depart": 0.2,
+      "fin": 0.95,
+      "duree_h": 6
+    }
+  ]
+}

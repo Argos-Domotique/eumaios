@@ -152,10 +152,10 @@ Elle doit tenir **au moins 24 heures sans courant, repas compris**. D’après n
 
 | Batterie | 2 repas par jour | 6 repas par jour |
 | --- | --- | --- |
-| Plomb 12 V 7 Ah, retenue | 1,5 jour | 1,2 jour |
-| LiFePO4 12,8 V 7,5 Ah, repli | 2,7 jours | 2,1 jours |
+| Plomb 12 V 7 Ah, retenue | 1,4 jour | 1,1 jour |
+| LiFePO4 12,8 V 7,5 Ah, repli | 2,6 jours | 2,0 jours |
 
-Le calcul compte 1 W en permanence pour la carte et 2 Wh par repas de 6 portions. Il n’utilise que 50 % de la batterie au plomb, pour ne pas l’user, et 80 % de la LiFePO4.
+Le calcul compte 1 W en permanence pour la carte, 2 Wh par repas de 6 portions et les pertes de [la carte](./schema-electronique.mdx). Il n’utilise que 50 % de la batterie au plomb, pour ne pas l’user, et 80 % de la LiFePO4.
 
 Elle se recharge seule et se remplace **sans soudure** : ses deux fils tiennent par des cosses à enfoncer.
 
@@ -163,20 +163,20 @@ Elle se recharge seule et se remplace **sans soudure** : ses deux fils tiennent 
 
 Il reste **hors du module** : aucun 230 V n’y entre. Il doit charger la batterie et alimenter les moteurs en même temps. Nous retenons **18 V et 60 W**.
 
-**Pourquoi 18 V.** Une batterie au plomb vide se charge [jusqu’à 14,7 V](https://dgs.dc.gov/sites/default/files/dc/sites/dgs/event_content/attachments/J.6I%20Power%20Sonic%201270.pdf), et le bloc doit rester au-dessus. Sa tension [varie de 3 %](https://www.meanwell.com/Upload/PDF/GST60A/GST60A-SPEC.PDF) : un bloc de 15 V peut descendre à 14,55 V, trop peu ; un bloc de 18 V ne descend pas sous 17,46 V. Cela suffit aussi à la LiFePO4 de repli, environ 14,4 V, et reste sous les [28 V admis](https://www.ti.com/lit/ds/symlink/bq24650.pdf) par le circuit de charge envisagé.
+**Pourquoi 18 V.** La carte charge la batterie à 13,6 V, et la LiFePO4 de repli à 14,4 V ; le bloc doit rester au-dessus. Sa tension [varie de 3 %](https://www.meanwell.com/Upload/PDF/GST60A/GST60A-SPEC.PDF) : un bloc de 15 V peut descendre à 14,55 V, trop peu ; un bloc de 18 V ne descend pas sous 17,46 V. Il reste sous les [28 V admis](https://www.ti.com/lit/ds/symlink/bq24650.pdf) par le circuit de charge.
 
 **Pourquoi 60 W.** Le pire cas : le doseur force pendant que la batterie se recharge.
 
 | Ce qui consomme | Calcul | Puissance prise au bloc |
 | --- | --- | --- |
-| Charge de la batterie | 14,7 V × 1 A, rendement de 90 % | 16,3 W |
-| Moteur du doseur, limité par la carte | 12 V × 2 A, rendement de 90 % | 26,7 W |
-| Carte et Wi-Fi, en pointe | 3 W, rendement de 85 % | 3,5 W |
-| **Total** | | **46,5 W** |
+| Charge de la batterie | 13,8 V × 1,04 A au plus, rendement de 90 % | 16,5 W |
+| Moteur du doseur, limité par le programme | 12 V × 2 A, rendement de 95 % | 26,1 W |
+| Carte et Wi-Fi, en pointe | 3 W, rendement de 85 % | 3,6 W |
+| **Total** | | **46,2 W** |
 
-Il reste 13,5 W de marge, soit 22 % de la puissance du bloc. Le bec et la pesée ne bougent pas pendant que le doseur tourne : leurs deux servomoteurs bloqués ensemble prendraient 25,4 W (6 V × 1,8 A chacun, rendement de 85 %), moins que le doseur.
+Chaque ligne compte aussi les pertes à l’entrée de la carte. Il reste 13,8 W de marge, soit 23 % de la puissance du bloc. Si le doseur montait à 3 A, le plafond du circuit, le total atteindrait 59,2 W : [la marge disparaîtrait presque](./schema-electronique.mdx). Le bec et la pesée ne bougent pas pendant que le doseur tourne : leurs deux servomoteurs bloqués ensemble prendraient 24,8 W (6 V × 1,8 A chacun, rendement de 90 %), moins que le doseur.
 
-Les limites de 1 A et de 2 A, les rendements et les 3 W de la carte sont des **estimations**, que la carte électronique devra respecter ou corriger. Sans limite, le moteur du doseur bloqué prendrait 5,5 A, soit 66 W : plus que le bloc. Les 2 A ne conviennent qu’à un effort bref : Pololu conseille de rester [sous 25 % du courant bloqué](https://www.pololu.com/file/0J1736/pololu-37d-metal-gearmotors-rev-1-2.pdf), soit environ 1,4 A.
+Les rendements et les 3 W de la carte sont des **estimations**. Sans limite, le moteur du doseur bloqué prendrait 5,5 A, soit 66 W : plus que le bloc. Les 2 A ne conviennent qu’à un effort bref : Pololu conseille de rester [sous 25 % du courant bloqué](https://www.pololu.com/file/0J1736/pololu-37d-metal-gearmotors-rev-1-2.pdf), soit environ 1,4 A.
 
 ## Pour dessiner la carte et les plans
 
@@ -211,12 +211,13 @@ Ce que les plans doivent respecter en plus des cotes :
 
 ### Le circuit de charge
 
-Il est sur la carte et doit accepter les deux batteries. Le circuit envisagé est le [BQ24650](https://www.ti.com/lit/ds/symlink/bq24650.pdf), prévu par son fabricant pour le plomb et la LiFePO4.
+Il est sur [la carte](./schema-electronique.mdx) et accepte les deux batteries. Le circuit retenu est le [BQ24650](https://www.ti.com/lit/ds/symlink/bq24650.pdf), prévu par son fabricant pour le plomb et la LiFePO4.
 
 | Contrainte | Plomb PS-1270 | LiFePO4 PowerBrick+ |
 | --- | --- | --- |
-| Tension de charge | 14,4 à 14,7 V, puis arrêt ou maintien | 14,4 V ± 0,2 V |
-| Maintien permanent | 13,5 à 13,8 V | aucun demandé par la fiche |
+| Tension de charge admise | 14,4 à 14,7 V, puis arrêt ou maintien | 14,4 V ± 0,2 V |
+| Maintien permanent admis | 13,5 à 13,8 V | aucun demandé par la fiche |
+| **Réglage retenu** | **13,6 V en permanence** | **13,6 V, ou 14,4 V avec un cavalier** |
 | Courant de charge | 2,1 A au plus | 7,5 A, 10 A au plus |
 | Température de charge | −20 à 50 °C | 0 à 60 °C |
 | Protection interne | aucune mentionnée | coupe à 14,8 V ± 0,1 V et à 10 V |
@@ -224,16 +225,16 @@ Il est sur la carte et doit accepter les deux batteries. Le circuit envisagé es
 
 Sources : fiches de la [PS-1270](https://dgs.dc.gov/sites/default/files/dc/sites/dgs/event_content/attachments/J.6I%20Power%20Sonic%201270.pdf) et de la [PowerBrick+](https://www.wattuneed.com/fr/?controller=attachment&id_attachment=2343), et page de [GoTronic](https://www.gotronic.fr/art-batterie-ps1270gb-5655.htm) pour les cosses de la PS-1270.
 
-La carte devra donc :
+La carte doit donc :
 
 - **accepter de 17,46 à 19,76 V en entrée**, du bloc de 18 V au plus bas à celui de 19 V au plus haut ; le BQ24650 admet 5 à 28 V ;
 - **recevoir la fiche du bloc** : 5,5 × 2,1 mm, positif au centre ; celui de 19 V a une fiche de 5,5 × 2,5 mm ;
-- **charger à 1 A** (notre estimation), ce que les deux batteries acceptent ;
-- **changer de tension selon la batterie** : 13,5 à 13,8 V en permanence pour le plomb, 14,4 V pour la LiFePO4. Le BQ24650 ne règle qu’une tension, par deux résistances : prévoir un choix sur la carte, impossible à confondre ;
-- **ne jamais dépasser 14,6 V avec la LiFePO4** : les 14,7 V permis au plomb atteignent le seuil où sa protection peut couper ;
+- **charger à 1 A**, ce que les deux batteries acceptent ;
+- **changer de tension selon la batterie** : 13,6 V pour les deux, ou 14,4 V avec un cavalier réservé à la LiFePO4. Cavalier oublié : 13,6 V, sans danger. Le plomb vide se recharge plus lentement qu’à 14,7 V ;
+- **ne jamais dépasser 14,6 V avec la LiFePO4** : sa protection peut couper dès 14,7 V ;
 - **mesurer la température** de la batterie, pour ne pas charger la LiFePO4 sous 0 °C ;
 - **alimenter le module sans fausser la charge** : le BQ24650 décide de la fin de charge d’après le courant, et abandonne après 30 minutes si une batterie très vide ne remonte pas. Ce que consomme le module ne doit pas passer pour du courant de charge ;
-- **couper avant la décharge profonde du plomb**, qui ne se protège pas seul ; le seuil reste à choisir ;
+- **couper avant la décharge profonde du plomb**, qui ne se protège pas seul : à 11,3 V ;
 - **porter un fusible près de la batterie** : la PS-1270 peut fournir 70 A pendant 10 secondes.
 
 ## Les matières au contact des croquettes

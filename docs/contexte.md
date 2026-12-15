@@ -50,7 +50,8 @@ Spec : [`docs/specs/carte-electronique.md`](specs/carte-electronique.md).
 - **Rien à souder ni à sertir** : prise d’origine de chaque composant, ou bornier à vis. Tous les replis de `choix-doseur` se branchent, et des sorties de réserve restent libres.
 - **La puce HX711 est sur la carte** ; le module livré avec le capteur de poids ne sert pas.
 - **Contact « doseur en place »** : ouvert, il coupe tous les moteurs par le circuit, sans passer par le programme.
-- **Batterie** : charge à 13,6 V par défaut ; un cavalier passe à 14,4 V, pour la LiFePO4 seulement.
+- **Batterie** : charge à 13,6 V par défaut ; un cavalier passe à 14,4 V, pour la LiFePO4 seulement. Coupée à 11,3 V, rebranchée vers 12,9 V au retour du secteur.
+- **Secteur ou batterie : deux diodes**, sans commande. Le module prend son énergie avant le chargeur (BQ24650), qui ne mesure donc que la batterie. Calculs et tests : [`electronique/`](../electronique/README.md).
 - **Moteur du doseur** : 2 A réglés par le programme, 3 A au plus par le circuit.
 - **Rien n’est acheté dans cette version** : la carte est achetée et essayée au `banc-essai`.
 
