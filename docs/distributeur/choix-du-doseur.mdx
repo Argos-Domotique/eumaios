@@ -3,6 +3,8 @@ sidebar_position: 1.5
 title: Choix du doseur et des composants
 ---
 
+import TableauComposants from '@site/src/components/TableauComposants';
+
 # Choix du doseur et des composants
 
 Le doseur fait descendre les croquettes du réservoir vers la pesée. Nous retenons **une roue à palettes souples** : quand une croquette se coince, la palette plie au lieu de la broyer ou de bloquer le moteur. Si les essais la font échouer, une **grosse vis qui tourne dans les deux sens** la remplacera.
@@ -130,15 +132,33 @@ La version `banc-essai` essaiera le doseur, la pesée et le bec avec de vraies c
 
 ## Les composants
 
-:::info[À venir]
+Les moteurs, les capteurs et l’énergie. Les prix sont lus sur la page du vendeur le jour indiqué, hors livraison ; un prix **estimé** est signalé. Les matières au contact des croquettes arriveront sur cette page.
 
-Les moteurs, les capteurs, la batterie et les matières arriveront sur cette page, avec leur prix, leur vendeur et leur remplaçant.
+<TableauComposants />
 
-:::
+### Le bloc secteur
+
+Il reste **hors du module** : aucun 230 V n’y entre. Il doit charger la batterie et alimenter les moteurs en même temps. Nous retenons **18 V et 60 W**.
+
+**Pourquoi 18 V.** Une batterie au plomb vide se charge [jusqu’à 14,7 V](https://dgs.dc.gov/sites/default/files/dc/sites/dgs/event_content/attachments/J.6I%20Power%20Sonic%201270.pdf), et le bloc doit rester au-dessus. Sa tension [varie de 3 %](https://www.meanwell.com/Upload/PDF/GST60A/GST60A-SPEC.PDF) : un bloc de 15 V peut descendre à 14,55 V, trop peu ; un bloc de 18 V ne descend pas sous 17,46 V. Cela suffit aussi à la LiFePO4 de repli, environ 14,4 V, et reste sous les [28 V admis](https://www.ti.com/lit/ds/symlink/bq24650.pdf) par le circuit de charge envisagé.
+
+**Pourquoi 60 W.** Le pire cas : le doseur force pendant que la batterie se recharge.
+
+| Ce qui consomme | Calcul | Puissance prise au bloc |
+| --- | --- | --- |
+| Charge de la batterie | 14,7 V × 1 A, rendement de 90 % | 16,3 W |
+| Moteur du doseur, limité par la carte | 12 V × 2 A, rendement de 90 % | 26,7 W |
+| Carte et Wi-Fi, en pointe | 3 W, rendement de 85 % | 3,5 W |
+| **Total** | | **46,5 W** |
+
+Il reste 13,5 W de marge, soit 22 % de la puissance du bloc. Le bec et la pesée ne bougent pas pendant que le doseur tourne : leurs deux servomoteurs bloqués ensemble prendraient 25,4 W (6 V × 1,8 A chacun, rendement de 85 %), moins que le doseur.
+
+Les limites de 1 A et de 2 A, les rendements et les 3 W de la carte sont des **estimations**, que la carte électronique devra respecter ou corriger. Sans limite, le moteur du doseur bloqué prendrait 5,5 A, soit 66 W : plus que le bloc.
 
 ## Les sources
 
 Recherche du 15 décembre 2026.
 
 - [Croquettes et types de doseurs](https://github.com/Argos-Domotique/eumaios/blob/main/docs/dev/recherches/doseurs-et-croquettes.md) : tous les faits, leur fiabilité et leurs liens.
+- [Composants, prix et matières](https://github.com/Argos-Domotique/eumaios/blob/main/docs/dev/recherches/composants-et-matieres.md) : les modèles comparés et leurs caractéristiques.
 - [La décision](https://github.com/Argos-Domotique/eumaios/blob/main/docs/adr/0002-une-roue-a-palettes-souples.md) : la roue souple plutôt que la vis.

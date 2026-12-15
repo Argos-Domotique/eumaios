@@ -57,6 +57,15 @@ Tous sont des pièces « Extended » [L]. Le capteur limite la précision, pas l
 
 Écarté : le chargeur [Mean Well DRC-40A](https://fr.rs-online.com/web/p/onduleurs/2835751), 34,06 € [X], car le 230 V entrerait dans le module.
 
+**Bloc secteur**, hors du module. Prix TTC chez BerryBase, livraison vers l’UE 9,90 € [L].
+
+| Modèle | Prix | Sortie | Remarques |
+| --- | --- | --- | --- |
+| [Mean Well GST60A18-P1J](https://www.berrybase.de/en/meanwell-gst60a18-p1j-switching-power-supply-18v-dc-3.33a-with-hollow-plug-5.5x2.1mm), retenu | 19,90 € [L] | 18 V ± 3 %, 3,33 A, 60 W ([fiche](https://www.meanwell.com/Upload/PDF/GST60A/GST60A-SPEC.PDF) [L]) | fiche 5,5 × 2,1 mm ; cordon C13 vendu à part |
+| [Mean Well GST90A19-P1M](https://www.berrybase.de/en/meanwell-gst90a19-p1m-switching-power-supply-19v-dc-4.74a-with-hollow-plug-5.5x2.5mm), repli | 29,90 € [L] | 19 V, 4,74 A, 90 W ([fiche](https://www.meanwell.com/Upload/PDF/GST90A/GST90A-SPEC.PDF) [L]) | fiche 5,5 × 2,5 mm |
+
+15 V est trop juste : 14,55 V au plus bas, pour une charge au plomb jusqu’à 14,7 V, limitée à 2,1 A ([PS-1270](https://dgs.dc.gov/sites/default/files/dc/sites/dgs/event_content/attachments/J.6I%20Power%20Sonic%201270.pdf) [L]). Le BQ24650 accepte 5 à 28 V en entrée [L]. Pire cas estimé à 46,5 W, calcul sur la page du site [D].
+
 **Énergie, estimation [D].** Wi-Fi connecté : 38 à 40 mA en moyenne ([Espressif](https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32s3/api-guides/low-power-mode/low-power-mode-wifi.html)). Toute la carte comptée à 1 W, soit 24 Wh par jour ; un repas de 6 portions, 2 Wh.
 
 | Batterie | 2 repas par jour (28 Wh) | 6 repas par jour (36 Wh) |
@@ -85,6 +94,7 @@ La déclaration d’un filament ne couvre pas la pièce imprimée.
 ## Reste à chercher
 
 1. Une source de silicone alimentaire abordable.
-2. Un bloc secteur de 15 à 19 V, avec son prix.
-3. Une fourchette de prix des pièces imprimées et la déclaration de Sculpteo.
-4. Tous les prix marqués [X].
+2. Une fourchette de prix des pièces imprimées et la déclaration de Sculpteo.
+3. Les prix marqués [X] : silicone et bac à croquettes. Le chargeur DRC-40A est écarté, son prix ne sert pas.
+
+Les prix GoTronic et Wattuneed des composants retenus et de leurs remplaçants ont été relus le 15 décembre 2026 : aucun n’a changé.

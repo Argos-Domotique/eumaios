@@ -1,0 +1,11 @@
+.groupe {
+  text-align: left;
+}
+
+.prix {
+  white-space: nowrap;
+}
+
+.remplacant + .remplacant {
+  margin-top: 0.5rem;
+}

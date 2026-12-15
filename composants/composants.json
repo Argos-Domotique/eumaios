@@ -1,0 +1,232 @@
+{
+  "composants": [
+    {
+      "id": "moteur-doseur",
+      "groupe": "Moteurs",
+      "fonction": "Tourner la roue du doseur",
+      "critique": true,
+      "reference": "Pololu 4756",
+      "vendeur": "GoTronic",
+      "lien": "https://www.gotronic.fr/art-motoreducteur-encodeur-4756-28114.htm",
+      "prixEur": 74.0,
+      "statut": "verifie",
+      "date": "2026-12-15",
+      "remplacants": [
+        {
+          "reference": "37Y3530-131",
+          "vendeur": "GoTronic",
+          "lien": "https://www.gotronic.fr/art-motoreducteur-encodeur-37y3530-131-20604.htm",
+          "prixEur": 26.3,
+          "statut": "verifie",
+          "date": "2026-12-15",
+          "note": "moins de couple : 3 kg·cm conseillés au lieu de 10"
+        }
+      ]
+    },
+    {
+      "id": "moteur-bec",
+      "groupe": "Moteurs",
+      "fonction": "Tourner le bec pivotant",
+      "critique": true,
+      "reference": "DSS-M15S-FB",
+      "vendeur": "GoTronic",
+      "lien": "https://www.gotronic.fr/art-servomoteur-270-dss-m15s-fb-31454.htm",
+      "prixEur": 18.5,
+      "statut": "verifie",
+      "date": "2026-12-15",
+      "remplacants": [
+        {
+          "reference": "17HM15-0904S",
+          "vendeur": "GoTronic",
+          "lien": "https://www.gotronic.fr/art-moteur-17hm15-0904s-23049.htm",
+          "prixEur": 25.7,
+          "statut": "verifie",
+          "date": "2026-12-15",
+          "note": "moteur pas à pas, à acheter avec le capteur à effet Hall"
+        },
+        {
+          "reference": "KY003HMS (A3141)",
+          "vendeur": "GoTronic",
+          "lien": "https://www.gotronic.fr/art-capteur-a-effet-hall-a3141-ky003hms-29150.htm",
+          "prixEur": 3.3,
+          "statut": "verifie",
+          "date": "2026-12-15",
+          "note": "capteur à effet Hall, qui repère le départ du 17HM15-0904S"
+        }
+      ]
+    },
+    {
+      "id": "moteur-bascule",
+      "groupe": "Moteurs",
+      "fonction": "Basculer la pesée",
+      "critique": true,
+      "reference": "DSS-M15S-FB",
+      "vendeur": "GoTronic",
+      "lien": "https://www.gotronic.fr/art-servomoteur-270-dss-m15s-fb-31454.htm",
+      "prixEur": 18.5,
+      "statut": "verifie",
+      "date": "2026-12-15",
+      "remplacants": [
+        {
+          "reference": "SER0030",
+          "vendeur": "GoTronic",
+          "lien": "https://www.gotronic.fr/art-servomoteur-20kg-180-47639.htm",
+          "prixEur": 17.2,
+          "statut": "verifie",
+          "date": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "fin-bascule",
+      "groupe": "Capteurs",
+      "fonction": "Confirmer que la pesée est revenue en place",
+      "critique": false,
+      "reference": "MS12R",
+      "vendeur": "GoTronic",
+      "lien": "https://www.gotronic.fr/art-microrupteur-ms12r-71.htm",
+      "prixEur": 2.8,
+      "statut": "verifie",
+      "date": "2026-12-15",
+      "remplacants": []
+    },
+    {
+      "id": "capteur-poids",
+      "groupe": "Capteurs",
+      "fonction": "Peser les croquettes",
+      "critique": true,
+      "reference": "SEN-HX711-01, 1 kg",
+      "vendeur": "GoTronic",
+      "lien": "https://www.gotronic.fr/art-capteur-de-force-1-kg-ampli-hx711-01-34888.htm",
+      "prixEur": 7.5,
+      "statut": "verifie",
+      "date": "2026-12-15",
+      "remplacants": [
+        {
+          "reference": "CZL635, 5 kg",
+          "vendeur": "GoTronic",
+          "lien": "https://www.gotronic.fr/art-capteur-de-force-5-kg-czl635-5-17599.htm",
+          "prixEur": 9.5,
+          "statut": "verifie",
+          "date": "2026-12-15",
+          "note": "vendu sans convertisseur"
+        }
+      ]
+    },
+    {
+      "id": "convertisseur-poids",
+      "groupe": "Capteurs",
+      "fonction": "Lire le capteur de poids",
+      "critique": true,
+      "reference": "HX711",
+      "vendeur": "GoTronic",
+      "lien": "https://www.gotronic.fr/art-capteur-de-force-1-kg-ampli-hx711-01-34888.htm",
+      "prixEur": 0,
+      "statut": "compris",
+      "date": "2026-12-15",
+      "comprisDans": "capteur-poids",
+      "remplacants": [
+        {
+          "reference": "ADS1232IPWR",
+          "vendeur": "JLCPCB",
+          "lien": "https://jlcpcb.com/partdetail/C27919",
+          "prixEur": 3,
+          "statut": "estime",
+          "date": "2026-12-15",
+          "note": "2,63 $ affichés par JLCPCB, arrondis ; puce à poser sur la carte"
+        }
+      ]
+    },
+    {
+      "id": "niveau-reservoir",
+      "groupe": "Capteurs",
+      "fonction": "Mesurer le niveau du réservoir, sous le couvercle",
+      "critique": false,
+      "reference": "VL53L4CD (ADA5396)",
+      "vendeur": "GoTronic",
+      "lien": "https://www.gotronic.fr/art-capteur-de-distance-vl53l4cd-ada5396-35216.htm",
+      "prixEur": 20.9,
+      "statut": "verifie",
+      "date": "2026-12-15",
+      "repliSansPiece": "Calcul d’après les grammes servis, sans capteur",
+      "remplacants": []
+    },
+    {
+      "id": "niveau-eau",
+      "groupe": "Capteurs",
+      "fonction": "Signaler le bidon d’eau presque vide, de l’extérieur",
+      "critique": false,
+      "reference": "SEN0204",
+      "vendeur": "GoTronic",
+      "lien": "https://www.gotronic.fr/art-capteur-de-niveau-gravity-sen0204-25154.htm",
+      "prixEur": 15.2,
+      "statut": "verifie",
+      "date": "2026-12-15",
+      "remplacants": [
+        {
+          "reference": "SEN0715",
+          "vendeur": "GoTronic",
+          "lien": "https://www.gotronic.fr/art-capteur-niv--capa-compact-49745.htm",
+          "prixEur": 10.5,
+          "statut": "verifie",
+          "date": "2026-12-15",
+          "note": "épaisseur de paroi non indiquée"
+        }
+      ]
+    },
+    {
+      "id": "batterie",
+      "groupe": "Énergie",
+      "fonction": "Tenir au moins 24 heures sans courant",
+      "critique": true,
+      "reference": "Power-Sonic PS-1270, plomb 12 V 7 Ah",
+      "vendeur": "GoTronic",
+      "lien": "https://www.gotronic.fr/art-batterie-ps1270gb-5655.htm",
+      "prixEur": 24.9,
+      "statut": "verifie",
+      "date": "2026-12-15",
+      "remplacants": [
+        {
+          "reference": "PowerBrick+ LiFePO4 12,8 V 7,5 Ah",
+          "vendeur": "Wattuneed",
+          "lien": "https://www.wattuneed.com/fr/batteries-lithium/6752-batterie-lithium-powerbrick-pb1275-75-ah-128-v-lifepo4-0712971137790.html",
+          "prixEur": 94.12,
+          "statut": "verifie",
+          "date": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "bloc-secteur",
+      "groupe": "Énergie",
+      "fonction": "Alimenter le module et charger la batterie",
+      "critique": true,
+      "reference": "Mean Well GST60A18-P1J, 18 V 60 W",
+      "vendeur": "BerryBase",
+      "lien": "https://www.berrybase.de/en/meanwell-gst60a18-p1j-switching-power-supply-18v-dc-3.33a-with-hollow-plug-5.5x2.1mm",
+      "prixEur": 19.9,
+      "statut": "verifie",
+      "date": "2026-12-15",
+      "remplacants": [
+        {
+          "reference": "Mean Well GST90A19-P1M, 19 V 90 W",
+          "vendeur": "BerryBase",
+          "lien": "https://www.berrybase.de/en/meanwell-gst90a19-p1m-switching-power-supply-19v-dc-4.74a-with-hollow-plug-5.5x2.5mm",
+          "prixEur": 29.9,
+          "statut": "verifie",
+          "date": "2026-12-15",
+          "note": "fiche de 5,5 × 2,5 mm au lieu de 5,5 × 2,1 mm"
+        }
+      ]
+    }
+  ],
+  "totalEur": 202.2,
+  "nonCompte": [
+    "La livraison : 9,90 € pour BerryBase vers la France ; celle de GoTronic dépend de la commande",
+    "Le cordon secteur du bloc (prise IEC C13), vendu à part : environ 8 € (estimation)",
+    "Les pièces au contact des croquettes : roue, palettes, pesée, bec et réservoir",
+    "La carte électronique, avec le circuit de charge et les commandes des moteurs",
+    "Les câbles, les connecteurs, le fusible de la batterie et la visserie",
+    "Le coffret, les gamelles et le bidon d’eau"
+  ]
+}

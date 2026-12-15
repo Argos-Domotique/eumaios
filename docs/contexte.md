@@ -38,7 +38,7 @@ Spec : [`docs/specs/choix-doseur.md`](specs/choix-doseur.md). Sources : `docs/de
 - **Croquettes jusqu’à 20 mm.**
 - **Pesée basculante, 250 g au plus par versement** ; ± 5 g par portion, l’écart étant reporté sur le repas suivant.
 - **Gamelles en arc de cercle devant le module**, dos au mur, pour un bec mû par un servomoteur.
-- **Bloc secteur hors du module**, environ 15 à 19 V : jamais de 230 V à l’intérieur. **Batterie au plomb 12 V 7 Ah** rechargée par la carte, pour au moins 24 heures. ~~Piles à changer~~ : écartées, la recharge doit être automatique.
+- **Bloc secteur hors du module**, 18 V et 60 W (calcul sur la page « Choix du doseur et des composants ») : jamais de 230 V à l’intérieur. **Batterie au plomb 12 V 7 Ah** rechargée par la carte, pour au moins 24 heures. ~~Piles à changer~~ : écartées, la recharge doit être automatique.
 - **Budget** : un repère de 350 € pour le doseur, la pesée, le bec, les moteurs, les capteurs et la batterie. Ce n’est pas le coût du distributeur entier.
 
 ## La structure, reprise de thyra
@@ -55,7 +55,7 @@ Porter les composants de thyra (branche de développement la plus récente) au l
 | Utiliser le distributeur | mise en route, bouton, voyant, défauts | `programme-autonome`, puis `page-reglages` |
 | Contrat d’API | contrat unique dont les tableaux sont générés | `page-reglages` |
 
-Dossiers du dépôt, créés par la première version qui en a besoin : `modele/` (FreeCAD piloté par Python, un seul fichier de paramètres), `electronique/` (KiCad et fichiers de fabrication), `programme/`, `api/`. Les livrables générés vont sous `docs-site/static/` et la CI les vérifie.
+Dossiers du dépôt, créés par la première version qui en a besoin : `modele/` (FreeCAD piloté par Python, un seul fichier de paramètres), `electronique/` (KiCad et fichiers de fabrication), `programme/`, `api/`. `composants/` existe déjà : la liste des composants achetés, décrite une seule fois et relue par la carte et les plans. Les livrables générés vont sous `docs-site/static/` et la CI les vérifie.
 
 ## Les quantités, en chiffres
 
