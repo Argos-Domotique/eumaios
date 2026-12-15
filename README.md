@@ -8,22 +8,22 @@ Le nom vient du grec *Εὔμαιος* : Eumée est le serviteur fidèle d’Uly
 
 <!-- sync:avancement-feuille-de-route -->
 <p align="center">
-  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="docs/img/avancement-feuille-de-route.svg" alt="Feuille de route : 0 % (0 versions livrées sur 9, 9 restantes)" width="760" /></a>
+  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="docs/img/avancement-feuille-de-route.svg" alt="Feuille de route : 11 % (1 versions livrées sur 9, 8 restantes)" width="760" /></a>
 </p>
 <p align="center">
   <b>Ouvrable maintenant</b><br />
-  Choisir le doseur et les composants <i>(Prochaine)</i>
+  Carte électronique <i>(Prochaine)</i>
 </p>
 <p align="center">
   <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/ouvrables-1-1b6b3a?style=for-the-badge" alt="1 versions ouvrables" /></a>
-  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/bloqu%C3%A9es-8-1e3a5f?style=for-the-badge" alt="8 versions bloquées" /></a>
+  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/bloqu%C3%A9es-7-1e3a5f?style=for-the-badge" alt="7 versions bloquées" /></a>
   <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/feuille_de_route-%E2%86%92-0f2338?style=for-the-badge" alt="Toute la feuille de route" /></a>
 </p>
 <!-- /sync:avancement-feuille-de-route -->
 
 ## Où en est le projet
 
-Rien n’est encore dessiné ni construit : les choix de départ et la feuille de route sont posés. La prochaine version compare les façons de doser les croquettes.
+Rien n’est encore dessiné ni construit. Le doseur et les composants sont choisis sur dossier, pas encore essayés : une roue à palettes souples, expliquée et chiffrée sur la page [Choix du doseur et des composants](https://argos-domotique.github.io/eumaios/docs/distributeur/choix-du-doseur). La prochaine version dessine la carte électronique.
 
 ## Le distributeur en bref
 
@@ -32,6 +32,8 @@ Rien n’est encore dessiné ni construit : les choix de départ et la feuille d
 | Animaux | Chiens ou chats, jusqu’à 10 par module, un type de croquettes par module |
 | Gamelles | Jusqu’à 6, servies l’une après l’autre par un bec pivotant |
 | Réservoir | 40 L, environ 14 kg |
+| Croquettes | 20 mm au plus |
+| Doseur | Une roue à palettes souples, à éprouver au banc d’essai |
 | Portions | Pesées, réglées en grammes pour chaque gamelle |
 | Repas | 2 par jour par défaut, réglables de 1 à 6 |
 | Eau | Un bloc séparé, bidon de 10 L rempli à la main |

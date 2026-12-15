@@ -1,0 +1,256 @@
+// npm test (dans composants/)
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {test} from 'node:test';
+
+import {erreurs} from './verifier.mjs';
+
+const valeur = (texte = '12 V') => ({valeur: texte, fiches: ['fiche-1']});
+const technique = (champs = {}) => ({
+  tension: valeur(),
+  courantNormal: valeur('0,2 A'),
+  courantMax: valeur('5 A'),
+  commande: valeur('pont en H'),
+  connecteur: valeur('6 contacts'),
+  cotes: valeur('37 × 95 mm'),
+  masse: valeur('210 g'),
+  fixation: valeur('6 vis M3'),
+  ...champs,
+});
+const ecarts = (champs = {}) => ({carte: 'Aucun', plans: 'Plus court de 5 mm', ...champs});
+const article = (champs = {}) => ({
+  reference: 'R-1',
+  vendeur: 'Vendeur',
+  lien: 'https://exemple.fr/r-1',
+  prixEur: 10.1,
+  statut: 'verifie',
+  date: '2026-12-15',
+  ...champs,
+});
+const remplacant = (champs = {}) => article({reference: 'R-2', ecarts: ecarts(), ...champs});
+const composant = (champs = {}) => ({
+  ...article(),
+  id: 'moteur',
+  groupe: 'Moteurs',
+  fonction: 'Faire tourner',
+  critique: true,
+  remplacants: [remplacant()],
+  ...champs,
+});
+const livraison = (champs = {}) => ({
+  vendeur: 'Vendeur',
+  lien: 'https://exemple.fr/livraison',
+  prixEur: 0,
+  statut: 'verifie',
+  date: '2026-12-15',
+  ...champs,
+});
+const matiere = (champs = {}) => ({
+  id: 'pa12',
+  nom: 'PA12',
+  lien: 'https://exemple.fr/pa12.pdf',
+  declare: 'Conforme au règlement 1935/2004',
+  aConfirmer: 'La durée du contact',
+  ...champs,
+});
+const donnees = (composants, totalEur, champs = {}) => ({
+  composants,
+  livraisons: [livraison()],
+  matieres: [matiere()],
+  techniques: {'R-1': technique(), 'R-2': technique()},
+  fiches: [{id: 'fiche-1', nom: 'Fiche du moteur', lien: 'https://exemple.fr/fiche.pdf'}],
+  impression: {tarifMinEurCm3: 0.5, tarifMaxEurCm3: 1.5},
+  repereEur: 350,
+  totalEur,
+  totalMaxEur: totalEur,
+  nonCompte: ['Le réservoir'],
+  ...champs,
+});
+const imprimee = (champs = {}) =>
+  composant({
+    groupe: 'Au contact des croquettes',
+    contactAlimentaire: true,
+    matiere: 'pa12',
+    volumeCm3: 100,
+    prixEur: 50,
+    prixMaxEur: 150,
+    statut: 'estime',
+    remplacants: [article({reference: 'R-2', matiere: 'pa12'})],
+    ...champs,
+  });
+const refuse = (liste, motif) => {
+  const trouvees = erreurs(liste);
+  assert.ok(trouvees.some((e) => motif.test(e)), `attendu ${motif}, trouvé :\n${trouvees.join('\n')}`);
+};
+
+const publiee = JSON.parse(readFileSync(new URL('./composants.json', import.meta.url), 'utf8'));
+
+test('la liste publiée ne contient aucune erreur', () => {
+  assert.deepEqual(erreurs(publiee), []);
+});
+
+test('dans la liste publiée, les pièces sans lesquelles aucun repas ne sort sont critiques', () => {
+  const critiques = publiee.composants.filter((c) => c.critique).map((c) => c.id);
+  for (const id of [
+    'moteur-doseur', 'moteur-bec', 'moteur-bascule', 'capteur-poids', 'convertisseur-poids',
+    'batterie', 'bloc-secteur', 'roue', 'carter-roue', 'bac-pesee', 'bec', 'palettes',
+  ]) {
+    assert.ok(critiques.includes(id), `${id} doit être critique`);
+  }
+});
+
+test('la demande à Sculpteo cite les volumes des pièces imprimées', () => {
+  const page = readFileSync(new URL('../docs/distributeur/choix-du-doseur.mdx', import.meta.url), 'utf8');
+  const cites = page.match(/pièces d'environ ([\d, et]+) cm³/)?.[1].match(/\d+/g)?.map(Number);
+  const volumes = publiee.composants.filter((c) => c.volumeCm3).map((c) => c.volumeCm3);
+  const tries = (liste) => [...(liste ?? [])].sort((a, b) => a - b);
+  assert.deepEqual(tries(cites), tries(volumes));
+});
+
+test('une liste complète est acceptée, centimes compris', () => {
+  // 10,10 + 20,20 ne fait pas exactement 30,30 en virgule flottante.
+  assert.deepEqual(erreurs(donnees([composant(), composant({id: 'b', prixEur: 20.2})], 30.3)), []);
+});
+
+for (const champ of ['id', 'groupe', 'fonction', 'reference', 'vendeur', 'lien', 'prixEur', 'statut', 'date']) {
+  test(`un composant sans ${champ} est refusé`, () => {
+    const trouvees = erreurs(donnees([composant({[champ]: undefined})], 10.1));
+    assert.ok(trouvees.some((e) => e.includes(champ)), trouvees.join('\n'));
+  });
+}
+
+test('un lien, un statut, une date ou un prix mal formés sont refusés', () => {
+  for (const [champ, valeur] of [
+    ['lien', 'exemple.fr'],
+    ['statut', 'peut-être'],
+    ['date', '15/12/2026'],
+    ['date', '2026-02-30'],
+    ['prixEur', '10,10'],
+    ['prixEur', 0],
+    ['prixEur', -1],
+  ]) {
+    const trouvees = erreurs(donnees([composant({[champ]: valeur})], 10.1));
+    assert.ok(trouvees.some((e) => e.includes(champ)), `${champ} = ${valeur}`);
+  }
+});
+
+test('un prix de 0 € est accepté seulement si l’article est compris dans un autre', () => {
+  const compris = (comprisDans) => composant({id: 'puce', prixEur: 0, statut: 'compris', comprisDans});
+  assert.deepEqual(erreurs(donnees([composant(), compris('moteur')], 10.1)), []);
+  assert.equal(erreurs(donnees([composant(), compris('inconnu')], 10.1)).length, 1);
+  assert.equal(erreurs(donnees([composant(), compris(undefined)], 10.1)).length, 1);
+});
+
+test('une pièce critique sans remplaçant est refusée, une autre non', () => {
+  assert.match(erreurs(donnees([composant({remplacants: []})], 10.1))[0], /remplaçant/);
+  assert.deepEqual(erreurs(donnees([composant({critique: false, remplacants: []})], 10.1)), []);
+});
+
+test('dire si la pièce est critique est obligatoire', () => {
+  assert.match(erreurs(donnees([composant({critique: undefined})], 10.1))[0], /critique/);
+});
+
+test('un remplaçant incomplet est refusé', () => {
+  const incomplet = composant({remplacants: [remplacant({lien: undefined})]});
+  assert.match(erreurs(donnees([incomplet], 10.1))[0], /R-2.*lien/);
+});
+
+test('deux composants de même id sont refusés', () => {
+  assert.match(erreurs(donnees([composant(), composant()], 20.2))[0], /moteur.*deux fois/);
+});
+
+test('un total faux est refusé', () => {
+  assert.match(erreurs(donnees([composant()], 10.11))[0], /total/);
+});
+
+test('une liste vide, ou qui ne dit pas ce que le total ne compte pas, est refusée', () => {
+  assert.ok(erreurs(donnees([], 0)).length > 0);
+  assert.match(erreurs({...donnees([composant()], 10.1), nonCompte: []})[0], /nonCompte/);
+});
+
+test('une fourchette est acceptée sur une estimation, et le total garde ses deux bornes', () => {
+  assert.deepEqual(erreurs(donnees([composant(), imprimee({id: 'bec'})], 60.1, {totalMaxEur: 160.1})), []);
+  refuse(donnees([composant(), imprimee({id: 'bec'})], 60.1, {totalMaxEur: 160}), /total haut/);
+});
+
+test('une fourchette à l’envers, ou sur un prix vérifié, est refusée', () => {
+  refuse(donnees([composant({statut: 'estime', prixMaxEur: 9})], 10.1), /prixMaxEur/);
+  refuse(donnees([composant({prixMaxEur: 20})], 10.1), /prixMaxEur/);
+});
+
+test('le prix d’une pièce imprimée doit suivre son volume et le tarif', () => {
+  refuse(donnees([imprimee({prixEur: 40})], 40, {totalMaxEur: 150}), /volumeCm3/);
+  refuse(donnees([imprimee({prixMaxEur: 140})], 50, {totalMaxEur: 140}), /volumeCm3/);
+});
+
+test('un article au contact des croquettes, remplaçant compris, doit nommer une matière décrite', () => {
+  const total = {totalMaxEur: 150};
+  refuse(donnees([imprimee({matiere: undefined})], 50, total), /matiere/);
+  refuse(donnees([imprimee({matiere: 'inconnue'})], 50, total), /matiere/);
+  refuse(donnees([imprimee({remplacants: [article({reference: 'R-2'})]})], 50, total), /R-2.*matiere/);
+});
+
+for (const champ of ['nom', 'lien', 'declare', 'aConfirmer']) {
+  test(`une matière sans ${champ} est refusée`, () => {
+    refuse(donnees([composant()], 10.1, {matieres: [matiere({[champ]: undefined})]}), new RegExp(`pa12.*${champ}`));
+  });
+}
+
+test('la livraison de chaque vendeur entre dans le total', () => {
+  const payante = {livraisons: [livraison({prixEur: 9.9})]};
+  assert.deepEqual(erreurs(donnees([composant()], 20, payante)), []);
+  refuse(donnees([composant()], 10.1, payante), /total/);
+  refuse(donnees([composant()], 10.1, {livraisons: []}), /livraison.*Vendeur/);
+});
+
+test('un repère de budget absent est refusé', () => {
+  refuse(donnees([composant()], 10.1, {repereEur: undefined}), /repereEur/);
+});
+
+const CHAMPS_TECHNIQUES = [
+  'tension', 'courantNormal', 'courantMax', 'commande', 'connecteur', 'cotes', 'masse', 'fixation',
+];
+for (const champ of CHAMPS_TECHNIQUES) {
+  test(`un composant ou un remplaçant sans ${champ} est refusé`, () => {
+    const incomplet = technique({[champ]: undefined});
+    for (const reference of ['R-1', 'R-2']) {
+      const techniques = {'R-1': technique(), 'R-2': technique(), [reference]: incomplet};
+      refuse(donnees([composant()], 10.1, {techniques}), new RegExp(`${reference} : ${champ}`));
+    }
+  });
+}
+
+test('un composant sans aucune caractéristique est refusé, sauf au contact des croquettes', () => {
+  refuse(donnees([composant()], 10.1, {techniques: {'R-2': technique()}}), /R-1 : tension/);
+  assert.deepEqual(erreurs(donnees([imprimee()], 50, {totalMaxEur: 150, techniques: {}})), []);
+});
+
+test('une valeur non trouvée s’écrit null, jamais par un texte vide', () => {
+  const avec = (masse) => donnees([composant()], 10.1, {techniques: {'R-1': technique({masse}), 'R-2': technique()}});
+  assert.deepEqual(erreurs(avec({valeur: null})), []);
+  refuse(avec({valeur: ''}), /masse/);
+  refuse(avec({valeur: ' ', fiches: ['fiche-1']}), /masse/);
+  refuse(avec({fiches: ['fiche-1']}), /masse/);
+});
+
+test('une valeur trouvée doit renvoyer à une fiche décrite', () => {
+  const masse = (fiches) => technique({masse: {valeur: '210 g', fiches}});
+  const avec = (fiches) => donnees([composant()], 10.1, {techniques: {'R-1': masse(fiches), 'R-2': technique()}});
+  for (const fiches of [undefined, [], ['inconnue'], ['fiche-1', 'inconnue']]) refuse(avec(fiches), /masse.*fiche/);
+});
+
+test('une fiche incomplète, en double ou sans https est refusée', () => {
+  const fiche = {id: 'fiche-1', nom: 'Fiche', lien: 'https://exemple.fr/f.pdf'};
+  const avec = (fiches) => donnees([composant()], 10.1, {fiches});
+  refuse(avec([{...fiche, nom: undefined}]), /fiche-1.*nom/);
+  refuse(avec([{...fiche, lien: 'exemple.fr'}]), /fiche-1.*lien/);
+  refuse(avec([fiche, fiche]), /fiche-1.*deux fois/);
+});
+
+test('un remplaçant doit dire ce qu’il change pour la carte et pour les plans', () => {
+  for (const champ of ['carte', 'plans']) {
+    const muet = remplacant({ecarts: ecarts({[champ]: undefined})});
+    refuse(donnees([composant({remplacants: [muet]})], 10.1), new RegExp(`R-2.*${champ}`));
+  }
+  refuse(donnees([composant({remplacants: [remplacant({ecarts: undefined})]})], 10.1), /R-2.*carte/);
+});

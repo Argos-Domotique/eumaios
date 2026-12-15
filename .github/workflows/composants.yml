@@ -1,0 +1,33 @@
+name: Composants
+
+# Lance les tests de la liste des composants (composants/) : échoue si un
+# composant ou ses caractéristiques techniques sont incomplets, si une pièce
+# critique n’a pas de remplaçant ou si le total est faux.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: composants-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  composants:
+    name: composants
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+
+      - name: Tests Node
+        working-directory: composants
+        run: npm test

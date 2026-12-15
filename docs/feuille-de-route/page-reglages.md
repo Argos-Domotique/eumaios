@@ -1,6 +1,6 @@
 ---
 sidebar_label: "Page de réglages"
-sidebar_position: 7
+sidebar_position: 6
 ---
 
 # Page de réglages

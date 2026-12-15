@@ -161,6 +161,11 @@ table {
   width: 100%;
 }
 
+/* Un tableau trop large défile dans son cadre, pas la page entière. */
+.tableau-large {
+  overflow-x: auto;
+}
+
 .markdown table tr {
   background: transparent;
   border-top: 0;

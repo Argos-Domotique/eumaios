@@ -1,6 +1,6 @@
 ---
 sidebar_label: "Guide de montage"
-sidebar_position: 5
+sidebar_position: 4
 ---
 
 # Guide de montage

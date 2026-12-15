@@ -41,6 +41,9 @@ roles:
   readme:
     paths:
       - README.md
+  test-roots:
+    paths:
+      - composants/
   agent-adapter:
     paths:
       - AGENTS.md

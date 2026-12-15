@@ -1,4 +1,3 @@
-# Géré par workflow-agents-pack (update-from-pack.sh --with-docs le rafraîchit). Pour le personnaliser, supprime cette ligne : le pack ne le touchera plus.
 name: Build docs
 
 # Check de PR, et build réutilisé par deploy-docs.yml sur main (workflow_call) :
@@ -38,6 +37,7 @@ jobs:
             docs:
               - 'docs/**'
               - 'docs-site/**'
+              - 'composants/**' # liste affichée par le site
               - '.github/workflows/build-docs.yml'
 
   build-docs:

@@ -1,0 +1,319 @@
+---
+sidebar_position: 1.5
+title: Choix du doseur et des composants
+---
+
+import TableauComposants from '@site/src/components/TableauComposants';
+import {TableauImpression, TableauMatieres, tarifBas, tarifHaut} from '@site/src/components/TableauMatieres';
+import {ListeFiches, TableauCarte, TableauEcarts, TableauPlans} from '@site/src/components/TableauTechnique';
+
+# Choix du doseur et des composants
+
+Le doseur fait descendre les croquettes du réservoir vers la pesée. Nous retenons **une roue à palettes souples** : quand une croquette se coince, la palette plie au lieu de la broyer ou de bloquer le moteur. Si les essais la font échouer, une **grosse vis qui tourne dans les deux sens** la remplacera.
+
+:::warning[Choisi sur dossier, pas encore essayé]
+
+Aucune source trouvée ne prouve qu’un doseur, roue ou vis, fonctionne avec des croquettes de 20 mm. Le banc d’essai devra le montrer : [ce qui reste à prouver](#à-prouver-au-banc-dessai). Ne commandez rien avant.
+
+:::
+
+## L’essentiel
+
+| Question | Réponse |
+| --- | --- |
+| Doseur retenu | une roue à palettes souples |
+| Repli | une grosse vis réversible, avec une lèvre souple à l’entrée |
+| Taille des croquettes | 20 mm au plus, petites croquettes pour chat comprises |
+| Versement | 250 g au plus ; une portion plus grosse est servie en plusieurs fois |
+| Précision | ± 5 g par portion, visés et **non garantis** |
+| Écart de pesée | reporté sur le repas suivant de la même gamelle |
+| Durée | 5 minutes au plus visées pour 6 portions ordinaires |
+| Nettoyage | doseur, pesée et bec retirés sans outil, lavés à l’eau tiède |
+
+## Ce qui compte, dans l’ordre
+
+1. **Ne pas se bloquer** : un repas faux de 5 g est sans gravité, un repas non servi ne l’est pas.
+2. **Ne jamais servir trop.**
+3. **Se nettoyer facilement.**
+4. **Être précis.**
+5. **Coûter peu.**
+6. **Être silencieux.**
+
+## Les doseurs comparés
+
+Les colonnes suivent l’ordre des priorités. Chaque avis dit d’où il vient :
+
+- **mesuré** : un essai publié, avec ses chiffres ;
+- **vendeur** : affirmé par celui qui vend, sans preuve ;
+- **bricoleur** : rapporté par quelqu’un qui l’a construit ;
+- **estimé** : notre déduction ou une anecdote ;
+- **à revérifier** : lu seulement dans un extrait de recherche, sans ouvrir la page ;
+- **?** : rien trouvé.
+
+Aucun de ces doseurs n’a d’essai **mesuré** avec de grosses croquettes.
+
+<div className="tableau-large">
+
+| Doseur | Blocage | Servir trop | Nettoyage | Précision | Coût | Bruit | Avis |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Roue à palettes souples** | « évite d’écraser » ([vendeur](https://shopabunda.com/products/zevro-gat200-indispensable-dry-food-dispenser-dual-control-black-chrome), à revérifier) ; un modèle [limité à 16 mm](https://litter-robot.com/support/article/what-type-of-food-can-the-feeder-robot-dispense) (vendeur, à revérifier) | lâche par paquets : doit ralentir avant la fin (estimé) | facile (estimé) | une poche de 20 à 30 g lâchée d’un coup raterait les 5 g (estimé) | palettes à remplacer (estimé) | ? | **Retenu** |
+| **Grosse vis** | à l’entrée, [réglé](https://hackaday.io/project/202574-jp-ecatfeeder) par un va-et-vient et une lèvre souple (bricoleur) | ? | long : un tube (estimé) | ? | ? | ? | **Repli** |
+| Roue rigide | [aucun](https://blog.lapinozz.com/project/2023/01/28/cat-feeder.html) (bricoleur), mais risque de cisailler les grosses croquettes (estimé) | lâche par paquets (estimé) | facile (estimé) | comme la roue souple (estimé) | ? | ? | Risqué à 20 mm |
+| Vis souple ou sans âme | [mieux](https://hackaday.com/2020/01/17/a-simple-auger-pet-feeder) avec des croquettes de chat (estimé) | ? | moyen (estimé) | ? | ? | ? | Non prouvé |
+| Goulotte vibrante | ? | [arrêt par la balance](https://patents.google.com/patent/US7882804), décrit dans un brevet | facile (estimé) | ? | ? | bruyant (estimé) | Possible pour finir une pesée |
+| Trappe | [pince](https://archive.org/download/Arduino-2013-02/Automatic-Dog-Feeder.pdf) les croquettes en se fermant (estimé, à revérifier) | ? | facile (estimé) | ? | ? | ? | Insuffisante seule |
+| Tapis | [débris et désalignement](https://support.petsafe.net/articles/my-petsafe-smart-feed-automatic-pet-feeder-is-not-dispensing-the-correct-amount-of-food/) (vendeur) | ? | difficile (estimé) | ? | ? | ? | Écarté |
+| Tambour à godets | grosses croquettes non essayées | ? | moyen (estimé) | [0,7 à 1,8 g par godet](https://hackaday.io/project/193119-automatic-cat-feeder-3d-printable/details) (bricoleur) | ? | ? | Non prouvé à 20 mm |
+
+</div>
+
+Le coût et le bruit n’ont donc pas pesé dans le choix : aucun chiffre ne permet de comparer.
+
+### Pourquoi la roue souple
+
+- Elle répond à la première priorité : la palette cède avant la croquette et avant le moteur.
+- Elle a peu de pièces et se lave facilement.
+- Une vis à la bonne taille serait encombrante : un [guide industriel](https://kwsmfg.com/wp-content/themes/va/pdf/SC-Eng-Guide-Bulk-Material-Characteristics.pdf) demande environ 23 cm de diamètre pour des morceaux de 19 mm.
+
+Ce qu’elle coûte : ses palettes s’usent. Une plaque de silicone alimentaire à environ 32 € permet d’en découper plusieurs jeux ([les matières](#les-matières-au-contact-des-croquettes)).
+
+### Pourquoi garder la vis en repli
+
+Un bricoleur a réglé ses blocages en la faisant aller et venir et en ajoutant une lèvre souple. Elle est prévue sur la même fixation et avec le même moteur, si possible, pour ne pas tout redessiner.
+
+## Vos croquettes conviennent-elles ?
+
+Mesurez la plus grande dimension de vos croquettes : **20 mm au plus**. Le doseur est conçu pour cette taille et sera essayé jusqu’à 22 mm, pour garder une marge. Les petites croquettes pour chat sont prévues dans le même modèle ; cela aussi reste à essayer.
+
+| Croquette | Taille | D’où vient le chiffre |
+| --- | --- | --- |
+| Chat | 6,8 à 7,1 mm de diamètre | [mesuré](https://pmc.ncbi.nlm.nih.gov/articles/PMC7680178) |
+| Chien, format « large » | 15 à 16 mm | [mesuré](https://img.petfoodindustry.com/files/base/wattglobalmedia/all/document/2015/02/pfi.13PFFUSA_poster_Figge.pdf) |
+| Grand chien, Edgard & Cooper | 18 mm | [vendeur](https://faq.edgardcooper.com/en/articles/8862394-what-is-the-size-of-edgard-cooper-dog-kibble), à revérifier |
+| Race géante, Royal Canin Giant | environ 20 mm | [estimé](https://zooplus.de/shop/hunde/hundefutter_trockenfutter/royal_canin_size/giant/5275), à revérifier |
+
+Royal Canin, Hill’s et Purina ne publient aucune taille officielle que nous ayons trouvée : mesurez, ne vous fiez pas au nom du sac.
+
+## Peser une portion
+
+1. La roue remplit la pesée, un petit bac posé sur un capteur de poids.
+2. Près du poids voulu, elle ralentit, puis s’arrête un peu avant.
+3. S’il manque plus de 5 g, elle avance d’un petit cran.
+4. Le bac bascule et se vide par le bec dans la gamelle.
+5. Le poids doit revenir à zéro. Sinon, le bac bascule de nouveau.
+
+La pesée contient **250 g au plus**. Une portion de 600 g, par exemple, demande trois versements dans la même gamelle.
+
+### La précision
+
+Nous visons **± 5 g par portion, sans le garantir** : aucun résultat publié n’a été trouvé pour un distributeur domestique avec pesée. Cinq grammes représentent 4 à 6 grosses croquettes (estimé).
+
+L’écart mesuré est **reporté sur le repas suivant de la même gamelle** : 4 g de trop le matin, 4 g de moins le soir. Le report ne dépasse jamais le maximum par jour de la gamelle, et un repas sauté n’est pas rattrapé.
+
+### Si une croquette se coince
+
+Trois signes le montrent, sans capteur en plus : le moteur force, il ne tourne plus, ou le poids ne monte plus. Le doseur recule et réessaie 3 fois. S’il n’y arrive pas, il s’arrête, allume un voyant et le signale sur la page de réglages.
+
+## Nettoyer
+
+Le doseur, la pesée et le bec se retirent **sans outil** et se lavent à l’eau tiède. Les moteurs et le capteur de poids restent en place. Deux fabricants de distributeurs conseillent un nettoyage [au moins une fois](https://litter-robot.com/ca/support/article/feeder-robot-care-cleaning) [par mois](https://ca.petlibro.com/pages/how-often-should-i-clean-the-feeder).
+
+## À prouver au banc d’essai
+
+La version `banc-essai` essaiera le doseur, la pesée et le bec avec de vraies croquettes, avant de construire le distributeur entier. Elle devra établir :
+
+<div className="tableau-large">
+
+| À prouver | Si l’essai échoue |
+| --- | --- |
+| la **taille et la masse réelles** des croquettes, du chat à la race géante | corriger la taille acceptée, 20 mm au plus aujourd’hui |
+| les **blocages** à 7, 18, 20 et 22 mm, avec le recul et les 3 essais | la grosse vis réversible |
+| les **grammes qui tombent encore** après l’arrêt du moteur, pour chaque taille | arrêter la roue plus tôt et finir par petits crans ; au-delà, à décider |
+| l’**effort demandé au moteur**, réservoir plein et croquette coincée | à décider : le moteur de remplacement n’est pas plus fort |
+| la **voûte** : des croquettes qui se tiennent entre elles et ne descendent plus, réservoir plein, à moitié et presque vide, après plusieurs jours | à décider |
+| les **croquettes cassées et les miettes** par kilo servi | à décider |
+| l’**usure des palettes**, l’effet de la graisse et le temps de nettoyage, après plusieurs semaines | une autre épaisseur ou une autre dureté de silicone |
+| la **poussière** devant le capteur qui mesure le niveau du réservoir | calculer le niveau d’après les grammes servis |
+| **un seul doseur** pour le chat et la race géante | deux roues à échanger |
+
+</div>
+
+« À décider » : aucun repli n’est encore choisi.
+
+## Les composants
+
+Les moteurs, les capteurs, l’énergie et les pièces qui touchent les croquettes. Les prix sont lus sur la page du vendeur le jour indiqué ; un prix **estimé** est signalé. La livraison est comptée à part, une fois par vendeur.
+
+<TableauComposants />
+
+### La batterie
+
+Elle doit tenir **au moins 24 heures sans courant, repas compris**. D’après notre estimation, elle y arrive ; aucun essai ne l’a encore montré.
+
+| Batterie | 2 repas par jour | 6 repas par jour |
+| --- | --- | --- |
+| Plomb 12 V 7 Ah, retenue | 1,5 jour | 1,2 jour |
+| LiFePO4 12,8 V 7,5 Ah, repli | 2,7 jours | 2,1 jours |
+
+Le calcul compte 1 W en permanence pour la carte et 2 Wh par repas de 6 portions. Il n’utilise que 50 % de la batterie au plomb, pour ne pas l’user, et 80 % de la LiFePO4.
+
+Elle se recharge seule et se remplace **sans soudure** : ses deux fils tiennent par des cosses à enfoncer.
+
+### Le bloc secteur
+
+Il reste **hors du module** : aucun 230 V n’y entre. Il doit charger la batterie et alimenter les moteurs en même temps. Nous retenons **18 V et 60 W**.
+
+**Pourquoi 18 V.** Une batterie au plomb vide se charge [jusqu’à 14,7 V](https://dgs.dc.gov/sites/default/files/dc/sites/dgs/event_content/attachments/J.6I%20Power%20Sonic%201270.pdf), et le bloc doit rester au-dessus. Sa tension [varie de 3 %](https://www.meanwell.com/Upload/PDF/GST60A/GST60A-SPEC.PDF) : un bloc de 15 V peut descendre à 14,55 V, trop peu ; un bloc de 18 V ne descend pas sous 17,46 V. Cela suffit aussi à la LiFePO4 de repli, environ 14,4 V, et reste sous les [28 V admis](https://www.ti.com/lit/ds/symlink/bq24650.pdf) par le circuit de charge envisagé.
+
+**Pourquoi 60 W.** Le pire cas : le doseur force pendant que la batterie se recharge.
+
+| Ce qui consomme | Calcul | Puissance prise au bloc |
+| --- | --- | --- |
+| Charge de la batterie | 14,7 V × 1 A, rendement de 90 % | 16,3 W |
+| Moteur du doseur, limité par la carte | 12 V × 2 A, rendement de 90 % | 26,7 W |
+| Carte et Wi-Fi, en pointe | 3 W, rendement de 85 % | 3,5 W |
+| **Total** | | **46,5 W** |
+
+Il reste 13,5 W de marge, soit 22 % de la puissance du bloc. Le bec et la pesée ne bougent pas pendant que le doseur tourne : leurs deux servomoteurs bloqués ensemble prendraient 25,4 W (6 V × 1,8 A chacun, rendement de 85 %), moins que le doseur.
+
+Les limites de 1 A et de 2 A, les rendements et les 3 W de la carte sont des **estimations**, que la carte électronique devra respecter ou corriger. Sans limite, le moteur du doseur bloqué prendrait 5,5 A, soit 66 W : plus que le bloc. Les 2 A ne conviennent qu’à un effort bref : Pololu conseille de rester [sous 25 % du courant bloqué](https://www.pololu.com/file/0J1736/pololu-37d-metal-gearmotors-rev-1-2.pdf), soit environ 1,4 A.
+
+## Pour dessiner la carte et les plans
+
+Les caractéristiques de chaque composant et de son remplaçant, lues dans les fiches le 15 décembre 2026. Le petit numéro ouvre la fiche. « Non trouvée » veut dire cherchée, mais absente des fiches lues : à mesurer sur la pièce. Les pièces imprimées et les palettes n’y sont pas : les plans les dessineront.
+
+### Ce que la carte doit alimenter et commander
+
+<TableauCarte />
+
+Ce que ces valeurs imposent, pour une puce ESP32-S3 dont les entrées n’acceptent que 3,3 V :
+
+- **Trois tensions** en plus des 12 V du doseur : environ 6 V pour les servomoteurs, 5 V pour l’encodeur et le SEN0204, 3,3 V pour les autres capteurs.
+- **Deux signaux à abaisser** à 3,3 V : ceux de l’encodeur et du SEN0204, qui montent à leur tension d’alimentation.
+- **3 A disponibles en 6 V**, pour accepter aussi le SER0030. Un seul servomoteur bouge à la fois.
+- **Une limite de courant réglable** pour le doseur : 1,4 A en continu, 2 A par moments.
+
+### Ce que les plans doivent loger
+
+<TableauPlans />
+
+Ce que les plans doivent respecter en plus des cotes :
+
+- **Les gamelles en arc de cercle devant le module**, dos au mur : 6 positions pour le bec, espacées de 36° au plus, pour tenir dans un demi-tour.
+- **Moins de 1 kg sur le capteur de poids** : le bac, les croquettes et le choc de leur chute, ensemble. Au-delà, il faut le CZL635 de 5 kg, moins précis.
+- **La place des connecteurs, des câbles et du démontage.** Le bloc secteur reste dehors.
+
+### Ce qu’un remplaçant changerait
+
+<TableauEcarts />
+
+<ListeFiches />
+
+### Le circuit de charge
+
+Il est sur la carte et doit accepter les deux batteries. Le circuit envisagé est le [BQ24650](https://www.ti.com/lit/ds/symlink/bq24650.pdf), prévu par son fabricant pour le plomb et la LiFePO4.
+
+| Contrainte | Plomb PS-1270 | LiFePO4 PowerBrick+ |
+| --- | --- | --- |
+| Tension de charge | 14,4 à 14,7 V, puis arrêt ou maintien | 14,4 V ± 0,2 V |
+| Maintien permanent | 13,5 à 13,8 V | aucun demandé par la fiche |
+| Courant de charge | 2,1 A au plus | 7,5 A, 10 A au plus |
+| Température de charge | −20 à 50 °C | 0 à 60 °C |
+| Protection interne | aucune mentionnée | coupe à 14,8 V ± 0,1 V et à 10 V |
+| Cosses | Faston de 4,8 mm | Faston de 6,35 mm |
+
+Sources : fiches de la [PS-1270](https://dgs.dc.gov/sites/default/files/dc/sites/dgs/event_content/attachments/J.6I%20Power%20Sonic%201270.pdf) et de la [PowerBrick+](https://www.wattuneed.com/fr/?controller=attachment&id_attachment=2343), et page de [GoTronic](https://www.gotronic.fr/art-batterie-ps1270gb-5655.htm) pour les cosses de la PS-1270.
+
+La carte devra donc :
+
+- **accepter de 17,46 à 19,76 V en entrée**, du bloc de 18 V au plus bas à celui de 19 V au plus haut ; le BQ24650 admet 5 à 28 V ;
+- **recevoir la fiche du bloc** : 5,5 × 2,1 mm, positif au centre ; celui de 19 V a une fiche de 5,5 × 2,5 mm ;
+- **charger à 1 A** (notre estimation), ce que les deux batteries acceptent ;
+- **changer de tension selon la batterie** : 13,5 à 13,8 V en permanence pour le plomb, 14,4 V pour la LiFePO4. Le BQ24650 ne règle qu’une tension, par deux résistances : prévoir un choix sur la carte, impossible à confondre ;
+- **ne jamais dépasser 14,6 V avec la LiFePO4** : les 14,7 V permis au plomb atteignent le seuil où sa protection peut couper ;
+- **mesurer la température** de la batterie, pour ne pas charger la LiFePO4 sous 0 °C ;
+- **alimenter le module sans fausser la charge** : le BQ24650 décide de la fin de charge d’après le courant, et abandonne après 30 minutes si une batterie très vide ne remonte pas. Ce que consomme le module ne doit pas passer pour du courant de charge ;
+- **couper avant la décharge profonde du plomb**, qui ne se protège pas seul ; le seuil reste à choisir ;
+- **porter un fusible près de la batterie** : la PS-1270 peut fournir 70 A pendant 10 secondes.
+
+## Les matières au contact des croquettes
+
+Les règles européennes citées ici visent les aliments **pour humains**. Nous les prenons comme exigence pour les croquettes, faute de mieux. Une matière annoncée « alimentaire » ne suffit pas : seule une **déclaration de conformité** écrite engage le fabricant. Aucune n’a encore été reçue.
+
+<TableauMatieres />
+
+**Le point à éclaircir avant de commander.** Sculpteo et Oceanz ont essayé leur PA12 pour un contact court, **sans stockage long ensuite**. Cela convient au bac de la pesée et au bec, que les croquettes traversent. Dans la roue et son carter, elles peuvent attendre plusieurs jours entre deux remplissages : le fabricant doit dire si c’est couvert.
+
+### Le silicone des palettes
+
+Nous retenons la plaque de **2 mm, 40 Shore A** (souple) de Persicaner, en Autriche : 106,21 € TTC le m², soit **environ 32 €** pour une coupe de 1 200 × 250 mm. Avec des palettes de 80 × 50 mm, on en tire jusqu’à 72, soit 12 jeux de 6 : de quoi remplacer cette pièce d’usure. L’épaisseur et la dureté restent à choisir au banc d’essai.
+
+### Le réservoir : ce qu’il doit respecter
+
+Le modèle sera choisi avec les plans. Il devra :
+
+- être **vendu pour le contact alimentaire**, couvercle compris ;
+- avoir une **déclaration de conformité** aux règlements 1935/2004 et, pour un plastique, 10/2011 ;
+- couvrir des aliments **secs et gras**, stockés **longtemps à température ambiante** : une déclaration limitée au contact court ne suffit pas ;
+- garder cette garantie si on le **perce ou le découpe** : sinon, n’ajouter que des pièces elles-mêmes déclarées ;
+- se **vider et se laver** entièrement.
+
+Un bac « pour croquettes » ou « alimentaire » sans déclaration ne remplit pas cette exigence.
+
+### Le prix des pièces imprimées
+
+:::note[Une estimation, pas un devis]
+
+Les pièces ne sont pas dessinées. Nous avons compté des **formes simples de la même taille**, pleines, sans leurs ouvertures ni leurs fixations. Le vrai prix viendra de Sculpteo, une fois les plans faits.
+
+:::
+
+<TableauImpression />
+
+**Le calcul** : volume de matière × prix au cm³, de {tarifBas} à {tarifHaut} TTC.
+
+- **{tarifBas}** : [47 € pour une pièce de 100 cm³](https://imprimakers.com/fr/commander-impression-3d-en-ligne/) en PA12 **ordinaire**, chez un service espagnol. L’alimentaire poli coûtera sans doute plus.
+- **{tarifHaut}** : le haut de la fourchette d’un [guide français](https://www.gsun3d-france.com/post/combien-co%C3%BBte-quel-est-le-prix-d-une-impression-3d-en-ligne-d%C3%A9cryptage-complet-pour-particuliers) pour ce procédé. Un [comparatif de novembre 2026](https://3dprintpick.com/sls-3d-printing-service) donne un ordre de grandeur voisin pour un PA12 alimentaire : 36,41 $ pour 22,5 cm³, soit 1,62 $ par cm³, hors livraison.
+
+Sculpteo ne publie pas de prix au cm³ que nous ayons pu lire. Ces pièces pèsent le plus lourd dans l’écart au budget : les alléger sera un objectif des plans.
+
+### La demande à envoyer à Sculpteo
+
+À envoyer **avant toute commande**, à l’adresse de leur fiche technique : contact@sculpteo.com. Le bouton en haut à droite du cadre copie le texte. Rien n’a été envoyé.
+
+```text title="Objet : PA12 alimentaire bleu – déclaration de conformité et prix"
+Bonjour,
+
+Je prépare un distributeur de croquettes pour chiens et chats, à usage
+domestique. Quatre pièces toucheraient les croquettes. Je pense les faire
+imprimer dans votre PA12 alimentaire bleu (Food Grade PA12 Blue), poli.
+
+L'usage prévu :
+- croquettes sèches et grasses, à température ambiante ;
+- contact de quelques minutes pour le bac de pesée et le bec ;
+- contact de plusieurs jours pour la roue et son carter, où les croquettes
+  attendent entre deux repas ;
+- lavage à l'eau tiède et au liquide vaisselle, au moins une fois par mois.
+
+Avant de commander, pourriez-vous :
+1. m'envoyer la déclaration de conformité en cours de validité (règlements
+   CE 1935/2004, UE 10/2011 et CE 2023/2006) ;
+2. me dire si elle couvre la pièce finie et polie, ou seulement la poudre ;
+3. me confirmer qu'elle couvre un contact de plusieurs jours avec un aliment
+   sec et gras : votre fiche cite l'essai OM3, sans stockage long ensuite ;
+4. me dire si le polissage à la vapeur est conseillé pour cet usage, et s'il
+   est couvert par la même déclaration ;
+5. me donner un ordre de prix TTC, livraison en France comprise, pour quatre
+   pièces d'environ 64, 109, 113 et 159 cm³ de matière, une de chaque ?
+   La plus grande tient dans 140 x 140 x 260 mm. Les fichiers suivront.
+
+Merci d'avance.
+```
+
+## Les sources
+
+Recherche du 15 décembre 2026.
+
+- [Croquettes et types de doseurs](https://github.com/Argos-Domotique/eumaios/blob/main/docs/dev/recherches/doseurs-et-croquettes.md) : tous les faits, leur fiabilité et leurs liens.
+- [Composants, prix et matières](https://github.com/Argos-Domotique/eumaios/blob/main/docs/dev/recherches/composants-et-matieres.md) : les modèles comparés et leurs caractéristiques.
+- [La décision](https://github.com/Argos-Domotique/eumaios/blob/main/docs/adr/0002-une-roue-a-palettes-souples.md) : la roue souple plutôt que la vis.
