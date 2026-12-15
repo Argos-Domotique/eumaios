@@ -69,6 +69,7 @@ const donnees = (composants, totalEur, champs = {}) => ({
 const imprimee = (champs = {}) =>
   composant({
     groupe: 'Au contact des croquettes',
+    contactAlimentaire: true,
     matiere: 'pa12',
     volumeCm3: 100,
     prixEur: 50,
@@ -82,9 +83,28 @@ const refuse = (liste, motif) => {
   assert.ok(trouvees.some((e) => motif.test(e)), `attendu ${motif}, trouvé :\n${trouvees.join('\n')}`);
 };
 
+const publiee = JSON.parse(readFileSync(new URL('./composants.json', import.meta.url), 'utf8'));
+
 test('la liste publiée ne contient aucune erreur', () => {
-  const publiee = JSON.parse(readFileSync(new URL('./composants.json', import.meta.url), 'utf8'));
   assert.deepEqual(erreurs(publiee), []);
+});
+
+test('dans la liste publiée, les pièces sans lesquelles aucun repas ne sort sont critiques', () => {
+  const critiques = publiee.composants.filter((c) => c.critique).map((c) => c.id);
+  for (const id of [
+    'moteur-doseur', 'moteur-bec', 'moteur-bascule', 'capteur-poids', 'convertisseur-poids',
+    'batterie', 'bloc-secteur', 'roue', 'carter-roue', 'bac-pesee', 'bec', 'palettes',
+  ]) {
+    assert.ok(critiques.includes(id), `${id} doit être critique`);
+  }
+});
+
+test('la demande à Sculpteo cite les volumes des pièces imprimées', () => {
+  const page = readFileSync(new URL('../docs/distributeur/choix-du-doseur.mdx', import.meta.url), 'utf8');
+  const cites = page.match(/pièces d'environ ([\d, et]+) cm³/)?.[1].match(/\d+/g)?.map(Number);
+  const volumes = publiee.composants.filter((c) => c.volumeCm3).map((c) => c.volumeCm3);
+  const tries = (liste) => [...(liste ?? [])].sort((a, b) => a - b);
+  assert.deepEqual(tries(cites), tries(volumes));
 });
 
 test('une liste complète est acceptée, centimes compris', () => {

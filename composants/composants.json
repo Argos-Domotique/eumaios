@@ -194,7 +194,7 @@
           "prixEur": 10.5,
           "statut": "verifie",
           "date": "2026-12-15",
-          "note": "épaisseur de paroi non indiquée",
+          "note": "à travers une paroi de 15 mm au plus",
           "ecarts": {
             "carte": "S’alimente en 3,3 V, alors que le SEN0204 demande 5 V et une adaptation de son signal ; 3 contacts Dupont au lieu d’un PH de 2 mm",
             "plans": "Plat, avec 2 trous de vis, au lieu d’un cylindre de Ø 29 mm"
@@ -205,7 +205,7 @@
     {
       "id": "batterie",
       "groupe": "Énergie",
-      "fonction": "Tenir au moins 24 heures sans courant",
+      "fonction": "Tenir au moins 24 heures sans courant (estimé)",
       "critique": true,
       "reference": "Power-Sonic PS-1270, plomb 12 V 7 Ah",
       "vendeur": "GoTronic",
@@ -258,6 +258,7 @@
     {
       "id": "roue",
       "groupe": "Au contact des croquettes",
+      "contactAlimentaire": true,
       "fonction": "Porter les palettes (moyeu de la roue)",
       "critique": true,
       "reference": "PA12 alimentaire bleu, imprimé et poli",
@@ -288,6 +289,7 @@
     {
       "id": "carter-roue",
       "groupe": "Au contact des croquettes",
+      "contactAlimentaire": true,
       "fonction": "Guider les croquettes autour de la roue (carter)",
       "critique": true,
       "reference": "PA12 alimentaire bleu, imprimé et poli",
@@ -318,6 +320,7 @@
     {
       "id": "bac-pesee",
       "groupe": "Au contact des croquettes",
+      "contactAlimentaire": true,
       "fonction": "Contenir la portion (bac de la pesée)",
       "critique": true,
       "reference": "PA12 alimentaire bleu, imprimé et poli",
@@ -348,6 +351,7 @@
     {
       "id": "bec",
       "groupe": "Au contact des croquettes",
+      "contactAlimentaire": true,
       "fonction": "Verser dans la gamelle (bec pivotant)",
       "critique": true,
       "reference": "PA12 alimentaire bleu, imprimé et poli",
@@ -378,6 +382,7 @@
     {
       "id": "palettes",
       "groupe": "Au contact des croquettes",
+      "contactAlimentaire": true,
       "fonction": "Pousser les croquettes sans les broyer (palettes souples, à découper)",
       "critique": true,
       "reference": "EPSI02T40, silicone 2 mm, 40 Shore A, coupe de 1 200 × 250 mm",
@@ -422,7 +427,7 @@
         ]
       },
       "commande": {
-        "valeur": "Deux sens et vitesse réglable (pont en H, PWM) ; encodeur à 2 voies, 64 comptes par tour de moteur, sorties de 0 V à sa tension d’alimentation, 10 mA au plus",
+        "valeur": "Deux sens et vitesse réglable (pont en H, PWM) ; encodeur à 2 voies, 64 comptes par tour de moteur, sorties de 0 V à sa tension d’alimentation ; ses capteurs consomment 10 mA au plus",
         "fiches": [
           "pololu-fiche"
         ]
@@ -1534,7 +1539,7 @@
   "nonCompte": [
     "Le réservoir, dont le modèle sera choisi avec les plans : 21 à 57 € pour les bacs de 40 L relevés, hors livraison",
     "Le cordon secteur du bloc (prise IEC C13), vendu à part : environ 8 € (estimation)",
-    "Le polissage à la vapeur des pièces imprimées, en option",
+    "Le polissage à la vapeur des pièces imprimées : si Sculpteo l’exige pour sa déclaration de conformité, le total augmentera",
     "La carte électronique, avec le circuit de charge et les commandes des moteurs",
     "Les câbles, les connecteurs, le fusible de la batterie et la visserie",
     "Le coffret, les gamelles et le bidon d’eau"

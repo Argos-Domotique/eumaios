@@ -12,9 +12,10 @@
 | `remplacants` | les mêmes champs d’article, et une `note` sur ce qui change |
 | `ecarts` | sur un remplaçant : ce qu’il change pour la `carte` et pour les `plans`, ou « Aucun » |
 | `repliSansPiece` | un repli qui ne s’achète pas |
-| `matiere` | l’`id` d’une entrée de `matieres`, obligatoire dans le groupe « Au contact des croquettes », remplaçants compris |
+| `contactAlimentaire` | `true` : la pièce touche les croquettes. Elle doit nommer sa `matiere` et n’a pas de `techniques` |
+| `matiere` | l’`id` d’une entrée de `matieres`, obligatoire avec `contactAlimentaire`, remplaçants compris |
 | `volumeCm3`, `forme` | pièce imprimée : la forme simple comptée et son volume. Le prix doit valoir ce volume × `impression` |
-| `techniques` | par `reference` : `tension`, `courantNormal`, `courantMax`, `commande`, `connecteur`, `cotes`, `masse`, `fixation`. Chacun a une `valeur` et ses `fiches` ; `valeur: null` s’affiche « non trouvée ». Obligatoire pour tout article, remplaçants compris, hors du groupe « Au contact des croquettes » |
+| `techniques` | par `reference` : `tension`, `courantNormal`, `courantMax`, `commande`, `connecteur`, `cotes`, `masse`, `fixation`. Chacun a une `valeur` et ses `fiches` ; `valeur: null` s’affiche « non trouvée ». Obligatoire pour tout article, remplaçants compris, sauf avec `contactAlimentaire`. La liste des champs est dans [`champs.mjs`](champs.mjs), relue par le site |
 | `fiches` | les fiches techniques citées : `id`, `nom`, `lien`. Leur rang est le numéro affiché |
 | `matieres` | ce que le fabricant déclare (`declare`) et ce qui reste à confirmer (`aConfirmer`) |
 | `impression` | les tarifs bas et haut, en € TTC par cm³ |

@@ -25,7 +25,7 @@ Nourrir des chiens et des chats demande une présence à chaque repas. Eumaios g
 - **Blocage** : le doseur recule, réessaie 3 fois, s’arrête, allume un voyant et le signale sur la page. **Repas manqué** : servi s’il a moins de 2 heures de retard, sinon sauté. Jamais de double portion.
 - **Wi-Fi de la maison** : le module rejoint un réseau existant et n’en crée jamais. Le nom et le mot de passe du réseau se donnent par USB, depuis une page du site, comme l’installation du programme de thyra. Les repas continuent sans Wi-Fi.
 - **Page de réglages sans code par défaut** ; un code facultatif limite les changements. Un bouton sur l’appareil sert un repas à la main.
-- **Pièces** : le doseur imprimé en 3D par un service, dans une matière adaptée au contact alimentaire ; le reste du commerce. Le propriétaire n’a pas à imprimer lui-même.
+- **Pièces** : ~~le doseur imprimé en 3D par un service ; le reste du commerce~~, remplacé par `choix-doseur` (ci-dessous) : le bac de la pesée et le bec sont imprimés aussi. Toujours par un service, dans une matière adaptée au contact alimentaire. Le propriétaire n’a pas à imprimer lui-même.
 - **Électronique** : un ESP32-S3, sur une **carte commandée assemblée chez JLCPCB, prévue dès le départ**. Le banc d’essai se fait donc avec la vraie carte. Pour éviter d’en recommander une si l’essai change un moteur ou un capteur : tout sur connecteurs, des sorties de réserve et de la marge de puissance. ~~Modules du commerce câblés à la main d’abord~~ : écarté par le propriétaire.
 - **Même structure que [thyra](https://github.com/Argos-Domotique/thyra) pour tout** : le site, le montage, la commande des cartes JLCPCB et le rangement du dépôt (ci-dessous).
 
@@ -36,7 +36,7 @@ Spec : [`docs/specs/choix-doseur.md`](specs/choix-doseur.md). Sources : `docs/de
 - **Priorités** : ne pas se bloquer, ne jamais servir trop, se nettoyer, être précis, coûter peu, être silencieux.
 - **Doseur : une roue à palettes souples**, la grosse vis en repli ([ADR 0002](adr/0002-une-roue-a-palettes-souples.md)). Choisi sur dossier, à éprouver au `banc-essai`.
 - **Croquettes jusqu’à 20 mm.**
-- **Pesée basculante, 250 g au plus par versement** ; ± 5 g par portion, l’écart étant reporté sur le repas suivant.
+- **Pesée basculante, 250 g au plus par versement** ; ± 5 g par portion, l’écart étant reporté sur le repas suivant. Cela précise l’[ADR 0001](adr/0001-une-seule-pesee-et-un-bec-pivotant.md) : une portion de plus de 250 g demande plusieurs versements avant de passer à la gamelle suivante.
 - **Gamelles en arc de cercle devant le module**, dos au mur, pour un bec mû par un servomoteur.
 - **Bloc secteur hors du module**, 18 V et 60 W (calcul sur la page « Choix du doseur et des composants ») : jamais de 230 V à l’intérieur. **Batterie au plomb 12 V 7 Ah** rechargée par la carte, pour au moins 24 heures. ~~Piles à changer~~ : écartées, la recharge doit être automatique.
 - **Matières au contact des croquettes** : PA12 alimentaire de Sculpteo (repli Oceanz) pour la roue, son carter, le bac de la pesée et le bec ; silicone de Persicaner pour les palettes. Aucune commande avant d’avoir reçu leurs déclarations.

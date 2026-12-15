@@ -16,7 +16,7 @@ Aucun chiffre de bruit ni de maintien hors tension trouvé. L’effort demandé 
 
 ## Bec et basculement de la pesée
 
-- [DSS-M15S 270° avec retour de position](https://www.gotronic.fr/art-servomoteur-270-dss-m15s-fb-31454.htm), 18,50 € [L] : 11,5 kg·cm et 1,8 A à 6 V, bloqué. Six positions en arc, espacées de 54° [D].
+- [DSS-M15S 270° avec retour de position](https://www.gotronic.fr/art-servomoteur-270-dss-m15s-fb-31454.htm), 18,50 € [L] : 11,5 kg·cm et 1,8 A à 6 V, bloqué. Six positions en arc devant le module, dos au mur : 36° d’écart au plus, pour tenir dans 180° [D].
 - [SER0030](https://www.gotronic.fr/art-servomoteur-20kg-180-47639.htm), 17,20 € [L] ; couple absent de la page.
 - [Microrupteur MS12R](https://www.gotronic.fr/art-microrupteur-ms12r-71.htm), 2,80 € [L].
 - Tour complet : [17HM15-0904S](https://www.gotronic.fr/art-moteur-17hm15-0904s-23049.htm), 25,70 € [L], et [capteur à effet Hall](https://www.gotronic.fr/art-capteur-a-effet-hall-a3141-ky003hms-29150.htm), 3,30 € [L].
@@ -44,7 +44,7 @@ Tous sont des pièces « Extended » [L]. Le capteur limite la précision, pas l
 ## Niveaux
 
 - Réservoir : [VL53L4CD](https://www.gotronic.fr/art-capteur-de-distance-vl53l4cd-ada5396-35216.htm), 20,90 € [L]. Risque : la poussière sur sa fenêtre [D].
-- Eau : [SEN0204](https://www.gotronic.fr/art-capteur-de-niveau-gravity-sen0204-25154.htm), 15,20 € [L], à travers 0 à 13 mm de paroi non métallique, 5 mA. Remplaçant : [capteur capacitif compact](https://www.gotronic.fr/art-capteur-niv--capa-compact-49745.htm), 10,50 € [L], épaisseur non indiquée.
+- Eau : [SEN0204](https://www.gotronic.fr/art-capteur-de-niveau-gravity-sen0204-25154.htm), 15,20 € [L], à travers 0 à 13 mm de paroi non métallique, 5 mA. Remplaçant : [capteur capacitif compact](https://www.gotronic.fr/art-capteur-niv--capa-compact-49745.htm), 10,50 € [L], à travers 15 mm de paroi au plus ([DFRobot](https://wiki.dfrobot.com/sen0715/) [L]).
 
 ## Batterie et charge
 

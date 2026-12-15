@@ -3,14 +3,9 @@ sidebar_position: 1.5
 title: Choix du doseur et des composants
 ---
 
-import TableauComposants, {
-  ListeFiches,
-  TableauCarte,
-  TableauEcarts,
-  TableauImpression,
-  TableauMatieres,
-  TableauPlans,
-} from '@site/src/components/TableauComposants';
+import TableauComposants from '@site/src/components/TableauComposants';
+import {TableauImpression, TableauMatieres, tarifBas, tarifHaut} from '@site/src/components/TableauMatieres';
+import {ListeFiches, TableauCarte, TableauEcarts, TableauPlans} from '@site/src/components/TableauTechnique';
 
 # Choix du doseur et des composants
 
@@ -127,21 +122,42 @@ Le doseur, la pesée et le bec se retirent **sans outil** et se lavent à l’ea
 
 La version `banc-essai` essaiera le doseur, la pesée et le bec avec de vraies croquettes, avant de construire le distributeur entier. Elle devra établir :
 
-- la **taille et la masse réelles** des croquettes, du chat à la race géante ;
-- les **blocages** à 7, 18, 20 et 22 mm, avec le recul et les 3 essais ;
-- les **grammes qui tombent encore** après l’arrêt du moteur, pour chaque taille ;
-- l’**effort demandé au moteur**, réservoir plein et croquette coincée ;
-- la **voûte** : des croquettes qui se tiennent entre elles et ne descendent plus, réservoir plein, à moitié et presque vide, après plusieurs jours ;
-- les **croquettes cassées et les miettes** par kilo servi ;
-- l’**usure des palettes**, l’effet de la graisse et le temps de nettoyage, après plusieurs semaines ;
-- la **poussière** devant le capteur qui mesure le niveau du réservoir ;
-- **un seul doseur** pour le chat et la race géante, ou deux roues à échanger.
+<div className="tableau-large">
+
+| À prouver | Si l’essai échoue |
+| --- | --- |
+| la **taille et la masse réelles** des croquettes, du chat à la race géante | corriger la taille acceptée, 20 mm au plus aujourd’hui |
+| les **blocages** à 7, 18, 20 et 22 mm, avec le recul et les 3 essais | la grosse vis réversible |
+| les **grammes qui tombent encore** après l’arrêt du moteur, pour chaque taille | arrêter la roue plus tôt et finir par petits crans ; au-delà, à décider |
+| l’**effort demandé au moteur**, réservoir plein et croquette coincée | à décider : le moteur de remplacement n’est pas plus fort |
+| la **voûte** : des croquettes qui se tiennent entre elles et ne descendent plus, réservoir plein, à moitié et presque vide, après plusieurs jours | à décider |
+| les **croquettes cassées et les miettes** par kilo servi | à décider |
+| l’**usure des palettes**, l’effet de la graisse et le temps de nettoyage, après plusieurs semaines | une autre épaisseur ou une autre dureté de silicone |
+| la **poussière** devant le capteur qui mesure le niveau du réservoir | calculer le niveau d’après les grammes servis |
+| **un seul doseur** pour le chat et la race géante | deux roues à échanger |
+
+</div>
+
+« À décider » : aucun repli n’est encore choisi.
 
 ## Les composants
 
 Les moteurs, les capteurs, l’énergie et les pièces qui touchent les croquettes. Les prix sont lus sur la page du vendeur le jour indiqué ; un prix **estimé** est signalé. La livraison est comptée à part, une fois par vendeur.
 
 <TableauComposants />
+
+### La batterie
+
+Elle doit tenir **au moins 24 heures sans courant, repas compris**. D’après notre estimation, elle y arrive ; aucun essai ne l’a encore montré.
+
+| Batterie | 2 repas par jour | 6 repas par jour |
+| --- | --- | --- |
+| Plomb 12 V 7 Ah, retenue | 1,5 jour | 1,2 jour |
+| LiFePO4 12,8 V 7,5 Ah, repli | 2,7 jours | 2,1 jours |
+
+Le calcul compte 1 W en permanence pour la carte et 2 Wh par repas de 6 portions. Il n’utilise que 50 % de la batterie au plomb, pour ne pas l’user, et 80 % de la LiFePO4.
+
+Elle se recharge seule et se remplace **sans soudure** : ses deux fils tiennent par des cosses à enfoncer.
 
 ### Le bloc secteur
 
@@ -181,7 +197,11 @@ Ce que ces valeurs imposent, pour une puce ESP32-S3 dont les entrées n’accept
 
 <TableauPlans />
 
-Prévoir aussi la place des connecteurs, des câbles et du démontage. Le bloc secteur reste dehors.
+Ce que les plans doivent respecter en plus des cotes :
+
+- **Les gamelles en arc de cercle devant le module**, dos au mur : 6 positions pour le bec, espacées de 36° au plus, pour tenir dans un demi-tour.
+- **Moins de 1 kg sur le capteur de poids** : le bac, les croquettes et le choc de leur chute, ensemble. Au-delà, il faut le CZL635 de 5 kg, moins précis.
+- **La place des connecteurs, des câbles et du démontage.** Le bloc secteur reste dehors.
 
 ### Ce qu’un remplaçant changerait
 
@@ -250,10 +270,10 @@ Les pièces ne sont pas dessinées. Nous avons compté des **formes simples de l
 
 <TableauImpression />
 
-**Le calcul** : volume de matière × prix au cm³, de 0,47 à 1,50 € TTC.
+**Le calcul** : volume de matière × prix au cm³, de {tarifBas} à {tarifHaut} TTC.
 
-- **0,47 €** : [47 € pour une pièce de 100 cm³](https://imprimakers.com/fr/commander-impression-3d-en-ligne/) en PA12 **ordinaire**, chez un service espagnol. L’alimentaire poli coûtera sans doute plus.
-- **1,50 €** : le haut de la fourchette d’un [guide français](https://www.gsun3d-france.com/post/combien-co%C3%BBte-quel-est-le-prix-d-une-impression-3d-en-ligne-d%C3%A9cryptage-complet-pour-particuliers) pour ce procédé. Un [comparatif de novembre 2026](https://3dprintpick.com/sls-3d-printing-service) donne un ordre de grandeur voisin pour un PA12 alimentaire : 36,41 $ pour 22,5 cm³, soit 1,62 $ par cm³, hors livraison.
+- **{tarifBas}** : [47 € pour une pièce de 100 cm³](https://imprimakers.com/fr/commander-impression-3d-en-ligne/) en PA12 **ordinaire**, chez un service espagnol. L’alimentaire poli coûtera sans doute plus.
+- **{tarifHaut}** : le haut de la fourchette d’un [guide français](https://www.gsun3d-france.com/post/combien-co%C3%BBte-quel-est-le-prix-d-une-impression-3d-en-ligne-d%C3%A9cryptage-complet-pour-particuliers) pour ce procédé. Un [comparatif de novembre 2026](https://3dprintpick.com/sls-3d-printing-service) donne un ordre de grandeur voisin pour un PA12 alimentaire : 36,41 $ pour 22,5 cm³, soit 1,62 $ par cm³, hors livraison.
 
 Sculpteo ne publie pas de prix au cm³ que nous ayons pu lire. Ces pièces pèsent le plus lourd dans l’écart au budget : les alléger sera un objectif des plans.
 

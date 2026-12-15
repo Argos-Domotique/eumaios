@@ -3,11 +3,10 @@
 // son fabricant déclare, chaque autre composant a ses caractéristiques pour la
 // carte et les plans, et le total est la somme des lignes, livraison comprise.
 
+import {CHAMPS_CARTE, CHAMPS_PLANS} from './champs.mjs';
+
 const STATUTS = ['verifie', 'estime', 'compris'];
-const GROUPE_CONTACT = 'Au contact des croquettes';
-const CHAMPS_TECHNIQUES = [
-  'tension', 'courantNormal', 'courantMax', 'commande', 'connecteur', 'cotes', 'masse', 'fixation',
-];
+const CHAMPS_TECHNIQUES = [...CHAMPS_CARTE, ...CHAMPS_PLANS].map(([champ]) => champ);
 const centimes = (euros) => Math.round(euros * 100);
 
 function dateValide(date) {
@@ -79,7 +78,7 @@ export function erreurs(liste) {
 
   composants.forEach((c, i) => {
     const nom = c.id || `composant n° ${i + 1}`;
-    const regles = {matieres, impression, contact: c.groupe === GROUPE_CONTACT};
+    const regles = {matieres, impression, contact: c.contactAlimentaire === true};
     trouvees.push(...manques(c, ['id', 'groupe', 'fonction'], nom));
     if (c.id && ids.indexOf(c.id) !== i) trouvees.push(`${nom} : id présent deux fois`);
     trouvees.push(...erreursArticle(c, nom, regles));
@@ -97,7 +96,7 @@ export function erreurs(liste) {
   });
 
   // Les pièces au contact des croquettes seront dessinées ou découpées : pas de fiche à relire.
-  const achetes = composants.filter((c) => c.groupe !== GROUPE_CONTACT).flatMap((c) => [c, ...(c.remplacants ?? [])]);
+  const achetes = composants.filter((c) => !c.contactAlimentaire).flatMap((c) => [c, ...(c.remplacants ?? [])]);
   for (const reference of new Set(achetes.map((a) => a.reference).filter(Boolean))) {
     trouvees.push(...erreursTechnique(techniques[reference], reference, fiches));
   }
