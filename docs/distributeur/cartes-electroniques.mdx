@@ -4,6 +4,7 @@ title: Cartes électroniques
 ---
 
 import {ArticlesCarte, BordsCarte, ChaleurCarte, CotesCarte, FichiersCarte} from '@site/src/components/FichiersCarte';
+import TableauAchatsCarte, {TableauReplisCarte} from '@site/src/components/TableauAchatsCarte';
 
 # Cartes électroniques
 
@@ -47,7 +48,27 @@ Au pire cas, sans fin, avec 40 °C dans le boîtier. Les pièces marquées « es
 
 **Le doseur ne doit pas rester à 3 A sur une batterie presque vide** : la diode D6 dépasserait 150 °C. Le programme limite donc le moteur à 2 A et devra couper un moteur bloqué.
 
-## Les articles
+## Ce qui s'achète en plus
+
+JLCPCB ne fournit pas ces articles. Aucun n'est à souder ni à sertir : ils s'enfichent ou se vissent. Comme pour la carte, n'achetez rien tant qu'elle n'a pas été essayée.
+
+Ce total est à part du repère de 350 € et de celui de [Choix du doseur et des composants](./choix-du-doseur.mdx).
+
+<TableauAchatsCarte />
+
+:::warning[Le fusible du câble de batterie]
+
+Le câble arrive avec un fusible de 10 A, trop fort pour cette carte. Mettez celui de **5 A** avant de brancher la batterie.
+
+:::
+
+### Utiles au repli seulement
+
+À n'acheter que si la pièce prévue ne convient pas.
+
+<TableauReplisCarte />
+
+## Les articles soudés sur la carte
 
 <details>
 <summary>Chaque article, son stock et son remplaçant</summary>

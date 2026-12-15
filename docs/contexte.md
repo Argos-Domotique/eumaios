@@ -56,6 +56,7 @@ Spec : [`docs/specs/carte-electronique.md`](specs/carte-electronique.md).
 - **Moteur du doseur** : 2 A réglés par le programme, 3 A au plus par le circuit (DRV8701P ; le DRV8874, plus simple, n’avait que 498 pièces en stock).
 - **Commandes lentes sur un extenseur I2C** (TCA9535) : l’ESP32-S3 n’a pas assez de broches. ~~Il en reste 4 libres et 7 sur l’extenseur, pour les capteurs~~ : les capteurs les ont toutes prises. La prise I2C de réserve accepte un second extenseur.
 - **Circuit dessiné** : 120 × 100 mm, deux couches, composants d’un seul côté, connecteurs sur les bords, USB à gauche. Pistes tracées par `electronique/router.py`, lancé à la main. La diode D6 interdit de laisser le moteur à 3 A sur une batterie presque vide : le programme garde 2 A et devra couper un moteur bloqué (`dissipation.py`).
+- **Achats en plus de la carte** : DevKitC-1, câbles, sonde, voyant et bouton, avec un total à part (`achatsCarte` dans `composants/composants.json`). DevKitC-1 en version « R8 », jamais « R16V » : GPIO47, dont la carte se sert, y passe à 1,8 V.
 - **Rien n’est acheté dans cette version** : la carte est achetée et essayée au `banc-essai`.
 
 ## La structure, reprise de thyra

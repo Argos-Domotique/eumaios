@@ -18,6 +18,7 @@ export type Article = Prix & {
   date: string;
   note?: string;
   ecarts?: {carte: string; plans: string};
+  branchement?: string;
 };
 
 /** `valeur: null` : cherchée dans les fiches, non trouvée. */
@@ -25,7 +26,7 @@ export type Valeur = {valeur: string | null; fiches?: string[]};
 
 export type Champ = (typeof CHAMPS_CARTE | typeof CHAMPS_PLANS)[number][0];
 
-export type Livraison = Omit<Article, 'reference' | 'ecarts'>;
+export type Livraison = Omit<Article, 'reference' | 'ecarts' | 'branchement'> & {dejaComptee?: boolean};
 
 export type Composant = Article & {
   id: string;
@@ -33,6 +34,7 @@ export type Composant = Article & {
   fonction: string;
   comprisDans?: string;
   repliSansPiece?: string;
+  repli?: string;
   volumeCm3?: number;
   forme?: string;
   remplacants: Article[];
@@ -51,9 +53,16 @@ export const livraisons = donnees.livraisons as Livraison[];
 export const matieres = donnees.matieres as Matiere[];
 export const techniques = donnees.techniques as Record<string, Record<Champ, Valeur>>;
 export const fiches = donnees.fiches;
+export const achatsCarte = donnees.achatsCarte as unknown as {
+  composants: Composant[];
+  livraisons: Livraison[];
+  totalEur: number;
+  nonCompte: string[];
+};
 export const imprimees = composants.filter((c) => c.volumeCm3 !== undefined);
 // Pas de [...new Set()] : le build du site le compile en un tableau d’un seul élément.
-export const groupes = Array.from(new Set(composants.map((c) => c.groupe)));
+export const groupesDe = (liste: Composant[]) => Array.from(new Set(liste.map((c) => c.groupe)));
+export const groupes = groupesDe(composants);
 
 export const euros = (valeur: number) => `${valeur.toFixed(2).replace('.', ',')}\u00a0€`;
 export const jour = (iso: string) => iso.split('-').reverse().join('/');

@@ -2,6 +2,8 @@
 // critique a un remplaçant, chaque matière au contact des croquettes dit ce que
 // son fabricant déclare, chaque autre composant a ses caractéristiques pour la
 // carte et les plans, et le total est la somme des lignes, livraison comprise.
+// Les achats en plus de la carte (achatsCarte) suivent les mêmes règles, avec un
+// total à part : ils disent comment ils se branchent au lieu d’une fiche technique.
 
 import {CHAMPS_CARTE, CHAMPS_PLANS} from './champs.mjs';
 
@@ -70,32 +72,92 @@ function erreursTechnique(technique = {}, reference, fiches) {
   return trouvees;
 }
 
-/** Les erreurs de la liste, en français ; un tableau vide si tout est juste. */
-export function erreurs(liste) {
-  const {composants = [], livraisons = [], matieres = [], impression, repereEur, nonCompte = []} = liste;
-  const {techniques = {}, fiches = []} = liste;
+function erreursComposants(composants, {ids, regles, erreursPropres}) {
   const trouvees = [];
-  const ids = composants.map((c) => c.id);
-  if (!composants.length) trouvees.push('composants : la liste est vide');
-
   composants.forEach((c, i) => {
     const nom = c.id || `composant n° ${i + 1}`;
-    const regles = {matieres, impression, contact: c.contactAlimentaire === true};
+    const contact = c.contactAlimentaire === true;
     trouvees.push(...manques(c, ['id', 'groupe', 'fonction'], nom));
-    if (c.id && ids.indexOf(c.id) !== i) trouvees.push(`${nom} : id présent deux fois`);
-    trouvees.push(...erreursArticle(c, nom, regles));
+    if (c.id && ids.filter((id) => id === c.id).length > 1) trouvees.push(`${nom} : id présent deux fois`);
+    trouvees.push(...erreursArticle(c, nom, {...regles, contact}));
     if (c.statut === 'compris' && (c.comprisDans === c.id || ![...ids, CARTE].includes(c.comprisDans))) {
       trouvees.push(`${nom} : comprisDans doit nommer un autre composant, ou la carte`);
     }
     if (typeof c.critique !== 'boolean') trouvees.push(`${nom} : critique doit valoir true ou false`);
     const remplacants = c.remplacants ?? [];
     if (c.critique && !remplacants.length) trouvees.push(`${nom} : pièce critique sans remplaçant`);
+    trouvees.push(...erreursPropres(c, nom, {contact, remplacant: false}));
     for (const r of remplacants) {
       const nomRemplacant = `${nom}, remplaçant ${r.reference ?? '?'}`;
-      trouvees.push(...erreursArticle(r, nomRemplacant, regles));
-      if (!regles.contact) trouvees.push(...manques(r.ecarts ?? {}, ['carte', 'plans'], `${nomRemplacant}, ecarts`));
+      trouvees.push(...erreursArticle(r, nomRemplacant, {...regles, contact}));
+      trouvees.push(...erreursPropres(r, nomRemplacant, {contact, remplacant: true}));
     }
   });
+  return trouvees;
+}
+
+/** Une ligne de livraison par vendeur retenu. */
+function erreursLivraisons(livraisons, composants) {
+  const trouvees = [];
+  for (const l of livraisons) {
+    const nom = `livraison ${l.vendeur ?? '?'}`;
+    trouvees.push(...manques(l, ['vendeur'], nom), ...erreursPrix(l, nom));
+    // 0 € est permis : certains vendeurs offrent la livraison.
+    if (!(Number.isFinite(l.prixEur) && l.prixEur >= 0)) trouvees.push(`${nom} : prixEur absent ou négatif`);
+  }
+  for (const vendeur of new Set(composants.filter((c) => c.comprisDans !== CARTE).map((c) => c.vendeur).filter(Boolean))) {
+    const lignes = livraisons.filter((l) => l.vendeur === vendeur).length;
+    if (lignes !== 1) trouvees.push(`livraison : une ligne attendue pour ${vendeur}, ${lignes} trouvée(s)`);
+  }
+  return trouvees;
+}
+
+function erreurTotal(nom, affiche, calcule) {
+  return centimes(affiche) === calcule
+    ? []
+    : [`${nom} : ${affiche} € affichés, ${calcule / 100} € en additionnant`];
+}
+
+/** Rien à souder ni à sertir : chaque achat en plus dit comment il se branche. */
+function erreursBranchement(article, nom) {
+  return !article.branchement?.trim() || /\b(souder|sertir)\b/i.test(article.branchement)
+    ? [`${nom} : branchement attendu, sans rien à souder ni à sertir`]
+    : [];
+}
+
+/** Ce qui s’achète en plus de la carte électronique. Un article de `repli` reste hors du total. */
+function erreursAchatsCarte({composants = [], livraisons = [], totalEur, nonCompte = []}, {ids, regles}) {
+  const retenus = composants.filter((c) => c.repli === undefined);
+  const trouvees = [
+    ...erreursComposants(composants, {ids, regles, erreursPropres: erreursBranchement}),
+    ...composants
+      .filter((c) => c.repli !== undefined && !c.repli?.trim())
+      .map((c) => `${c.id} : repli doit dire quand l’article devient utile`),
+    ...erreursLivraisons(livraisons, retenus),
+    ...erreurTotal('total', totalEur, somme([...retenus, ...livraisons], (l) => l.prixEur ?? 0)),
+  ];
+  for (const ligne of [...composants, ...livraisons]) {
+    // Un seul total : une fourchette y serait perdue.
+    if (ligne.prixMaxEur !== undefined) trouvees.push(`${ligne.id ?? ligne.vendeur} : prixMaxEur n’est pas prévu ici`);
+  }
+  if (!composants.length) trouvees.push('la liste est vide');
+  if (!nonCompte.length) trouvees.push('nonCompte : dire ce que le total ne compte pas');
+  return trouvees.map((e) => `achatsCarte, ${e}`);
+}
+
+/** Les erreurs de la liste, en français ; un tableau vide si tout est juste. */
+export function erreurs(liste) {
+  const {composants = [], livraisons = [], matieres = [], impression, repereEur, nonCompte = []} = liste;
+  const {techniques = {}, fiches = [], achatsCarte} = liste;
+  const trouvees = [];
+  const ids = [...composants, ...(achatsCarte?.composants ?? [])].map((c) => c.id);
+  const regles = {matieres, impression};
+  if (!composants.length) trouvees.push('composants : la liste est vide');
+
+  const erreursPropres = (article, nom, {contact, remplacant}) =>
+    remplacant && !contact ? manques(article.ecarts ?? {}, ['carte', 'plans'], `${nom}, ecarts`) : [];
+  trouvees.push(...erreursComposants(composants, {ids, regles, erreursPropres}));
+  if (achatsCarte) trouvees.push(...erreursAchatsCarte(achatsCarte, {ids, regles}));
 
   // Les pièces au contact des croquettes seront dessinées ou découpées : pas de fiche à relire.
   const achetes = composants.filter((c) => !c.contactAlimentaire).flatMap((c) => [c, ...(c.remplacants ?? [])]);
@@ -113,24 +175,11 @@ export function erreurs(liste) {
     trouvees.push(...manques(m, ['id', 'nom', 'lien', 'declare', 'aConfirmer'], `matière ${m.id ?? '?'}`));
   }
 
-  for (const l of livraisons) {
-    const nom = `livraison ${l.vendeur ?? '?'}`;
-    trouvees.push(...manques(l, ['vendeur'], nom), ...erreursPrix(l, nom));
-    // 0 € est permis : certains vendeurs offrent la livraison.
-    if (!(Number.isFinite(l.prixEur) && l.prixEur >= 0)) trouvees.push(`${nom} : prixEur absent ou négatif`);
-  }
-  for (const vendeur of new Set(composants.filter((c) => c.comprisDans !== CARTE).map((c) => c.vendeur).filter(Boolean))) {
-    const lignes = livraisons.filter((l) => l.vendeur === vendeur).length;
-    if (lignes !== 1) trouvees.push(`livraison : une ligne attendue pour ${vendeur}, ${lignes} trouvée(s)`);
-  }
+  trouvees.push(...erreursLivraisons(livraisons, composants));
 
   const lignes = [...composants, ...livraisons];
-  for (const [nom, affiche, calcule] of [
-    ['total', liste.totalEur, somme(lignes, (l) => l.prixEur ?? 0)],
-    ['total haut', liste.totalMaxEur, somme(lignes, haut)],
-  ]) {
-    if (centimes(affiche) !== calcule) trouvees.push(`${nom} : ${affiche} € affichés, ${calcule / 100} € en additionnant`);
-  }
+  trouvees.push(...erreurTotal('total', liste.totalEur, somme(lignes, (l) => l.prixEur ?? 0)));
+  trouvees.push(...erreurTotal('total haut', liste.totalMaxEur, somme(lignes, haut)));
   if (!(repereEur > 0)) trouvees.push('repereEur : le repère de budget manque');
   if (!nonCompte.length) trouvees.push('nonCompte : dire ce que le total ne compte pas');
   return trouvees;
