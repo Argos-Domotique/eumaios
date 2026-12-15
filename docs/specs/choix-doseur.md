@@ -75,7 +75,7 @@ Le choix se fait sur dossier : aucune source trouvée ne prouve qu’un doseur f
 | Niveau d’eau | SEN0204, à l’extérieur du bidon | Capteur capacitif compact |
 | Batterie | Plomb étanche 12 V 7 Ah | LiFePO4 12,8 V 7,5 Ah |
 
-**Matières.** Roue, bac et bec : PA12 alimentaire poli de Sculpteo, déclaration de conformité demandée avant toute commande ; repli Oceanz, à revérifier. Palettes : silicone alimentaire découpé, pièce d’usure. Réservoir : un bac du commerce vendu pour le contact alimentaire, dont `plans-distributeur` choisit le modèle.
+**Matières.** Roue, carter de la roue, bac et bec : PA12 alimentaire poli de Sculpteo, déclaration de conformité demandée avant toute commande ; repli Oceanz, à revérifier. Palettes : silicone alimentaire découpé, pièce d’usure. Réservoir : un bac du commerce vendu pour le contact alimentaire, dont `plans-distributeur` choisit le modèle.
 
 **Nettoyage.** Doseur, pesée et bec se retirent sans outil et se lavent à l’eau tiède ; moteurs et capteur de poids restent en place.
 
