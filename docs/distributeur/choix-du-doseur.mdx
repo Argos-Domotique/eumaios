@@ -1,0 +1,144 @@
+---
+sidebar_position: 1.5
+title: Choix du doseur et des composants
+---
+
+# Choix du doseur et des composants
+
+Le doseur fait descendre les croquettes du réservoir vers la pesée. Nous retenons **une roue à palettes souples** : quand une croquette se coince, la palette plie au lieu de la broyer ou de bloquer le moteur. Si les essais la font échouer, une **grosse vis qui tourne dans les deux sens** la remplacera.
+
+:::warning[Choisi sur dossier, pas encore essayé]
+
+Aucune source trouvée ne prouve qu’un doseur, roue ou vis, fonctionne avec des croquettes de 20 mm. Le banc d’essai devra le montrer : [ce qui reste à prouver](#à-prouver-au-banc-dessai). Ne commandez rien avant.
+
+:::
+
+## L’essentiel
+
+| Question | Réponse |
+| --- | --- |
+| Doseur retenu | une roue à palettes souples |
+| Repli | une grosse vis réversible, avec une lèvre souple à l’entrée |
+| Taille des croquettes | 20 mm au plus, petites croquettes pour chat comprises |
+| Versement | 250 g au plus ; une portion plus grosse est servie en plusieurs fois |
+| Précision | ± 5 g par portion, visés et **non garantis** |
+| Écart de pesée | reporté sur le repas suivant de la même gamelle |
+| Durée | 5 minutes au plus visées pour 6 portions ordinaires |
+| Nettoyage | doseur, pesée et bec retirés sans outil, lavés à l’eau tiède |
+
+## Ce qui compte, dans l’ordre
+
+1. **Ne pas se bloquer** : un repas faux de 5 g est sans gravité, un repas non servi ne l’est pas.
+2. **Ne jamais servir trop.**
+3. **Se nettoyer facilement.**
+4. **Être précis.**
+5. **Coûter peu.**
+6. **Être silencieux.**
+
+## Les doseurs comparés
+
+Les colonnes suivent l’ordre des priorités. Chaque avis dit d’où il vient :
+
+- **mesuré** : un essai publié, avec ses chiffres ;
+- **vendeur** : affirmé par celui qui vend, sans preuve ;
+- **bricoleur** : rapporté par quelqu’un qui l’a construit ;
+- **estimé** : notre déduction ou une anecdote ;
+- **à revérifier** : lu seulement dans un extrait de recherche, sans ouvrir la page ;
+- **?** : rien trouvé.
+
+Aucun de ces doseurs n’a d’essai **mesuré** avec de grosses croquettes.
+
+<div className="tableau-large">
+
+| Doseur | Blocage | Servir trop | Nettoyage | Précision | Coût | Bruit | Avis |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Roue à palettes souples** | « évite d’écraser » ([vendeur](https://shopabunda.com/products/zevro-gat200-indispensable-dry-food-dispenser-dual-control-black-chrome), à revérifier) ; un modèle [limité à 16 mm](https://litter-robot.com/support/article/what-type-of-food-can-the-feeder-robot-dispense) (vendeur, à revérifier) | lâche par paquets : doit ralentir avant la fin (estimé) | facile (estimé) | une poche de 20 à 30 g lâchée d’un coup raterait les 5 g (estimé) | palettes à remplacer (estimé) | ? | **Retenu** |
+| **Grosse vis** | à l’entrée, [réglé](https://hackaday.io/project/202574-jp-ecatfeeder) par un va-et-vient et une lèvre souple (bricoleur) | ? | long : un tube (estimé) | ? | ? | ? | **Repli** |
+| Roue rigide | [aucun](https://blog.lapinozz.com/project/2023/01/28/cat-feeder.html) (bricoleur), mais risque de cisailler les grosses croquettes (estimé) | lâche par paquets (estimé) | facile (estimé) | comme la roue souple (estimé) | ? | ? | Risqué à 20 mm |
+| Vis souple ou sans âme | [mieux](https://hackaday.com/2020/01/17/a-simple-auger-pet-feeder) avec des croquettes de chat (estimé) | ? | moyen (estimé) | ? | ? | ? | Non prouvé |
+| Goulotte vibrante | ? | [arrêt par la balance](https://patents.google.com/patent/US7882804), décrit dans un brevet | facile (estimé) | ? | ? | bruyant (estimé) | Possible pour finir une pesée |
+| Trappe | [pince](https://archive.org/download/Arduino-2013-02/Automatic-Dog-Feeder.pdf) les croquettes en se fermant (estimé, à revérifier) | ? | facile (estimé) | ? | ? | ? | Insuffisante seule |
+| Tapis | [débris et désalignement](https://support.petsafe.net/articles/my-petsafe-smart-feed-automatic-pet-feeder-is-not-dispensing-the-correct-amount-of-food/) (vendeur) | ? | difficile (estimé) | ? | ? | ? | Écarté |
+| Tambour à godets | grosses croquettes non essayées | ? | moyen (estimé) | [0,7 à 1,8 g par godet](https://hackaday.io/project/193119-automatic-cat-feeder-3d-printable/details) (bricoleur) | ? | ? | Non prouvé à 20 mm |
+
+</div>
+
+Le coût et le bruit n’ont donc pas pesé dans le choix : aucun chiffre ne permet de comparer.
+
+### Pourquoi la roue souple
+
+- Elle répond à la première priorité : la palette cède avant la croquette et avant le moteur.
+- Elle a peu de pièces et se lave facilement.
+- Une vis à la bonne taille serait encombrante : un [guide industriel](https://kwsmfg.com/wp-content/themes/va/pdf/SC-Eng-Guide-Bulk-Material-Characteristics.pdf) demande environ 23 cm de diamètre pour des morceaux de 19 mm.
+
+Ce qu’elle coûte : ses palettes s’usent, et il faut encore trouver un silicone alimentaire à bon prix.
+
+### Pourquoi garder la vis en repli
+
+Un bricoleur a réglé ses blocages en la faisant aller et venir et en ajoutant une lèvre souple. Elle est prévue sur la même fixation et avec le même moteur, si possible, pour ne pas tout redessiner.
+
+## Vos croquettes conviennent-elles ?
+
+Mesurez la plus grande dimension de vos croquettes : **20 mm au plus**. Le doseur est conçu pour cette taille et sera essayé jusqu’à 22 mm, pour garder une marge. Les petites croquettes pour chat sont prévues dans le même modèle ; cela aussi reste à essayer.
+
+| Croquette | Taille | D’où vient le chiffre |
+| --- | --- | --- |
+| Chat | 6,8 à 7,1 mm de diamètre | [mesuré](https://pmc.ncbi.nlm.nih.gov/articles/PMC7680178) |
+| Chien, format « large » | 15 à 16 mm | [mesuré](https://img.petfoodindustry.com/files/base/wattglobalmedia/all/document/2015/02/pfi.13PFFUSA_poster_Figge.pdf) |
+| Grand chien, Edgard & Cooper | 18 mm | [vendeur](https://faq.edgardcooper.com/en/articles/8862394-what-is-the-size-of-edgard-cooper-dog-kibble), à revérifier |
+| Race géante, Royal Canin Giant | environ 20 mm | [estimé](https://zooplus.de/shop/hunde/hundefutter_trockenfutter/royal_canin_size/giant/5275), à revérifier |
+
+Royal Canin, Hill’s et Purina ne publient aucune taille officielle que nous ayons trouvée : mesurez, ne vous fiez pas au nom du sac.
+
+## Peser une portion
+
+1. La roue remplit la pesée, un petit bac posé sur un capteur de poids.
+2. Près du poids voulu, elle ralentit, puis s’arrête un peu avant.
+3. S’il manque plus de 5 g, elle avance d’un petit cran.
+4. Le bac bascule et se vide par le bec dans la gamelle.
+5. Le poids doit revenir à zéro. Sinon, le bac bascule de nouveau.
+
+La pesée contient **250 g au plus**. Une portion de 600 g, par exemple, demande trois versements dans la même gamelle.
+
+### La précision
+
+Nous visons **± 5 g par portion, sans le garantir** : aucun résultat publié n’a été trouvé pour un distributeur domestique avec pesée. Cinq grammes représentent 4 à 6 grosses croquettes (estimé).
+
+L’écart mesuré est **reporté sur le repas suivant de la même gamelle** : 4 g de trop le matin, 4 g de moins le soir. Le report ne dépasse jamais le maximum par jour de la gamelle, et un repas sauté n’est pas rattrapé.
+
+### Si une croquette se coince
+
+Trois signes le montrent, sans capteur en plus : le moteur force, il ne tourne plus, ou le poids ne monte plus. Le doseur recule et réessaie 3 fois. S’il n’y arrive pas, il s’arrête, allume un voyant et le signale sur la page de réglages.
+
+## Nettoyer
+
+Le doseur, la pesée et le bec se retirent **sans outil** et se lavent à l’eau tiède. Les moteurs et le capteur de poids restent en place. Deux fabricants de distributeurs conseillent un nettoyage [au moins une fois](https://litter-robot.com/ca/support/article/feeder-robot-care-cleaning) [par mois](https://ca.petlibro.com/pages/how-often-should-i-clean-the-feeder).
+
+## À prouver au banc d’essai
+
+La version `banc-essai` essaiera le doseur, la pesée et le bec avec de vraies croquettes, avant de construire le distributeur entier. Elle devra établir :
+
+- la **taille et la masse réelles** des croquettes, du chat à la race géante ;
+- les **blocages** à 7, 18, 20 et 22 mm, avec le recul et les 3 essais ;
+- les **grammes qui tombent encore** après l’arrêt du moteur, pour chaque taille ;
+- l’**effort demandé au moteur**, réservoir plein et croquette coincée ;
+- la **voûte** : des croquettes qui se tiennent entre elles et ne descendent plus, réservoir plein, à moitié et presque vide, après plusieurs jours ;
+- les **croquettes cassées et les miettes** par kilo servi ;
+- l’**usure des palettes**, l’effet de la graisse et le temps de nettoyage, après plusieurs semaines ;
+- la **poussière** devant le capteur qui mesure le niveau du réservoir ;
+- **un seul doseur** pour le chat et la race géante, ou deux roues à échanger.
+
+## Les composants
+
+:::info[À venir]
+
+Les moteurs, les capteurs, la batterie et les matières arriveront sur cette page, avec leur prix, leur vendeur et leur remplaçant.
+
+:::
+
+## Les sources
+
+Recherche du 15 décembre 2026.
+
+- [Croquettes et types de doseurs](https://github.com/Argos-Domotique/eumaios/blob/main/docs/dev/recherches/doseurs-et-croquettes.md) : tous les faits, leur fiabilité et leurs liens.
+- [La décision](https://github.com/Argos-Domotique/eumaios/blob/main/docs/adr/0002-une-roue-a-palettes-souples.md) : la roue souple plutôt que la vis.

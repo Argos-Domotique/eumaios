@@ -11,6 +11,6 @@
 - **Repas manqué** — un repas qui n’a pas pu être servi à son heure. Il est servi s’il a moins de 2 heures de retard, sinon sauté ; jamais doublé.
 - **Report** — l’écart entre les grammes voulus et les grammes servis, rattrapé au repas suivant de la même gamelle. Un repas sauté n’est pas reporté.
 - **Maximum par jour** — les grammes qu’une gamelle ne peut pas dépasser en une journée, quels que soient les réglages.
-- **Blocage** — le poids ne monte plus alors que le doseur tourne et que le réservoir n’est pas vide.
+- **Blocage** — les croquettes ne descendent plus alors que le réservoir n’est pas vide : le moteur du doseur force, ne tourne plus, ou le poids ne monte plus.
 - **Bloc d’eau** — l’élément séparé, posé à côté du module, dont le bidon amovible remplit une gamelle d’eau par gravité.
 - **Page de réglages** — la page servie par le module sur le Wi-Fi de la maison, pour lire son état et changer ses repas.
