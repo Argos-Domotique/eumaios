@@ -3,7 +3,9 @@ name: Électronique
 # Lance les tests de la carte (electronique/tests), régénère le projet KiCad et
 # les données du site depuis electronique/carte.py, puis vérifie les règles
 # électriques de KiCad (ERC) et réexporte le schéma avec kicad-cli (image Docker
-# officielle, même version qu’en local) : échoue si un fichier commité diffère.
+# officielle, même version qu’en local). Même chose pour le circuit : règles de
+# dessin (DRC) et fichiers du fabricant. Échoue si un fichier commité diffère.
+# Les pistes ne sont pas recalculées : electronique/router.py se lance à la main.
 
 on:
   pull_request:
@@ -40,7 +42,7 @@ jobs:
           python electronique/generer.py
           if [ -n "$(git status --porcelain -- electronique docs-site/static/electronique)" ]; then
             git diff -- electronique docs-site/static/electronique
-            echo "::error::Le projet KiCad ou carte.json ne correspond plus à electronique/carte.py : lance « python3 electronique/generer.py » et commite."
+            echo "::error::Le projet KiCad ou les données du site ne correspondent plus à electronique/carte.py ou implantation.py : lance « python3 electronique/generer.py » et commite."
             exit 1
           fi
 
@@ -53,10 +55,19 @@ jobs:
             exit 1
           fi
 
+      - name: Règles de dessin du circuit et fichiers du fabricant
+        run: |
+          if ! python electronique/fabrication.py --verifier --docker; then
+            echo "::error::Le DRC a trouvé une violation, ou les fichiers du fabricant ne correspondent plus à electronique/eumaios.kicad_pcb : lance « python3 electronique/fabrication.py » et commite docs-site/static/electronique/fabrication/."
+            exit 1
+          fi
+
       # Pour committer sans KiCad en local.
-      - name: Régénérer les exports
+      - name: Régénérer les exports et les fichiers du fabricant
         if: failure()
-        run: python electronique/exporter.py --docker
+        run: |
+          python electronique/exporter.py --docker
+          python electronique/fabrication.py --docker
 
       - name: Garder les fichiers régénérés
         if: failure()

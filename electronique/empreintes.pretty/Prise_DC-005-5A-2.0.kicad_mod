@@ -1,0 +1,112 @@
+(footprint "Prise_DC-005-5A-2.0"
+	(version 20260206)
+	(generator "eumaios")
+	(layer "F.Cu")
+	(descr "Prise jack 5,5 x 2,1, bouche a gauche, 1 le centre, 2 le corps, 3 le contact, cotes de son empreinte au catalogue du fabricant, article C381116")
+	(property "Reference" "REF**"
+		(at 0 8.5 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Prise_DC-005-5A-2.0"
+		(at 0 -8.5 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -10.85 -7.1)
+		(end 4.15 3.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_rect
+		(start -10.6 -6.85)
+		(end 3.4 2.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -10.1 2.27)
+		(end -2.4 2.27)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -10.1 -6.97)
+		(end 3.52 -6.97)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 2.4 2.27)
+		(end 3.52 2.27)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 3.52 2.27)
+		(end 3.52 0.1)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 3.52 -6.97)
+		(end 3.52 -4.8)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(pad "1" thru_hole oval
+		(at 3 -2.35)
+		(size 1.8 4.2)
+		(drill oval 1 3.5)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "2" thru_hole oval
+		(at -3 -2.35)
+		(size 1.8 4)
+		(drill oval 1 3.3)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "3" thru_hole oval
+		(at 0 2.35)
+		(size 4 1.8)
+		(drill oval 3.3 1)
+		(layers "*.Cu" "*.Mask")
+	)
+	(embedded_fonts no)
+)

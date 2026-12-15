@@ -4011,6 +4011,936 @@
 				)
 			)
 		)
+		(symbol "eumaios:Barrette_femelle_22_J1"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.508)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "P"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Barrette_femelle_22_J1_0_1"
+				(rectangle
+					(start -10.16 30.48)
+					(end 10.16 -30.48)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "Barrette_femelle_22_J1_1_1"
+				(pin passive line
+					(at -12.7 27.94 0)
+					(length 2.54)
+					(name "3V3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 25.4 0)
+					(length 2.54)
+					(name "3V3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 22.86 0)
+					(length 2.54)
+					(name "RST"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 20.32 0)
+					(length 2.54)
+					(name "GPIO4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 17.78 0)
+					(length 2.54)
+					(name "GPIO5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 15.24 0)
+					(length 2.54)
+					(name "GPIO6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 12.7 0)
+					(length 2.54)
+					(name "GPIO7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 10.16 0)
+					(length 2.54)
+					(name "GPIO15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 7.62 0)
+					(length 2.54)
+					(name "GPIO16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 5.08 0)
+					(length 2.54)
+					(name "GPIO17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 2.54 0)
+					(length 2.54)
+					(name "GPIO18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 0 0)
+					(length 2.54)
+					(name "GPIO8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 -2.54 0)
+					(length 2.54)
+					(name "GPIO3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 -5.08 0)
+					(length 2.54)
+					(name "GPIO46"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 -7.62 0)
+					(length 2.54)
+					(name "GPIO9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 -10.16 0)
+					(length 2.54)
+					(name "GPIO10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 -12.7 0)
+					(length 2.54)
+					(name "GPIO11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 -15.24 0)
+					(length 2.54)
+					(name "GPIO12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 -17.78 0)
+					(length 2.54)
+					(name "GPIO13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 -20.32 0)
+					(length 2.54)
+					(name "GPIO14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 -22.86 0)
+					(length 2.54)
+					(name "5V"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 -25.4 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "22"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "eumaios:Barrette_femelle_22_J3"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.508)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "P"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Barrette_femelle_22_J3_0_1"
+				(rectangle
+					(start -10.16 30.48)
+					(end 10.16 -30.48)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "Barrette_femelle_22_J3_1_1"
+				(pin passive line
+					(at 12.7 27.94 180)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 25.4 180)
+					(length 2.54)
+					(name "GPIO43"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 22.86 180)
+					(length 2.54)
+					(name "GPIO44"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 20.32 180)
+					(length 2.54)
+					(name "GPIO1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 17.78 180)
+					(length 2.54)
+					(name "GPIO2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 15.24 180)
+					(length 2.54)
+					(name "GPIO42"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 12.7 180)
+					(length 2.54)
+					(name "GPIO41"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 10.16 180)
+					(length 2.54)
+					(name "GPIO40"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 7.62 180)
+					(length 2.54)
+					(name "GPIO39"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 5.08 180)
+					(length 2.54)
+					(name "GPIO38"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 2.54 180)
+					(length 2.54)
+					(name "GPIO37"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 0 180)
+					(length 2.54)
+					(name "GPIO36"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -2.54 180)
+					(length 2.54)
+					(name "GPIO35"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -5.08 180)
+					(length 2.54)
+					(name "GPIO0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -7.62 180)
+					(length 2.54)
+					(name "GPIO45"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -10.16 180)
+					(length 2.54)
+					(name "GPIO48"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -12.7 180)
+					(length 2.54)
+					(name "GPIO47"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -15.24 180)
+					(length 2.54)
+					(name "GPIO21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -17.78 180)
+					(length 2.54)
+					(name "GPIO20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -20.32 180)
+					(length 2.54)
+					(name "GPIO19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -22.86 180)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -25.4 180)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "22"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
 		(symbol "eumaios:Bornier_du_contact"
 			(pin_numbers
 				(hide yes)
@@ -9237,6 +10167,18 @@
 			(justify left bottom)
 		)
 		(uuid "cc8e48ab-7d45-5c94-8aab-f78e9046f274")
+	)
+	(text "Barrettes de l’ESP32-S3"
+		(exclude_from_sim no)
+		(at 482.6 254.46 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "3784f815-d4f1-5e3f-bbf6-b9a952a44849")
 	)
 	(text "Coupure des moteurs"
 		(exclude_from_sim no)
@@ -15299,6 +16241,658 @@
 			(justify left bottom)
 		)
 		(uuid "ac71449c-e1d6-5f86-960a-34f1eb0da8e4")
+	)
+	(no_connect
+		(at 497.84 261.62)
+		(uuid "1e2bf206-c4f3-5e1e-9df7-d2b58912b75e")
+	)
+	(no_connect
+		(at 497.84 264.16)
+		(uuid "9a08b21d-f8eb-5a99-9787-7cdaf40884f9")
+	)
+	(no_connect
+		(at 497.84 266.7)
+		(uuid "d391bd77-c562-5b84-a9d3-0871983aee27")
+	)
+	(wire
+		(pts
+			(xy 497.84 269.24)
+			(xy 492.76 269.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc8711b8-0d08-5164-8210-ddaa00e37558")
+	)
+	(label "DOSEUR_COURANT"
+		(at 492.76 269.24 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6fb4d8b0-99aa-50a9-9ef4-05fa2e6a5ac2")
+	)
+	(wire
+		(pts
+			(xy 497.84 271.78)
+			(xy 492.76 271.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "34b0ff7c-c001-5fa6-9210-645d41a94a52")
+	)
+	(label "RESERVE_COURANT"
+		(at 492.76 271.78 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1d5651bf-1ac4-5c22-854c-26ca3b97d561")
+	)
+	(wire
+		(pts
+			(xy 497.84 274.32)
+			(xy 492.76 274.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eedafabd-8ca0-5166-ae9d-f465b934cf94")
+	)
+	(label "RETOUR_BEC"
+		(at 492.76 274.32 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "25f143fa-7f95-51c7-a073-26d53c07b120")
+	)
+	(wire
+		(pts
+			(xy 497.84 276.86)
+			(xy 492.76 276.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c278f34b-1387-5efc-863e-df7c1a08bb0b")
+	)
+	(label "RETOUR_BASCULE"
+		(at 492.76 276.86 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "473bc0d7-de16-5dd5-b4fb-e478de768256")
+	)
+	(wire
+		(pts
+			(xy 497.84 279.4)
+			(xy 492.76 279.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4d662be8-d830-5869-97de-9b98cbb8851c")
+	)
+	(label "DOSEUR_MARCHE"
+		(at 492.76 279.4 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1be55519-6b4e-5cf6-9f8d-8a6f36a83b4f")
+	)
+	(wire
+		(pts
+			(xy 497.84 281.94)
+			(xy 492.76 281.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db769bc4-871d-57b8-b7df-4d846474622e")
+	)
+	(label "DOSEUR_LIMITE"
+		(at 492.76 281.94 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2e37b244-ccf9-5e83-a934-9f5434d1d9af")
+	)
+	(wire
+		(pts
+			(xy 497.84 284.48)
+			(xy 492.76 284.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5ebc2be1-d759-5cb3-ac9a-96cd3c7eea05")
+	)
+	(label "DOSEUR_ENCODEUR_A"
+		(at 492.76 284.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "048a901d-22b4-528c-9229-c128d6d7003f")
+	)
+	(wire
+		(pts
+			(xy 497.84 287.02)
+			(xy 492.76 287.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9605bdda-db6d-5798-a37c-76ec07abcca4")
+	)
+	(label "DOSEUR_ENCODEUR_B"
+		(at 492.76 287.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e95e5368-c1c7-57c2-8b39-e8e2d31f32d0")
+	)
+	(wire
+		(pts
+			(xy 497.84 289.56)
+			(xy 492.76 289.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0cb15f5b-3d02-5d2b-8ab7-c6e3c20559c9")
+	)
+	(label "SDA"
+		(at 492.76 289.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b09dc5a2-e3bb-530d-b49d-43271212ca19")
+	)
+	(no_connect
+		(at 497.84 292.1)
+		(uuid "fa4cc614-6179-5032-b2c6-7338c5010a79")
+	)
+	(no_connect
+		(at 497.84 294.64)
+		(uuid "793220fc-0aea-59e3-82d2-c826f95cffd1")
+	)
+	(wire
+		(pts
+			(xy 497.84 297.18)
+			(xy 492.76 297.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5820db24-8dfd-5670-bf6d-17efebdebbcc")
+	)
+	(label "SCL"
+		(at 492.76 297.18 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8179b400-1c92-57aa-8bc4-d4a1607342e3")
+	)
+	(wire
+		(pts
+			(xy 497.84 299.72)
+			(xy 492.76 299.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ba3a1ed-fce8-5d3d-a857-ceb932aae72e")
+	)
+	(label "RESERVE_MARCHE"
+		(at 492.76 299.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c38d1c29-554b-5581-afd1-43a3cc7a8dd5")
+	)
+	(wire
+		(pts
+			(xy 497.84 302.26)
+			(xy 492.76 302.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "544e6a15-2dc9-5dd8-a521-a8aa7f259e24")
+	)
+	(label "RESERVE_LIMITE"
+		(at 492.76 302.26 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8d44e26a-a202-5537-a24f-105bfe64a48a")
+	)
+	(wire
+		(pts
+			(xy 497.84 304.8)
+			(xy 492.76 304.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8dd67f9-55e4-53c8-bc5f-beecadeecf90")
+	)
+	(label "RESERVE_ENCODEUR_A"
+		(at 492.76 304.8 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "161b9c3a-a8ae-5633-b46b-a3128f23146c")
+	)
+	(wire
+		(pts
+			(xy 497.84 307.34)
+			(xy 492.76 307.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "621e2c9f-65b2-5472-b672-e96c10dc963a")
+	)
+	(label "RESERVE_ENCODEUR_B"
+		(at 492.76 307.34 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a9aba2ec-bc9d-5785-a268-ebef2d3c891a")
+	)
+	(wire
+		(pts
+			(xy 497.84 309.88)
+			(xy 492.76 309.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c51965f-ffda-558b-8520-e92f1ce1e5f4")
+	)
+	(label "BEC"
+		(at 492.76 309.88 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9966ec49-7ac9-54aa-af0a-ff8abc1620d9")
+	)
+	(wire
+		(pts
+			(xy 497.84 312.42)
+			(xy 492.76 312.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d43d8a4f-70f6-57e3-9507-3c75535ffbbe")
+	)
+	(label "+5V"
+		(at 492.76 312.42 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "afb766af-256c-519d-9954-ab2fe87b6043")
+	)
+	(wire
+		(pts
+			(xy 497.84 314.96)
+			(xy 492.76 314.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5692d81c-f136-5ae3-ae9b-0fc78fdf8f6b")
+	)
+	(label "GND"
+		(at 492.76 314.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f247f7f5-6cb1-55f3-ac83-66f31cbba031")
+	)
+	(wire
+		(pts
+			(xy 579.12 261.62)
+			(xy 584.2 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4df39112-897e-5f87-82ca-96f28298bbaa")
+	)
+	(label "GND"
+		(at 584.2 261.62 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "30750ac9-4c48-5b5c-9837-0063b359b55b")
+	)
+	(no_connect
+		(at 579.12 264.16)
+		(uuid "8a63c554-2df3-52e9-be0a-88ed0027a3a9")
+	)
+	(no_connect
+		(at 579.12 266.7)
+		(uuid "47b43464-3055-5a7f-a4c8-f32e9a3a2d95")
+	)
+	(wire
+		(pts
+			(xy 579.12 269.24)
+			(xy 584.2 269.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "04942314-d743-531d-bf68-ee0a58fbbace")
+	)
+	(label "MESURE_BATTERIE"
+		(at 584.2 269.24 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "31e15800-f268-57c4-8c6f-d76ff657370a")
+	)
+	(wire
+		(pts
+			(xy 579.12 271.78)
+			(xy 584.2 271.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2728a0a5-7435-5a11-b66f-47c20e7b60bb")
+	)
+	(label "PRESENCE_SECTEUR"
+		(at 584.2 271.78 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9d5b3aa5-189f-5d40-8122-06b6095d3540")
+	)
+	(wire
+		(pts
+			(xy 579.12 274.32)
+			(xy 584.2 274.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "732b0f5f-44a5-5e8f-9a35-498b8db8cb8e")
+	)
+	(label "BOUTON"
+		(at 584.2 274.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "84f0a3df-50c4-5ea2-b2b8-335241868cc6")
+	)
+	(wire
+		(pts
+			(xy 579.12 276.86)
+			(xy 584.2 276.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5338f43f-f874-5f8d-94a1-68da8a3a6f3d")
+	)
+	(label "POIDS_EXTERNE"
+		(at 584.2 276.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a1bb28fd-b26f-5190-9704-2489e80a3048")
+	)
+	(wire
+		(pts
+			(xy 579.12 279.4)
+			(xy 584.2 279.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ea07d050-7dee-57cd-afc6-f0eee9f7bfc2")
+	)
+	(label "POIDS_DT"
+		(at 584.2 279.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ddbaeba5-b3d5-51e9-a307-b394e4c90cdf")
+	)
+	(wire
+		(pts
+			(xy 579.12 281.94)
+			(xy 584.2 281.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a817396a-48d4-51c6-aa5f-417b632a1d76")
+	)
+	(label "POIDS_SCK"
+		(at 584.2 281.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "de5d7a85-bb50-5fe9-81a2-d472992ffe59")
+	)
+	(no_connect
+		(at 579.12 284.48)
+		(uuid "a1405bf3-5f1a-5248-8fa3-4cda876a9824")
+	)
+	(no_connect
+		(at 579.12 287.02)
+		(uuid "cd62323a-6d9f-51c8-9f62-2adf9359949d")
+	)
+	(no_connect
+		(at 579.12 289.56)
+		(uuid "35acce2f-c36a-5ac8-bca1-1e7065e3cd4c")
+	)
+	(no_connect
+		(at 579.12 292.1)
+		(uuid "19fe8531-6bba-51b0-9184-4b47fb685b43")
+	)
+	(no_connect
+		(at 579.12 294.64)
+		(uuid "d3cb64e5-4b8e-5ed4-9b70-bd90b820288e")
+	)
+	(no_connect
+		(at 579.12 297.18)
+		(uuid "6e310d1c-885d-57df-b0dc-ee769ce0487b")
+	)
+	(no_connect
+		(at 579.12 299.72)
+		(uuid "1fa40166-11c2-5bf4-91c1-e25e1c0b5f0a")
+	)
+	(wire
+		(pts
+			(xy 579.12 302.26)
+			(xy 584.2 302.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd8bc13d-0833-5ac0-a6b6-55ac2cb2096f")
+	)
+	(label "SERVO_RESERVE"
+		(at 584.2 302.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "64f38870-cb2c-5ac6-b642-9f83260a3ecf")
+	)
+	(wire
+		(pts
+			(xy 579.12 304.8)
+			(xy 584.2 304.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f6800670-05cc-59af-b72c-efc180400741")
+	)
+	(label "BASCULE"
+		(at 584.2 304.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e407a77d-770d-52c6-9392-91c376749eab")
+	)
+	(no_connect
+		(at 579.12 307.34)
+		(uuid "c85f2091-a008-5b35-b474-e5ef70966075")
+	)
+	(no_connect
+		(at 579.12 309.88)
+		(uuid "9e5de164-d93b-546d-b722-c93d6d646f9f")
+	)
+	(wire
+		(pts
+			(xy 579.12 312.42)
+			(xy 584.2 312.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0a5ef374-5783-5e64-9fa9-fd17f3a7aab5")
+	)
+	(label "GND"
+		(at 584.2 312.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6b006531-9b81-5814-b050-e0a4c456edb2")
+	)
+	(wire
+		(pts
+			(xy 579.12 314.96)
+			(xy 584.2 314.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02ceb0a9-3024-5058-831e-a5943dc0efb5")
+	)
+	(label "GND"
+		(at 584.2 314.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "04874537-b125-5c8f-bd77-9922ad134686")
 	)
 	(wire
 		(pts
@@ -26671,7 +28265,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:Prise_DC-005-5A-2.0"
 			(at 55.88 50.8 0)
 			(effects
 				(font
@@ -26741,7 +28335,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOIC-8_3.9x4.9mm_P1.27mm"
 			(at 55.88 71.12 0)
 			(effects
 				(font
@@ -26826,7 +28420,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 55.88 88.9 0)
 			(effects
 				(font
@@ -26893,7 +28487,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 55.88 101.6 0)
 			(effects
 				(font
@@ -26960,7 +28554,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:D_SMB"
 			(at 55.88 114.3 0)
 			(effects
 				(font
@@ -27027,7 +28621,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:CP_Elec_6.3x7.7"
 			(at 55.88 127 0)
 			(effects
 				(font
@@ -27094,7 +28688,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:D_SMB"
 			(at 55.88 139.7 0)
 			(effects
 				(font
@@ -27161,7 +28755,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:D_SMB"
 			(at 55.88 152.4 0)
 			(effects
 				(font
@@ -27228,7 +28822,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 55.88 165.1 0)
 			(effects
 				(font
@@ -27295,7 +28889,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 55.88 177.8 0)
 			(effects
 				(font
@@ -27362,7 +28956,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 55.88 190.5 0)
 			(effects
 				(font
@@ -27429,7 +29023,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:CP_Elec_6.3x7.7"
 			(at 55.88 203.2 0)
 			(effects
 				(font
@@ -27496,7 +29090,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:Texas_RVA_VQFN-16-1EP_3.5x3.5mm_P0.5mm_EP2.14x2.14mm_ThermalVias"
 			(at 142.24 40.64 0)
 			(effects
 				(font
@@ -27608,7 +29202,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOIC-8_3.9x4.9mm_P1.27mm"
 			(at 223.52 35.56 0)
 			(effects
 				(font
@@ -27693,7 +29287,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 304.8 30.48 0)
 			(effects
 				(font
@@ -27760,7 +29354,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 304.8 43.18 0)
 			(effects
 				(font
@@ -27827,7 +29421,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_1206_3216Metric"
 			(at 223.52 53.34 0)
 			(effects
 				(font
@@ -27894,7 +29488,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_1206_3216Metric"
 			(at 304.8 55.88 0)
 			(effects
 				(font
@@ -27961,7 +29555,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 142.24 63.5 0)
 			(effects
 				(font
@@ -28028,7 +29622,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 223.52 66.04 0)
 			(effects
 				(font
@@ -28095,7 +29689,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 304.8 68.58 0)
 			(effects
 				(font
@@ -28162,7 +29756,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 142.24 76.2 0)
 			(effects
 				(font
@@ -28229,7 +29823,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:D_SOD-123"
 			(at 223.52 78.74 0)
 			(effects
 				(font
@@ -28296,7 +29890,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 304.8 81.28 0)
 			(effects
 				(font
@@ -28363,7 +29957,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:L_FXL0630"
 			(at 142.24 88.9 0)
 			(effects
 				(font
@@ -28430,7 +30024,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_2512_6332Metric"
 			(at 223.52 91.44 0)
 			(effects
 				(font
@@ -28497,7 +30091,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 304.8 93.98 0)
 			(effects
 				(font
@@ -28564,7 +30158,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 142.24 101.6 0)
 			(effects
 				(font
@@ -28631,7 +30225,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_1206_3216Metric"
 			(at 223.52 104.14 0)
 			(effects
 				(font
@@ -28698,7 +30292,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_1206_3216Metric"
 			(at 304.8 106.68 0)
 			(effects
 				(font
@@ -28765,7 +30359,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 142.24 114.3 0)
 			(effects
 				(font
@@ -28832,7 +30426,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:LED_0603_1608Metric"
 			(at 223.52 116.84 0)
 			(effects
 				(font
@@ -28899,7 +30493,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 304.8 119.38 0)
 			(effects
 				(font
@@ -28966,7 +30560,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 142.24 127 0)
 			(effects
 				(font
@@ -29033,7 +30627,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 223.52 129.54 0)
 			(effects
 				(font
@@ -29100,7 +30694,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 304.8 132.08 0)
 			(effects
 				(font
@@ -29167,7 +30761,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:PinHeader_1x02_P2.54mm_Vertical"
 			(at 142.24 142.24 0)
 			(effects
 				(font
@@ -29234,7 +30828,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 223.52 142.24 0)
 			(effects
 				(font
@@ -29301,7 +30895,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOT-23"
 			(at 304.8 147.32 0)
 			(effects
 				(font
@@ -29371,7 +30965,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 223.52 154.94 0)
 			(effects
 				(font
@@ -29438,7 +31032,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:Bornier_DB128V-5.08-2P"
 			(at 142.24 160.02 0)
 			(effects
 				(font
@@ -29572,7 +31166,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 223.52 167.64 0)
 			(effects
 				(font
@@ -29639,7 +31233,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 304.8 175.26 0)
 			(effects
 				(font
@@ -29840,7 +31434,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:Bornier_DB128V-5.08-2P"
 			(at 546.1 33.02 0)
 			(effects
 				(font
@@ -29907,7 +31501,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOIC-8_3.9x4.9mm_P1.27mm"
 			(at 469.9 48.26 0)
 			(effects
 				(font
@@ -29992,7 +31586,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 393.7 48.26 0)
 			(effects
 				(font
@@ -30059,7 +31653,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 546.1 48.26 0)
 			(effects
 				(font
@@ -30126,7 +31720,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOT-23-6"
 			(at 393.7 63.5 0)
 			(effects
 				(font
@@ -30205,7 +31799,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 546.1 60.96 0)
 			(effects
 				(font
@@ -30272,7 +31866,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 469.9 66.04 0)
 			(effects
 				(font
@@ -30339,7 +31933,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 546.1 73.66 0)
 			(effects
 				(font
@@ -30406,7 +32000,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 393.7 78.74 0)
 			(effects
 				(font
@@ -30473,7 +32067,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 469.9 78.74 0)
 			(effects
 				(font
@@ -30540,7 +32134,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0805_2012Metric"
 			(at 546.1 86.36 0)
 			(effects
 				(font
@@ -30607,7 +32201,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 393.7 91.44 0)
 			(effects
 				(font
@@ -30674,7 +32268,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOT-23"
 			(at 469.9 93.98 0)
 			(effects
 				(font
@@ -30744,7 +32338,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 546.1 99.06 0)
 			(effects
 				(font
@@ -30811,7 +32405,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 393.7 104.14 0)
 			(effects
 				(font
@@ -30878,7 +32472,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOIC-8_3.9x4.9mm_P1.27mm"
 			(at 469.9 114.3 0)
 			(effects
 				(font
@@ -30963,7 +32557,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 546.1 111.76 0)
 			(effects
 				(font
@@ -31030,7 +32624,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:D_SMB"
 			(at 393.7 116.84 0)
 			(effects
 				(font
@@ -31097,7 +32691,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 546.1 124.46 0)
 			(effects
 				(font
@@ -31164,7 +32758,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 393.7 129.54 0)
 			(effects
 				(font
@@ -31231,7 +32825,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 469.9 132.08 0)
 			(effects
 				(font
@@ -31298,7 +32892,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias"
 			(at 55.88 266.7 0)
 			(effects
 				(font
@@ -31386,7 +32980,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_1206_3216Metric"
 			(at 137.16 261.62 0)
 			(effects
 				(font
@@ -31453,7 +33047,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 137.16 274.32 0)
 			(effects
 				(font
@@ -31520,7 +33114,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 55.88 284.48 0)
 			(effects
 				(font
@@ -31587,7 +33181,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 137.16 287.02 0)
 			(effects
 				(font
@@ -31654,7 +33248,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:L_PSPMAA1040H"
 			(at 55.88 297.18 0)
 			(effects
 				(font
@@ -31721,7 +33315,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_1206_3216Metric"
 			(at 137.16 299.72 0)
 			(effects
 				(font
@@ -31788,7 +33382,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_1206_3216Metric"
 			(at 55.88 309.88 0)
 			(effects
 				(font
@@ -31855,7 +33449,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_1206_3216Metric"
 			(at 137.16 312.42 0)
 			(effects
 				(font
@@ -31922,7 +33516,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_1206_3216Metric"
 			(at 55.88 322.58 0)
 			(effects
 				(font
@@ -31989,7 +33583,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 137.16 325.12 0)
 			(effects
 				(font
@@ -32056,7 +33650,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 55.88 335.28 0)
 			(effects
 				(font
@@ -32123,7 +33717,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOT-583-8"
 			(at 238.76 266.7 0)
 			(effects
 				(font
@@ -32208,7 +33802,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_1206_3216Metric"
 			(at 320.04 261.62 0)
 			(effects
 				(font
@@ -32275,7 +33869,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 320.04 274.32 0)
 			(effects
 				(font
@@ -32342,7 +33936,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 238.76 284.48 0)
 			(effects
 				(font
@@ -32409,7 +34003,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 320.04 287.02 0)
 			(effects
 				(font
@@ -32476,7 +34070,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:L_Sunlord_SWPA6045S"
 			(at 238.76 297.18 0)
 			(effects
 				(font
@@ -32543,7 +34137,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_1206_3216Metric"
 			(at 320.04 299.72 0)
 			(effects
 				(font
@@ -32610,7 +34204,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_1206_3216Metric"
 			(at 238.76 309.88 0)
 			(effects
 				(font
@@ -32677,7 +34271,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 320.04 312.42 0)
 			(effects
 				(font
@@ -32744,7 +34338,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 238.76 322.58 0)
 			(effects
 				(font
@@ -32811,7 +34405,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOT-23-5"
 			(at 320.04 327.66 0)
 			(effects
 				(font
@@ -32887,7 +34481,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 238.76 335.28 0)
 			(effects
 				(font
@@ -32954,7 +34548,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0805_2012Metric"
 			(at 320.04 342.9 0)
 			(effects
 				(font
@@ -33190,6 +34784,260 @@
 		)
 	)
 	(symbol
+		(lib_id "eumaios:Barrette_femelle_22_J1")
+		(at 510.54 289.56 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "17cf853b-1c58-55b6-a6eb-2508d66b3954")
+		(property "Reference" "P1"
+			(at 510.54 257.556 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Barrette femelle 22 (J1)"
+			(at 510.54 322.072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "eumaios:Barrette_femelle_1x22_P2.54mm"
+			(at 510.54 289.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 510.54 289.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Reçoit le connecteur J1 de la DevKitC-1"
+			(at 510.54 289.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6d5ac52c-0e89-55b7-bec1-760f10e91ac2")
+		)
+		(pin "2"
+			(uuid "139d2c3a-0c1c-5524-b3f2-315d9ed44e8f")
+		)
+		(pin "3"
+			(uuid "a03285ad-1967-587e-8056-e087835e4afa")
+		)
+		(pin "4"
+			(uuid "9e39716a-2d6c-5863-9254-ca4bc7a2644a")
+		)
+		(pin "5"
+			(uuid "f232f7a5-307f-5528-aba0-ee03ee299cf1")
+		)
+		(pin "6"
+			(uuid "5d9db3dd-50a5-5c65-9661-e2cb4ca8e087")
+		)
+		(pin "7"
+			(uuid "0d4c31ba-2d5b-599f-aa15-777d41322307")
+		)
+		(pin "8"
+			(uuid "03d8b9b5-4187-54f7-929d-9d48375a2d10")
+		)
+		(pin "9"
+			(uuid "4684bb0e-bd31-5108-b4a5-b6a5c954c38b")
+		)
+		(pin "10"
+			(uuid "af7ab915-064d-5459-be28-6c7616ede623")
+		)
+		(pin "11"
+			(uuid "30f0fe92-0aef-587b-981f-f2d64f3d7fa0")
+		)
+		(pin "12"
+			(uuid "8d98044f-40df-59ad-ba33-9409511988e0")
+		)
+		(pin "13"
+			(uuid "46d149c7-e56c-5430-8fef-4a585181234d")
+		)
+		(pin "14"
+			(uuid "0c0d0618-2e28-5360-afe3-3864809103e8")
+		)
+		(pin "15"
+			(uuid "2457d6c6-7203-5161-af23-456e8c24357c")
+		)
+		(pin "16"
+			(uuid "214f1dc1-b29d-5474-8949-0b8366256cda")
+		)
+		(pin "17"
+			(uuid "990b6e4e-993c-5ad0-b2e8-09929a416c66")
+		)
+		(pin "18"
+			(uuid "647f520c-3e6e-5306-8bdf-512d7d6e98fa")
+		)
+		(pin "19"
+			(uuid "d3301024-5f9a-5f94-bf81-12d8d5c5508a")
+		)
+		(pin "20"
+			(uuid "83fbfe3d-6a30-5596-b8cd-85893c9dae8c")
+		)
+		(pin "21"
+			(uuid "9663b0eb-aa8d-5fac-b720-95c6d8df31e0")
+		)
+		(pin "22"
+			(uuid "17e4a985-23df-57ea-92b6-a1878697edd8")
+		)
+		(instances
+			(project "eumaios"
+				(path "/0230d12b-3ef7-55ab-ac58-d5585a1c1b0e"
+					(reference "P1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "eumaios:Barrette_femelle_22_J3")
+		(at 566.42 289.56 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c470587a-909e-5055-85ec-4553905c0b32")
+		(property "Reference" "P2"
+			(at 566.42 257.556 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Barrette femelle 22 (J3)"
+			(at 566.42 322.072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "eumaios:Barrette_femelle_1x22_P2.54mm"
+			(at 566.42 289.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 566.42 289.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Reçoit le connecteur J3 de la DevKitC-1"
+			(at 566.42 289.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7b16d1d5-25ab-5240-a3e5-13cab8475bcf")
+		)
+		(pin "2"
+			(uuid "e9504402-faa7-5836-a426-1c821bf92c62")
+		)
+		(pin "3"
+			(uuid "6479231d-6f8c-5b1a-b3ad-7eb0d4781839")
+		)
+		(pin "4"
+			(uuid "be0ee87a-3551-5bcc-b805-b6722f4fd3a4")
+		)
+		(pin "5"
+			(uuid "780bde0d-9df7-5812-8168-0fcf67be7e87")
+		)
+		(pin "6"
+			(uuid "6beeca1d-ec22-5da6-98c0-1bd32fac600f")
+		)
+		(pin "7"
+			(uuid "1ce25a95-5776-5b51-babb-25ac300d7e33")
+		)
+		(pin "8"
+			(uuid "e684abbe-5698-53f5-9df4-a5beb6dc845f")
+		)
+		(pin "9"
+			(uuid "2c7a0219-63c3-5e9d-9393-bd0c14a1d5f7")
+		)
+		(pin "10"
+			(uuid "d83126d2-ff0e-5e3b-8d3f-23ee8d22eca7")
+		)
+		(pin "11"
+			(uuid "f9c6803d-6fcc-5c26-881f-b1ca7799fbe8")
+		)
+		(pin "12"
+			(uuid "4c7cb828-1014-55fc-8f6d-fea72d147eaa")
+		)
+		(pin "13"
+			(uuid "7e85d219-2393-5def-94ea-be8c62095cd4")
+		)
+		(pin "14"
+			(uuid "824453be-35ca-59bd-aca1-8aa6b8b092be")
+		)
+		(pin "15"
+			(uuid "54515bf8-4139-59e3-a080-3f1b377c371f")
+		)
+		(pin "16"
+			(uuid "a9999cc4-db57-55ab-935b-2be4bef4657c")
+		)
+		(pin "17"
+			(uuid "e4fe46c8-468e-5f76-9626-dbd2d28ad1f4")
+		)
+		(pin "18"
+			(uuid "35aa0e85-9d00-5062-8b50-38f542c885e3")
+		)
+		(pin "19"
+			(uuid "7165ddd4-6ef5-5a94-9fda-d481ef09dc3d")
+		)
+		(pin "20"
+			(uuid "b8eca200-b185-595e-a89e-4309e77d32b6")
+		)
+		(pin "21"
+			(uuid "6c075de1-ef31-5427-9199-c5ce07a7ca9d")
+		)
+		(pin "22"
+			(uuid "57b65b7b-4e88-5fe8-a228-b5368971e982")
+		)
+		(instances
+			(project "eumaios"
+				(path "/0230d12b-3ef7-55ab-ac58-d5585a1c1b0e"
+					(reference "P2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "eumaios:Bornier_du_contact")
 		(at 632.46 33.02 0)
 		(unit 1)
@@ -33214,7 +35062,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:Bornier_DB128V-5.08-2P"
 			(at 632.46 33.02 0)
 			(effects
 				(font
@@ -33281,7 +35129,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:PinHeader_1x02_P2.54mm_Vertical"
 			(at 708.66 33.02 0)
 			(effects
 				(font
@@ -33348,7 +35196,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 784.86 30.48 0)
 			(effects
 				(font
@@ -33415,7 +35263,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 784.86 43.18 0)
 			(effects
 				(font
@@ -33482,7 +35330,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 632.46 48.26 0)
 			(effects
 				(font
@@ -33549,7 +35397,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 708.66 48.26 0)
 			(effects
 				(font
@@ -33616,7 +35464,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOT-23"
 			(at 784.86 58.42 0)
 			(effects
 				(font
@@ -33686,7 +35534,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 632.46 60.96 0)
 			(effects
 				(font
@@ -33753,7 +35601,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 708.66 60.96 0)
 			(effects
 				(font
@@ -33820,7 +35668,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOIC-8_3.9x4.9mm_P1.27mm"
 			(at 632.46 78.74 0)
 			(effects
 				(font
@@ -33905,7 +35753,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 708.66 73.66 0)
 			(effects
 				(font
@@ -33972,7 +35820,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:CP_Elec_6.3x7.7"
 			(at 784.86 73.66 0)
 			(effects
 				(font
@@ -34039,7 +35887,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:D_SMB"
 			(at 708.66 86.36 0)
 			(effects
 				(font
@@ -34106,7 +35954,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 784.86 86.36 0)
 			(effects
 				(font
@@ -34173,7 +36021,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOT-583-8"
 			(at 632.46 175.26 0)
 			(effects
 				(font
@@ -34258,7 +36106,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 708.66 170.18 0)
 			(effects
 				(font
@@ -34325,7 +36173,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_1206_3216Metric"
 			(at 784.86 170.18 0)
 			(effects
 				(font
@@ -34392,7 +36240,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 708.66 182.88 0)
 			(effects
 				(font
@@ -34459,7 +36307,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 784.86 182.88 0)
 			(effects
 				(font
@@ -34526,7 +36374,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 632.46 193.04 0)
 			(effects
 				(font
@@ -34593,7 +36441,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:L_PSPMAA1040H"
 			(at 708.66 195.58 0)
 			(effects
 				(font
@@ -34660,7 +36508,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_1206_3216Metric"
 			(at 784.86 195.58 0)
 			(effects
 				(font
@@ -34727,7 +36575,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_1206_3216Metric"
 			(at 632.46 205.74 0)
 			(effects
 				(font
@@ -34794,7 +36642,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_1206_3216Metric"
 			(at 708.66 208.28 0)
 			(effects
 				(font
@@ -34861,7 +36709,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 784.86 208.28 0)
 			(effects
 				(font
@@ -34928,7 +36776,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 632.46 218.44 0)
 			(effects
 				(font
@@ -34995,7 +36843,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 708.66 220.98 0)
 			(effects
 				(font
@@ -35062,7 +36910,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:D_SMB"
 			(at 784.86 220.98 0)
 			(effects
 				(font
@@ -35129,7 +36977,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:Bornier_DB128V-5.08-2P"
 			(at 632.46 233.68 0)
 			(effects
 				(font
@@ -35196,7 +37044,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:TSSOP-24_4.4x7.8mm_P0.65mm"
 			(at 640.08 309.88 0)
 			(effects
 				(font
@@ -35329,7 +37177,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 640.08 337.82 0)
 			(effects
 				(font
@@ -35396,7 +37244,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 640.08 350.52 0)
 			(effects
 				(font
@@ -35463,7 +37311,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 640.08 363.22 0)
 			(effects
 				(font
@@ -35530,7 +37378,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:PinSocket_1x08_P2.54mm_Vertical"
 			(at 726.44 304.8 0)
 			(effects
 				(font
@@ -35615,7 +37463,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:PinSocket_1x08_P2.54mm_Vertical"
 			(at 792.48 304.8 0)
 			(effects
 				(font
@@ -35700,7 +37548,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:Bornier_DB128V-5.08-4P"
 			(at 726.44 332.74 0)
 			(effects
 				(font
@@ -35773,7 +37621,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 792.48 327.66 0)
 			(effects
 				(font
@@ -35840,7 +37688,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 792.48 340.36 0)
 			(effects
 				(font
@@ -35907,7 +37755,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 726.44 350.52 0)
 			(effects
 				(font
@@ -35974,7 +37822,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:CP_Elec_6.3x7.7"
 			(at 792.48 353.06 0)
 			(effects
 				(font
@@ -36041,7 +37889,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:PinHeader_1x03_P2.54mm_Vertical"
 			(at 726.44 365.76 0)
 			(effects
 				(font
@@ -36111,7 +37959,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 792.48 365.76 0)
 			(effects
 				(font
@@ -36178,7 +38026,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:PinHeader_1x06_P2.54mm_Vertical"
 			(at 60.96 391.16 0)
 			(effects
 				(font
@@ -36257,7 +38105,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm_ThermalVias"
 			(at 152.4 401.32 0)
 			(effects
 				(font
@@ -36393,7 +38241,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOIC-14_3.9x8.7mm_P1.27mm"
 			(at 243.84 391.16 0)
 			(effects
 				(font
@@ -36496,7 +38344,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOT-363_SC-70-6"
 			(at 60.96 414.02 0)
 			(effects
 				(font
@@ -36575,7 +38423,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOIC-8_3.9x4.9mm_P1.27mm"
 			(at 243.84 416.56 0)
 			(effects
 				(font
@@ -36660,7 +38508,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOIC-8_3.9x4.9mm_P1.27mm"
 			(at 60.96 434.34 0)
 			(effects
 				(font
@@ -36745,7 +38593,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_2512_6332Metric"
 			(at 152.4 431.8 0)
 			(effects
 				(font
@@ -36812,7 +38660,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 243.84 434.34 0)
 			(effects
 				(font
@@ -36879,7 +38727,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 152.4 444.5 0)
 			(effects
 				(font
@@ -36946,7 +38794,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 243.84 447.04 0)
 			(effects
 				(font
@@ -37013,7 +38861,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 60.96 452.12 0)
 			(effects
 				(font
@@ -37080,7 +38928,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 152.4 457.2 0)
 			(effects
 				(font
@@ -37147,7 +38995,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 243.84 459.74 0)
 			(effects
 				(font
@@ -37214,7 +39062,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 60.96 464.82 0)
 			(effects
 				(font
@@ -37281,7 +39129,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 152.4 469.9 0)
 			(effects
 				(font
@@ -37348,7 +39196,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 243.84 472.44 0)
 			(effects
 				(font
@@ -37415,7 +39263,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 60.96 477.52 0)
 			(effects
 				(font
@@ -37482,7 +39330,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 152.4 482.6 0)
 			(effects
 				(font
@@ -37549,7 +39397,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 243.84 485.14 0)
 			(effects
 				(font
@@ -37616,7 +39464,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0805_2012Metric"
 			(at 60.96 490.22 0)
 			(effects
 				(font
@@ -37683,7 +39531,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 152.4 495.3 0)
 			(effects
 				(font
@@ -37750,7 +39598,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 243.84 497.84 0)
 			(effects
 				(font
@@ -37817,7 +39665,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 60.96 502.92 0)
 			(effects
 				(font
@@ -37884,7 +39732,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 152.4 508 0)
 			(effects
 				(font
@@ -37951,7 +39799,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 243.84 510.54 0)
 			(effects
 				(font
@@ -38018,7 +39866,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 60.96 515.62 0)
 			(effects
 				(font
@@ -38085,7 +39933,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_1206_3216Metric"
 			(at 152.4 520.7 0)
 			(effects
 				(font
@@ -38152,7 +40000,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 243.84 523.24 0)
 			(effects
 				(font
@@ -38219,7 +40067,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 60.96 528.32 0)
 			(effects
 				(font
@@ -38286,7 +40134,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:PinHeader_1x06_P2.54mm_Vertical"
 			(at 340.36 391.16 0)
 			(effects
 				(font
@@ -38365,7 +40213,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm_ThermalVias"
 			(at 431.8 401.32 0)
 			(effects
 				(font
@@ -38501,7 +40349,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOIC-14_3.9x8.7mm_P1.27mm"
 			(at 523.24 391.16 0)
 			(effects
 				(font
@@ -38604,7 +40452,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOT-363_SC-70-6"
 			(at 340.36 414.02 0)
 			(effects
 				(font
@@ -38683,7 +40531,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOIC-8_3.9x4.9mm_P1.27mm"
 			(at 523.24 416.56 0)
 			(effects
 				(font
@@ -38768,7 +40616,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOIC-8_3.9x4.9mm_P1.27mm"
 			(at 340.36 434.34 0)
 			(effects
 				(font
@@ -38853,7 +40701,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_2512_6332Metric"
 			(at 431.8 431.8 0)
 			(effects
 				(font
@@ -38920,7 +40768,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 523.24 434.34 0)
 			(effects
 				(font
@@ -38987,7 +40835,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 431.8 444.5 0)
 			(effects
 				(font
@@ -39054,7 +40902,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 523.24 447.04 0)
 			(effects
 				(font
@@ -39121,7 +40969,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 340.36 452.12 0)
 			(effects
 				(font
@@ -39188,7 +41036,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 431.8 457.2 0)
 			(effects
 				(font
@@ -39255,7 +41103,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 523.24 459.74 0)
 			(effects
 				(font
@@ -39322,7 +41170,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 340.36 464.82 0)
 			(effects
 				(font
@@ -39389,7 +41237,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 431.8 469.9 0)
 			(effects
 				(font
@@ -39456,7 +41304,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 523.24 472.44 0)
 			(effects
 				(font
@@ -39523,7 +41371,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 340.36 477.52 0)
 			(effects
 				(font
@@ -39590,7 +41438,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 431.8 482.6 0)
 			(effects
 				(font
@@ -39657,7 +41505,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 523.24 485.14 0)
 			(effects
 				(font
@@ -39724,7 +41572,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0805_2012Metric"
 			(at 340.36 490.22 0)
 			(effects
 				(font
@@ -39791,7 +41639,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 431.8 495.3 0)
 			(effects
 				(font
@@ -39858,7 +41706,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 523.24 497.84 0)
 			(effects
 				(font
@@ -39925,7 +41773,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 340.36 502.92 0)
 			(effects
 				(font
@@ -39992,7 +41840,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 431.8 508 0)
 			(effects
 				(font
@@ -40059,7 +41907,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 523.24 510.54 0)
 			(effects
 				(font
@@ -40126,7 +41974,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 340.36 515.62 0)
 			(effects
 				(font
@@ -40193,7 +42041,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_1206_3216Metric"
 			(at 431.8 520.7 0)
 			(effects
 				(font
@@ -40260,7 +42108,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 523.24 523.24 0)
 			(effects
 				(font
@@ -40327,7 +42175,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 340.36 528.32 0)
 			(effects
 				(font
@@ -40394,7 +42242,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:PinHeader_1x04_P2.54mm_Vertical"
 			(at 624.84 411.48 0)
 			(effects
 				(font
@@ -40467,7 +42315,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:PinHeader_1x04_P2.54mm_Vertical"
 			(at 701.04 411.48 0)
 			(effects
 				(font
@@ -40540,7 +42388,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:PinHeader_1x03_P2.54mm_Vertical"
 			(at 777.24 408.94 0)
 			(effects
 				(font
@@ -40610,7 +42458,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 777.24 424.18 0)
 			(effects
 				(font
@@ -40677,7 +42525,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 624.84 429.26 0)
 			(effects
 				(font
@@ -40744,7 +42592,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 701.04 429.26 0)
 			(effects
 				(font
@@ -40811,7 +42659,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 777.24 436.88 0)
 			(effects
 				(font
@@ -40878,7 +42726,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 624.84 441.96 0)
 			(effects
 				(font
@@ -40945,7 +42793,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 701.04 441.96 0)
 			(effects
 				(font
@@ -41012,7 +42860,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 777.24 449.58 0)
 			(effects
 				(font
@@ -41079,7 +42927,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 624.84 454.66 0)
 			(effects
 				(font
@@ -41146,7 +42994,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 701.04 454.66 0)
 			(effects
 				(font
@@ -41213,7 +43061,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 777.24 462.28 0)
 			(effects
 				(font
@@ -41280,7 +43128,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 624.84 467.36 0)
 			(effects
 				(font
@@ -41347,7 +43195,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 701.04 467.36 0)
 			(effects
 				(font
@@ -41414,7 +43262,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:CP_Elec_6.3x7.7"
 			(at 777.24 474.98 0)
 			(effects
 				(font
@@ -41481,7 +43329,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:Bornier_DB128V-5.08-4P"
 			(at 881.38 35.56 0)
 			(effects
 				(font
@@ -41554,7 +43402,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOIC-16_3.9x9.9mm_P1.27mm"
 			(at 962.66 40.64 0)
 			(effects
 				(font
@@ -41663,7 +43511,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 1043.94 30.48 0)
 			(effects
 				(font
@@ -41730,7 +43578,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0805_2012Metric"
 			(at 1043.94 43.18 0)
 			(effects
 				(font
@@ -41797,7 +43645,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 881.38 53.34 0)
 			(effects
 				(font
@@ -41864,7 +43712,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 1043.94 55.88 0)
 			(effects
 				(font
@@ -41931,7 +43779,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 962.66 63.5 0)
 			(effects
 				(font
@@ -41998,7 +43846,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 881.38 66.04 0)
 			(effects
 				(font
@@ -42065,7 +43913,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 1043.94 68.58 0)
 			(effects
 				(font
@@ -42132,7 +43980,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 962.66 76.2 0)
 			(effects
 				(font
@@ -42199,7 +44047,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 881.38 78.74 0)
 			(effects
 				(font
@@ -42266,7 +44114,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:PinHeader_1x04_P2.54mm_Vertical"
 			(at 1043.94 86.36 0)
 			(effects
 				(font
@@ -42339,7 +44187,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 962.66 88.9 0)
 			(effects
 				(font
@@ -42406,7 +44254,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 881.38 91.44 0)
 			(effects
 				(font
@@ -42473,7 +44321,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 962.66 101.6 0)
 			(effects
 				(font
@@ -42540,7 +44388,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal"
 			(at 881.38 170.18 0)
 			(effects
 				(font
@@ -42613,7 +44461,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal"
 			(at 962.66 170.18 0)
 			(effects
 				(font
@@ -42686,7 +44534,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0805_2012Metric"
 			(at 1043.94 165.1 0)
 			(effects
 				(font
@@ -42753,7 +44601,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:PinHeader_1x03_P2.54mm_Vertical"
 			(at 1043.94 180.34 0)
 			(effects
 				(font
@@ -42823,7 +44671,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:PinHeader_1x03_P2.54mm_Vertical"
 			(at 881.38 190.5 0)
 			(effects
 				(font
@@ -42893,7 +44741,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 962.66 187.96 0)
 			(effects
 				(font
@@ -42960,7 +44808,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 1043.94 195.58 0)
 			(effects
 				(font
@@ -43027,7 +44875,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 962.66 200.66 0)
 			(effects
 				(font
@@ -43094,7 +44942,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:Bornier_DB128V-5.08-2P"
 			(at 881.38 241.3 0)
 			(effects
 				(font
@@ -43161,7 +45009,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 962.66 238.76 0)
 			(effects
 				(font
@@ -43228,7 +45076,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 1043.94 238.76 0)
 			(effects
 				(font
@@ -43295,7 +45143,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 962.66 251.46 0)
 			(effects
 				(font
@@ -43362,7 +45210,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:Bornier_DB128V-5.08-2P"
 			(at 1043.94 254 0)
 			(effects
 				(font
@@ -43429,7 +45277,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 881.38 256.54 0)
 			(effects
 				(font
@@ -43496,7 +45344,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 962.66 264.16 0)
 			(effects
 				(font
@@ -43563,7 +45411,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 1043.94 269.24 0)
 			(effects
 				(font
@@ -43630,7 +45478,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:Bornier_DB128V-5.08-2P"
 			(at 881.38 271.78 0)
 			(effects
 				(font
@@ -43697,7 +45545,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 962.66 276.86 0)
 			(effects
 				(font
@@ -43764,7 +45612,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 1043.94 281.94 0)
 			(effects
 				(font
@@ -43831,7 +45679,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 881.38 287.02 0)
 			(effects
 				(font
@@ -43898,7 +45746,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:Bornier_DB128V-5.08-2P"
 			(at 962.66 292.1 0)
 			(effects
 				(font
@@ -43965,7 +45813,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 1043.94 294.64 0)
 			(effects
 				(font
@@ -44032,7 +45880,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 881.38 299.72 0)
 			(effects
 				(font
@@ -44099,7 +45947,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 962.66 307.34 0)
 			(effects
 				(font
@@ -44166,7 +46014,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOIC-16W_7.5x10.3mm_P1.27mm"
 			(at 881.38 360.68 0)
 			(effects
 				(font
@@ -44275,7 +46123,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:Support_CR2032_XDCR-2032-603"
 			(at 962.66 353.06 0)
 			(effects
 				(font
@@ -44342,7 +46190,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 1043.94 350.52 0)
 			(effects
 				(font
@@ -44409,7 +46257,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:C_0603_1608Metric"
 			(at 1043.94 363.22 0)
 			(effects
 				(font
@@ -44476,7 +46324,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:Bornier_DB128V-5.08-4P"
 			(at 881.38 436.88 0)
 			(effects
 				(font
@@ -44549,7 +46397,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOT-23"
 			(at 962.66 434.34 0)
 			(effects
 				(font
@@ -44619,7 +46467,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 1043.94 431.8 0)
 			(effects
 				(font
@@ -44686,7 +46534,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 1043.94 444.5 0)
 			(effects
 				(font
@@ -44753,7 +46601,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOT-23"
 			(at 962.66 452.12 0)
 			(effects
 				(font
@@ -44823,7 +46671,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 881.38 454.66 0)
 			(effects
 				(font
@@ -44890,7 +46738,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 1043.94 457.2 0)
 			(effects
 				(font
@@ -44957,7 +46805,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:SOT-23"
 			(at 962.66 469.9 0)
 			(effects
 				(font
@@ -45027,7 +46875,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 881.38 467.36 0)
 			(effects
 				(font
@@ -45094,7 +46942,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "eumaios:R_0603_1608Metric"
 			(at 1043.94 469.9 0)
 			(effects
 				(font

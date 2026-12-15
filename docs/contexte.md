@@ -55,6 +55,7 @@ Spec : [`docs/specs/carte-electronique.md`](specs/carte-electronique.md).
 - **Secteur ou batterie : deux diodes**, sans commande. Le module prend son énergie avant le chargeur (BQ24650), qui ne mesure donc que la batterie. Calculs et tests : [`electronique/`](../electronique/README.md).
 - **Moteur du doseur** : 2 A réglés par le programme, 3 A au plus par le circuit (DRV8701P ; le DRV8874, plus simple, n’avait que 498 pièces en stock).
 - **Commandes lentes sur un extenseur I2C** (TCA9535) : l’ESP32-S3 n’a pas assez de broches. ~~Il en reste 4 libres et 7 sur l’extenseur, pour les capteurs~~ : les capteurs les ont toutes prises. La prise I2C de réserve accepte un second extenseur.
+- **Circuit dessiné** : 120 × 100 mm, deux couches, composants d’un seul côté, connecteurs sur les bords, USB à gauche. Pistes tracées par `electronique/router.py`, lancé à la main. La diode D6 interdit de laisser le moteur à 3 A sur une batterie presque vide : le programme garde 2 A et devra couper un moteur bloqué (`dissipation.py`).
 - **Rien n’est acheté dans cette version** : la carte est achetée et essayée au `banc-essai`.
 
 ## La structure, reprise de thyra

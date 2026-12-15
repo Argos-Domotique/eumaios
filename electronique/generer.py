@@ -2,9 +2,11 @@
 
     python3 electronique/generer.py
 
-Écrit ``electronique/eumaios.kicad_sch``, son projet et sa bibliothèque, et
-``docs-site/static/electronique/carte.json``. Les exports du schéma viennent
-ensuite de ``kicad-cli`` (``exporter.py``).
+Écrit ``electronique/eumaios.kicad_sch``, ``eumaios.kicad_pcb``, leur projet et
+leurs bibliothèques, ``docs-site/static/electronique/carte.json`` et, dans
+``fabrication/``, tout ce qui ne demande pas KiCad. Les exports du schéma
+(``exporter.py``) et les Gerbers (``fabrication.py``) viennent ensuite de
+``kicad-cli``. Les pistes sont relues, jamais recalculées (``router.py``).
 """
 
 from __future__ import annotations
@@ -20,8 +22,10 @@ import bilan  # noqa: E402
 import capteurs  # noqa: E402
 import carte  # noqa: E402
 import energie  # noqa: E402
+import fabrication  # noqa: E402
 import kicad  # noqa: E402
 import moteurs  # noqa: E402
+import pcb  # noqa: E402
 from catalogue import ARTICLES, DATE_RELEVE  # noqa: E402
 
 DEPOT = ICI.parent
@@ -154,14 +158,18 @@ def donnees() -> dict:
 
 
 def ecrire_tout(dossier_kicad: Path = ICI, dossier_livrables: Path = LIVRABLES) -> list[Path]:
-    for dossier in (dossier_kicad, dossier_livrables):
+    dossier_fabrication = dossier_livrables / fabrication.DOSSIER.name
+    for dossier in (dossier_kicad, dossier_livrables, dossier_fabrication):
         dossier.mkdir(parents=True, exist_ok=True)
     fichiers = {
         dossier_kicad / "eumaios.kicad_sch": kicad.schema(),
-        dossier_kicad / "eumaios.kicad_pro": kicad.projet(),
+        dossier_kicad / "eumaios.kicad_pro": pcb.projet(),
+        dossier_kicad / "eumaios.kicad_pcb": pcb.carte_imprimee(),
         dossier_kicad / "eumaios.kicad_sym": kicad.bibliotheque(),
         dossier_kicad / "sym-lib-table": kicad.table_des_bibliotheques(),
+        dossier_kicad / "fp-lib-table": pcb.table_des_empreintes(),
         dossier_livrables / NOM_DONNEES: json.dumps(donnees(), ensure_ascii=False, indent=2) + "\n",
+        **{dossier_fabrication / nom: texte for nom, texte in fabrication.fichiers_sans_kicad().items()},
     }
     for chemin, texte in fichiers.items():
         chemin.write_text(texte, "utf-8")

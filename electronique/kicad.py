@@ -15,6 +15,7 @@ import unicodedata
 import uuid
 from dataclasses import dataclass
 
+import implantation
 from carte import COMPOSANTS, Composant, composant
 
 ESPACE_NOMS = uuid.UUID("b3357587-e965-5a9d-b676-bfd2c3d17b94")  # « eumaios »
@@ -240,6 +241,7 @@ BLOCS = {
     "6 V des servomoteurs": (15.24, 251.46, 2, 81.28),
     "5 V et 3,3 V": (198.12, 251.46, 2, 81.28),
     "ESP32-S3": (381.0, 251.46, 1, 101.6),
+    "Barrettes de l’ESP32-S3": (482.6, 251.46, 2, 55.88),
     "Coupure des moteurs": (594.36, 20.32, 3, 76.2),
     "Sortie 12 V de réserve": (594.36, 160.02, 3, 76.2),
     "Extenseur de broches": (594.36, 284.48, 1, 88.9),
@@ -354,7 +356,8 @@ def _instance(p: Place, f: Feuillet) -> list:
             [Sym("dnp"), Sym("no")], [Sym("uuid"), f.uuid("symbole", c.reference)],
             _propriete("Reference", c.reference, *ref),
             _propriete("Value", c.valeur, *val),
-            _propriete("Footprint", "", p.x, p.y, cache=True),
+            _propriete("Footprint", f"eumaios:{implantation.boitier(c.article).empreinte}" if f.sur_carte(c) else "",
+                       p.x, p.y, cache=True),
             _propriete("Datasheet", "", p.x, p.y, cache=True),
             _propriete("Description", c.role, p.x, p.y, cache=True)]
     for b in c.broches:
@@ -438,8 +441,3 @@ def table_des_bibliotheques(nom: str = "eumaios") -> str:
     """``sym-lib-table`` : la bibliothèque du projet."""
     return ('(sym_lib_table\n\t(version 7)\n\t(lib (name "eumaios") (type "KiCad") '
             f'(uri "${{KIPRJMOD}}/{nom}.kicad_sym") (options "") (descr "Symboles de la carte Eumaios"))\n)\n')
-
-
-def projet() -> str:
-    """Un ``eumaios.kicad_pro`` minimal : KiCad complète le reste à l’ouverture."""
-    return '{\n  "meta": {\n    "filename": "eumaios.kicad_pro",\n    "version": 3\n  }\n}\n'

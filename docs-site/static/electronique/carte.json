@@ -538,7 +538,7 @@
       "article": "C16072",
       "page": "https://jlcpcb.com/partdetail/C16072",
       "fiche": "https://www.aosmd.com/pdfs/datasheet/AO4407A.pdf",
-      "stock": 32608,
+      "stock": 32591,
       "stock_a_confirmer": false,
       "remplacant": "AO4407C (C469397), mêmes broches"
     },
@@ -591,7 +591,7 @@
       "article": "C33002",
       "page": "https://jlcpcb.com/partdetail/C33002",
       "fiche": "https://www.ti.com/lit/ds/symlink/tps3700.pdf",
-      "stock": 10394,
+      "stock": 10396,
       "stock_a_confirmer": false,
       "remplacant": "aucun de même forme ; même puce en petite bobine : TPS3700DDCT (C702147)"
     },
@@ -606,7 +606,7 @@
       "article": "C841384",
       "page": "https://jlcpcb.com/partdetail/C841384",
       "fiche": "https://www.ti.com/lit/ds/symlink/lmr33630.pdf",
-      "stock": 10193,
+      "stock": 10181,
       "stock_a_confirmer": false,
       "remplacant": "LMR33640DDDAR (C1852154), 4 A, mêmes broches"
     },
@@ -623,7 +623,7 @@
       "article": "C3200405",
       "page": "https://jlcpcb.com/partdetail/C3200405",
       "fiche": "https://www.ti.com/lit/ds/symlink/tps62933.pdf",
-      "stock": 13878,
+      "stock": 13873,
       "stock_a_confirmer": false,
       "remplacant": "TPS62933FDRLR (C5219272), mêmes broches"
     },
@@ -638,7 +638,7 @@
       "article": "C23380830",
       "page": "https://jlcpcb.com/partdetail/C23380830",
       "fiche": "https://www.diodes.com/assets/Datasheets/AP2112.pdf",
-      "stock": 93494,
+      "stock": 93463,
       "stock_a_confirmer": false,
       "remplacant": "TPAP2112K-3.3TRG1 (C3021085), mêmes broches"
     },
@@ -655,7 +655,7 @@
       "article": "C114178",
       "page": "https://jlcpcb.com/partdetail/C114178",
       "fiche": "https://www.ti.com/lit/ds/symlink/drv8701.pdf",
-      "stock": 2649,
+      "stock": 2539,
       "stock_a_confirmer": false,
       "remplacant": "aucun de même forme chez un autre fabricant ; le DRV8701E a les mêmes broches mais une autre commande"
     },
@@ -672,7 +672,7 @@
       "article": "C485072",
       "page": "https://jlcpcb.com/partdetail/C485072",
       "fiche": "https://www.ti.com/lit/ds/symlink/sn74lvc00a.pdf",
-      "stock": 5529,
+      "stock": 5524,
       "stock_a_confirmer": false,
       "remplacant": "toute porte 74LVC00A en SO-14, mêmes broches ; aucune autre relevée en stock"
     },
@@ -689,7 +689,7 @@
       "article": "C80500",
       "page": "https://jlcpcb.com/partdetail/C80500",
       "fiche": "https://www.ti.com/lit/ds/symlink/sn74lvc2g17.pdf",
-      "stock": 14626,
+      "stock": 13709,
       "stock_a_confirmer": false,
       "remplacant": "SN74LVC2G17DCKR de TI, dont la fiche est citée ici : mêmes broches, stock non relevé"
     },
@@ -704,7 +704,7 @@
       "article": "C130204",
       "page": "https://jlcpcb.com/partdetail/C130204",
       "fiche": "https://www.ti.com/lit/ds/symlink/tca9535.pdf",
-      "stock": 6211,
+      "stock": 6092,
       "stock_a_confirmer": false,
       "remplacant": "TCA9555PWR (C465732), mêmes broches"
     },
@@ -719,7 +719,7 @@
       "article": "C6705483",
       "page": "https://jlcpcb.com/partdetail/C6705483",
       "fiche": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/73/HX711.pdf",
-      "stock": 185755,
+      "stock": 185710,
       "stock_a_confirmer": false,
       "remplacant": "aucun de même forme chez un autre fabricant ; même puce sous un autre article (C43656), ou un convertisseur externe sur J16"
     },
@@ -734,8 +734,8 @@
       "article": "C9866",
       "page": "https://jlcpcb.com/partdetail/C9866",
       "fiche": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231.pdf",
-      "stock": 2262,
-      "stock_a_confirmer": true,
+      "stock": 1072,
+      "stock_a_confirmer": false,
       "remplacant": "DS3231S#T&R (C2651514), mêmes broches, stock non relevé"
     }
   ],
@@ -1303,6 +1303,18 @@
       "valeur": "ESP32-S3 DevKitC-1",
       "role": "Microcontrôleur, enfiché : il porte le programme",
       "article": null
+    },
+    {
+      "reference": "P1",
+      "valeur": "Barrette femelle 22 (J1)",
+      "role": "Reçoit le connecteur J1 de la DevKitC-1",
+      "article": "C41376161"
+    },
+    {
+      "reference": "P2",
+      "valeur": "Barrette femelle 22 (J3)",
+      "role": "Reçoit le connecteur J3 de la DevKitC-1",
+      "article": "C41376161"
     },
     {
       "reference": "J4",

@@ -217,6 +217,17 @@ def _esp32() -> Composant:
                      note="son 3,3 V n’alimente pas la carte : deux régulateurs reliés se combattraient")
 
 
+BARRETTES = "Barrettes de l’ESP32-S3"
+
+
+def _barrette(reference: str, connecteur: str) -> Composant:
+    """Une des deux barrettes où s’enfiche la DevKitC-1, broche pour broche."""
+    broches = tuple(Broche(b.numero.removeprefix(f"{connecteur}-"), b.nom, b.reseau, b.cote)
+                    for b in _esp32().broches if b.numero.startswith(f"{connecteur}-"))
+    return Composant(reference, f"Barrette femelle 22 ({connecteur})", f"Reçoit le connecteur {connecteur} de la "
+                     "DevKitC-1", "module", BARRETTES, broches, "Barrette 22")
+
+
 SECTEUR, CHARGE, BATTERIE = "Bloc secteur", "Charge de la batterie", "Batterie et coupure basse"
 RAIL_6V, RAILS_BAS = "6 V des servomoteurs", "5 V et 3,3 V"
 COUPURE, EXTENSEUR = "Coupure des moteurs", "Extenseur de broches"
@@ -447,6 +458,9 @@ COMPOSANTS: tuple[Composant, ...] = (
 
     # --- ESP32-S3 ---
     _esp32(),
+
+    _barrette("P1", "J1"),
+    _barrette("P2", "J3"),
 
     # --- Coupure des moteurs ---
     _module("J4", "Bornier du contact", "Contact « doseur en place », fermé quand le doseur est là", COUPURE,

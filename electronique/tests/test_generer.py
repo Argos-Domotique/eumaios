@@ -24,7 +24,8 @@ def donnees():
 
 def test_les_fichiers_commites_sont_a_jour(tmp_path):
     for chemin in generer.ecrire_tout(tmp_path / "kicad", tmp_path / "livrables"):
-        commite = (generer.ICI if chemin.parent.name == "kicad" else generer.LIVRABLES) / chemin.name
+        racine = generer.ICI if chemin.is_relative_to(tmp_path / "kicad") else generer.LIVRABLES
+        commite = racine / chemin.relative_to(tmp_path / ("kicad" if racine == generer.ICI else "livrables"))
         assert commite.read_text("utf-8") == chemin.read_text("utf-8"), (
             f"{commite.name} n’est plus à jour : lance « python3 electronique/generer.py »")
 
@@ -142,10 +143,10 @@ def test_la_page_du_choix_dit_que_le_hx711_est_sur_la_carte():
     assert "convertisseur externe" in texte
 
 
-def test_les_stocks_a_confirmer_sont_signales(donnees):
+def test_tous_les_stocks_sont_lus_au_catalogue_du_fabricant(donnees):
     composants = (generer.DEPOT / "docs-site/src/components/CarteElectronique.tsx").read_text("utf-8")
     assert "stock_a_confirmer" in composants
-    assert [p["modele"] for p in donnees["puces"] if p["stock_a_confirmer"]] == ["DS3231SN#T&R"]
+    assert [p["modele"] for p in donnees["puces"] if p["stock_a_confirmer"]] == []
 
 
 def test_les_pages_citent_le_plafond_de_3_amperes(donnees):

@@ -1,0 +1,5756 @@
+{
+  "source": "electronique/implantation.py",
+  "avertissement": "Carte jamais commandée ni essayée (version banc-essai).",
+  "repere": "mm, depuis le coin bas gauche, vu du côté des composants ; emprise : x0, x1, y0, y1",
+  "largeur_mm": 120.0,
+  "hauteur_mm": 100.0,
+  "epaisseur_mm": 1.6,
+  "couches": 2,
+  "face_equipee": "dessus",
+  "trous_de_vis": [
+    {
+      "x": 3.5,
+      "y": 3.5,
+      "diametre_mm": 3.2,
+      "vis": "M3"
+    },
+    {
+      "x": 116.5,
+      "y": 3.5,
+      "diametre_mm": 3.2,
+      "vis": "M3"
+    },
+    {
+      "x": 3.5,
+      "y": 96.5,
+      "diametre_mm": 3.2,
+      "vis": "M3"
+    },
+    {
+      "x": 116.5,
+      "y": 96.5,
+      "diametre_mm": 3.2,
+      "vis": "M3"
+    }
+  ],
+  "hauteur_au_dessus_mm": 17.0,
+  "degagement_dessous_mm": 4.0,
+  "esp32": {
+    "reference": "U1",
+    "barrettes": [
+      "P1",
+      "P2"
+    ],
+    "emprise_mm": [
+      1.5,
+      64.3,
+      60.5,
+      88.6
+    ],
+    "hauteur_mm": 17.0,
+    "hauteur_estimee": true,
+    "usb": {
+      "bord": "gauche",
+      "y_mm": [
+        63.1,
+        86.0
+      ],
+      "z_mm": [
+        11.0,
+        17.0
+      ],
+      "note": "deux prises USB, qui s’ouvrent vers la gauche : y laisser un passage pour la fiche"
+    },
+    "antenne": {
+      "emprise_mm": [
+        57.75,
+        66.5,
+        64.75,
+        84.5
+      ],
+      "note": "ni métal ni cuivre autour"
+    }
+  },
+  "connecteurs": [
+    {
+      "reference": "J1",
+      "branche": "Bloc secteur",
+      "bord": "droite",
+      "emprise_mm": [
+        105.25,
+        120.25,
+        81.4,
+        92.0
+      ],
+      "hauteur_mm": 11.0,
+      "bornes": [
+        {
+          "nom": "CENTRE",
+          "x": 106.4,
+          "y": 86.15
+        },
+        {
+          "nom": "CORPS",
+          "x": 112.4,
+          "y": 86.15
+        },
+        {
+          "nom": "CONTACT",
+          "x": 109.4,
+          "y": 90.85
+        }
+      ]
+    },
+    {
+      "reference": "J2",
+      "branche": "Batterie, par son fusible",
+      "bord": "droite",
+      "emprise_mm": [
+        109.15,
+        119.85,
+        67.67,
+        78.33
+      ],
+      "hauteur_mm": 14.0,
+      "bornes": [
+        {
+          "nom": "+",
+          "x": 114.5,
+          "y": 70.46
+        },
+        {
+          "nom": "−",
+          "x": 114.5,
+          "y": 75.54
+        }
+      ]
+    },
+    {
+      "reference": "J3",
+      "branche": "Sonde de température de la batterie",
+      "bord": "droite",
+      "emprise_mm": [
+        109.15,
+        119.85,
+        56.17,
+        66.83
+      ],
+      "hauteur_mm": 14.0,
+      "bornes": [
+        {
+          "nom": "SONDE",
+          "x": 114.5,
+          "y": 58.96
+        },
+        {
+          "nom": "0V",
+          "x": 114.5,
+          "y": 64.04
+        }
+      ]
+    },
+    {
+      "reference": "JP1",
+      "branche": "Cavalier",
+      "bord": null,
+      "emprise_mm": [
+        91.43,
+        97.52,
+        71.23,
+        74.77
+      ],
+      "hauteur_mm": 8.5,
+      "bornes": [
+        {
+          "nom": "1",
+          "x": 95.75,
+          "y": 73.0
+        },
+        {
+          "nom": "2",
+          "x": 93.21,
+          "y": 73.0
+        }
+      ]
+    },
+    {
+      "reference": "J4",
+      "branche": "Contact « doseur en place »",
+      "bord": "droite",
+      "emprise_mm": [
+        109.15,
+        119.85,
+        44.67,
+        55.33
+      ],
+      "hauteur_mm": 14.0,
+      "bornes": [
+        {
+          "nom": "1",
+          "x": 114.5,
+          "y": 47.46
+        },
+        {
+          "nom": "2",
+          "x": 114.5,
+          "y": 52.54
+        }
+      ]
+    },
+    {
+      "reference": "JP2",
+      "branche": "Cavalier, à la place du contact",
+      "bord": null,
+      "emprise_mm": [
+        102.23,
+        105.77,
+        43.18,
+        49.27
+      ],
+      "hauteur_mm": 8.5,
+      "bornes": [
+        {
+          "nom": "1",
+          "x": 104.0,
+          "y": 47.5
+        },
+        {
+          "nom": "2",
+          "x": 104.0,
+          "y": 44.96
+        }
+      ]
+    },
+    {
+      "reference": "J5",
+      "branche": "Moteur du doseur et son encodeur",
+      "bord": "bas",
+      "emprise_mm": [
+        93.23,
+        109.47,
+        2.83,
+        6.37
+      ],
+      "hauteur_mm": 8.5,
+      "bornes": [
+        {
+          "nom": "M1",
+          "x": 95.0,
+          "y": 4.6
+        },
+        {
+          "nom": "M2",
+          "x": 97.54,
+          "y": 4.6
+        },
+        {
+          "nom": "0 V",
+          "x": 100.08,
+          "y": 4.6
+        },
+        {
+          "nom": "5 V",
+          "x": 102.62,
+          "y": 4.6
+        },
+        {
+          "nom": "A",
+          "x": 105.16,
+          "y": 4.6
+        },
+        {
+          "nom": "B",
+          "x": 107.7,
+          "y": 4.6
+        }
+      ]
+    },
+    {
+      "reference": "J7",
+      "branche": "Servomoteur du bec",
+      "bord": "bas",
+      "emprise_mm": [
+        39.73,
+        50.89,
+        2.83,
+        6.37
+      ],
+      "hauteur_mm": 8.5,
+      "bornes": [
+        {
+          "nom": "0 V",
+          "x": 41.5,
+          "y": 4.6
+        },
+        {
+          "nom": "6 V",
+          "x": 44.04,
+          "y": 4.6
+        },
+        {
+          "nom": "SIGNAL",
+          "x": 46.58,
+          "y": 4.6
+        },
+        {
+          "nom": "RETOUR",
+          "x": 49.12,
+          "y": 4.6
+        }
+      ]
+    },
+    {
+      "reference": "J8",
+      "branche": "Servomoteur de la pesée",
+      "bord": "bas",
+      "emprise_mm": [
+        52.23,
+        63.39,
+        2.83,
+        6.37
+      ],
+      "hauteur_mm": 8.5,
+      "bornes": [
+        {
+          "nom": "0 V",
+          "x": 54.0,
+          "y": 4.6
+        },
+        {
+          "nom": "6 V",
+          "x": 56.54,
+          "y": 4.6
+        },
+        {
+          "nom": "SIGNAL",
+          "x": 59.08,
+          "y": 4.6
+        },
+        {
+          "nom": "RETOUR",
+          "x": 61.62,
+          "y": 4.6
+        }
+      ]
+    },
+    {
+      "reference": "J10",
+      "branche": "Pilote A4988 ou DRV8825, seulement pour le moteur pas à pas",
+      "bord": null,
+      "emprise_mm": [
+        17.23,
+        20.77,
+        14.45,
+        35.77
+      ],
+      "hauteur_mm": 8.5,
+      "bornes": [
+        {
+          "nom": "EN",
+          "x": 19.0,
+          "y": 34.0
+        },
+        {
+          "nom": "MS1",
+          "x": 19.0,
+          "y": 31.46
+        },
+        {
+          "nom": "MS2",
+          "x": 19.0,
+          "y": 28.92
+        },
+        {
+          "nom": "MS3",
+          "x": 19.0,
+          "y": 26.38
+        },
+        {
+          "nom": "RESET",
+          "x": 19.0,
+          "y": 23.84
+        },
+        {
+          "nom": "SLEEP",
+          "x": 19.0,
+          "y": 21.3
+        },
+        {
+          "nom": "STEP",
+          "x": 19.0,
+          "y": 18.76
+        },
+        {
+          "nom": "DIR",
+          "x": 19.0,
+          "y": 16.22
+        }
+      ]
+    },
+    {
+      "reference": "J12",
+      "branche": "Moteur pas à pas du bec",
+      "bord": "bas",
+      "emprise_mm": [
+        16.59,
+        37.41,
+        0.15,
+        10.85
+      ],
+      "hauteur_mm": 14.0,
+      "bornes": [
+        {
+          "nom": "A+",
+          "x": 19.38,
+          "y": 5.5
+        },
+        {
+          "nom": "A−",
+          "x": 24.46,
+          "y": 5.5
+        },
+        {
+          "nom": "B+",
+          "x": 29.54,
+          "y": 5.5
+        },
+        {
+          "nom": "B−",
+          "x": 34.62,
+          "y": 5.5
+        }
+      ]
+    },
+    {
+      "reference": "J13",
+      "branche": "Capteur à effet Hall du bec",
+      "bord": "bas",
+      "emprise_mm": [
+        7.73,
+        16.35,
+        2.83,
+        6.37
+      ],
+      "hauteur_mm": 8.5,
+      "bornes": [
+        {
+          "nom": "SIGNAL",
+          "x": 9.5,
+          "y": 4.6
+        },
+        {
+          "nom": "5 V",
+          "x": 12.04,
+          "y": 4.6
+        },
+        {
+          "nom": "0 V",
+          "x": 14.58,
+          "y": 4.6
+        }
+      ]
+    },
+    {
+      "reference": "J6",
+      "branche": "Réserve : un moteur comme celui du doseur",
+      "bord": "bas",
+      "emprise_mm": [
+        74.73,
+        90.97,
+        2.83,
+        6.37
+      ],
+      "hauteur_mm": 8.5,
+      "bornes": [
+        {
+          "nom": "M1",
+          "x": 76.5,
+          "y": 4.6
+        },
+        {
+          "nom": "M2",
+          "x": 79.04,
+          "y": 4.6
+        },
+        {
+          "nom": "0 V",
+          "x": 81.58,
+          "y": 4.6
+        },
+        {
+          "nom": "5 V",
+          "x": 84.12,
+          "y": 4.6
+        },
+        {
+          "nom": "A",
+          "x": 86.66,
+          "y": 4.6
+        },
+        {
+          "nom": "B",
+          "x": 89.2,
+          "y": 4.6
+        }
+      ]
+    },
+    {
+      "reference": "J9",
+      "branche": "Réserve : un servomoteur",
+      "bord": "bas",
+      "emprise_mm": [
+        64.73,
+        73.35,
+        2.83,
+        6.37
+      ],
+      "hauteur_mm": 8.5,
+      "bornes": [
+        {
+          "nom": "0 V",
+          "x": 66.5,
+          "y": 4.6
+        },
+        {
+          "nom": "6 V",
+          "x": 69.04,
+          "y": 4.6
+        },
+        {
+          "nom": "SIGNAL",
+          "x": 71.58,
+          "y": 4.6
+        }
+      ]
+    },
+    {
+      "reference": "J14",
+      "branche": "Réserve : une charge en 12 V",
+      "bord": "droite",
+      "emprise_mm": [
+        109.15,
+        119.85,
+        33.17,
+        43.83
+      ],
+      "hauteur_mm": 14.0,
+      "bornes": [
+        {
+          "nom": "12 V",
+          "x": 114.5,
+          "y": 35.96
+        },
+        {
+          "nom": "0 V",
+          "x": 114.5,
+          "y": 41.04
+        }
+      ]
+    },
+    {
+      "reference": "J15",
+      "branche": "Capteur de poids",
+      "bord": "haut",
+      "emprise_mm": [
+        80.59,
+        101.41,
+        89.15,
+        99.85
+      ],
+      "hauteur_mm": 14.0,
+      "bornes": [
+        {
+          "nom": "E+",
+          "x": 98.62,
+          "y": 94.5
+        },
+        {
+          "nom": "E−",
+          "x": 93.54,
+          "y": 94.5
+        },
+        {
+          "nom": "A+",
+          "x": 88.46,
+          "y": 94.5
+        },
+        {
+          "nom": "A−",
+          "x": 83.38,
+          "y": 94.5
+        }
+      ]
+    },
+    {
+      "reference": "J16",
+      "branche": "Convertisseur de poids externe, seulement si la puce HX711 ne convient pas",
+      "bord": "haut",
+      "emprise_mm": [
+        68.73,
+        79.89,
+        93.63,
+        97.17
+      ],
+      "hauteur_mm": 8.5,
+      "bornes": [
+        {
+          "nom": "0 V",
+          "x": 70.5,
+          "y": 95.4
+        },
+        {
+          "nom": "3,3 V",
+          "x": 73.04,
+          "y": 95.4
+        },
+        {
+          "nom": "DT",
+          "x": 75.58,
+          "y": 95.4
+        },
+        {
+          "nom": "SCK",
+          "x": 78.12,
+          "y": 95.4
+        }
+      ]
+    },
+    {
+      "reference": "J17",
+      "branche": "Contact de fin de bascule",
+      "bord": "gauche",
+      "emprise_mm": [
+        0.15,
+        10.85,
+        13.17,
+        23.83
+      ],
+      "hauteur_mm": 14.0,
+      "bornes": [
+        {
+          "nom": "1",
+          "x": 5.5,
+          "y": 21.04
+        },
+        {
+          "nom": "2",
+          "x": 5.5,
+          "y": 15.96
+        }
+      ]
+    },
+    {
+      "reference": "J18",
+      "branche": "Capteur du niveau du réservoir",
+      "bord": "haut",
+      "emprise_mm": [
+        41.1,
+        48.9,
+        93.42,
+        99.98
+      ],
+      "hauteur_mm": 2.9,
+      "bornes": [
+        {
+          "nom": "0 V",
+          "x": 46.5,
+          "y": 94.7
+        },
+        {
+          "nom": "3,3 V",
+          "x": 45.5,
+          "y": 94.7
+        },
+        {
+          "nom": "SDA",
+          "x": 44.5,
+          "y": 94.7
+        },
+        {
+          "nom": "SCL",
+          "x": 43.5,
+          "y": 94.7
+        }
+      ]
+    },
+    {
+      "reference": "J19",
+      "branche": "Capteur du niveau d’eau, en 5 V",
+      "bord": "haut",
+      "emprise_mm": [
+        50.73,
+        59.35,
+        93.63,
+        97.17
+      ],
+      "hauteur_mm": 8.5,
+      "bornes": [
+        {
+          "nom": "SIGNAL",
+          "x": 52.5,
+          "y": 95.4
+        },
+        {
+          "nom": "5 V",
+          "x": 55.04,
+          "y": 95.4
+        },
+        {
+          "nom": "0 V",
+          "x": 57.58,
+          "y": 95.4
+        }
+      ]
+    },
+    {
+      "reference": "J20",
+      "branche": "Capteur du niveau d’eau, en 3,3 V",
+      "bord": "haut",
+      "emprise_mm": [
+        59.73,
+        68.35,
+        93.63,
+        97.17
+      ],
+      "hauteur_mm": 8.5,
+      "bornes": [
+        {
+          "nom": "SIGNAL",
+          "x": 61.5,
+          "y": 95.4
+        },
+        {
+          "nom": "3,3 V",
+          "x": 64.04,
+          "y": 95.4
+        },
+        {
+          "nom": "0 V",
+          "x": 66.58,
+          "y": 95.4
+        }
+      ]
+    },
+    {
+      "reference": "J21",
+      "branche": "Voyant tricolore en façade",
+      "bord": "gauche",
+      "emprise_mm": [
+        0.15,
+        10.85,
+        36.59,
+        57.41
+      ],
+      "hauteur_mm": 14.0,
+      "bornes": [
+        {
+          "nom": "5 V",
+          "x": 5.5,
+          "y": 54.62
+        },
+        {
+          "nom": "ROUGE",
+          "x": 5.5,
+          "y": 49.54
+        },
+        {
+          "nom": "VERT",
+          "x": 5.5,
+          "y": 44.46
+        },
+        {
+          "nom": "BLEU",
+          "x": 5.5,
+          "y": 39.38
+        }
+      ]
+    },
+    {
+      "reference": "J22",
+      "branche": "Bouton en façade",
+      "bord": "gauche",
+      "emprise_mm": [
+        0.15,
+        10.85,
+        25.17,
+        35.83
+      ],
+      "hauteur_mm": 14.0,
+      "bornes": [
+        {
+          "nom": "1",
+          "x": 5.5,
+          "y": 33.04
+        },
+        {
+          "nom": "2",
+          "x": 5.5,
+          "y": 27.96
+        }
+      ]
+    },
+    {
+      "reference": "BT2",
+      "branche": "Pile CR2032 de l’horloge",
+      "bord": null,
+      "emprise_mm": [
+        15.25,
+        47.75,
+        44.5,
+        61.0
+      ],
+      "hauteur_mm": 6.0,
+      "bornes": [
+        {
+          "nom": "+",
+          "x": 17.0,
+          "y": 52.75
+        },
+        {
+          "nom": "−",
+          "x": 46.0,
+          "y": 52.75
+        }
+      ]
+    },
+    {
+      "reference": "J23",
+      "branche": "Réserve : un contact",
+      "bord": "haut",
+      "emprise_mm": [
+        8.17,
+        18.83,
+        89.15,
+        99.85
+      ],
+      "hauteur_mm": 14.0,
+      "bornes": [
+        {
+          "nom": "1",
+          "x": 16.04,
+          "y": 94.5
+        },
+        {
+          "nom": "2",
+          "x": 10.96,
+          "y": 94.5
+        }
+      ]
+    },
+    {
+      "reference": "J24",
+      "branche": "Réserve : un contact",
+      "bord": "haut",
+      "emprise_mm": [
+        19.17,
+        29.83,
+        89.15,
+        99.85
+      ],
+      "hauteur_mm": 14.0,
+      "bornes": [
+        {
+          "nom": "1",
+          "x": 27.04,
+          "y": 94.5
+        },
+        {
+          "nom": "2",
+          "x": 21.96,
+          "y": 94.5
+        }
+      ]
+    },
+    {
+      "reference": "J25",
+      "branche": "Réserve : un capteur I2C en 3,3 V",
+      "bord": "haut",
+      "emprise_mm": [
+        31.1,
+        38.9,
+        93.42,
+        99.98
+      ],
+      "hauteur_mm": 2.9,
+      "bornes": [
+        {
+          "nom": "0 V",
+          "x": 36.5,
+          "y": 94.7
+        },
+        {
+          "nom": "3,3 V",
+          "x": 35.5,
+          "y": 94.7
+        },
+        {
+          "nom": "SDA",
+          "x": 34.5,
+          "y": 94.7
+        },
+        {
+          "nom": "SCL",
+          "x": 33.5,
+          "y": 94.7
+        }
+      ]
+    }
+  ],
+  "composants": [
+    {
+      "reference": "BT2",
+      "valeur": "Support CR2032",
+      "role": "Pile de l’horloge, achetée à part",
+      "article": "C7498148",
+      "emprise_mm": [
+        15.25,
+        47.75,
+        44.5,
+        61.0
+      ],
+      "hauteur_mm": 6.0,
+      "hauteur_estimee": true
+    },
+    {
+      "reference": "C1",
+      "valeur": "100µ 35V",
+      "role": "Amortit le branchement du bloc",
+      "article": "C72478",
+      "emprise_mm": [
+        85.05,
+        94.45,
+        75.95,
+        83.05
+      ],
+      "hauteur_mm": 7.7,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C2",
+      "valeur": "100n",
+      "role": "Présence du secteur : filtre",
+      "article": "C14663",
+      "emprise_mm": [
+        45.52,
+        46.98,
+        64.77,
+        67.73
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C3",
+      "valeur": "100µ 35V",
+      "role": "Réserve du module",
+      "article": "C72478",
+      "emprise_mm": [
+        78.2,
+        85.3,
+        29.8,
+        39.2
+      ],
+      "hauteur_mm": 7.7,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C4",
+      "valeur": "1µ",
+      "role": "Chargeur : filtre d’alimentation",
+      "article": "C15849",
+      "emprise_mm": [
+        94.52,
+        95.98,
+        57.77,
+        60.73
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C5",
+      "valeur": "10µ 50V",
+      "role": "Chargeur : entrée",
+      "article": "C13585",
+      "emprise_mm": [
+        98.6,
+        100.9,
+        51.2,
+        55.8
+      ],
+      "hauteur_mm": 1.8,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C6",
+      "valeur": "10µ 50V",
+      "role": "Chargeur : entrée",
+      "article": "C13585",
+      "emprise_mm": [
+        93.7,
+        98.3,
+        47.35,
+        49.65
+      ],
+      "hauteur_mm": 1.8,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C7",
+      "valeur": "1µ",
+      "role": "Chargeur : 6 V interne",
+      "article": "C15849",
+      "emprise_mm": [
+        86.02,
+        87.48,
+        57.77,
+        60.73
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C8",
+      "valeur": "1µ",
+      "role": "Chargeur : référence 3,3 V",
+      "article": "C15849",
+      "emprise_mm": [
+        90.52,
+        93.48,
+        64.27,
+        65.73
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C9",
+      "valeur": "100n",
+      "role": "Chargeur : amorçage",
+      "article": "C14663",
+      "emprise_mm": [
+        89.52,
+        92.48,
+        55.77,
+        57.23
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C10",
+      "valeur": "100n",
+      "role": "Mesure du courant : filtre",
+      "article": "C14663",
+      "emprise_mm": [
+        86.02,
+        87.48,
+        61.02,
+        63.98
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C11",
+      "valeur": "100n",
+      "role": "Mesure du courant : filtre",
+      "article": "C14663",
+      "emprise_mm": [
+        84.27,
+        85.73,
+        58.77,
+        61.73
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C12",
+      "valeur": "10µ 50V",
+      "role": "Chargeur : sortie",
+      "article": "C13585",
+      "emprise_mm": [
+        82.6,
+        84.9,
+        70.7,
+        75.3
+      ],
+      "hauteur_mm": 1.8,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C13",
+      "valeur": "10µ 50V",
+      "role": "Chargeur : sortie",
+      "article": "C13585",
+      "emprise_mm": [
+        79.1,
+        81.4,
+        65.7,
+        70.3
+      ],
+      "hauteur_mm": 1.8,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C14",
+      "valeur": "22p",
+      "role": "Tension de charge : stabilité",
+      "article": "C1653",
+      "emprise_mm": [
+        87.27,
+        90.23,
+        64.27,
+        65.73
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C15",
+      "valeur": "100n",
+      "role": "U3 : filtre d’alimentation",
+      "article": "C14663",
+      "emprise_mm": [
+        71.27,
+        74.23,
+        63.77,
+        65.23
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C16",
+      "valeur": "10µ 25V",
+      "role": "Ignore les creux brefs du démarrage d’un moteur",
+      "article": "C15850",
+      "emprise_mm": [
+        68.02,
+        69.98,
+        66.05,
+        69.45
+      ],
+      "hauteur_mm": 1.45,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C17",
+      "valeur": "100n",
+      "role": "Mesure de la batterie : filtre",
+      "article": "C14663",
+      "emprise_mm": [
+        48.02,
+        49.48,
+        58.52,
+        61.48
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C18",
+      "valeur": "10µ 50V",
+      "role": "6 V : entrée",
+      "article": "C13585",
+      "emprise_mm": [
+        54.35,
+        56.65,
+        44.95,
+        49.55
+      ],
+      "hauteur_mm": 1.8,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C19",
+      "valeur": "220n",
+      "role": "6 V : entrée, au plus près",
+      "article": "C64705",
+      "emprise_mm": [
+        52.52,
+        53.98,
+        41.52,
+        44.48
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C20",
+      "valeur": "1µ",
+      "role": "6 V : alimentation interne",
+      "article": "C15849",
+      "emprise_mm": [
+        64.27,
+        65.73,
+        40.52,
+        43.48
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C21",
+      "valeur": "100n",
+      "role": "6 V : amorçage",
+      "article": "C14663",
+      "emprise_mm": [
+        62.52,
+        63.98,
+        41.52,
+        44.48
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C22",
+      "valeur": "22µ 25V",
+      "role": "6 V : sortie",
+      "article": "C12891",
+      "emprise_mm": [
+        56.7,
+        61.3,
+        58.6,
+        60.9
+      ],
+      "hauteur_mm": 1.8,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C23",
+      "valeur": "22µ 25V",
+      "role": "6 V : sortie",
+      "article": "C12891",
+      "emprise_mm": [
+        67.85,
+        70.15,
+        52.7,
+        57.3
+      ],
+      "hauteur_mm": 1.8,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C24",
+      "valeur": "22µ 25V",
+      "role": "6 V : sortie",
+      "article": "C12891",
+      "emprise_mm": [
+        61.7,
+        66.3,
+        58.6,
+        60.9
+      ],
+      "hauteur_mm": 1.8,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C25",
+      "valeur": "22µ 25V",
+      "role": "6 V : sortie",
+      "article": "C12891",
+      "emprise_mm": [
+        51.95,
+        56.55,
+        55.35,
+        57.65
+      ],
+      "hauteur_mm": 1.8,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C26",
+      "valeur": "10µ 50V",
+      "role": "5 V : entrée",
+      "article": "C13585",
+      "emprise_mm": [
+        94.1,
+        96.4,
+        42.2,
+        46.8
+      ],
+      "hauteur_mm": 1.8,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C27",
+      "valeur": "100n",
+      "role": "5 V : entrée, au plus près",
+      "article": "C14663",
+      "emprise_mm": [
+        96.77,
+        99.73,
+        44.27,
+        45.73
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C28",
+      "valeur": "100n",
+      "role": "5 V : amorçage",
+      "article": "C14663",
+      "emprise_mm": [
+        95.77,
+        98.73,
+        38.77,
+        40.23
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C29",
+      "valeur": "33n",
+      "role": "5 V : démarrage progressif",
+      "article": "C21117",
+      "emprise_mm": [
+        93.27,
+        96.23,
+        40.52,
+        41.98
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C30",
+      "valeur": "22µ 25V",
+      "role": "5 V : sortie",
+      "article": "C12891",
+      "emprise_mm": [
+        89.45,
+        94.05,
+        31.6,
+        33.9
+      ],
+      "hauteur_mm": 1.8,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C31",
+      "valeur": "22µ 25V",
+      "role": "5 V : sortie",
+      "article": "C12891",
+      "emprise_mm": [
+        96.35,
+        98.65,
+        26.7,
+        31.3
+      ],
+      "hauteur_mm": 1.8,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C32",
+      "valeur": "1µ",
+      "role": "3,3 V : entrée",
+      "article": "C15849",
+      "emprise_mm": [
+        22.52,
+        25.48,
+        65.02,
+        66.48
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C33",
+      "valeur": "10µ 25V",
+      "role": "3,3 V : sortie",
+      "article": "C15850",
+      "emprise_mm": [
+        23.77,
+        25.73,
+        71.05,
+        74.45
+      ],
+      "hauteur_mm": 1.45,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C34",
+      "valeur": "100n",
+      "role": "Contact : ignore les rebonds",
+      "article": "C14663",
+      "emprise_mm": [
+        70.27,
+        73.23,
+        46.77,
+        48.23
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C35",
+      "valeur": "33n",
+      "role": "Remet les moteurs en tension en douceur",
+      "article": "C21117",
+      "emprise_mm": [
+        83.27,
+        84.73,
+        43.52,
+        46.48
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C36",
+      "valeur": "100µ 35V",
+      "role": "Réserve des moteurs",
+      "article": "C72478",
+      "emprise_mm": [
+        68.2,
+        75.3,
+        36.8,
+        46.2
+      ],
+      "hauteur_mm": 7.7,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C40",
+      "valeur": "10µ 25V",
+      "role": "Courant limite : filtre",
+      "article": "C15850",
+      "emprise_mm": [
+        89.8,
+        93.2,
+        25.27,
+        27.23
+      ],
+      "hauteur_mm": 1.45,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C41",
+      "valeur": "100n",
+      "role": "Mesure du courant : filtre",
+      "article": "C14663",
+      "emprise_mm": [
+        48.02,
+        50.98,
+        82.77,
+        84.23
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C42",
+      "valeur": "1µ",
+      "role": "Pilote : pompe de charge",
+      "article": "C15849",
+      "emprise_mm": [
+        90.02,
+        91.48,
+        20.27,
+        23.23
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C43",
+      "valeur": "100n",
+      "role": "Pilote : pompe de charge",
+      "article": "C14663",
+      "emprise_mm": [
+        90.02,
+        92.98,
+        23.52,
+        24.98
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C44",
+      "valeur": "1µ",
+      "role": "Pilote : 4,8 V interne",
+      "article": "C15849",
+      "emprise_mm": [
+        87.77,
+        89.23,
+        27.27,
+        30.23
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C45",
+      "valeur": "1µ",
+      "role": "Pilote : 3,3 V interne",
+      "article": "C15849",
+      "emprise_mm": [
+        86.02,
+        87.48,
+        27.27,
+        30.23
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C46",
+      "valeur": "100n",
+      "role": "Pilote : alimentation, au plus près",
+      "article": "C14663",
+      "emprise_mm": [
+        91.77,
+        93.23,
+        20.27,
+        23.23
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C47",
+      "valeur": "10µ 50V",
+      "role": "Pont : alimentation",
+      "article": "C13585",
+      "emprise_mm": [
+        76.2,
+        80.8,
+        12.6,
+        14.9
+      ],
+      "hauteur_mm": 1.8,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C48",
+      "valeur": "100n",
+      "role": "Portes : alimentation",
+      "article": "C14663",
+      "emprise_mm": [
+        43.02,
+        45.98,
+        31.77,
+        33.23
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C49",
+      "valeur": "100n",
+      "role": "Encodeur : alimentation de la puce",
+      "article": "C14663",
+      "emprise_mm": [
+        38.02,
+        39.48,
+        76.77,
+        79.73
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C60",
+      "valeur": "10µ 25V",
+      "role": "Courant limite : filtre",
+      "article": "C15850",
+      "emprise_mm": [
+        70.77,
+        72.73,
+        29.3,
+        32.7
+      ],
+      "hauteur_mm": 1.45,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C61",
+      "valeur": "100n",
+      "role": "Mesure du courant : filtre",
+      "article": "C14663",
+      "emprise_mm": [
+        45.52,
+        46.98,
+        81.27,
+        84.23
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C62",
+      "valeur": "1µ",
+      "role": "Pilote : pompe de charge",
+      "article": "C15849",
+      "emprise_mm": [
+        72.77,
+        74.23,
+        22.02,
+        24.98
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C63",
+      "valeur": "100n",
+      "role": "Pilote : pompe de charge",
+      "article": "C14663",
+      "emprise_mm": [
+        72.77,
+        75.73,
+        25.27,
+        26.73
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C64",
+      "valeur": "1µ",
+      "role": "Pilote : 4,8 V interne",
+      "article": "C15849",
+      "emprise_mm": [
+        72.77,
+        75.73,
+        27.02,
+        28.48
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C65",
+      "valeur": "1µ",
+      "role": "Pilote : 3,3 V interne",
+      "article": "C15849",
+      "emprise_mm": [
+        69.02,
+        70.48,
+        29.52,
+        32.48
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C66",
+      "valeur": "100n",
+      "role": "Pilote : alimentation, au plus près",
+      "article": "C14663",
+      "emprise_mm": [
+        74.52,
+        75.98,
+        22.02,
+        24.98
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C67",
+      "valeur": "10µ 50V",
+      "role": "Pont : alimentation",
+      "article": "C13585",
+      "emprise_mm": [
+        59.1,
+        61.4,
+        14.45,
+        19.05
+      ],
+      "hauteur_mm": 1.8,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C68",
+      "valeur": "100n",
+      "role": "Portes : alimentation",
+      "article": "C14663",
+      "emprise_mm": [
+        58.27,
+        59.73,
+        34.77,
+        37.73
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C69",
+      "valeur": "100n",
+      "role": "Encodeur : alimentation de la puce",
+      "article": "C14663",
+      "emprise_mm": [
+        10.02,
+        12.98,
+        82.27,
+        83.73
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C80",
+      "valeur": "100n",
+      "role": "Bec, position : filtre",
+      "article": "C14663",
+      "emprise_mm": [
+        43.02,
+        45.98,
+        87.77,
+        89.23
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C81",
+      "valeur": "100n",
+      "role": "Pesée, position : filtre",
+      "article": "C14663",
+      "emprise_mm": [
+        38.77,
+        41.73,
+        82.77,
+        84.23
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C82",
+      "valeur": "100µ 35V",
+      "role": "Réserve des servomoteurs",
+      "article": "C72478",
+      "emprise_mm": [
+        51.7,
+        58.8,
+        12.3,
+        21.7
+      ],
+      "hauteur_mm": 7.7,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C83",
+      "valeur": "100µ 35V",
+      "role": "Réserve du pilote, au plus près",
+      "article": "C72478",
+      "emprise_mm": [
+        29.8,
+        39.2,
+        35.95,
+        43.05
+      ],
+      "hauteur_mm": 7.7,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C84",
+      "valeur": "10µ 50V",
+      "role": "12 V : entrée",
+      "article": "C13585",
+      "emprise_mm": [
+        92.95,
+        97.55,
+        16.85,
+        19.15
+      ],
+      "hauteur_mm": 1.8,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C85",
+      "valeur": "100n",
+      "role": "12 V : entrée, au plus près",
+      "article": "C14663",
+      "emprise_mm": [
+        94.02,
+        95.48,
+        19.52,
+        22.48
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C86",
+      "valeur": "100n",
+      "role": "12 V : amorçage",
+      "article": "C14663",
+      "emprise_mm": [
+        99.52,
+        100.98,
+        18.52,
+        21.48
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C87",
+      "valeur": "33n",
+      "role": "12 V : démarrage progressif",
+      "article": "C21117",
+      "emprise_mm": [
+        97.77,
+        99.23,
+        16.02,
+        18.98
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C88",
+      "valeur": "22µ 25V",
+      "role": "12 V : sortie",
+      "article": "C12891",
+      "emprise_mm": [
+        114.95,
+        119.55,
+        16.6,
+        18.9
+      ],
+      "hauteur_mm": 1.8,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C89",
+      "valeur": "22µ 25V",
+      "role": "12 V : sortie",
+      "article": "C12891",
+      "emprise_mm": [
+        114.95,
+        119.55,
+        19.1,
+        21.4
+      ],
+      "hauteur_mm": 1.8,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C90",
+      "valeur": "22µ 25V",
+      "role": "12 V : sortie",
+      "article": "C12891",
+      "emprise_mm": [
+        114.95,
+        119.55,
+        21.6,
+        23.9
+      ],
+      "hauteur_mm": 1.8,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C91",
+      "valeur": "100n",
+      "role": "Extenseur : alimentation",
+      "article": "C14663",
+      "emprise_mm": [
+        34.52,
+        35.98,
+        23.02,
+        25.98
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C100",
+      "valeur": "10µ 25V",
+      "role": "Capteur de poids : filtre d’alimentation",
+      "article": "C15850",
+      "emprise_mm": [
+        78.3,
+        81.7,
+        78.52,
+        80.48
+      ],
+      "hauteur_mm": 1.45,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C101",
+      "valeur": "100n",
+      "role": "Capteur de poids : alimentation, au plus près",
+      "article": "C14663",
+      "emprise_mm": [
+        76.52,
+        77.98,
+        77.27,
+        80.23
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C102",
+      "valeur": "100n",
+      "role": "HX711 : alimentation, au plus près",
+      "article": "C14663",
+      "emprise_mm": [
+        67.52,
+        70.48,
+        74.27,
+        75.73
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C103",
+      "valeur": "100n",
+      "role": "HX711 : référence",
+      "article": "C14663",
+      "emprise_mm": [
+        76.52,
+        79.48,
+        82.27,
+        83.73
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C104",
+      "valeur": "100n",
+      "role": "Signal du poids : filtre",
+      "article": "C14663",
+      "emprise_mm": [
+        76.52,
+        77.98,
+        84.02,
+        86.98
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C105",
+      "valeur": "10µ 25V",
+      "role": "Prises I2C : réserve",
+      "article": "C15850",
+      "emprise_mm": [
+        44.52,
+        46.48,
+        89.8,
+        93.2
+      ],
+      "hauteur_mm": 1.45,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C106",
+      "valeur": "100n",
+      "role": "Niveau d’eau : filtre",
+      "article": "C14663",
+      "emprise_mm": [
+        40.02,
+        41.48,
+        36.27,
+        39.23
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C110",
+      "valeur": "100n",
+      "role": "Pesée revenue en place : filtre",
+      "article": "C14663",
+      "emprise_mm": [
+        28.27,
+        29.73,
+        30.02,
+        32.98
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C111",
+      "valeur": "100n",
+      "role": "Bouton en façade : filtre",
+      "article": "C14663",
+      "emprise_mm": [
+        40.02,
+        41.48,
+        39.52,
+        42.48
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C112",
+      "valeur": "100n",
+      "role": "Contact de réserve 1 : filtre",
+      "article": "C14663",
+      "emprise_mm": [
+        28.27,
+        31.23,
+        73.52,
+        74.98
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C113",
+      "valeur": "100n",
+      "role": "Contact de réserve 2 : filtre",
+      "article": "C14663",
+      "emprise_mm": [
+        31.27,
+        34.23,
+        67.27,
+        68.73
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C130",
+      "valeur": "100n",
+      "role": "Horloge : alimentation",
+      "article": "C14663",
+      "emprise_mm": [
+        4.52,
+        7.48,
+        73.02,
+        74.48
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "C131",
+      "valeur": "100n",
+      "role": "Horloge : pile",
+      "article": "C14663",
+      "emprise_mm": [
+        20.02,
+        22.98,
+        71.77,
+        73.23
+      ],
+      "hauteur_mm": 0.95,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "D1",
+      "valeur": "SMBJ20A",
+      "role": "Écrête les pointes au branchement",
+      "article": "C151257",
+      "emprise_mm": [
+        94.75,
+        99.25,
+        78.1,
+        85.4
+      ],
+      "hauteur_mm": 2.5,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "D2",
+      "valeur": "SK56B",
+      "role": "Du secteur vers le module",
+      "article": "C135499",
+      "emprise_mm": [
+        79.5,
+        84.0,
+        55.1,
+        62.4
+      ],
+      "hauteur_mm": 2.5,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "D3",
+      "valeur": "SK56B",
+      "role": "Du secteur vers le chargeur ; empêche la batterie de contourner Q6",
+      "article": "C135499",
+      "emprise_mm": [
+        98.5,
+        103.0,
+        56.6,
+        63.9
+      ],
+      "hauteur_mm": 2.5,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "D4",
+      "valeur": "B5819W",
+      "role": "Chargeur : amorçage",
+      "article": "C8598",
+      "emprise_mm": [
+        84.4,
+        89.1,
+        55.1,
+        57.4
+      ],
+      "hauteur_mm": 1.35,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "D5",
+      "valeur": "LED verte",
+      "role": "Témoin de charge, sur la carte",
+      "article": "C2986030",
+      "emprise_mm": [
+        92.27,
+        93.73,
+        67.77,
+        70.73
+      ],
+      "hauteur_mm": 0.6,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "D6",
+      "valeur": "SK56B",
+      "role": "De la batterie vers le module",
+      "article": "C135499",
+      "emprise_mm": [
+        75.6,
+        82.9,
+        50.25,
+        54.75
+      ],
+      "hauteur_mm": 2.5,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "D7",
+      "valeur": "SMBJ20A",
+      "role": "Écrête ce que renvoie un moteur freiné",
+      "article": "C151257",
+      "emprise_mm": [
+        75.6,
+        82.9,
+        45.25,
+        49.75
+      ],
+      "hauteur_mm": 2.5,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "D8",
+      "valeur": "SK56B",
+      "role": "Protège la sortie d’une charge bobinée",
+      "article": "C135499",
+      "emprise_mm": [
+        112.6,
+        119.9,
+        28.5,
+        33.0
+      ],
+      "hauteur_mm": 2.5,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "J1",
+      "valeur": "Prise 5,5 × 2,1 mm",
+      "role": "Reçoit la fiche du bloc secteur, positif au centre",
+      "article": "C381116",
+      "emprise_mm": [
+        105.25,
+        120.25,
+        81.4,
+        92.0
+      ],
+      "hauteur_mm": 11.0,
+      "hauteur_estimee": true
+    },
+    {
+      "reference": "J2",
+      "valeur": "Bornier de la batterie",
+      "role": "Les deux fils de la batterie",
+      "article": "C2915639",
+      "emprise_mm": [
+        109.15,
+        119.85,
+        67.67,
+        78.33
+      ],
+      "hauteur_mm": 14.0,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "J3",
+      "valeur": "Bornier de la sonde",
+      "role": "Les deux fils de la sonde de température",
+      "article": "C2915639",
+      "emprise_mm": [
+        109.15,
+        119.85,
+        56.17,
+        66.83
+      ],
+      "hauteur_mm": 14.0,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "J4",
+      "valeur": "Bornier du contact",
+      "role": "Contact « doseur en place », fermé quand le doseur est là",
+      "article": "C2915639",
+      "emprise_mm": [
+        109.15,
+        119.85,
+        44.67,
+        55.33
+      ],
+      "hauteur_mm": 14.0,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "J5",
+      "valeur": "Connecteur de moteur",
+      "role": "Moteur et son encodeur",
+      "article": "C190819",
+      "emprise_mm": [
+        93.23,
+        109.47,
+        2.83,
+        6.37
+      ],
+      "hauteur_mm": 8.5,
+      "hauteur_estimee": true
+    },
+    {
+      "reference": "J6",
+      "valeur": "Connecteur de moteur",
+      "role": "Moteur et son encodeur",
+      "article": "C190819",
+      "emprise_mm": [
+        74.73,
+        90.97,
+        2.83,
+        6.37
+      ],
+      "hauteur_mm": 8.5,
+      "hauteur_estimee": true
+    },
+    {
+      "reference": "J7",
+      "valeur": "Servomoteur du bec",
+      "role": "Bec pivotant",
+      "article": "C2691448",
+      "emprise_mm": [
+        39.73,
+        50.89,
+        2.83,
+        6.37
+      ],
+      "hauteur_mm": 8.5,
+      "hauteur_estimee": true
+    },
+    {
+      "reference": "J8",
+      "valeur": "Servomoteur de la pesée",
+      "role": "Basculement de la pesée",
+      "article": "C2691448",
+      "emprise_mm": [
+        52.23,
+        63.39,
+        2.83,
+        6.37
+      ],
+      "hauteur_mm": 8.5,
+      "hauteur_estimee": true
+    },
+    {
+      "reference": "J9",
+      "valeur": "Servomoteur de réserve",
+      "role": "Un servomoteur de plus au banc d’essai",
+      "article": "C7430359",
+      "emprise_mm": [
+        64.73,
+        73.35,
+        2.83,
+        6.37
+      ],
+      "hauteur_mm": 8.5,
+      "hauteur_estimee": true
+    },
+    {
+      "reference": "J10",
+      "valeur": "Support du pilote, commande",
+      "role": "Support vide : rangée de EN à DIR",
+      "article": "C42431840",
+      "emprise_mm": [
+        17.23,
+        20.77,
+        14.45,
+        35.77
+      ],
+      "hauteur_mm": 8.5,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "J11",
+      "valeur": "Support du pilote, puissance",
+      "role": "Support vide : rangée de VMOT à GND",
+      "article": "C42431840",
+      "emprise_mm": [
+        29.93,
+        33.47,
+        14.45,
+        35.77
+      ],
+      "hauteur_mm": 8.5,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "J12",
+      "valeur": "Bornier du pas à pas",
+      "role": "Les quatre fils du moteur pas à pas",
+      "article": "C2915641",
+      "emprise_mm": [
+        16.59,
+        37.41,
+        0.15,
+        10.85
+      ],
+      "hauteur_mm": 14.0,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "J13",
+      "valeur": "Capteur à effet Hall",
+      "role": "Repère le départ du bec",
+      "article": "C7430359",
+      "emprise_mm": [
+        7.73,
+        16.35,
+        2.83,
+        6.37
+      ],
+      "hauteur_mm": 8.5,
+      "hauteur_estimee": true
+    },
+    {
+      "reference": "J14",
+      "valeur": "Bornier 12 V de réserve",
+      "role": "Une charge de plus au banc d’essai",
+      "article": "C2915639",
+      "emprise_mm": [
+        109.15,
+        119.85,
+        33.17,
+        43.83
+      ],
+      "hauteur_mm": 14.0,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "J15",
+      "valeur": "Bornier du capteur de poids",
+      "role": "Les quatre fils nus du capteur de poids",
+      "article": "C2915641",
+      "emprise_mm": [
+        80.59,
+        101.41,
+        89.15,
+        99.85
+      ],
+      "hauteur_mm": 14.0,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "J16",
+      "valeur": "Convertisseur externe",
+      "role": "Repli de la puce HX711",
+      "article": "C2691448",
+      "emprise_mm": [
+        68.73,
+        79.89,
+        93.63,
+        97.17
+      ],
+      "hauteur_mm": 8.5,
+      "hauteur_estimee": true
+    },
+    {
+      "reference": "J17",
+      "valeur": "Bornier de fin de bascule",
+      "role": "Pesée revenue en place",
+      "article": "C2915639",
+      "emprise_mm": [
+        0.15,
+        10.85,
+        13.17,
+        23.83
+      ],
+      "hauteur_mm": 14.0,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "J18",
+      "valeur": "Prise I2C Qwiic",
+      "role": "Niveau du réservoir",
+      "article": "C160404",
+      "emprise_mm": [
+        41.1,
+        48.9,
+        93.42,
+        99.98
+      ],
+      "hauteur_mm": 2.9,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "J19",
+      "valeur": "Niveau d’eau, 5 V",
+      "role": "Capteur d’eau SEN0204",
+      "article": "C7430359",
+      "emprise_mm": [
+        50.73,
+        59.35,
+        93.63,
+        97.17
+      ],
+      "hauteur_mm": 8.5,
+      "hauteur_estimee": true
+    },
+    {
+      "reference": "J20",
+      "valeur": "Niveau d’eau, 3,3 V",
+      "role": "Capteur d’eau SEN0715, en repli",
+      "article": "C7430359",
+      "emprise_mm": [
+        59.73,
+        68.35,
+        93.63,
+        97.17
+      ],
+      "hauteur_mm": 8.5,
+      "hauteur_estimee": true
+    },
+    {
+      "reference": "J21",
+      "valeur": "Bornier du voyant",
+      "role": "Voyant tricolore en façade, à anode commune",
+      "article": "C2915641",
+      "emprise_mm": [
+        0.15,
+        10.85,
+        36.59,
+        57.41
+      ],
+      "hauteur_mm": 14.0,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "J22",
+      "valeur": "Bornier du bouton",
+      "role": "Bouton en façade",
+      "article": "C2915639",
+      "emprise_mm": [
+        0.15,
+        10.85,
+        25.17,
+        35.83
+      ],
+      "hauteur_mm": 14.0,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "J23",
+      "valeur": "Bornier de réserve 1",
+      "role": "Contact de réserve 1",
+      "article": "C2915639",
+      "emprise_mm": [
+        8.17,
+        18.83,
+        89.15,
+        99.85
+      ],
+      "hauteur_mm": 14.0,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "J24",
+      "valeur": "Bornier de réserve 2",
+      "role": "Contact de réserve 2",
+      "article": "C2915639",
+      "emprise_mm": [
+        19.17,
+        29.83,
+        89.15,
+        99.85
+      ],
+      "hauteur_mm": 14.0,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "J25",
+      "valeur": "Prise I2C Qwiic",
+      "role": "Réserve",
+      "article": "C160404",
+      "emprise_mm": [
+        31.1,
+        38.9,
+        93.42,
+        99.98
+      ],
+      "hauteur_mm": 2.9,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "JP1",
+      "valeur": "Cavalier LiFePO4",
+      "role": "Absent : 13,6 V, pour les deux batteries. Présent : 14,4 V, LiFePO4 seulement",
+      "article": "C32713268",
+      "emprise_mm": [
+        91.43,
+        97.52,
+        71.23,
+        74.77
+      ],
+      "hauteur_mm": 8.5,
+      "hauteur_estimee": true
+    },
+    {
+      "reference": "JP2",
+      "valeur": "Cavalier du contact",
+      "role": "Remplace le contact au banc d’essai",
+      "article": "C32713268",
+      "emprise_mm": [
+        102.23,
+        105.77,
+        43.18,
+        49.27
+      ],
+      "hauteur_mm": 8.5,
+      "hauteur_estimee": true
+    },
+    {
+      "reference": "L1",
+      "valeur": "15µ",
+      "role": "Chargeur : bobine",
+      "article": "C177243",
+      "emprise_mm": [
+        83.41,
+        92.59,
+        47.7,
+        54.8
+      ],
+      "hauteur_mm": 3.0,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "L2",
+      "valeur": "10µH 7 A",
+      "role": "6 V : bobine",
+      "article": "C705343",
+      "emprise_mm": [
+        56.9,
+        67.6,
+        45.1,
+        58.4
+      ],
+      "hauteur_mm": 4.0,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "L3",
+      "valeur": "6µ8",
+      "role": "5 V : bobine",
+      "article": "C57254",
+      "emprise_mm": [
+        94.25,
+        100.75,
+        31.65,
+        38.35
+      ],
+      "hauteur_mm": 4.5,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "L4",
+      "valeur": "10µH 7 A",
+      "role": "12 V : bobine",
+      "article": "C705343",
+      "emprise_mm": [
+        101.35,
+        114.65,
+        14.9,
+        25.6
+      ],
+      "hauteur_mm": 4.0,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "P1",
+      "valeur": "Barrette femelle 22 (J1)",
+      "role": "Reçoit le connecteur J1 de la DevKitC-1",
+      "article": "C41376161",
+      "emprise_mm": [
+        1.42,
+        57.92,
+        84.48,
+        87.52
+      ],
+      "hauteur_mm": 8.5,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "P2",
+      "valeur": "Barrette femelle 22 (J3)",
+      "role": "Reçoit le connecteur J3 de la DevKitC-1",
+      "article": "C41376161",
+      "emprise_mm": [
+        1.42,
+        57.92,
+        61.62,
+        64.66
+      ],
+      "hauteur_mm": 8.5,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "Q1",
+      "valeur": "AO4407A",
+      "role": "Arrête un bloc branché à l’envers",
+      "article": "C16072",
+      "emprise_mm": [
+        99.55,
+        104.95,
+        78.3,
+        85.7
+      ],
+      "hauteur_mm": 1.75,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "Q2",
+      "valeur": "AO4882",
+      "role": "Les deux interrupteurs du chargeur",
+      "article": "C477943",
+      "emprise_mm": [
+        92.8,
+        98.2,
+        50.05,
+        57.45
+      ],
+      "hauteur_mm": 1.75,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "Q3",
+      "valeur": "2N7002",
+      "role": "Avec le cavalier, ajoute R14",
+      "article": "C8545",
+      "emprise_mm": [
+        87.8,
+        91.2,
+        71.07,
+        74.93
+      ],
+      "hauteur_mm": 1.1,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "Q4",
+      "valeur": "AO4407A",
+      "role": "Arrête une batterie branchée à l’envers",
+      "article": "C16072",
+      "emprise_mm": [
+        98.3,
+        105.7,
+        66.8,
+        72.2
+      ],
+      "hauteur_mm": 1.75,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "Q5",
+      "valeur": "2N7002",
+      "role": "Commande Q6",
+      "article": "C8545",
+      "emprise_mm": [
+        74.07,
+        77.93,
+        66.3,
+        69.7
+      ],
+      "hauteur_mm": 1.1,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "Q6",
+      "valeur": "AO4407A",
+      "role": "Coupe la batterie avant la décharge profonde",
+      "article": "C16072",
+      "emprise_mm": [
+        72.55,
+        77.95,
+        55.05,
+        62.45
+      ],
+      "hauteur_mm": 1.75,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "Q7",
+      "valeur": "2N7002",
+      "role": "Commande Q8",
+      "article": "C8545",
+      "emprise_mm": [
+        86.82,
+        90.68,
+        39.55,
+        42.95
+      ],
+      "hauteur_mm": 1.1,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "Q8",
+      "valeur": "AO4407A",
+      "role": "Seul passage vers tous les moteurs",
+      "article": "C16072",
+      "emprise_mm": [
+        75.55,
+        82.95,
+        39.55,
+        44.95
+      ],
+      "hauteur_mm": 1.75,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "Q9",
+      "valeur": "AO4882",
+      "role": "Pont du moteur, borne M1",
+      "article": "C477943",
+      "emprise_mm": [
+        75.3,
+        82.7,
+        15.55,
+        20.95
+      ],
+      "hauteur_mm": 1.75,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "Q10",
+      "valeur": "AO4882",
+      "role": "Pont du moteur, borne M2",
+      "article": "C477943",
+      "emprise_mm": [
+        87.3,
+        92.7,
+        12.55,
+        19.95
+      ],
+      "hauteur_mm": 1.75,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "Q11",
+      "valeur": "AO4882",
+      "role": "Pont du moteur, borne M1",
+      "article": "C477943",
+      "emprise_mm": [
+        61.8,
+        69.2,
+        12.55,
+        17.95
+      ],
+      "hauteur_mm": 1.75,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "Q12",
+      "valeur": "AO4882",
+      "role": "Pont du moteur, borne M2",
+      "article": "C477943",
+      "emprise_mm": [
+        69.55,
+        74.95,
+        14.05,
+        21.45
+      ],
+      "hauteur_mm": 1.75,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "Q13",
+      "valeur": "2N7002",
+      "role": "Voyant, rouge",
+      "article": "C8545",
+      "emprise_mm": [
+        25.32,
+        29.18,
+        39.8,
+        43.2
+      ],
+      "hauteur_mm": 1.1,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "Q14",
+      "valeur": "2N7002",
+      "role": "Voyant, vert",
+      "article": "C8545",
+      "emprise_mm": [
+        16.82,
+        20.68,
+        36.55,
+        39.95
+      ],
+      "hauteur_mm": 1.1,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "Q15",
+      "valeur": "2N7002",
+      "role": "Voyant, bleu",
+      "article": "C8545",
+      "emprise_mm": [
+        21.32,
+        25.18,
+        34.3,
+        37.7
+      ],
+      "hauteur_mm": 1.1,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R1",
+      "valeur": "100k",
+      "role": "Grille de Q1, haut",
+      "article": "C25803",
+      "emprise_mm": [
+        102.02,
+        104.98,
+        76.52,
+        77.98
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R2",
+      "valeur": "100k",
+      "role": "Grille de Q1, bas",
+      "article": "C25803",
+      "emprise_mm": [
+        105.27,
+        108.23,
+        78.77,
+        80.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R3",
+      "valeur": "100k",
+      "role": "Présence du secteur : diviseur, haut",
+      "article": "C25803",
+      "emprise_mm": [
+        78.52,
+        81.48,
+        63.52,
+        64.98
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R4",
+      "valeur": "15k",
+      "role": "Présence du secteur : diviseur, bas",
+      "article": "C22809",
+      "emprise_mm": [
+        47.52,
+        48.98,
+        64.77,
+        67.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R5",
+      "valeur": "10",
+      "role": "Chargeur : filtre d’alimentation",
+      "article": "C22859",
+      "emprise_mm": [
+        96.27,
+        97.73,
+        57.77,
+        60.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R6",
+      "valeur": "124k",
+      "role": "Réduit la charge si le bloc faiblit : diviseur, haut",
+      "article": "C137800",
+      "emprise_mm": [
+        94.52,
+        97.48,
+        62.77,
+        64.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R7",
+      "valeur": "10k",
+      "role": "Réduit la charge si le bloc faiblit : diviseur, bas",
+      "article": "C25804",
+      "emprise_mm": [
+        94.02,
+        95.48,
+        64.52,
+        67.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R8",
+      "valeur": "0R04",
+      "role": "Mesure du courant de charge, celui de la batterie seule",
+      "article": "C5375473",
+      "emprise_mm": [
+        81.82,
+        85.68,
+        62.67,
+        70.33
+      ],
+      "hauteur_mm": 0.8,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R9",
+      "valeur": "1k",
+      "role": "Témoin de charge : courant",
+      "article": "C21190",
+      "emprise_mm": [
+        94.02,
+        95.48,
+        67.77,
+        70.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R10",
+      "valeur": "200k",
+      "role": "Tension de charge : diviseur, haut",
+      "article": "C728585",
+      "emprise_mm": [
+        89.52,
+        92.48,
+        66.02,
+        67.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R11",
+      "valeur": "36k",
+      "role": "Tension de charge : diviseur, bas",
+      "article": "C136964",
+      "emprise_mm": [
+        86.27,
+        89.23,
+        66.02,
+        67.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R12",
+      "valeur": "510",
+      "role": "Tension de charge : diviseur, appoint",
+      "article": "C23193",
+      "emprise_mm": [
+        86.27,
+        87.73,
+        67.77,
+        70.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R13",
+      "valeur": "2k2",
+      "role": "Sans cavalier, garde 13,6 V",
+      "article": "C4190",
+      "emprise_mm": [
+        90.52,
+        91.98,
+        67.77,
+        70.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R14",
+      "valeur": "523k",
+      "role": "Passe la charge de 13,6 à 14,4 V",
+      "article": "C185324",
+      "emprise_mm": [
+        88.77,
+        90.23,
+        67.77,
+        70.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R15",
+      "valeur": "5k1",
+      "role": "Fenêtre de température : haut",
+      "article": "C23186",
+      "emprise_mm": [
+        95.02,
+        97.98,
+        61.02,
+        62.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R16",
+      "valeur": "39k",
+      "role": "Fenêtre de température : bas",
+      "article": "C23153",
+      "emprise_mm": [
+        104.02,
+        105.48,
+        59.52,
+        62.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R17",
+      "valeur": "1M",
+      "role": "Grille de Q4, haut",
+      "article": "C22935",
+      "emprise_mm": [
+        96.77,
+        99.73,
+        65.02,
+        66.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R18",
+      "valeur": "1M",
+      "role": "Grille de Q4, bas",
+      "article": "C22935",
+      "emprise_mm": [
+        100.02,
+        102.98,
+        65.02,
+        66.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R19",
+      "valeur": "1k",
+      "role": "U3 : filtre d’alimentation",
+      "article": "C21190",
+      "emprise_mm": [
+        68.02,
+        70.98,
+        63.77,
+        65.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R20",
+      "valeur": "499k",
+      "role": "Seuil de coupure : diviseur, haut",
+      "article": "C515607",
+      "emprise_mm": [
+        68.77,
+        71.73,
+        61.52,
+        62.98
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R21",
+      "valeur": "16k",
+      "role": "Seuil de coupure : diviseur, bas",
+      "article": "C326732",
+      "emprise_mm": [
+        68.52,
+        71.48,
+        59.52,
+        60.98
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R22",
+      "valeur": "3M9",
+      "role": "Écarte la remise en marche de la coupure",
+      "article": "C141689",
+      "emprise_mm": [
+        70.77,
+        72.23,
+        55.77,
+        58.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R23",
+      "valeur": "1M",
+      "role": "Rappel de la commande de coupure",
+      "article": "C22935",
+      "emprise_mm": [
+        70.77,
+        73.73,
+        69.77,
+        71.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R24",
+      "valeur": "100k",
+      "role": "Q6 reste ouvert sans commande",
+      "article": "C25803",
+      "emprise_mm": [
+        74.52,
+        77.48,
+        62.77,
+        64.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R25",
+      "valeur": "100k",
+      "role": "Grille de Q6",
+      "article": "C25803",
+      "emprise_mm": [
+        74.52,
+        77.48,
+        64.52,
+        65.98
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R26",
+      "valeur": "22k",
+      "role": "Ramène V_SECOURS à 0 V une fois coupé",
+      "article": "C31850",
+      "emprise_mm": [
+        71.02,
+        73.98,
+        53.02,
+        54.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R27",
+      "valeur": "1M",
+      "role": "Mesure de la batterie : diviseur, haut",
+      "article": "C22935",
+      "emprise_mm": [
+        60.52,
+        63.48,
+        61.27,
+        62.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R28",
+      "valeur": "180k",
+      "role": "Mesure de la batterie : diviseur, bas",
+      "article": "C123419",
+      "emprise_mm": [
+        50.27,
+        53.23,
+        60.02,
+        61.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R29",
+      "valeur": "100k",
+      "role": "Réglage du 6 V, haut",
+      "article": "C25803",
+      "emprise_mm": [
+        60.27,
+        61.73,
+        35.52,
+        38.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R30",
+      "valeur": "20k",
+      "role": "Réglage du 6 V, bas",
+      "article": "C4184",
+      "emprise_mm": [
+        62.52,
+        63.98,
+        37.52,
+        40.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R31",
+      "valeur": "100k",
+      "role": "Réglage du 5 V, haut",
+      "article": "C25803",
+      "emprise_mm": [
+        99.02,
+        101.98,
+        38.77,
+        40.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R32",
+      "valeur": "19k1",
+      "role": "Réglage du 5 V, bas",
+      "article": "C22897",
+      "emprise_mm": [
+        100.27,
+        103.23,
+        40.77,
+        42.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R33",
+      "valeur": "510",
+      "role": "Contact : borne le courant si un fil touche la masse",
+      "article": "C23193",
+      "emprise_mm": [
+        99.02,
+        101.98,
+        46.77,
+        48.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R34",
+      "valeur": "2k2",
+      "role": "Contact ouvert : coupe",
+      "article": "C4190",
+      "emprise_mm": [
+        90.52,
+        91.98,
+        43.27,
+        46.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R35",
+      "valeur": "100k",
+      "role": "Lecture du contact : empêche l’extenseur de le fausser",
+      "article": "C25803",
+      "emprise_mm": [
+        61.27,
+        64.23,
+        33.27,
+        34.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R36",
+      "valeur": "100k",
+      "role": "Q8 reste ouvert sans contact",
+      "article": "C25803",
+      "emprise_mm": [
+        83.27,
+        84.73,
+        40.27,
+        43.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R37",
+      "valeur": "39k",
+      "role": "Grille de Q8",
+      "article": "C23153",
+      "emprise_mm": [
+        85.02,
+        86.48,
+        40.52,
+        43.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R38",
+      "valeur": "10k",
+      "role": "Vide la réserve des moteurs une fois coupés",
+      "article": "C25804",
+      "emprise_mm": [
+        45.52,
+        48.48,
+        21.52,
+        22.98
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R40",
+      "valeur": "0R06",
+      "role": "Mesure du courant du moteur",
+      "article": "C2985727",
+      "emprise_mm": [
+        83.07,
+        86.93,
+        12.17,
+        19.83
+      ],
+      "hauteur_mm": 0.8,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R41",
+      "valeur": "15k",
+      "role": "Courant limite : diviseur, haut",
+      "article": "C22809",
+      "emprise_mm": [
+        73.77,
+        76.73,
+        28.77,
+        30.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R42",
+      "valeur": "100k",
+      "role": "Courant limite : diviseur, bas",
+      "article": "C25803",
+      "emprise_mm": [
+        77.27,
+        80.23,
+        27.02,
+        28.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R43",
+      "valeur": "33k",
+      "role": "Vitesse de commutation du pont",
+      "article": "C4216",
+      "emprise_mm": [
+        82.77,
+        85.73,
+        27.27,
+        28.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R44",
+      "valeur": "10k",
+      "role": "Mesure du courant : filtre",
+      "article": "C25804",
+      "emprise_mm": [
+        49.77,
+        51.23,
+        42.02,
+        44.98
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R45",
+      "valeur": "10k",
+      "role": "Encodeur A : rappel",
+      "article": "C25804",
+      "emprise_mm": [
+        78.02,
+        79.48,
+        23.27,
+        26.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R46",
+      "valeur": "10k",
+      "role": "Encodeur B : rappel",
+      "article": "C25804",
+      "emprise_mm": [
+        94.02,
+        95.48,
+        23.52,
+        26.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R47",
+      "valeur": "1k",
+      "role": "Encodeur A : protection",
+      "article": "C21190",
+      "emprise_mm": [
+        44.77,
+        46.23,
+        71.27,
+        74.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R48",
+      "valeur": "1k",
+      "role": "Encodeur B : protection",
+      "article": "C21190",
+      "emprise_mm": [
+        52.77,
+        55.73,
+        66.77,
+        68.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R49",
+      "valeur": "10k",
+      "role": "Sans programme : frein",
+      "article": "C25804",
+      "emprise_mm": [
+        40.52,
+        43.48,
+        78.27,
+        79.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R50",
+      "valeur": "10k",
+      "role": "Sans programme : pas de courant",
+      "article": "C25804",
+      "emprise_mm": [
+        35.52,
+        38.48,
+        65.02,
+        66.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R51",
+      "valeur": "10k",
+      "role": "Sans programme : pas de sens",
+      "article": "C25804",
+      "emprise_mm": [
+        41.02,
+        42.48,
+        23.02,
+        25.98
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R52",
+      "valeur": "10k",
+      "role": "Sans programme : pas de sens",
+      "article": "C25804",
+      "emprise_mm": [
+        37.77,
+        40.73,
+        24.27,
+        25.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R60",
+      "valeur": "0R06",
+      "role": "Mesure du courant du moteur",
+      "article": "C2985727",
+      "emprise_mm": [
+        61.67,
+        69.33,
+        18.32,
+        22.18
+      ],
+      "hauteur_mm": 0.8,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R61",
+      "valeur": "15k",
+      "role": "Courant limite : diviseur, haut",
+      "article": "C22809",
+      "emprise_mm": [
+        61.52,
+        64.48,
+        29.02,
+        30.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R62",
+      "valeur": "100k",
+      "role": "Courant limite : diviseur, bas",
+      "article": "C25803",
+      "emprise_mm": [
+        61.52,
+        64.48,
+        26.77,
+        28.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R63",
+      "valeur": "33k",
+      "role": "Vitesse de commutation du pont",
+      "article": "C4216",
+      "emprise_mm": [
+        67.02,
+        68.48,
+        29.52,
+        32.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R64",
+      "valeur": "10k",
+      "role": "Mesure du courant : filtre",
+      "article": "C25804",
+      "emprise_mm": [
+        54.27,
+        55.73,
+        51.02,
+        53.98
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R65",
+      "valeur": "10k",
+      "role": "Encodeur A : rappel",
+      "article": "C25804",
+      "emprise_mm": [
+        48.27,
+        49.73,
+        77.77,
+        80.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R66",
+      "valeur": "10k",
+      "role": "Encodeur B : rappel",
+      "article": "C25804",
+      "emprise_mm": [
+        36.02,
+        38.98,
+        71.02,
+        72.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R67",
+      "valeur": "1k",
+      "role": "Encodeur A : protection",
+      "article": "C21190",
+      "emprise_mm": [
+        21.27,
+        24.23,
+        81.02,
+        82.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R68",
+      "valeur": "1k",
+      "role": "Encodeur B : protection",
+      "article": "C21190",
+      "emprise_mm": [
+        31.52,
+        34.48,
+        71.77,
+        73.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R69",
+      "valeur": "10k",
+      "role": "Sans programme : frein",
+      "article": "C25804",
+      "emprise_mm": [
+        26.52,
+        27.98,
+        77.52,
+        80.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R70",
+      "valeur": "10k",
+      "role": "Sans programme : pas de courant",
+      "article": "C25804",
+      "emprise_mm": [
+        50.27,
+        53.23,
+        39.52,
+        40.98
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R71",
+      "valeur": "10k",
+      "role": "Sans programme : pas de sens",
+      "article": "C25804",
+      "emprise_mm": [
+        47.27,
+        48.73,
+        31.77,
+        34.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R72",
+      "valeur": "10k",
+      "role": "Sans programme : pas de sens",
+      "article": "C25804",
+      "emprise_mm": [
+        50.27,
+        51.73,
+        31.77,
+        34.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R80",
+      "valeur": "510",
+      "role": "Bec : protège la broche",
+      "article": "C23193",
+      "emprise_mm": [
+        42.77,
+        45.73,
+        14.52,
+        15.98
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R81",
+      "valeur": "10k",
+      "role": "Bec : immobile sans programme",
+      "article": "C25804",
+      "emprise_mm": [
+        15.02,
+        16.48,
+        16.77,
+        19.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R82",
+      "valeur": "510",
+      "role": "Pesée : protège la broche",
+      "article": "C23193",
+      "emprise_mm": [
+        40.52,
+        43.48,
+        21.27,
+        22.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R83",
+      "valeur": "10k",
+      "role": "Pesée : immobile sans programme",
+      "article": "C25804",
+      "emprise_mm": [
+        24.52,
+        27.48,
+        28.52,
+        29.98
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R84",
+      "valeur": "510",
+      "role": "Réserve : protège la broche",
+      "article": "C23193",
+      "emprise_mm": [
+        47.77,
+        49.23,
+        15.52,
+        18.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R85",
+      "valeur": "10k",
+      "role": "Réserve : immobile sans programme",
+      "article": "C25804",
+      "emprise_mm": [
+        21.27,
+        24.23,
+        25.27,
+        26.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R86",
+      "valeur": "100k",
+      "role": "Bec, position : diviseur, haut",
+      "article": "C25803",
+      "emprise_mm": [
+        45.52,
+        46.98,
+        16.27,
+        19.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R87",
+      "valeur": "523k",
+      "role": "Bec, position : diviseur, bas",
+      "article": "C185324",
+      "emprise_mm": [
+        44.77,
+        46.23,
+        36.02,
+        38.98
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R88",
+      "valeur": "100k",
+      "role": "Pesée, position : diviseur, haut",
+      "article": "C25803",
+      "emprise_mm": [
+        42.52,
+        43.98,
+        36.27,
+        39.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R89",
+      "valeur": "523k",
+      "role": "Pesée, position : diviseur, bas",
+      "article": "C185324",
+      "emprise_mm": [
+        39.02,
+        41.98,
+        67.52,
+        68.98
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R90",
+      "valeur": "10k",
+      "role": "Sans programme : pilote arrêté",
+      "article": "C25804",
+      "emprise_mm": [
+        21.52,
+        24.48,
+        32.27,
+        33.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R91",
+      "valeur": "10k",
+      "role": "Pilote réveillé",
+      "article": "C25804",
+      "emprise_mm": [
+        21.02,
+        22.48,
+        21.77,
+        24.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R92",
+      "valeur": "10k",
+      "role": "Sens défini sans programme",
+      "article": "C25804",
+      "emprise_mm": [
+        37.77,
+        39.23,
+        19.77,
+        22.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R93",
+      "valeur": "10k",
+      "role": "Capteur à effet Hall : rappel",
+      "article": "C25804",
+      "emprise_mm": [
+        25.52,
+        28.48,
+        23.02,
+        24.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R94",
+      "valeur": "10k",
+      "role": "Sans programme : sortie éteinte",
+      "article": "C25804",
+      "emprise_mm": [
+        80.02,
+        81.48,
+        22.52,
+        25.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R95",
+      "valeur": "100k",
+      "role": "Réglage du 12 V, haut",
+      "article": "C25803",
+      "emprise_mm": [
+        109.52,
+        112.48,
+        26.02,
+        27.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R96",
+      "valeur": "39k",
+      "role": "Réglage du 12 V, haut, appoint",
+      "article": "C23153",
+      "emprise_mm": [
+        99.52,
+        100.98,
+        21.77,
+        24.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R97",
+      "valeur": "10k",
+      "role": "Réglage du 12 V, bas",
+      "article": "C25804",
+      "emprise_mm": [
+        97.52,
+        98.98,
+        23.02,
+        25.98
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R98",
+      "valeur": "4k7",
+      "role": "I2C : rappel",
+      "article": "C23162",
+      "emprise_mm": [
+        23.27,
+        24.73,
+        75.27,
+        78.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R99",
+      "valeur": "4k7",
+      "role": "I2C : rappel",
+      "article": "C23162",
+      "emprise_mm": [
+        31.77,
+        33.23,
+        75.27,
+        78.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R100",
+      "valeur": "10",
+      "role": "Capteur de poids : filtre d’alimentation",
+      "article": "C22859",
+      "emprise_mm": [
+        73.27,
+        76.23,
+        87.27,
+        88.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R101",
+      "valeur": "510",
+      "role": "Signal du poids : filtre",
+      "article": "C23193",
+      "emprise_mm": [
+        76.52,
+        79.48,
+        87.27,
+        88.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R102",
+      "valeur": "510",
+      "role": "Signal du poids : filtre",
+      "article": "C23193",
+      "emprise_mm": [
+        78.27,
+        81.23,
+        84.02,
+        85.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R103",
+      "valeur": "10k",
+      "role": "Sans programme : convertisseurs en marche",
+      "article": "C25804",
+      "emprise_mm": [
+        50.27,
+        51.73,
+        64.77,
+        67.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R104",
+      "valeur": "510",
+      "role": "Convertisseur externe : protège l’horloge",
+      "article": "C23193",
+      "emprise_mm": [
+        69.52,
+        72.48,
+        87.27,
+        88.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R105",
+      "valeur": "510",
+      "role": "Convertisseur externe : protège la broche",
+      "article": "C23193",
+      "emprise_mm": [
+        51.02,
+        52.48,
+        76.52,
+        79.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R106",
+      "valeur": "10k",
+      "role": "Convertisseur externe absent : pas de mesure",
+      "article": "C25804",
+      "emprise_mm": [
+        46.02,
+        48.98,
+        76.02,
+        77.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R107",
+      "valeur": "10k",
+      "role": "Niveau d’eau : protège l’extenseur",
+      "article": "C25804",
+      "emprise_mm": [
+        49.27,
+        50.73,
+        54.52,
+        57.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R108",
+      "valeur": "100k",
+      "role": "Capteur d’eau débranché : bidon vide",
+      "article": "C25803",
+      "emprise_mm": [
+        45.27,
+        46.73,
+        41.02,
+        43.98
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R110",
+      "valeur": "1k",
+      "role": "Pesée revenue en place : courant du contact",
+      "article": "C21190",
+      "emprise_mm": [
+        15.27,
+        16.73,
+        24.27,
+        27.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R111",
+      "valeur": "10k",
+      "role": "Pesée revenue en place : filtre et protection",
+      "article": "C25804",
+      "emprise_mm": [
+        25.27,
+        28.23,
+        26.77,
+        28.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R112",
+      "valeur": "1k",
+      "role": "Bouton en façade : courant du contact",
+      "article": "C21190",
+      "emprise_mm": [
+        15.02,
+        16.48,
+        33.02,
+        35.98
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R113",
+      "valeur": "10k",
+      "role": "Bouton en façade : filtre et protection",
+      "article": "C25804",
+      "emprise_mm": [
+        19.27,
+        22.23,
+        40.52,
+        41.98
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R114",
+      "valeur": "1k",
+      "role": "Contact de réserve 1 : courant du contact",
+      "article": "C21190",
+      "emprise_mm": [
+        17.27,
+        20.23,
+        81.02,
+        82.48
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R115",
+      "valeur": "10k",
+      "role": "Contact de réserve 1 : filtre et protection",
+      "article": "C25804",
+      "emprise_mm": [
+        20.02,
+        22.98,
+        73.77,
+        75.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R116",
+      "valeur": "1k",
+      "role": "Contact de réserve 2 : courant du contact",
+      "article": "C21190",
+      "emprise_mm": [
+        26.52,
+        27.98,
+        81.27,
+        84.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R117",
+      "valeur": "10k",
+      "role": "Contact de réserve 2 : filtre et protection",
+      "article": "C25804",
+      "emprise_mm": [
+        29.02,
+        30.48,
+        76.77,
+        79.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R130",
+      "valeur": "510",
+      "role": "Voyant, rouge : courant",
+      "article": "C23193",
+      "emprise_mm": [
+        18.77,
+        21.73,
+        42.77,
+        44.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R131",
+      "valeur": "10k",
+      "role": "Voyant, rouge : éteint sans programme",
+      "article": "C25804",
+      "emprise_mm": [
+        26.52,
+        29.48,
+        36.77,
+        38.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R132",
+      "valeur": "510",
+      "role": "Voyant, vert : courant",
+      "article": "C23193",
+      "emprise_mm": [
+        15.27,
+        18.23,
+        40.27,
+        41.73
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R133",
+      "valeur": "10k",
+      "role": "Voyant, vert : éteint sans programme",
+      "article": "C25804",
+      "emprise_mm": [
+        27.77,
+        29.23,
+        33.27,
+        36.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R134",
+      "valeur": "510",
+      "role": "Voyant, bleu : courant",
+      "article": "C23193",
+      "emprise_mm": [
+        14.27,
+        15.73,
+        36.27,
+        39.23
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "R135",
+      "valeur": "10k",
+      "role": "Voyant, bleu : éteint sans programme",
+      "article": "C25804",
+      "emprise_mm": [
+        25.52,
+        26.98,
+        31.02,
+        33.98
+      ],
+      "hauteur_mm": 0.55,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "U2",
+      "valeur": "BQ24650",
+      "role": "Chargeur : 1 A, puis tension constante ; surveille la température",
+      "article": "C53712",
+      "emprise_mm": [
+        88.62,
+        93.38,
+        58.37,
+        63.13
+      ],
+      "hauteur_mm": 1.0,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "U3",
+      "valeur": "TPS3700",
+      "role": "Surveille la batterie et commande sa coupure",
+      "article": "C33002",
+      "emprise_mm": [
+        70.3,
+        73.7,
+        65.45,
+        69.55
+      ],
+      "hauteur_mm": 1.45,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "U4",
+      "valeur": "LMR33630",
+      "role": "Fait le 6 V des servomoteurs, 3 A",
+      "article": "C841384",
+      "emprise_mm": [
+        54.5,
+        62.0,
+        39.0,
+        44.5
+      ],
+      "hauteur_mm": 1.7,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "U5",
+      "valeur": "TPS62933",
+      "role": "Fait le 5 V : ESP32-S3 et capteurs",
+      "article": "C3200405",
+      "emprise_mm": [
+        96.95,
+        99.55,
+        40.93,
+        43.57
+      ],
+      "hauteur_mm": 0.6,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "U6",
+      "valeur": "AP2112K-3.3",
+      "role": "Fait le 3,3 V des capteurs",
+      "article": "C23380830",
+      "emprise_mm": [
+        24.05,
+        27.45,
+        66.7,
+        70.8
+      ],
+      "hauteur_mm": 1.45,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "U7",
+      "valeur": "DRV8701P",
+      "role": "Commande le pont du moteur et limite son courant",
+      "article": "C114178",
+      "emprise_mm": [
+        83.62,
+        88.88,
+        20.87,
+        26.13
+      ],
+      "hauteur_mm": 1.0,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "U8",
+      "valeur": "SN74LVC00A",
+      "role": "Sens et frein du moteur ; borne la consigne de courant",
+      "article": "C485072",
+      "emprise_mm": [
+        42.92,
+        52.08,
+        23.8,
+        31.2
+      ],
+      "hauteur_mm": 1.75,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "U9",
+      "valeur": "74LVC2G17",
+      "role": "Abaisse à 3,3 V les signaux de l’encodeur",
+      "article": "C80500",
+      "emprise_mm": [
+        37.65,
+        39.85,
+        73.3,
+        76.2
+      ],
+      "hauteur_mm": 1.1,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "U10",
+      "valeur": "DRV8701P",
+      "role": "Commande le pont du moteur et limite son courant",
+      "article": "C114178",
+      "emprise_mm": [
+        66.37,
+        71.63,
+        23.12,
+        28.38
+      ],
+      "hauteur_mm": 1.0,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "U11",
+      "valeur": "SN74LVC00A",
+      "role": "Sens et frein du moteur ; borne la consigne de courant",
+      "article": "C485072",
+      "emprise_mm": [
+        52.8,
+        60.2,
+        25.17,
+        34.33
+      ],
+      "hauteur_mm": 1.75,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "U12",
+      "valeur": "74LVC2G17",
+      "role": "Abaisse à 3,3 V les signaux de l’encodeur",
+      "article": "C80500",
+      "emprise_mm": [
+        13.55,
+        16.45,
+        81.9,
+        84.1
+      ],
+      "hauteur_mm": 1.1,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "U13",
+      "valeur": "TCA9535",
+      "role": "Seize broches de plus, pour les commandes lentes",
+      "article": "C130204",
+      "emprise_mm": [
+        34.15,
+        41.85,
+        26.85,
+        35.15
+      ],
+      "hauteur_mm": 1.2,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "U14",
+      "valeur": "TPS62933",
+      "role": "Fait le 12 V de la sortie de réserve",
+      "article": "C3200405",
+      "emprise_mm": [
+        96.18,
+        98.82,
+        19.7,
+        22.3
+      ],
+      "hauteur_mm": 0.6,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "U15",
+      "valeur": "HX711",
+      "role": "Lit le capteur de poids",
+      "article": "C6705483",
+      "emprise_mm": [
+        68.55,
+        75.95,
+        76.3,
+        86.7
+      ],
+      "hauteur_mm": 1.75,
+      "hauteur_estimee": false
+    },
+    {
+      "reference": "U16",
+      "valeur": "DS3231SN",
+      "role": "Garde l’heure sans Wi-Fi ni courant",
+      "article": "C9866",
+      "emprise_mm": [
+        7.82,
+        19.68,
+        65.1,
+        75.9
+      ],
+      "hauteur_mm": 2.65,
+      "hauteur_estimee": false
+    }
+  ],
+  "dissipation": {
+    "air_C": 40.0,
+    "pieces": [
+      {
+        "references": [
+          "Q4",
+          "Q6",
+          "Q8"
+        ],
+        "cas": "5 A, la limite du fusible, sans fin",
+        "puissance_W": 0.5,
+        "temperature_C": 78,
+        "maximum_C": 150,
+        "estimation": false
+      },
+      {
+        "references": [
+          "Q1"
+        ],
+        "cas": "Bloc de 60 W à fond",
+        "puissance_W": 0.24,
+        "temperature_C": 58,
+        "maximum_C": 150,
+        "estimation": false
+      },
+      {
+        "references": [
+          "D2"
+        ],
+        "cas": "Doseur à 3 A sur secteur, sans fin",
+        "puissance_W": 1.35,
+        "temperature_C": 128,
+        "maximum_C": 150,
+        "estimation": true
+      },
+      {
+        "references": [
+          "D6"
+        ],
+        "cas": "Doseur à 2 A, la limite du programme, batterie presque vide, sans fin",
+        "puissance_W": 1.29,
+        "temperature_C": 124,
+        "maximum_C": 150,
+        "estimation": true
+      },
+      {
+        "references": [
+          "D3"
+        ],
+        "cas": "Charge à 1 A",
+        "puissance_W": 0.57,
+        "temperature_C": 77,
+        "maximum_C": 150,
+        "estimation": true
+      },
+      {
+        "references": [
+          "Q2"
+        ],
+        "cas": "Charge à 1 A",
+        "puissance_W": 0.34,
+        "temperature_C": 71,
+        "maximum_C": 150,
+        "estimation": false
+      },
+      {
+        "references": [
+          "U2"
+        ],
+        "cas": "Charge, bloc au plus haut",
+        "puissance_W": 0.49,
+        "temperature_C": 62,
+        "maximum_C": 125,
+        "estimation": false
+      },
+      {
+        "references": [
+          "Q9",
+          "Q10",
+          "Q11",
+          "Q12"
+        ],
+        "cas": "Moteur à 3 A, sans fin",
+        "puissance_W": 0.46,
+        "temperature_C": 82,
+        "maximum_C": 150,
+        "estimation": false
+      },
+      {
+        "references": [
+          "U7",
+          "U10"
+        ],
+        "cas": "Bloc au plus haut",
+        "puissance_W": 0.19,
+        "temperature_C": 47,
+        "maximum_C": 150,
+        "estimation": false
+      },
+      {
+        "references": [
+          "R40",
+          "R60"
+        ],
+        "cas": "Moteur à 3 A, sans fin",
+        "puissance_W": 0.54,
+        "temperature_C": 70,
+        "maximum_C": 155,
+        "estimation": true
+      },
+      {
+        "references": [
+          "U4"
+        ],
+        "cas": "Servomoteurs à 3 A, sans fin",
+        "puissance_W": 1.6,
+        "temperature_C": 120,
+        "maximum_C": 125,
+        "estimation": true
+      },
+      {
+        "references": [
+          "U5"
+        ],
+        "cas": "Toute l’électronique allumée",
+        "puissance_W": 0.5,
+        "temperature_C": 96,
+        "maximum_C": 150,
+        "estimation": false
+      },
+      {
+        "references": [
+          "U14"
+        ],
+        "cas": "1 A en 12 V, sans fin",
+        "puissance_W": 0.86,
+        "temperature_C": 136,
+        "maximum_C": 150,
+        "estimation": false
+      },
+      {
+        "references": [
+          "U6"
+        ],
+        "cas": "Tous les capteurs en 3,3 V",
+        "puissance_W": 0.28,
+        "temperature_C": 92,
+        "maximum_C": 125,
+        "estimation": false
+      }
+    ]
+  },
+  "catalogue": {
+    "fabricant": "JLCPCB",
+    "releve_le": "2026-12-15"
+  },
+  "articles": [
+    {
+      "code": "C7498148",
+      "modele": "XDCR-2032-603",
+      "boitier": "CMS, pile CR2032",
+      "stock": 27272,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C7498148",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "BT2"
+      ]
+    },
+    {
+      "code": "C72478",
+      "modele": "RVT1V101M0607",
+      "boitier": "Ø 6,3×7,7",
+      "stock": 372141,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C72478",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "C1",
+        "C3",
+        "C36",
+        "C82",
+        "C83"
+      ]
+    },
+    {
+      "code": "C14663",
+      "modele": "CC0603KRX7R9BB104",
+      "boitier": "0603",
+      "stock": 34038497,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C14663",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "C2",
+        "C9",
+        "C10",
+        "C11",
+        "C15",
+        "C17",
+        "C21",
+        "C27",
+        "C28",
+        "C34",
+        "C41",
+        "C43",
+        "C46",
+        "C48",
+        "C49",
+        "C61",
+        "C63",
+        "C66",
+        "C68",
+        "C69",
+        "C80",
+        "C81",
+        "C85",
+        "C86",
+        "C91",
+        "C101",
+        "C102",
+        "C103",
+        "C104",
+        "C106",
+        "C110",
+        "C111",
+        "C112",
+        "C113",
+        "C130",
+        "C131"
+      ]
+    },
+    {
+      "code": "C15849",
+      "modele": "CL10A105KB8NNNC",
+      "boitier": "0603",
+      "stock": 14143907,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C15849",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "C4",
+        "C7",
+        "C8",
+        "C20",
+        "C32",
+        "C42",
+        "C44",
+        "C45",
+        "C62",
+        "C64",
+        "C65"
+      ]
+    },
+    {
+      "code": "C13585",
+      "modele": "CL31A106KBHNNNE",
+      "boitier": "1206",
+      "stock": 3679836,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C13585",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "C5",
+        "C6",
+        "C12",
+        "C13",
+        "C18",
+        "C26",
+        "C47",
+        "C67",
+        "C84"
+      ]
+    },
+    {
+      "code": "C1653",
+      "modele": "CL10C220JB8NNNC",
+      "boitier": "0603",
+      "stock": 2317550,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C1653",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "C14"
+      ]
+    },
+    {
+      "code": "C15850",
+      "modele": "CL21A106KAYNNNE",
+      "boitier": "0805",
+      "stock": 5492935,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C15850",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "C16",
+        "C33",
+        "C40",
+        "C60",
+        "C100",
+        "C105"
+      ]
+    },
+    {
+      "code": "C64705",
+      "modele": "CL10B224KB8NNNC",
+      "boitier": "0603",
+      "stock": 465916,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C64705",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "C19"
+      ]
+    },
+    {
+      "code": "C12891",
+      "modele": "CL31A226KAHNNNE",
+      "boitier": "1206",
+      "stock": 2519126,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C12891",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "C30",
+        "C31",
+        "C88",
+        "C89",
+        "C90"
+      ]
+    },
+    {
+      "code": "C21117",
+      "modele": "CL10B333KB8NNNC",
+      "boitier": "0603",
+      "stock": 770809,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C21117",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "C29",
+        "C35",
+        "C87"
+      ]
+    },
+    {
+      "code": "C151257",
+      "modele": "SMBJ20A",
+      "boitier": "SMB",
+      "stock": 7950,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C151257",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "D1",
+        "D7"
+      ]
+    },
+    {
+      "code": "C135499",
+      "modele": "SK56B-LTP",
+      "boitier": "SMB",
+      "stock": 28337,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C135499",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "D2",
+        "D3",
+        "D6",
+        "D8"
+      ]
+    },
+    {
+      "code": "C8598",
+      "modele": "B5819W SL",
+      "boitier": "SOD-123",
+      "stock": 1643828,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C8598",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "D4"
+      ]
+    },
+    {
+      "code": "C2986030",
+      "modele": "19-217/G7C-AN1P2/6T",
+      "boitier": "0603",
+      "stock": 1541004,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C2986030",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "D5"
+      ]
+    },
+    {
+      "code": "C381116",
+      "modele": "DC-005-5A-2.0",
+      "boitier": "traversant",
+      "stock": 44778,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C381116",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "J1"
+      ]
+    },
+    {
+      "code": "C2915639",
+      "modele": "DB128V-5.08-2P-GN-S",
+      "boitier": "traversant, pas 5,08",
+      "stock": 34500,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C2915639",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "J2",
+        "J3",
+        "J4",
+        "J14",
+        "J17",
+        "J22",
+        "J23",
+        "J24"
+      ]
+    },
+    {
+      "code": "C190819",
+      "modele": "Z-211-0611-0021-001",
+      "boitier": "traversant, pas 2,54",
+      "stock": 3390,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C190819",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "J5",
+        "J6"
+      ]
+    },
+    {
+      "code": "C2691448",
+      "modele": "PZ254V-11-04P",
+      "boitier": "traversant, pas 2,54",
+      "stock": 854553,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C2691448",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "J7",
+        "J8",
+        "J16"
+      ]
+    },
+    {
+      "code": "C7430359",
+      "modele": "DS1021-1x3SF11-B",
+      "boitier": "traversant, pas 2,54",
+      "stock": 50096,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C7430359",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "J9",
+        "J13",
+        "J19",
+        "J20"
+      ]
+    },
+    {
+      "code": "C42431840",
+      "modele": "PM2.54-1X8PM-H85",
+      "boitier": "traversant, pas 2,54",
+      "stock": 13657,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C42431840",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "J10",
+        "J11"
+      ]
+    },
+    {
+      "code": "C2915641",
+      "modele": "DB128V-5.08-4P-GN-S",
+      "boitier": "traversant, pas 5,08",
+      "stock": 47761,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C2915641",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "J12",
+        "J15",
+        "J21"
+      ]
+    },
+    {
+      "code": "C160404",
+      "modele": "SM04B-SRSS-TB(LF)(SN)",
+      "boitier": "JST SH, pas 1",
+      "stock": 94719,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C160404",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "J18",
+        "J25"
+      ]
+    },
+    {
+      "code": "C32713268",
+      "modele": "HX PZ2.54-1x2P ZZ",
+      "boitier": "traversant, pas 2,54",
+      "stock": 115512,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C32713268",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "JP1",
+        "JP2"
+      ]
+    },
+    {
+      "code": "C177243",
+      "modele": "FXL0630-150-M",
+      "boitier": "7×6,6",
+      "stock": 112919,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C177243",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "L1"
+      ]
+    },
+    {
+      "code": "C705343",
+      "modele": "PSPMAA1040H-100M-ANP",
+      "boitier": "11×10",
+      "stock": 18866,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C705343",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "L2",
+        "L4"
+      ]
+    },
+    {
+      "code": "C57254",
+      "modele": "SWPA6045S6R8MT",
+      "boitier": "6×6",
+      "stock": 19110,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C57254",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "L3"
+      ]
+    },
+    {
+      "code": "C41376161",
+      "modele": "HC-PM254-8.5H-1x22PZ",
+      "boitier": "traversant, pas 2,54",
+      "stock": 22801,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C41376161",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "code": "C16072",
+      "modele": "AO4407A",
+      "boitier": "SO-8",
+      "stock": 32591,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C16072",
+      "stock_a_confirmer": false,
+      "remplacant": "AO4407C (C469397), mêmes broches",
+      "references": [
+        "Q1",
+        "Q4",
+        "Q6",
+        "Q8"
+      ]
+    },
+    {
+      "code": "C477943",
+      "modele": "AO4882",
+      "boitier": "SO-8",
+      "stock": 4717,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C477943",
+      "stock_a_confirmer": false,
+      "remplacant": "AO4828 (C357835), mêmes broches",
+      "references": [
+        "Q2",
+        "Q9",
+        "Q10",
+        "Q11",
+        "Q12"
+      ]
+    },
+    {
+      "code": "C8545",
+      "modele": "2N7002",
+      "boitier": "SOT-23",
+      "stock": 4838449,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C8545",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "Q3",
+        "Q5",
+        "Q7",
+        "Q13",
+        "Q14",
+        "Q15"
+      ]
+    },
+    {
+      "code": "C25803",
+      "modele": "0603WAF1003T5E",
+      "boitier": "0603",
+      "stock": 17803441,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C25803",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R1",
+        "R2",
+        "R3",
+        "R24",
+        "R25",
+        "R29",
+        "R31",
+        "R35",
+        "R36",
+        "R42",
+        "R62",
+        "R86",
+        "R88",
+        "R95",
+        "R108"
+      ]
+    },
+    {
+      "code": "C22809",
+      "modele": "0603WAF1502T5E",
+      "boitier": "0603",
+      "stock": 2612374,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C22809",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R4",
+        "R41",
+        "R61"
+      ]
+    },
+    {
+      "code": "C22859",
+      "modele": "0603WAF100JT5E",
+      "boitier": "0603",
+      "stock": 4909033,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C22859",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R5",
+        "R100"
+      ]
+    },
+    {
+      "code": "C137800",
+      "modele": "RC0603FR-07124KL",
+      "boitier": "0603",
+      "stock": 8441,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C137800",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R6"
+      ]
+    },
+    {
+      "code": "C25804",
+      "modele": "0603WAF1002T5E",
+      "boitier": "0603",
+      "stock": 43180432,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C25804",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R7",
+        "R38",
+        "R44",
+        "R45",
+        "R46",
+        "R49",
+        "R50",
+        "R51",
+        "R52",
+        "R64",
+        "R65",
+        "R66",
+        "R69",
+        "R70",
+        "R71",
+        "R72",
+        "R81",
+        "R83",
+        "R85",
+        "R90",
+        "R91",
+        "R92",
+        "R93",
+        "R94",
+        "R97",
+        "R103",
+        "R106",
+        "R107",
+        "R111",
+        "R113",
+        "R115",
+        "R117",
+        "R131",
+        "R133",
+        "R135"
+      ]
+    },
+    {
+      "code": "C5375473",
+      "modele": "HoYLR2512-3W-40mR-1%",
+      "boitier": "2512",
+      "stock": 37736,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C5375473",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R8"
+      ]
+    },
+    {
+      "code": "C21190",
+      "modele": "0603WAF1001T5E",
+      "boitier": "0603",
+      "stock": 32849166,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C21190",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R9",
+        "R19",
+        "R47",
+        "R48",
+        "R67",
+        "R68",
+        "R110",
+        "R112",
+        "R114",
+        "R116"
+      ]
+    },
+    {
+      "code": "C728585",
+      "modele": "RT0603BRD07200KL",
+      "boitier": "0603",
+      "stock": 216660,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C728585",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R10"
+      ]
+    },
+    {
+      "code": "C136964",
+      "modele": "RT0603BRD0736KL",
+      "boitier": "0603",
+      "stock": 25712,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C136964",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R11"
+      ]
+    },
+    {
+      "code": "C23193",
+      "modele": "0603WAF5100T5E",
+      "boitier": "0603",
+      "stock": 3413059,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C23193",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R12",
+        "R33",
+        "R80",
+        "R82",
+        "R84",
+        "R101",
+        "R102",
+        "R104",
+        "R105",
+        "R130",
+        "R132",
+        "R134"
+      ]
+    },
+    {
+      "code": "C4190",
+      "modele": "0603WAF2201T5E",
+      "boitier": "0603",
+      "stock": 5380509,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C4190",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R13",
+        "R34"
+      ]
+    },
+    {
+      "code": "C185324",
+      "modele": "RC0603FR-07523KL",
+      "boitier": "0603",
+      "stock": 8544,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C185324",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R14",
+        "R87",
+        "R89"
+      ]
+    },
+    {
+      "code": "C23186",
+      "modele": "0603WAF5101T5E",
+      "boitier": "0603",
+      "stock": 13600214,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C23186",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R15"
+      ]
+    },
+    {
+      "code": "C23153",
+      "modele": "0603WAF3902T5E",
+      "boitier": "0603",
+      "stock": 614529,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C23153",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R16",
+        "R37",
+        "R96"
+      ]
+    },
+    {
+      "code": "C22935",
+      "modele": "0603WAF1004T5E",
+      "boitier": "0603",
+      "stock": 5591764,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C22935",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R17",
+        "R18",
+        "R23",
+        "R27"
+      ]
+    },
+    {
+      "code": "C515607",
+      "modele": "RT0603BRD07499KL",
+      "boitier": "0603",
+      "stock": 83436,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C515607",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R20"
+      ]
+    },
+    {
+      "code": "C326732",
+      "modele": "RT0603BRD0716KL",
+      "boitier": "0603",
+      "stock": 14972,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C326732",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R21"
+      ]
+    },
+    {
+      "code": "C141689",
+      "modele": "RC0603FR-073M9L",
+      "boitier": "0603",
+      "stock": 27430,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C141689",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R22"
+      ]
+    },
+    {
+      "code": "C31850",
+      "modele": "0603WAF2202T5E",
+      "boitier": "0603",
+      "stock": 2266804,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C31850",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R26"
+      ]
+    },
+    {
+      "code": "C123419",
+      "modele": "RC0603FR-07180KL",
+      "boitier": "0603",
+      "stock": 468827,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C123419",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R28"
+      ]
+    },
+    {
+      "code": "C4184",
+      "modele": "0603WAF2002T5E",
+      "boitier": "0603",
+      "stock": 6334970,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C4184",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R30"
+      ]
+    },
+    {
+      "code": "C22897",
+      "modele": "0603WAF1912T5E",
+      "boitier": "0603",
+      "stock": 197697,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C22897",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R32"
+      ]
+    },
+    {
+      "code": "C2985727",
+      "modele": "HoLLR2512-3W-60mR-1%",
+      "boitier": "2512",
+      "stock": 3563,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C2985727",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R40",
+        "R60"
+      ]
+    },
+    {
+      "code": "C4216",
+      "modele": "0603WAF3302T5E",
+      "boitier": "0603",
+      "stock": 2133054,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C4216",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R43",
+        "R63"
+      ]
+    },
+    {
+      "code": "C23162",
+      "modele": "0603WAF4701T5E",
+      "boitier": "0603",
+      "stock": 17470982,
+      "de_base": true,
+      "page": "https://jlcpcb.com/partdetail/C23162",
+      "stock_a_confirmer": false,
+      "remplacant": null,
+      "references": [
+        "R98",
+        "R99"
+      ]
+    },
+    {
+      "code": "C53712",
+      "modele": "BQ24650RVAR",
+      "boitier": "VQFN-16 3,5×3,5",
+      "stock": 5700,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C53712",
+      "stock_a_confirmer": false,
+      "remplacant": "aucun de même forme chez un autre fabricant ; même puce en petite bobine : BQ24650RVAT (C2876745)",
+      "references": [
+        "U2"
+      ]
+    },
+    {
+      "code": "C33002",
+      "modele": "TPS3700DDCR",
+      "boitier": "SOT-23-6",
+      "stock": 10396,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C33002",
+      "stock_a_confirmer": false,
+      "remplacant": "aucun de même forme ; même puce en petite bobine : TPS3700DDCT (C702147)",
+      "references": [
+        "U3"
+      ]
+    },
+    {
+      "code": "C841384",
+      "modele": "LMR33630ADDAR",
+      "boitier": "SO-8 à plot",
+      "stock": 10181,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C841384",
+      "stock_a_confirmer": false,
+      "remplacant": "LMR33640DDDAR (C1852154), 4 A, mêmes broches",
+      "references": [
+        "U4"
+      ]
+    },
+    {
+      "code": "C3200405",
+      "modele": "TPS62933DRLR",
+      "boitier": "SOT-583",
+      "stock": 13873,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C3200405",
+      "stock_a_confirmer": false,
+      "remplacant": "TPS62933FDRLR (C5219272), mêmes broches",
+      "references": [
+        "U5",
+        "U14"
+      ]
+    },
+    {
+      "code": "C23380830",
+      "modele": "AP2112K-3.3TRG1",
+      "boitier": "SOT-23-5",
+      "stock": 93463,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C23380830",
+      "stock_a_confirmer": false,
+      "remplacant": "TPAP2112K-3.3TRG1 (C3021085), mêmes broches",
+      "references": [
+        "U6"
+      ]
+    },
+    {
+      "code": "C114178",
+      "modele": "DRV8701PRGER",
+      "boitier": "VQFN-24 4×4",
+      "stock": 2539,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C114178",
+      "stock_a_confirmer": false,
+      "remplacant": "aucun de même forme chez un autre fabricant ; le DRV8701E a les mêmes broches mais une autre commande",
+      "references": [
+        "U7",
+        "U10"
+      ]
+    },
+    {
+      "code": "C485072",
+      "modele": "SN74LVC00ADR",
+      "boitier": "SO-14",
+      "stock": 5524,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C485072",
+      "stock_a_confirmer": false,
+      "remplacant": "toute porte 74LVC00A en SO-14, mêmes broches ; aucune autre relevée en stock",
+      "references": [
+        "U8",
+        "U11"
+      ]
+    },
+    {
+      "code": "C80500",
+      "modele": "74LVC2G17GW,125",
+      "boitier": "SOT-363",
+      "stock": 13709,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C80500",
+      "stock_a_confirmer": false,
+      "remplacant": "SN74LVC2G17DCKR de TI, dont la fiche est citée ici : mêmes broches, stock non relevé",
+      "references": [
+        "U9",
+        "U12"
+      ]
+    },
+    {
+      "code": "C130204",
+      "modele": "TCA9535PWR",
+      "boitier": "TSSOP-24",
+      "stock": 6092,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C130204",
+      "stock_a_confirmer": false,
+      "remplacant": "TCA9555PWR (C465732), mêmes broches",
+      "references": [
+        "U13"
+      ]
+    },
+    {
+      "code": "C6705483",
+      "modele": "HX711",
+      "boitier": "SOP-16",
+      "stock": 185710,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C6705483",
+      "stock_a_confirmer": false,
+      "remplacant": "aucun de même forme chez un autre fabricant ; même puce sous un autre article (C43656), ou un convertisseur externe sur J16",
+      "references": [
+        "U15"
+      ]
+    },
+    {
+      "code": "C9866",
+      "modele": "DS3231SN#T&R",
+      "boitier": "SOIC-16 large",
+      "stock": 1072,
+      "de_base": false,
+      "page": "https://jlcpcb.com/partdetail/C9866",
+      "stock_a_confirmer": false,
+      "remplacant": "DS3231S#T&R (C2651514), mêmes broches, stock non relevé",
+      "references": [
+        "U16"
+      ]
+    }
+  ],
+  "fichiers": [
+    "eumaios-gerbers.zip",
+    "eumaios-composants.csv",
+    "eumaios-positions.csv"
+  ]
+}

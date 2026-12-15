@@ -3,12 +3,55 @@ sidebar_position: 7
 title: Cartes électroniques
 ---
 
+import {ArticlesCarte, BordsCarte, ChaleurCarte, CotesCarte, FichiersCarte} from '@site/src/components/FichiersCarte';
+
 # Cartes électroniques
 
-La carte à commander déjà assemblée chez JLCPCB : les fichiers à envoyer, le devis et la commande pas à pas, en images.
+La carte se commande déjà assemblée chez JLCPCB : rien à souder. Il reste à y enficher l’ESP32-S3 et à brancher les câbles.
 
-:::info[À venir]
+:::danger[Jamais essayée : ne commandez pas encore]
 
-La carte n’est pas encore dessinée. Ne commandez rien avant.
+Cette carte n’a jamais été commandée ni essayée. Les calculs et les contrôles automatiques passent, mais seul le banc d’essai dira si elle marche. Une erreur vous coûterait toute la commande.
 
 :::
+
+## Les fichiers à envoyer
+
+Envoyez-les tels quels, sans les ouvrir ni les renommer.
+
+<FichiersCarte />
+
+Avant de payer, contrôlez dans l’aperçu de JLCPCB que chaque puce est dans le bon sens. Le sens de pose vient d’un calcul, le fabricant ne l’a pas encore confirmé.
+
+## La carte
+
+![La carte vue de dessus : les connecteurs sur les bords, leur nom imprimé à côté](/electronique/fabrication/carte-dessus.svg)
+
+Les composants sont tous du même côté. Le nom de chaque connecteur est imprimé à côté de lui, avec le sens de branchement quand il compte. L’ESP32-S3 s’enfiche en haut à gauche, **prises USB vers le bord gauche**.
+
+<BordsCarte />
+
+Ce que chacun reçoit, fil par fil : [Schéma électronique](./schema-electronique.mdx).
+
+## Pour dessiner le boîtier
+
+<CotesCarte />
+
+Laissez un passage devant les prises USB, et pas de métal près de l’antenne, au bout droit de l’ESP32-S3. La place de chaque connecteur et de chaque borne est dans [les données de fabrication (JSON)](pathname:///electronique/fabrication/fabrication.json).
+
+## La chaleur
+
+Au pire cas, sans fin, avec 40 °C dans le boîtier. Les pièces marquées « estimation » sont les plus incertaines : le banc d’essai les mesurera.
+
+<ChaleurCarte />
+
+**Le doseur ne doit pas rester à 3 A sur une batterie presque vide** : la diode D6 dépasserait 150 °C. Le programme limite donc le moteur à 2 A et devra couper un moteur bloqué.
+
+## Les articles
+
+<details>
+<summary>Chaque article, son stock et son remplaçant</summary>
+
+<ArticlesCarte />
+
+</details>

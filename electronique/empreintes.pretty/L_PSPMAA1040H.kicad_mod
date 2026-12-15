@@ -1,0 +1,77 @@
+(footprint "L_PSPMAA1040H"
+	(version 20260206)
+	(generator "eumaios")
+	(layer "F.Cu")
+	(descr "Bobine PSPMAA1040H, cotes de son empreinte au catalogue du fabricant, article C705343")
+	(property "Reference" "REF**"
+		(at 0 6.6 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "L_PSPMAA1040H"
+		(at 0 -6.6 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -6.65 -5.35)
+		(end 6.65 5.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_rect
+		(start -5.5 -5.1)
+		(end 5.5 5.1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -5.5 -5.22)
+		(end 5.5 -5.22)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -5.5 5.22)
+		(end 5.5 5.22)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(pad "1" smd rect
+		(at -4.8 0)
+		(size 3.2 3.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "2" smd rect
+		(at 4.8 0)
+		(size 3.2 3.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(embedded_fonts no)
+)

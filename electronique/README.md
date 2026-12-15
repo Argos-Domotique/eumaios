@@ -12,8 +12,17 @@ Ne retouche pas un fichier KiCad à la main : change la source et régénère (l
 | `moteurs.py` | Ce que la carte garantit aux moteurs : limite de courant, coupure quand le doseur est retiré, signaux sous 3,3 V, tension et courant de chaque connecteur. |
 | `capteurs.py` | Ce que la carte garantit aux capteurs, à l’horloge, au voyant et au bouton : tensions, signaux lus, durée de la pile, consommation en 5 V et 3,3 V. |
 | `bilan.py` | Les estimations : puissance prise au bloc, autonomie, recharge. |
+| `implantation.py` | La place de chaque pièce, ses hauteurs, les trous de vis, les plans de cuivre et les textes imprimés. |
+| `courants.py` | Le courant de chaque piste de puissance et la largeur qu’il demande (IPC-2221, 20 °C). |
+| `dissipation.py` | La température de chaque pièce de puissance, au pire cas. |
+| `router.py` | Trace les pistes. **Se lance à la main**, jamais en CI. |
+| `eumaios.pistes.json` | Les pistes tracées par `router.py`. |
+| `trace_puissance.py` | Relit ces pistes : chaque courant a-t-il une piste assez large ? |
+| `pcb.py` | Écrit le circuit imprimé depuis l’implantation et les pistes. |
+| `fabrication.py` | Écrit les fichiers du fabricant. `--verifier` lance le DRC et compare aux fichiers commités. |
+| `empreintes.pretty/` | Les empreintes : celles de KiCad 10.0.8, et quatre dessinées d’après le catalogue du fabricant (`L_FXL0630`, `L_PSPMAA1040H`, `Support_CR2032_XDCR-2032-603`, `Prise_DC-005-5A-2.0`). |
 | `kicad.py` | Écrit le schéma (A0, une étiquette de réseau par broche) et sa bibliothèque. Deux générations donnent le même fichier. |
-| `generer.py` | Écrit le projet KiCad et `docs-site/static/electronique/carte.json`, que lit la page [Schéma électronique](../docs/distributeur/schema-electronique.mdx). |
+| `generer.py` | Écrit le projet KiCad (schéma et circuit), `docs-site/static/electronique/carte.json`, que lit la page [Schéma électronique](../docs/distributeur/schema-electronique.mdx), et les listes de `fabrication/`, que lit la page [Cartes électroniques](../docs/distributeur/cartes-electroniques.mdx). |
 | `exporter.py` | Exporte le schéma en PDF et en SVG. `--verifier` lance l’ERC et compare aux exports commités. |
 
 ## Régénérer
@@ -21,9 +30,21 @@ Ne retouche pas un fichier KiCad à la main : change la source et régénère (l
 ```bash
 python3 electronique/generer.py
 python3 electronique/exporter.py
+python3 electronique/fabrication.py
 ```
 
-`exporter.py` prend `kicad-cli` s’il est installé, sinon l’image Docker `kicad/kicad` (`IMAGE_KICAD`, même version que la CI) ; `--docker` force l’image. Commite tout ce qu’ils écrivent. La CI (`.github/workflows/electronique.yml`) relance les tests et les deux scripts, et échoue si un fichier diffère ; elle garde alors les exports régénérés dans l’artefact `electronique-regeneree`.
+`exporter.py` et `fabrication.py` prennent `kicad-cli` s’il est installé, sinon l’image Docker `kicad/kicad` (`IMAGE_KICAD`, même version que la CI) ; `--docker` force l’image. Commite tout ce qu’ils écrivent. La CI (`.github/workflows/electronique.yml`) relance les tests et les trois scripts, et échoue si un fichier diffère ; elle garde alors les exports régénérés dans l’artefact `electronique-regeneree`.
+
+## Refaire les pistes
+
+Quand une pièce ou une connexion change, ou si un test dit qu’une piste est trop étroite. Compte une dizaine de minutes.
+
+```bash
+electronique/.venv/bin/python -m pip install numpy numba   # une fois
+electronique/.venv/bin/python electronique/router.py
+```
+
+Puis régénère comme ci-dessus. Si le routeur finit par « conflits restants », écarte les pièces concernées dans `implantation.py`.
 
 ## Tests
 
