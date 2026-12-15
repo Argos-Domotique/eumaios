@@ -1,13 +1,13 @@
 ---
 sidebar_label: "Carte électronique"
-sidebar_position: 2
+sidebar_position: 1
 ---
 
 # Carte électronique
 
 > Extrait de la feuille de route.
 
-**État.** Bloquée : il reste [Choisir le doseur et les composants](./choix-doseur.md).
+**État.** Ouvrable.
 
 **Nom.** `carte-electronique`
 
@@ -19,7 +19,7 @@ sidebar_position: 2
 
 **Bloquée par.**
 
-- [Choisir le doseur et les composants](./choix-doseur.md) — les moteurs et les capteurs à brancher ne sont pas encore choisis.
+- **choix-doseur** — les moteurs et les capteurs à brancher ne sont pas encore choisis.
 
 **À trancher au grilling.** Proposer aussi, comme thyra, un circuit nu à souder ou un câblage à la main.
 

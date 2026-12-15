@@ -4,30 +4,11 @@ Eumaios, le distributeur de croquettes automatique d’ArgOS. Il ne nourrit aucu
 
 ## Déjà livré
 
-## Prochaine : Choisir le doseur et les composants
+- **choix-doseur** — Choisir le doseur et les composants ([#1](https://github.com/Argos-Domotique/eumaios/issues/1), [spec](../../specs/choix-doseur.md)) : une page du site compare les doseurs et retient une roue à palettes souples, avec une grosse vis en repli, pour des croquettes jusqu’à 20 mm. Moteurs, capteurs, batterie et matières y sont choisis et chiffrés, de 478 à 971 €, avec ce que la carte et les plans doivent savoir. Choisi sur dossier : `banc-essai` doit encore le prouver. Sans Release.
+
+## Prochaine : Carte électronique
 
 **État.** Ouvrable.
-
-**Nom.** `choix-doseur`
-
-**Type.** documentation
-
-**N° prévu.** Aucun (pas de Release).
-
-**Objectif.** Le propriétaire sait comment les croquettes seront dosées et pesées : un comparatif mène au choix du doseur, de la pesée, du bec pivotant, des moteurs, des capteurs, de la batterie de secours et des matières au contact des croquettes. Chaque composant est trouvable, chiffré et convient à des croquettes de chat comme de grand chien.
-
-**Bloquée par.** Aucune.
-
-**À trancher au grilling.** Doseur à roue ou à vis ; la taille maximale de croquette acceptée.
-
-**Hors périmètre.**
-
-- Le schéma et la carte → `carte-electronique`.
-- Le dessin des pièces → `plans-distributeur`.
-
-## Ensuite : Carte électronique
-
-**État.** Bloquée : il reste **choix-doseur**.
 
 **Nom.** `carte-electronique`
 
@@ -50,7 +31,7 @@ Eumaios, le distributeur de croquettes automatique d’ArgOS. Il ne nourrit aucu
 
 ## Ensuite : Plans du distributeur
 
-**État.** Bloquée : il reste **choix-doseur** et **carte-electronique**.
+**État.** Bloquée : il reste **carte-electronique** (1 sur 2).
 
 **Nom.** `plans-distributeur`
 

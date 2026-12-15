@@ -1,6 +1,6 @@
 ---
 sidebar_label: "Banc d’essai"
-sidebar_position: 4
+sidebar_position: 3
 ---
 
 # Banc d’essai

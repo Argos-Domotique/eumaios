@@ -1,6 +1,6 @@
 ---
 sidebar_label: "Mise en service"
-sidebar_position: 8
+sidebar_position: 7
 ---
 
 # Mise en service
