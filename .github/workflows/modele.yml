@@ -66,8 +66,8 @@ jobs:
           # l’AppImage y chargerait une libpython qui n’est pas la sienne.
           env -u LD_LIBRARY_PATH "$RUNNER_TEMP/freecad/AppRun" freecadcmd -c "import os, sys; sys.path.insert(0, '$RUNNER_TEMP/pytest'); import pytest; code = pytest.main(['-q', '-p', 'no:cacheprovider']); sys.stdout.flush(); os._exit(int(code))"
 
-      # La fiche octet pour octet ; le .glb par ce qu’il dit du modèle, car OCC ne
-      # triangule pas pareil sous macOS et sous Linux.
+      # Les plans, les DXF et la fiche octet pour octet ; les .glb et les .stl par ce
+      # qu’ils disent du modèle, car OCC ne triangule pas pareil sous macOS et sous Linux.
       - name: Comparer avec les livrables commités
         run: |
           if ! python modele/comparer_livrables.py "$RUNNER_TEMP/livrables-commites" docs-site/static/distributeur; then

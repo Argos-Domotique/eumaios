@@ -1,18 +1,34 @@
-"""Écrit les livrables du modèle dans un dossier : la vue 3D du meuble, celle du
-bloc de dosage seul, et leur fiche."""
+"""Écrit les livrables du modèle dans un dossier : la vue 3D du meuble, celle du bloc
+de dosage seul, leur fiche, les plans A3, et les fichiers à envoyer aux fabricants.
+
+    plan-<clé>.pdf et .svg      une planche, et son aperçu pour le site
+    fabrication/<pièce>.stl     une pièce à imprimer
+    fabrication/<pièce>.dxf     une pièce à découper
+    fabrication/<famille>.zip   tous les fichiers d’une famille, en un clic
+    fabrication/fabrication.json  la liste que lit la page « Plans »
+"""
 
 from __future__ import annotations
 
+import json
+import zipfile
+from io import BytesIO
 from pathlib import Path
 
 from distributeur.export import glb
 from distributeur.fiche import json_fiche
-from distributeur.modele import bloc_seul, construire
+from distributeur.fabrication import BOIS, IMPRESSION, Element, elements
+from distributeur.fichiers import dxf, stl
+from distributeur.modele import Modele, bloc_seul, construire
+from distributeur.planches import PLANCHES, dessiner_planches, planche_de
 from parametres import ChienDresse, Parametres
 
 NOM_VUE = "distributeur.glb"
 NOM_BLOC = "bloc-de-dosage.glb"
 NOM_FICHE = "fiche.json"
+FABRICATION = "fabrication"
+NOM_LISTE = "fabrication.json"
+ARCHIVES = {IMPRESSION: "impression-3d.zip", BOIS: "decoupe-bois.zip"}
 
 
 class PiecesQuiSeTraversent(ValueError):
@@ -24,9 +40,49 @@ def ecrire_livrables(dossier: Path, parametres: Parametres, chien: ChienDresse) 
     traversees = modele.traversees()
     if traversees:
         raise PiecesQuiSeTraversent(" ; ".join(f"{a} et {b} ({v:.0f} mm³)" for a, b, v in traversees))
-    dossier.mkdir(parents=True, exist_ok=True)
+    contenus = _plans(modele) | _fabrication(modele)  # tout calculer avant de toucher au dossier
+    (dossier / FABRICATION).mkdir(parents=True, exist_ok=True)
+    for ancien in (*dossier.glob("plan-*"), *(dossier / FABRICATION).iterdir()):
+        ancien.unlink()  # une pièce retirée ne garde pas son fichier
     vue, bloc, fiche = dossier / NOM_VUE, dossier / NOM_BLOC, dossier / NOM_FICHE
     vue.write_bytes(glb(modele))
     bloc.write_bytes(glb(bloc_seul(modele)))
     fiche.write_text(json_fiche(modele, chien), "utf-8")
-    return [vue, bloc, fiche]
+    for nom, contenu in contenus.items():
+        (dossier / nom).write_bytes(contenu)
+    return [vue, bloc, fiche, *(dossier / nom for nom in contenus)]
+
+
+def _plans(modele: Modele) -> dict[str, bytes]:
+    sortie = {}
+    for cle, planche in dessiner_planches(modele).items():
+        sortie[f"plan-{cle}.pdf"] = planche.octets()
+        sortie[f"plan-{cle}.svg"] = planche.svg().encode("utf-8")
+    return sortie
+
+
+def _fabrication(modele: Modele) -> dict[str, bytes]:
+    les_elements = elements(modele)
+    fichiers = {e.fichier: stl(e.forme) if e.famille == IMPRESSION else dxf(e.profil).encode("ascii")
+                for e in les_elements if e.fichier}
+    archives = {nom: _zip({e.fichier: fichiers[e.fichier] for e in les_elements if e.famille == famille})
+                for famille, nom in ARCHIVES.items()}
+    liste = json.dumps({"archives": ARCHIVES, "planches": {c: titre for c, (titre, _) in PLANCHES.items()},
+                        "elements": [_ligne(e) for e in les_elements]}, ensure_ascii=False, indent=1) + "\n"
+    return {f"{FABRICATION}/{nom}": contenu
+            for nom, contenu in (*fichiers.items(), *archives.items(), (NOM_LISTE, liste.encode("utf-8")))}
+
+
+def _ligne(e: Element) -> dict:
+    return {"nom": e.nom, "piece": e.piece, "famille": e.famille, "materiau": e.materiau, "quantite": e.quantite,
+            "cotes_mm": [round(c, 1) for c in e.cotes], "planche": planche_de(e.piece), "fichier": e.fichier}
+
+
+def _zip(fichiers: dict[str, bytes]) -> bytes:
+    """Toujours les mêmes octets : sans date, dans l’ordre de la liste."""
+    tampon = BytesIO()
+    with zipfile.ZipFile(tampon, "w") as archive:
+        for nom, contenu in fichiers.items():
+            archive.writestr(zipfile.ZipInfo(nom), contenu, zipfile.ZIP_DEFLATED)
+    return tampon.getvalue()
+

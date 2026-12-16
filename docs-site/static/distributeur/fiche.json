@@ -56,8 +56,8 @@
         "reservoir_plein": true,
         "bidon_plein": true,
         "masse_kg": 88,
-        "poussee_max_sans_lest_n": 289,
-        "poussee_max_n": 326,
+        "poussee_max_sans_lest_n": 290,
+        "poussee_max_n": 327,
         "chien_max_kg": 81
       },
       {
@@ -65,7 +65,7 @@
         "bidon_plein": false,
         "masse_kg": 78,
         "poussee_max_sans_lest_n": 252,
-        "poussee_max_n": 289,
+        "poussee_max_n": 290,
         "chien_max_kg": 72
       },
       {

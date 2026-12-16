@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190.55 841.89" width="420mm" height="297mm">
+<rect width="1190.55" height="841.89" fill="#fff"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif">
+<polygon points="42.52,813.54 1162.2,813.54 1162.2,28.35 42.52,28.35" stroke="#000" stroke-width="1.42"/>
+<polygon points="651.97,813.54 1162.2,813.54 1162.2,694.49 651.97,694.49" stroke="#000" stroke-width="1.42"/>
+<polyline points="651.97,734.17 1162.2,734.17" stroke="#000" stroke-width="0.71"/>
+<polyline points="1077.17,734.17 1077.17,694.49" stroke="#000" stroke-width="0.71"/>
+<text x="660.47" y="710.08" font-size="6.8" fill="#000">Eumaios — distributeur de croquettes (écosystème ArgOS)</text>
+<text x="660.47" y="727.09" font-size="11.91" fill="#000" font-weight="bold">Socle</text>
+<text x="1109.44" y="711.5" font-size="5.67" fill="#000">Planche</text>
+<text x="1107.41" y="727.09" font-size="11.91" fill="#000" font-weight="bold">2/12</text>
+<text x="660.47" y="746.93" font-size="5.95" fill="#000">Îlot de 900 × 1370 × 1323 mm, posé au sol</text>
+<text x="660.47" y="757.13" font-size="5.95" fill="#000">Cotes en mm ; échelle sous chaque vue</text>
+<text x="660.47" y="767.34" font-size="5.95" fill="#000">Gauche et droite vues de devant, face au bouton</text>
+<text x="660.47" y="777.54" font-size="5.95" fill="#000">Généré par modele/generer.py depuis modele/parametres.py</text>
+<text x="660.47" y="787.75" font-size="5.95" fill="#000">Ni construit ni essayé : à revoir au banc d’essai</text>
+<polyline points="109.84,394.02 110.01,398.85 110.5,403.67 111.32,408.43 112.47,413.14 113.93,417.75 115.71,422.25 117.79,426.62 120.16,430.84 122.81,434.88 125.74,438.74 128.92,442.39 132.34,445.81 135.99,448.99 139.84,451.91 143.89,454.57 148.11,456.94 152.48,459.01 156.98,460.79 161.59,462.25 166.29,463.4 171.06,464.22 175.87,464.72 180.71,464.88 294.09,464.88 298.93,464.72 303.74,464.22 308.51,463.4 313.21,462.25 317.83,460.79 322.33,459.01 326.7,456.94 330.92,454.57 334.96,451.91 338.82,448.99 342.46,445.81 345.89,442.39 349.07,438.74 351.99,434.88 354.64,430.84 357.02,426.62 359.09,422.25 360.87,417.75 362.33,413.14 363.48,408.43 364.3,403.67 364.8,398.85 364.96,394.02 364.96,204.09 364.65,195.2 363.72,186.34 362.17,177.57 360.02,168.93 357.27,160.47 353.93,152.21 350.03,144.21 345.58,136.5 340.6,129.12 335.12,122.1 329.16,115.48 322.76,109.3 315.93,103.58 308.73,98.34 301.18,93.63 293.32,89.45 285.19,85.82 276.82,82.78 268.26,80.32 259.55,78.47 250.74,77.23 241.85,76.61 232.95,76.61 224.07,77.23 215.25,78.47 206.54,80.32 197.98,82.78 189.62,85.82 181.48,89.45 173.62,93.63 166.07,98.34 158.87,103.58 152.05,109.3 145.64,115.48 139.69,122.1 134.2,129.12 129.23,136.5 124.77,144.21 120.87,152.21 117.54,160.47 114.78,168.93 112.63,177.57 111.08,186.34 110.15,195.2 109.84,204.09 109.84,394.02" stroke="#000" stroke-width="0.99"/>
+<polyline points="255.26,255.12 255.25,254.97 255.24,254.82 255.22,254.68 255.18,254.53 255.14,254.39 255.09,254.25 255.03,254.12 254.96,253.98 254.88,253.86 254.79,253.74 254.7,253.62 254.6,253.51 254.49,253.41 254.37,253.32 254.25,253.23 254.13,253.15 254,253.08 253.86,253.02 253.72,252.97 253.58,252.93 253.43,252.89 253.29,252.87 253.14,252.86 252.99,252.85 252.84,252.86 252.7,252.87 252.55,252.89 252.41,252.93 252.26,252.97 252.12,253.02 251.99,253.08 251.86,253.15 251.73,253.23 251.61,253.32 251.5,253.41 251.39,253.51 251.29,253.62 251.19,253.74 251.11,253.86 251.03,253.98 250.96,254.12 250.9,254.25 250.84,254.39 250.8,254.53 250.77,254.68 250.74,254.82 250.73,254.97 250.72,255.12 250.73,255.27 250.74,255.41 250.77,255.56 250.8,255.71 250.84,255.85 250.9,255.99 250.96,256.12 251.03,256.25 251.11,256.38 251.19,256.5 251.29,256.61 251.39,256.72 251.5,256.82 251.61,256.92 251.73,257 251.86,257.08 251.99,257.15 252.12,257.21 252.26,257.27 252.41,257.31 252.55,257.34 252.7,257.37 252.84,257.38 252.99,257.39 253.14,257.38 253.29,257.37 253.43,257.34 253.58,257.31 253.72,257.27 253.86,257.21 254,257.15 254.13,257.08 254.25,257 254.37,256.92 254.49,256.82 254.6,256.72 254.7,256.61 254.79,256.5 254.88,256.38 254.96,256.25 255.03,256.12 255.09,255.99 255.14,255.85 255.18,255.71 255.22,255.56 255.24,255.41 255.25,255.27 255.26,255.12" stroke="#000" stroke-width="0.99"/>
+<polyline points="251.86,464.88 254.13,464.88 254.13,257.08 254,257.15 253.86,257.21 253.72,257.27 253.58,257.31 253.43,257.34 253.29,257.37 253.14,257.38 252.99,257.39 252.84,257.38 252.7,257.37 252.55,257.34 252.41,257.31 252.26,257.27 252.12,257.21 251.99,257.15 251.86,257.08 251.86,464.88" stroke="#000" stroke-width="0.51"/>
+<polyline points="109.84,467.72 109.84,480.47" stroke="#000" stroke-width="0.37"/>
+<polyline points="364.96,467.72 364.96,480.47" stroke="#000" stroke-width="0.37"/>
+<polyline points="109.84,477.64 364.96,477.64" stroke="#000" stroke-width="0.37"/>
+<polyline points="107.29,480.19 112.39,475.09" stroke="#000" stroke-width="0.85"/>
+<polyline points="362.41,480.19 367.51,475.09" stroke="#000" stroke-width="0.85"/>
+<text x="232.2" y="475.37" font-size="6.24" fill="#000">900</text>
+<polyline points="107.01,464.88 94.25,464.88" stroke="#000" stroke-width="0.37"/>
+<polyline points="107.01,76.54 94.25,76.54" stroke="#000" stroke-width="0.37"/>
+<polyline points="97.09,464.88 97.09,76.54" stroke="#000" stroke-width="0.37"/>
+<polyline points="94.54,467.43 99.64,462.33" stroke="#000" stroke-width="0.85"/>
+<polyline points="94.54,79.09 99.64,73.98" stroke="#000" stroke-width="0.85"/>
+<text x="94.82" y="277.64" font-size="6.24" fill="#000" transform="rotate(-90 94.82 277.64)">1370</text>
+<text x="256.68" y="256.82" font-size="4.54" fill="#000" font-weight="bold">1</text>
+<text x="256.68" y="362.69" font-size="4.54" fill="#000" font-weight="bold">2</text>
+<text x="214.08" y="496.06" font-size="5.95" fill="#000" font-weight="bold">Plateau du socle</text>
+<text x="224.67" y="503.43" font-size="4.82" fill="#000">ép. 30, 1:10</text>
+<polyline points="454.25,412.44 794.41,412.44 794.41,128.98 454.25,128.98 454.25,412.44" stroke="#000" stroke-width="0.99"/>
+<polyline points="454.25,415.28 454.25,428.03" stroke="#000" stroke-width="0.37"/>
+<polyline points="794.41,415.28 794.41,428.03" stroke="#000" stroke-width="0.37"/>
+<polyline points="454.25,425.2 794.41,425.2" stroke="#000" stroke-width="0.37"/>
+<polyline points="451.7,427.75 456.8,422.65" stroke="#000" stroke-width="0.85"/>
+<polyline points="791.86,427.75 796.96,422.65" stroke="#000" stroke-width="0.85"/>
+<text x="619.13" y="422.93" font-size="6.24" fill="#000">240</text>
+<polyline points="451.42,412.44 438.66,412.44" stroke="#000" stroke-width="0.37"/>
+<polyline points="451.42,128.98 438.66,128.98" stroke="#000" stroke-width="0.37"/>
+<polyline points="441.5,412.44 441.5,128.98" stroke="#000" stroke-width="0.37"/>
+<polyline points="438.94,414.99 444.05,409.89" stroke="#000" stroke-width="0.85"/>
+<polyline points="438.94,131.53 444.05,126.43" stroke="#000" stroke-width="0.85"/>
+<text x="439.23" y="275.91" font-size="6.24" fill="#000" transform="rotate(-90 439.23 275.91)">200</text>
+<text x="618.37" y="443.62" font-size="5.95" fill="#000" font-weight="bold">Lest</text>
+<text x="606.25" y="450.99" font-size="4.82" fill="#000">ép. 13,3, 1:2, × 2</text>
+<polyline points="395.43,609.45 508.82,609.45 508.82,575.43 395.43,575.43 395.43,609.45" stroke="#000" stroke-width="0.99"/>
+<polyline points="395.43,612.28 395.43,625.04" stroke="#000" stroke-width="0.37"/>
+<polyline points="508.82,612.28 508.82,625.04" stroke="#000" stroke-width="0.37"/>
+<polyline points="395.43,622.2 508.82,622.2" stroke="#000" stroke-width="0.37"/>
+<polyline points="392.88,624.76 397.98,619.65" stroke="#000" stroke-width="0.85"/>
+<polyline points="506.27,624.76 511.37,619.65" stroke="#000" stroke-width="0.85"/>
+<text x="448.66" y="619.94" font-size="6.24" fill="#000">40</text>
+<polyline points="392.6,609.45 379.84,609.45" stroke="#000" stroke-width="0.37"/>
+<polyline points="392.6,575.43 379.84,575.43" stroke="#000" stroke-width="0.37"/>
+<polyline points="382.68,609.45 382.68,575.43" stroke="#000" stroke-width="0.37"/>
+<polyline points="380.13,612 385.23,606.9" stroke="#000" stroke-width="0.85"/>
+<polyline points="380.13,577.98 385.23,572.88" stroke="#000" stroke-width="0.85"/>
+<text x="380.41" y="595.91" font-size="6.24" fill="#000" transform="rotate(-90 380.41 595.91)">12</text>
+<text x="431.96" y="640.63" font-size="5.95" fill="#000" font-weight="bold">Bride du câble</text>
+<text x="437.39" y="648" font-size="4.82" fill="#000">ép. 1, 1:1, × 3</text>
+<text x="833.39" y="48.19" font-size="7.37" fill="#000" font-weight="bold">Perçages, poches et arrondis</text>
+<polyline points="833.39,53.86 1150.87,53.86" stroke="#000" stroke-width="0.71"/>
+<text x="836.22" y="58.73" font-size="4.54" fill="#000" font-weight="bold">Pièce</text>
+<text x="938.27" y="58.73" font-size="4.54" fill="#000" font-weight="bold">n°</text>
+<text x="955.28" y="58.73" font-size="4.54" fill="#000" font-weight="bold">Quoi</text>
+<text x="1023.31" y="58.73" font-size="4.54" fill="#000" font-weight="bold">x</text>
+<text x="1054.49" y="58.73" font-size="4.54" fill="#000" font-weight="bold">y</text>
+<text x="1085.67" y="58.73" font-size="4.54" fill="#000" font-weight="bold">Taille</text>
+<text x="1128.19" y="58.73" font-size="4.54" fill="#000" font-weight="bold">Prof.</text>
+<polyline points="833.39,61.57 1150.87,61.57" stroke="#000" stroke-width="0.71"/>
+<text x="836.22" y="66.44" font-size="4.54" fill="#000">Plateau du socle</text>
+<text x="938.27" y="66.44" font-size="4.54" fill="#000"></text>
+<text x="955.28" y="66.44" font-size="4.54" fill="#000">Arrondi, centre</text>
+<text x="1023.31" y="66.44" font-size="4.54" fill="#000">250</text>
+<text x="1054.49" y="66.44" font-size="4.54" fill="#000">250</text>
+<text x="1085.67" y="66.44" font-size="4.54" fill="#000">R 250</text>
+<text x="1128.19" y="66.44" font-size="4.54" fill="#000"></text>
+<polyline points="833.39,69.28 1150.87,69.28" stroke="#000" stroke-width="0.28"/>
+<text x="836.22" y="74.15" font-size="4.54" fill="#000"></text>
+<text x="938.27" y="74.15" font-size="4.54" fill="#000"></text>
+<text x="955.28" y="74.15" font-size="4.54" fill="#000">Arrondi, centre</text>
+<text x="1023.31" y="74.15" font-size="4.54" fill="#000">650</text>
+<text x="1054.49" y="74.15" font-size="4.54" fill="#000">250</text>
+<text x="1085.67" y="74.15" font-size="4.54" fill="#000">R 250</text>
+<text x="1128.19" y="74.15" font-size="4.54" fill="#000"></text>
+<polyline points="833.39,76.99 1150.87,76.99" stroke="#000" stroke-width="0.28"/>
+<text x="836.22" y="81.86" font-size="4.54" fill="#000"></text>
+<text x="938.27" y="81.86" font-size="4.54" fill="#000"></text>
+<text x="955.28" y="81.86" font-size="4.54" fill="#000">Arrondi, centre</text>
+<text x="1023.31" y="81.86" font-size="4.54" fill="#000">450</text>
+<text x="1054.49" y="81.86" font-size="4.54" fill="#000">920</text>
+<text x="1085.67" y="81.86" font-size="4.54" fill="#000">R 450</text>
+<text x="1128.19" y="81.86" font-size="4.54" fill="#000"></text>
+<polyline points="833.39,84.7 1150.87,84.7" stroke="#000" stroke-width="0.28"/>
+<text x="836.22" y="89.57" font-size="4.54" fill="#000"></text>
+<text x="938.27" y="89.57" font-size="4.54" fill="#000">1</text>
+<text x="955.28" y="89.57" font-size="4.54" fill="#000">Trou</text>
+<text x="1023.31" y="89.57" font-size="4.54" fill="#000">505</text>
+<text x="1054.49" y="89.57" font-size="4.54" fill="#000">740</text>
+<text x="1085.67" y="89.57" font-size="4.54" fill="#000">Ø 16</text>
+<text x="1128.19" y="89.57" font-size="4.54" fill="#000"></text>
+<polyline points="833.39,92.41 1150.87,92.41" stroke="#000" stroke-width="0.28"/>
+<text x="836.22" y="97.29" font-size="4.54" fill="#000"></text>
+<text x="938.27" y="97.29" font-size="4.54" fill="#000">2</text>
+<text x="955.28" y="97.29" font-size="4.54" fill="#000">Poche</text>
+<text x="1023.31" y="97.29" font-size="4.54" fill="#000">505</text>
+<text x="1054.49" y="97.29" font-size="4.54" fill="#000">366,5</text>
+<text x="1085.67" y="97.29" font-size="4.54" fill="#000">8 × 733,1</text>
+<text x="1128.19" y="97.29" font-size="4.54" fill="#000">8</text>
+<polyline points="833.39,100.12 1150.87,100.12" stroke="#000" stroke-width="0.28"/>
+<text x="836.22" y="105" font-size="4.54" fill="#000"></text>
+<text x="938.27" y="105" font-size="4.54" fill="#000"></text>
+<text x="955.28" y="105" font-size="4.54" fill="#000">Arrondi, centre</text>
+<text x="1023.31" y="105" font-size="4.54" fill="#000">505</text>
+<text x="1054.49" y="105" font-size="4.54" fill="#000">740</text>
+<text x="1085.67" y="105" font-size="4.54" fill="#000">R 8</text>
+<text x="1128.19" y="105" font-size="4.54" fill="#000"></text>
+<polyline points="833.39,107.83 1150.87,107.83" stroke="#000" stroke-width="0.28"/>
+<text x="53.86" y="702.99" font-size="7.37" fill="#000" font-weight="bold">Notes</text>
+<text x="53.86" y="715.75" font-size="5.67" fill="#000">Plateau vu de dessous : la rainure du câble et les patins sont de ce côté. Patins (milieu, depuis le coin bas gauche de cette vue) : 35, 920 ; 90,6, 1127,5 ; 242,5, 1279,4 ; 450, 1335 ; 657,5, 1279,4 ; 809,4, 1127,5 ; 865, 920 ; 865, 585 ;</text>
+<text x="53.86" y="724.54" font-size="5.67" fill="#000">802, 98 ; 650, 35 ; 35, 585 ; 98, 98 ; 250, 35.</text>
+<text x="53.86" y="733.32" font-size="5.67" fill="#000">Lest : deux tôles d’acier ; à défaut de cette épaisseur, toute plaque du même poids (5 kg) convient.</text>
+<text x="53.86" y="742.11" font-size="5.67" fill="#000">x et y : le milieu, depuis le coin bas gauche de la pièce. Poche et trou borgne : creusés depuis la face dessinée, ou depuis l’autre (« au dos », en tirets). « Chant » (+) : percé dans l’épaisseur, après la découpe.</text>
+</g>
+</svg>

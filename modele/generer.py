@@ -2,8 +2,9 @@
 
     freecadcmd modele/generer.py
 
-Écrit dans docs-site/static/distributeur/ les vues 3D (distributeur.glb
-et bloc-de-dosage.glb) et les chiffres du site (fiche.json). Ces fichiers sont
+Écrit dans docs-site/static/distributeur/ les vues 3D (distributeur.glb et
+bloc-de-dosage.glb), les chiffres du site (fiche.json), les plans A3 (plan-*.pdf et
+.svg) et les fichiers à envoyer aux fabricants (fabrication/). Ces fichiers sont
 commités ; la CI relance ce script et échoue s’ils ne correspondent plus au modèle.
 
 freecadcmd importe ce fichier comme un module (pas en __main__) et rend 0 même

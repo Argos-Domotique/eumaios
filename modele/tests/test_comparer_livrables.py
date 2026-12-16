@@ -1,9 +1,12 @@
 import json
 import struct
+import zipfile
+from io import BytesIO
 
 import pytest
 
-from comparer_livrables import TOLERANCE_POSITION_M, comparer_dossiers, comparer_glb
+from comparer_livrables import (TOLERANCE_POSITION_M, comparer_dossiers, comparer_fichier, comparer_glb,
+                                mesurer_stl)
 
 
 def _glb(document: dict, binaire: bytes) -> bytes:
@@ -112,3 +115,49 @@ def test_deux_pieces_qui_partagent_ou_non_un_mesh_sont_equivalentes():
     partage["materials"].append({"name": "PEHD"})
     ecarts = comparer_glb(_glb(partage, binaire), _glb(separe, binaire))
     assert ecarts and "nodes" in ecarts[0]
+
+
+def _stl(cote: float, tranches: int = 1) -> bytes:
+    """Un pavé de `cote` × 10 × 10 mm ; plus de tranches : même forme, plus de triangles."""
+    quads = []
+    for k in range(tranches):
+        a, b = cote * k / tranches, cote * (k + 1) / tranches
+        quads += [[(a, 0, 0), (b, 0, 0), (b, 0, 10), (a, 0, 10)], [(a, 10, 0), (a, 10, 10), (b, 10, 10), (b, 10, 0)],
+                  [(a, 0, 0), (a, 10, 0), (b, 10, 0), (b, 0, 0)], [(a, 0, 10), (b, 0, 10), (b, 10, 10), (a, 10, 10)]]
+    quads += [[(0, 0, 0), (0, 0, 10), (0, 10, 10), (0, 10, 0)],
+              [(cote, 0, 0), (cote, 10, 0), (cote, 10, 10), (cote, 0, 10)]]
+    triangles = [t for q in quads for t in ((q[0], q[1], q[2]), (q[0], q[2], q[3]))]
+    return b" " * 80 + struct.pack("<I", len(triangles)) + b"".join(
+        struct.pack("<12fH", 0, 0, 0, *a, *b, *c, 0) for a, b, c in triangles)
+
+
+def _zip(contenus: dict[str, bytes]) -> bytes:
+    tampon = BytesIO()
+    with zipfile.ZipFile(tampon, "w") as archive:
+        for nom, contenu in contenus.items():
+            archive.writestr(nom, contenu)
+    return tampon.getvalue()
+
+
+def test_un_stl_se_compare_par_sa_taille_et_son_volume():
+    taille, volume = mesurer_stl(_stl(40))
+    assert taille == [40, 10, 10] and volume == pytest.approx(4000)
+    assert comparer_fichier("a.stl", _stl(40), _stl(40, tranches=3)) == []
+    assert comparer_fichier("a.stl", _stl(40), _stl(40.5)) == [
+        "a.stl : taille différente de 0.50 mm", "a.stl : volume différent (4000 et 4050 mm³)"]
+
+
+def test_un_zip_se_compare_par_ses_fichiers():
+    reference = _zip({"b.stl": _stl(40)})
+    assert comparer_fichier("a.zip", reference, _zip({"b.stl": _stl(40, tranches=3)})) == []
+    assert comparer_fichier("a.zip", reference, _zip({"b.stl": _stl(42)}))[0].startswith("a.zip : b.stl : taille")
+    assert comparer_fichier("a.zip", reference, _zip({"c.stl": _stl(40)})) == ["a.zip : pas les mêmes fichiers dedans"]
+
+
+def test_les_sous_dossiers_sont_compares(tmp_path):
+    for nom, contenu in (("a", b"1"), ("b", b"2")):
+        (tmp_path / nom / "fabrication").mkdir(parents=True)
+        (tmp_path / nom / "fabrication" / "x.dxf").write_bytes(contenu)
+    (tmp_path / "a" / "fabrication" / "vieux.dxf").write_bytes(b"")
+    assert comparer_dossiers(tmp_path / "a", tmp_path / "b") == [
+        "fabrication/vieux.dxf : absent des livrables régénérés", "fabrication/x.dxf : contenu différent"]

@@ -112,7 +112,7 @@ class Parametres:
     jupe_bas: float = 325
     jupe_rayon_bas: float = 215
     jupe_epaisseur: float = 5
-    porte_bas: float = 515
+    porte_bas: float = 517            # laisse 15 mm à l’anneau du bas, une épaisseur du commerce
     porte_haut: float = 870
     porte_angle: float = 45           # degrés, de part et d’autre de l’arrière
     anneau_epaisseur: float = 18

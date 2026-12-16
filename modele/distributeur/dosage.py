@@ -29,6 +29,7 @@ from distributeur.piece import (
 from parametres import CROQUETTES_KG_PAR_LITRE, Parametres
 
 GROUPE = "Bloc de dosage"
+BERCEAU_X, TRAVERSE = 63.5, 8  # support de la pesée : de l’axe à un berceau ; épaisseur de la traverse
 SOUS_GROUPES = ("Doseur", "Pesée", "Bec", "Châssis")
 
 # Ce que le propriétaire sort pour le laver, sans outil.
@@ -527,9 +528,9 @@ def _pesee(b: _Bloc, p: Parametres) -> None:
     # Le support : une traverse, deux berceaux ouverts en haut, la plaque du moteur.
     servo = servomoteur("moteur-bascule")
     x0 = d.tourillon_bout + 2  # le bout de l’axe du moteur
-    xb, xm = 63.5, x0 + servo.pattes - t  # les berceaux ; la plaque, derrière les pattes
+    xb, xm = BERCEAU_X, x0 + servo.pattes - t  # les berceaux ; la plaque, derrière les pattes
     arriere = (60, 79)
-    traverse = boite(-xb - t, xm + t, *arriere, dessus, dessus + 8)
+    traverse = boite(-xb - t, xm + t, *arriere, dessus, dessus + TRAVERSE)
 
     def berceau(x, dessous):
         bras = boite(x, x + t, -14, arriere[1], dessous, z + 1).fuse(boite(x, x + t, *arriere, dessus, z + 1))
@@ -565,7 +566,7 @@ def _pesee(b: _Bloc, p: Parametres) -> None:
     # Les vis du capteur : M4 sous la platine, M5 sur la traverse.
     b.visser(S, "Vis basse du capteur", 4, 28, [_v(-long_ / 2 + a, ym, bas - d.platine_epaisseur) for a in (5, 20)], Z,
              ("Platine", "Cale basse du capteur", "Capteur de poids"), noyee=True)
-    b.visser(S, "Vis haute du capteur", 5, 20, [_v(long_ / 2 - a, ym, dessus + 8) for a in (5, 20)], -Z,
+    b.visser(S, "Vis haute du capteur", 5, 20, [_v(long_ / 2 - a, ym, dessus + TRAVERSE) for a in (5, 20)], -Z,
              ("Support de la pesée", "Cale haute du capteur", "Capteur de poids"))
 
 

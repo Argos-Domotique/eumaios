@@ -17,8 +17,13 @@ Le modèle paramétrique du distributeur, en Python, piloté par FreeCAD. Géné
 | `distributeur/stabilite.py` | La poussée d’un grand chien dressé, celle que l’îlot supporte dans quatre cas, et le lest nécessaire. |
 | `distributeur/fiche.py` | Les chiffres que le site affiche. |
 | `distributeur/export.py` | La vue 3D glTF binaire, un matériau par matière. |
-| `distributeur/livrables.py` | Écrit `distributeur.glb`, `bloc-de-dosage.glb` (le bloc seul) et `fiche.json` ; refuse si deux pièces se traversent. |
-| `comparer_livrables.py` | Compare les livrables commités à une régénération (le `.glb` par ce qu’il dit du modèle, à 2 mm près). |
+| `distributeur/fabrication.py` | Ce qui se fabrique, élément par élément : panneaux des pièces collées, peaux déroulées, pièces imprimées. Une pièce nouvelle y est rangée, ou nommée dans `ACHETEES` ; sinon elle est refusée. |
+| `distributeur/decoupe.py` | Réduit une pièce plate, ou une peau ronde, à son profil : contours, poches, perçages de chant. Les plans et les DXF partent du même. |
+| `distributeur/planches.py` | Les 12 planches A3 cotées. Les vues se rangent seules. |
+| `distributeur/dessin.py`, `distributeur/pdf.py` | Les vues en lignes cachées, les cotes, et l’écriture en PDF et en SVG. |
+| `distributeur/fichiers.py` | Les fichiers à envoyer : DXF (R12, un calque par usinage) et STL. |
+| `distributeur/livrables.py` | Écrit les vues 3D, `fiche.json`, les plans et `fabrication/` (DXF, STL, ZIP, `fabrication.json`) ; refuse si deux pièces se traversent. |
+| `comparer_livrables.py` | Compare les livrables commités à une régénération : octet pour octet, sauf les `.glb` (à 2 mm près) et les `.stl` (taille à 0,1 mm, volume à 0,5 %), que FreeCAD ne triangule pas pareil sous macOS et sous Linux. |
 
 ## Ce qui reste à dessiner
 
@@ -26,6 +31,8 @@ Le bloc de dosage est dessiné, sauf les vis et la colle de son châssis en bois
 
 À savoir pour la suite :
 
+- **Ergots de la porte** : leurs trous sont dits dans une note de la planche 5, pas dessinés ; ils ne sont pas dans les DXF.
+- **Atelier de découpe** : aucun n’est confirmé pour un particulier, ni les formats qu’accepte Oceanz.
 - **Cuve** : sortie de 140 mm, hauteur de 438 mm, anses et couvercle percé sont à confirmer par le fabricant, avec le prix et une déclaration écrite.
 - **Façade** : la longueur du bouton et du voyant dans le corps est estimée.
 - **Cordons** : ceux de `composants.json` sont trop courts jusqu’au bouton (environ 70 cm), au capteur de niveau (environ 1,20 m) et au capteur du bidon (environ 80 cm).
