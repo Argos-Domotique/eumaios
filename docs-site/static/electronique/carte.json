@@ -2943,5 +2943,646 @@
       "fin": 0.95,
       "duree_h": 6
     }
-  ]
+  ],
+  "controles": {
+    "avertissement": "Contrôles jamais essayés : la carte n’a été ni commandée ni allumée.",
+    "materiel": [
+      "Un multimètre : volts continus et ohms",
+      "Deux résistances de 180 Ω, 5 W ; une seule avec une batterie au plomb",
+      "Une alimentation de laboratoire réglable jusqu’à 15 V",
+      "Des cordons à pinces crocodile, dont un à broche mâle pour le support J11",
+      "La sonde de température, deux cavaliers et le fusible de 5 A, déjà dans les achats de la carte"
+    ],
+    "points": [
+      {
+        "lettre": "A",
+        "connecteur": "J14",
+        "imprime": "0V",
+        "reseau": "GND",
+        "x": 114.5,
+        "y": 41.04,
+        "etiquette": [
+          102.5,
+          35.54
+        ]
+      },
+      {
+        "lettre": "B",
+        "connecteur": "J21",
+        "imprime": "5V",
+        "reseau": "+5V",
+        "x": 5.5,
+        "y": 54.62,
+        "etiquette": [
+          16.5,
+          61.12
+        ]
+      },
+      {
+        "lettre": "C",
+        "connecteur": "J20",
+        "imprime": "3.3V",
+        "reseau": "+3V3",
+        "x": 64.04,
+        "y": 95.4,
+        "etiquette": [
+          76.04,
+          83.4
+        ]
+      },
+      {
+        "lettre": "D",
+        "connecteur": "J9",
+        "imprime": "6V",
+        "reseau": "+6V",
+        "x": 69.04,
+        "y": 4.6,
+        "etiquette": [
+          81.04,
+          16.6
+        ]
+      },
+      {
+        "lettre": "E",
+        "connecteur": "J11",
+        "imprime": "VMOT",
+        "reseau": "V_MOTEURS",
+        "x": 31.7,
+        "y": 34.0,
+        "etiquette": [
+          37.7,
+          42.0
+        ]
+      },
+      {
+        "lettre": "F",
+        "connecteur": "J2",
+        "imprime": "+",
+        "reseau": "BORNE_BATTERIE",
+        "x": 114.5,
+        "y": 70.46,
+        "etiquette": [
+          102.5,
+          66.46
+        ]
+      },
+      {
+        "lettre": "G",
+        "connecteur": "J2",
+        "imprime": "-",
+        "reseau": "GND",
+        "x": 114.5,
+        "y": 75.54,
+        "etiquette": [
+          102.5,
+          79.54
+        ]
+      },
+      {
+        "lettre": "H",
+        "connecteur": "J5",
+        "imprime": "M1",
+        "reseau": "DOSEUR_M1",
+        "x": 95.0,
+        "y": 4.6,
+        "etiquette": [
+          90.0,
+          18.6
+        ]
+      },
+      {
+        "lettre": "I",
+        "connecteur": "J5",
+        "imprime": "M2",
+        "reseau": "DOSEUR_M2",
+        "x": 97.54,
+        "y": 4.6,
+        "etiquette": [
+          102.54,
+          18.6
+        ]
+      }
+    ],
+    "a_manipuler": [
+      {
+        "reference": "J1",
+        "quoi": "le bloc secteur",
+        "emprise_mm": [
+          105.25,
+          120.25,
+          81.4,
+          92.0
+        ]
+      },
+      {
+        "reference": "J3",
+        "quoi": "la sonde de température",
+        "emprise_mm": [
+          109.15,
+          119.85,
+          56.17,
+          66.83
+        ]
+      },
+      {
+        "reference": "JP1",
+        "quoi": "le cavalier de la LiFePO4",
+        "emprise_mm": [
+          91.43,
+          97.52,
+          71.23,
+          74.77
+        ]
+      },
+      {
+        "reference": "J4",
+        "quoi": "le contact « doseur en place »",
+        "emprise_mm": [
+          109.15,
+          119.85,
+          44.67,
+          55.33
+        ]
+      },
+      {
+        "reference": "JP2",
+        "quoi": "le cavalier qui remplace ce contact",
+        "emprise_mm": [
+          102.23,
+          105.77,
+          43.18,
+          49.27
+        ]
+      },
+      {
+        "reference": "J7",
+        "quoi": "le servomoteur du bec",
+        "emprise_mm": [
+          39.73,
+          50.89,
+          2.83,
+          6.37
+        ]
+      },
+      {
+        "reference": "J8",
+        "quoi": "le servomoteur de la pesée",
+        "emprise_mm": [
+          52.23,
+          63.39,
+          2.83,
+          6.37
+        ]
+      }
+    ],
+    "phases": [
+      {
+        "cle": "sans-batterie",
+        "titre": "Sans batterie ni moteur",
+        "avant": "Rien n’est branché sur la carte, l’ESP32-S3 n’est pas enfiché, JP1 et JP2 sont sans cavalier.",
+        "controles": [
+          {
+            "cle": "court-circuit",
+            "titre": "Aucun court-circuit, carte éteinte",
+            "gestes": [
+              "Réglez le multimètre sur Ω.",
+              "Touchez les cinq points l’un après l’autre. Laissez la valeur monter quelques secondes."
+            ],
+            "rouge": [
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "noir": "A",
+            "hors_carte": null,
+            "attendu": {
+              "texte": "plus de 100 Ω",
+              "unite": "Ω",
+              "nominal": null,
+              "mini": 100,
+              "maxi": null
+            },
+            "si_faux": "N’alimentez pas la carte. Cherchez à la loupe une goutte de soudure entre deux broches ; si vous n’en voyez pas, prenez la seconde carte."
+          },
+          {
+            "cle": "bloc",
+            "titre": "Le bloc secteur, avant de le brancher à la carte",
+            "gestes": [
+              "Réglez le multimètre sur V continu (V⎓), et gardez ce réglage jusqu’à la fin.",
+              "Branchez le bloc à la prise murale, pas encore à la carte.",
+              "Ne touchez pas le centre et l’extérieur de la fiche avec la même pointe."
+            ],
+            "rouge": [],
+            "noir": null,
+            "hors_carte": "rouge au centre de la fiche, noire sur l’extérieur",
+            "attendu": {
+              "texte": "17,4 à 19,8 V",
+              "unite": "V",
+              "nominal": null,
+              "mini": 17.4,
+              "maxi": 19.8
+            },
+            "si_faux": "Un signe « − » : le positif n’est pas au centre. Une autre tension : ce n’est pas le bon bloc. Dans les deux cas, ne le branchez pas."
+          },
+          {
+            "cle": "5v",
+            "titre": "Le 5 V",
+            "gestes": [
+              "Branchez le bloc sur J1."
+            ],
+            "rouge": [
+              "B"
+            ],
+            "noir": "A",
+            "hors_carte": null,
+            "attendu": {
+              "texte": "5 V (de 4,7 à 5,2 V)",
+              "unite": "V",
+              "nominal": 5.0,
+              "mini": 4.7,
+              "maxi": 5.2
+            },
+            "si_faux": "Débranchez aussitôt. N’enfichez jamais l’ESP32-S3 sur cette carte : il serait détruit si la tension est trop haute. À 0 V, vérifiez d’abord la fiche du bloc."
+          },
+          {
+            "cle": "3v3",
+            "titre": "Le 3,3 V",
+            "gestes": [],
+            "rouge": [
+              "C"
+            ],
+            "noir": "A",
+            "hors_carte": null,
+            "attendu": {
+              "texte": "3,3 V (de 3,2 à 3,4 V)",
+              "unite": "V",
+              "nominal": 3.3,
+              "mini": 3.2,
+              "maxi": 3.4
+            },
+            "si_faux": "Débranchez. Le régulateur U6 est en cause : ne branchez aucun capteur."
+          },
+          {
+            "cle": "contact-ouvert",
+            "titre": "Moteurs coupés tant que le doseur n’est pas là",
+            "gestes": [
+              "J4 et JP2 restent vides : pour la carte, le doseur est retiré.",
+              "Attendez 20 secondes après avoir branché le bloc : les moteurs peuvent recevoir une brève pointe, qui se vide lentement."
+            ],
+            "rouge": [
+              "E"
+            ],
+            "noir": "A",
+            "hors_carte": null,
+            "attendu": {
+              "texte": "presque 0 V : 0,5 V au plus, dans un sens ou dans l’autre",
+              "unite": "V",
+              "nominal": null,
+              "mini": null,
+              "maxi": 0.5
+            },
+            "si_faux": "Débranchez. La sécurité ne marche pas (Q7 ou Q8) : ne branchez aucun moteur."
+          },
+          {
+            "cle": "contact-ferme",
+            "titre": "Moteurs alimentés, doseur en place",
+            "gestes": [
+              "Débranchez le bloc et attendez 20 secondes.",
+              "Posez un cavalier sur JP2 : il remplace le contact. Rebranchez le bloc."
+            ],
+            "rouge": [
+              "E"
+            ],
+            "noir": "A",
+            "hors_carte": null,
+            "attendu": {
+              "texte": "16,8 à 19,8 V",
+              "unite": "V",
+              "nominal": null,
+              "mini": 16.8,
+              "maxi": 19.8
+            },
+            "si_faux": "Vérifiez que le cavalier couvre les deux broches de JP2. Sinon, débranchez : Q7, Q8 ou leur commande est en cause."
+          },
+          {
+            "cle": "6v",
+            "titre": "Le 6 V des servomoteurs",
+            "gestes": [],
+            "rouge": [
+              "D"
+            ],
+            "noir": "A",
+            "hors_carte": null,
+            "attendu": {
+              "texte": "6 V (de 5,7 à 6,3 V)",
+              "unite": "V",
+              "nominal": 6.0,
+              "mini": 5.7,
+              "maxi": 6.3
+            },
+            "si_faux": "Débranchez. Ne branchez aucun servomoteur : le réglage du 6 V (U4, R29, R30) est en cause."
+          },
+          {
+            "cle": "contact-rouvert",
+            "titre": "La coupure quand le doseur est retiré",
+            "gestes": [
+              "Retirez le cavalier de JP2, carte allumée, et attendez 20 secondes : sans moteur, la réserve se vide lentement."
+            ],
+            "rouge": [
+              "E"
+            ],
+            "noir": "A",
+            "hors_carte": null,
+            "attendu": {
+              "texte": "presque 0 V : 0,5 V au plus, dans un sens ou dans l’autre",
+              "unite": "V",
+              "nominal": null,
+              "mini": null,
+              "maxi": 0.5
+            },
+            "si_faux": "Débranchez. La sécurité ne marche pas : ne branchez aucun moteur."
+          }
+        ]
+      },
+      {
+        "cle": "charge",
+        "titre": "La tension de charge",
+        "avant": "Toujours sans batterie. Sans elle, la tension saute sans cesse : une résistance prend sa place.",
+        "controles": [
+          {
+            "cle": "sans-cavalier",
+            "titre": "Sans cavalier, pour les deux batteries",
+            "gestes": [
+              "Débranchez le bloc et attendez 20 secondes.",
+              "Vérifiez que JP1 est sans cavalier.",
+              "Vissez la sonde de température sur J3 et gardez-la à la température de la pièce : sans elle, la carte ne charge pas.",
+              "Vissez une résistance de 180 Ω sur J2, dans n’importe quel sens, puis rebranchez le bloc. Elle devient brûlante : ne la touchez pas."
+            ],
+            "rouge": [
+              "F"
+            ],
+            "noir": "G",
+            "hors_carte": null,
+            "attendu": {
+              "texte": "13,6 V (de 13,4 à 13,8 V)",
+              "unite": "V",
+              "nominal": 13.6,
+              "mini": 13.4,
+              "maxi": 13.8
+            },
+            "si_faux": "Débranchez, et ne branchez aucune batterie. À 0 V ou si la valeur saute, vérifiez la sonde et la résistance ; sinon, le réglage de la charge (R10 à R14) est en cause."
+          },
+          {
+            "cle": "avec-cavalier",
+            "titre": "Avec le cavalier, seulement pour une LiFePO4",
+            "gestes": [
+              "Avec une batterie au plomb, sautez ce contrôle et laissez JP1 vide.",
+              "Gardez la carte allumée. Reliez la deuxième résistance aux pattes de la première, par deux cordons à pinces.",
+              "Posez le cavalier sur JP1."
+            ],
+            "rouge": [
+              "F"
+            ],
+            "noir": "G",
+            "hors_carte": null,
+            "attendu": {
+              "texte": "14,4 V (de 14,2 à 14,6 V)",
+              "unite": "V",
+              "nominal": 14.4,
+              "mini": 14.2,
+              "maxi": 14.6
+            },
+            "si_faux": "Débranchez. Laissez JP1 vide : la LiFePO4 se charge aussi sans cavalier, un peu moins."
+          }
+        ]
+      },
+      {
+        "cle": "batterie",
+        "titre": "La batterie",
+        "avant": "Débranchez le bloc et attendez 20 secondes. Retirez les résistances de J2 et le cavalier de JP1. Laissez la sonde.",
+        "controles": [
+          {
+            "cle": "coupure",
+            "titre": "La coupure sur batterie faible",
+            "gestes": [
+              "Une alimentation réglable remplace la batterie : sa tension peut baisser sans rien abîmer. Réglez-la sur 13,5 V et 0,5 A au plus, puis éteignez-la.",
+              "Vissez-la sur J2, + sur +, et allumez-la. Le bloc reste débranché.",
+              "Vérifiez qu’il y a 5 V entre B et A, puis baissez la tension de 0,1 V à la fois, jusqu’à ce que ce 5 V disparaisse.",
+              "Sans toucher au réglage, mesurez alors la tension sur J2."
+            ],
+            "rouge": [
+              "F"
+            ],
+            "noir": "G",
+            "hors_carte": null,
+            "attendu": {
+              "texte": "11,3 V (de 11 à 11,6 V)",
+              "unite": "V",
+              "nominal": 11.3,
+              "mini": 11.0,
+              "maxi": 11.6
+            },
+            "si_faux": "Ne branchez pas de batterie : coupée trop bas, ou jamais, elle s’abîmerait. Le réglage de la coupure (U3, R20 à R22) est en cause."
+          },
+          {
+            "cle": "remise",
+            "titre": "Le retour après la coupure",
+            "gestes": [
+              "Remontez la tension de 0,1 V à la fois, jusqu’à ce que le 5 V revienne entre B et A.",
+              "Mesurez alors la tension sur J2."
+            ],
+            "rouge": [
+              "F"
+            ],
+            "noir": "G",
+            "hors_carte": null,
+            "attendu": {
+              "texte": "12,9 V (de 12,7 à 13,2 V)",
+              "unite": "V",
+              "nominal": 12.9,
+              "mini": 12.7,
+              "maxi": 13.2
+            },
+            "si_faux": "Ne branchez pas de batterie : la carte pourrait s’allumer et s’éteindre sans fin."
+          },
+          {
+            "cle": "branchement",
+            "titre": "La batterie, dans le bon sens",
+            "gestes": [
+              "Éteignez et retirez l’alimentation réglable.",
+              "Retirez le fusible du câble, vissez le câble sur J2, + sur +, puis branchez-le à la batterie.",
+              "Mettez le fusible de 5 A en dernier."
+            ],
+            "rouge": [
+              "F"
+            ],
+            "noir": "G",
+            "hors_carte": null,
+            "attendu": {
+              "texte": "11,5 à 14,6 V",
+              "unite": "V",
+              "nominal": null,
+              "mini": 11.5,
+              "maxi": 14.6
+            },
+            "si_faux": "Retirez le fusible. Un signe « − » : les fils sont inversés. Une tension trop basse : la batterie est vide ou abîmée, rechargez-la à part avant de recommencer."
+          },
+          {
+            "cle": "charge-batterie",
+            "titre": "La charge de la batterie",
+            "gestes": [
+              "Branchez le bloc : la tension doit monter lentement.",
+              "Relevez-la toutes les dix minutes pendant la première heure, sans vous éloigner."
+            ],
+            "rouge": [
+              "F"
+            ],
+            "noir": "G",
+            "hors_carte": null,
+            "attendu": {
+              "texte": "11,5 à 13,8 V",
+              "unite": "V",
+              "nominal": null,
+              "mini": 11.5,
+              "maxi": 13.8
+            },
+            "si_faux": "Au-dessus, débranchez le bloc, puis le fusible. Si la tension ne monte pas, vérifiez la sonde. Batterie chaude ou gonflée : débranchez tout et sortez-la."
+          },
+          {
+            "cle": "relais",
+            "titre": "Le relais pendant une coupure de courant",
+            "gestes": [
+              "Attendez que la tension de J2 dépasse 13,2 V.",
+              "Gardez les pointes en place et débranchez le bloc : la valeur ne doit pas bouger."
+            ],
+            "rouge": [
+              "B"
+            ],
+            "noir": "A",
+            "hors_carte": null,
+            "attendu": {
+              "texte": "5 V (de 4,7 à 5,2 V)",
+              "unite": "V",
+              "nominal": 5.0,
+              "mini": 4.7,
+              "maxi": 5.2
+            },
+            "si_faux": "Retirez le fusible. La batterie ne prend pas le relais : Q6 ou D6 est en cause."
+          }
+        ]
+      },
+      {
+        "cle": "moteurs",
+        "titre": "Les moteurs",
+        "avant": "Batterie débranchée : retirez d’abord son fusible. Le bloc est débranché et JP2 sans cavalier. L’ESP32-S3 n’est toujours pas enfiché : sans programme, rien ne doit tourner.",
+        "controles": [
+          {
+            "cle": "vrai-contact",
+            "titre": "Le vrai contact, doseur en place",
+            "gestes": [
+              "Vissez le contact « doseur en place » sur J4. S’il n’est pas encore choisi, un fil entre les deux bornes le remplace.",
+              "Mettez le doseur en place, puis branchez le bloc."
+            ],
+            "rouge": [
+              "E"
+            ],
+            "noir": "A",
+            "hors_carte": null,
+            "attendu": {
+              "texte": "16,8 à 19,8 V",
+              "unite": "V",
+              "nominal": null,
+              "mini": 16.8,
+              "maxi": 19.8
+            },
+            "si_faux": "Débranchez. Le contact ne se ferme pas, ou un fil est mal vissé."
+          },
+          {
+            "cle": "vrai-contact-ouvert",
+            "titre": "Le vrai contact, doseur retiré",
+            "gestes": [
+              "Retirez le doseur (ou dévissez un bout du fil) et attendez 20 secondes."
+            ],
+            "rouge": [
+              "E"
+            ],
+            "noir": "A",
+            "hors_carte": null,
+            "attendu": {
+              "texte": "presque 0 V : 0,5 V au plus, dans un sens ou dans l’autre",
+              "unite": "V",
+              "nominal": null,
+              "mini": null,
+              "maxi": 0.5
+            },
+            "si_faux": "Débranchez et ne branchez aucun moteur. Vérifiez que JP2 est vide : son cavalier supprime la sécurité."
+          },
+          {
+            "cle": "pont",
+            "titre": "Le moteur du doseur reste freiné",
+            "gestes": [
+              "Remettez le doseur en place. Rien n’est encore branché sur J5."
+            ],
+            "rouge": [
+              "H"
+            ],
+            "noir": "I",
+            "hors_carte": null,
+            "attendu": {
+              "texte": "presque 0 V : 0,1 V au plus, dans un sens ou dans l’autre",
+              "unite": "V",
+              "nominal": null,
+              "mini": null,
+              "maxi": 0.1
+            },
+            "si_faux": "Débranchez et ne branchez pas le moteur : il tournerait tout seul."
+          },
+          {
+            "cle": "moteurs-branches",
+            "titre": "Les moteurs branchés, immobiles",
+            "gestes": [
+              "Débranchez le bloc et attendez 20 secondes.",
+              "Branchez le moteur du doseur sur J5, les servomoteurs sur J7 et J8.",
+              "Éloignez les doigts et rebranchez le bloc. Un servomoteur peut sursauter, puis tout reste immobile."
+            ],
+            "rouge": [
+              "D"
+            ],
+            "noir": "A",
+            "hors_carte": null,
+            "attendu": {
+              "texte": "6 V (de 5,7 à 6,3 V)",
+              "unite": "V",
+              "nominal": 6.0,
+              "mini": 5.7,
+              "maxi": 6.3
+            },
+            "si_faux": "Débranchez. Retirez un moteur à la fois pour trouver celui qui fait baisser la tension ou qui bouge."
+          },
+          {
+            "cle": "coupure-des-moteurs",
+            "titre": "Retirer le doseur coupe tout",
+            "gestes": [
+              "Retirez le doseur et attendez 20 secondes."
+            ],
+            "rouge": [
+              "E"
+            ],
+            "noir": "A",
+            "hors_carte": null,
+            "attendu": {
+              "texte": "presque 0 V : 0,5 V au plus, dans un sens ou dans l’autre",
+              "unite": "V",
+              "nominal": null,
+              "mini": null,
+              "maxi": 0.5
+            },
+            "si_faux": "Débranchez. N’approchez plus les doigts du doseur tant que la coupure ne marche pas."
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -21,6 +21,7 @@ sys.path.insert(0, str(ICI))
 import bilan  # noqa: E402
 import capteurs  # noqa: E402
 import carte  # noqa: E402
+import controles  # noqa: E402
 import energie  # noqa: E402
 import fabrication  # noqa: E402
 import kicad  # noqa: E402
@@ -154,6 +155,7 @@ def donnees() -> dict:
             for cle, b in bilan.BATTERIES.items()
         ],
         "recharge": [_recharge("plomb", False), _recharge("lifepo4", False), _recharge("lifepo4", True)],
+        "controles": controles.description(),
     }
 
 

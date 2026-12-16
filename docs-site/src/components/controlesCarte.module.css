@@ -1,0 +1,60 @@
+.image {
+  display: block;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0.5rem 0 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.cadre {
+  fill: rgb(25 113 194 / 12%);
+  stroke: #1971c2;
+  stroke-width: 0.5;
+}
+
+.trait {
+  stroke: #d9480f;
+  stroke-width: 0.5;
+}
+
+.cible {
+  fill: none;
+  stroke: #d9480f;
+  stroke-width: 0.7;
+}
+
+.pastille {
+  fill: #d9480f;
+}
+
+.lettre {
+  fill: #fff;
+  font-size: 4px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.controle {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+}
+
+.mesure {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 1rem;
+  margin: 0;
+}
+
+.mesure dt {
+  font-weight: 600;
+}
+
+.mesure dd {
+  margin: 0;
+}

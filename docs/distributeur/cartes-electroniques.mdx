@@ -4,6 +4,7 @@ title: Cartes électroniques
 ---
 
 import CommanderPasAPas, {DevisCarte} from '@site/src/components/CommanderPasAPas';
+import {ControlesCarte, MaterielControles, PointsDeMesure} from '@site/src/components/ControlesCarte';
 import {ArticlesCarte, BordsCarte, ChaleurCarte, CotesCarte, FichiersCarte} from '@site/src/components/FichiersCarte';
 import TableauAchatsCarte, {TableauReplisCarte} from '@site/src/components/TableauAchatsCarte';
 
@@ -78,6 +79,51 @@ Le câble arrive avec un fusible de 10 A, trop fort pour cette carte. Mettez cel
 À n'acheter que si la pièce prévue ne convient pas.
 
 <TableauReplisCarte />
+
+## Avant de brancher la batterie
+
+Contrôlez la carte au multimètre avant de lui confier une batterie ou un moteur. **Suivez l’ordre** : chaque contrôle protège le suivant.
+
+:::warning[Une carte qui n’a jamais été essayée]
+
+Ces contrôles non plus : les valeurs viennent de calculs, et le banc d’essai les suivra en premier. Restez devant la carte tant qu’elle est allumée. **À la première valeur fausse, débranchez tout et arrêtez-vous là.**
+
+:::
+
+### Ce qu’il vous faut
+
+<MaterielControles />
+
+### Où poser les pointes
+
+<PointsDeMesure />
+
+- **La pointe noire reste presque toujours en A.** Vissez-y un bout de fil et pincez-la dessus.
+- **Une pointe ne touche qu’une broche à la fois**, surtout en C, D, H et I, où elles sont proches.
+- **En E**, enfoncez un cordon à broche mâle dans le support et pincez la pointe rouge dessus.
+- Un multimètre courant se trompe d’environ un centième : si une valeur dépasse de très peu, mesurez une seconde fois.
+
+### 1. Sans batterie ni moteur
+
+<ControlesCarte cle="sans-batterie" />
+
+### 2. La tension de charge
+
+<ControlesCarte cle="charge" />
+
+### 3. La batterie
+
+<ControlesCarte cle="batterie" />
+
+### 4. Les moteurs
+
+<ControlesCarte cle="moteurs" />
+
+### Et ensuite
+
+Débranchez tout, puis enfichez l’ESP32-S3, prises USB vers le bord gauche. Faire tourner les moteurs demande le programme : ce sera le travail du banc d’essai.
+
+Ces contrôles sont aussi dans [les données de la carte (JSON)](pathname:///electronique/carte.json).
 
 ## Les articles soudés sur la carte
 

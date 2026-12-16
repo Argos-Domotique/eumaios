@@ -58,6 +58,7 @@ Spec : [`docs/specs/carte-electronique.md`](specs/carte-electronique.md).
 - **Circuit dessiné** : 120 × 100 mm, deux couches, composants d’un seul côté, connecteurs sur les bords, USB à gauche. Pistes tracées par `electronique/router.py`, lancé à la main. La diode D6 interdit de laisser le moteur à 3 A sur une batterie presque vide : le programme garde 2 A et devra couper un moteur bloqué (`dissipation.py`).
 - **Achats en plus de la carte** : DevKitC-1, câbles, sonde, voyant et bouton, avec un total à part (`achatsCarte` dans `composants/composants.json`). DevKitC-1 en version « R8 », jamais « R16V » : GPIO47, dont la carte se sert, y passe à 1,8 V.
 - **Chez JLCPCB** : assemblage « Economic » et finition « HASL(with lead) », sans laquelle le site impose l’assemblage « Standard », plus cher. Un article réservé à « Standard » est donc à éviter. Fichiers déposés et aperçu contrôlé le 16 décembre 2026, sans commander.
+- **Première mise sous tension** : des contrôles au multimètre (`electronique/controles.py`), sur des bornes déjà nommées, donc sans toucher au circuit contrôlé chez JLCPCB. Sans batterie, la sortie du chargeur saute sans cesse : une résistance la remplace. Une alimentation réglable sert à vérifier la coupure basse.
 - **Rien n’est acheté dans cette version** : la carte est achetée et essayée au `banc-essai`.
 
 ## La structure, reprise de thyra

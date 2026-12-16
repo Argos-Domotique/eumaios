@@ -12,6 +12,7 @@ Ne retouche pas un fichier KiCad à la main : change la source et régénère (l
 | `moteurs.py` | Ce que la carte garantit aux moteurs : limite de courant, coupure quand le doseur est retiré, signaux sous 3,3 V, tension et courant de chaque connecteur. |
 | `capteurs.py` | Ce que la carte garantit aux capteurs, à l’horloge, au voyant et au bouton : tensions, signaux lus, durée de la pile, consommation en 5 V et 3,3 V. |
 | `bilan.py` | Les estimations : puissance prise au bloc, autonomie, recharge. |
+| `controles.py` | Les contrôles au multimètre de la première mise sous tension : points de mesure, valeurs attendues (calculées par `energie.py` et `moteurs.py`) et quoi faire si elles sont fausses. Lus par la page [Cartes électroniques](../docs/distributeur/cartes-electroniques.mdx#avant-de-brancher-la-batterie). |
 | `implantation.py` | La place de chaque pièce, ses hauteurs, les trous de vis, les plans de cuivre et les textes imprimés. |
 | `courants.py` | Le courant de chaque piste de puissance et la largeur qu’il demande (IPC-2221, 20 °C). |
 | `dissipation.py` | La température de chaque pièce de puissance, au pire cas. |
