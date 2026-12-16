@@ -1,13 +1,13 @@
 ---
 sidebar_label: "Banc d’essai"
-sidebar_position: 3
+sidebar_position: 2
 ---
 
 # Banc d’essai
 
 > Extrait de la feuille de route.
 
-**État.** Bloquée : il reste [Carte électronique](./carte-electronique.md) et [Plans du distributeur](./plans-distributeur.md).
+**État.** Bloquée : il reste [Plans du distributeur](./plans-distributeur.md) (1 sur 2).
 
 **Nom.** `banc-essai`
 
@@ -19,7 +19,7 @@ sidebar_position: 3
 
 **Bloquée par.**
 
-- [Carte électronique](./carte-electronique.md) — l’essai se fait avec la vraie carte.
+- **carte-electronique** — l’essai se fait avec la vraie carte.
 - [Plans du distributeur](./plans-distributeur.md) — les pièces à essayer ne sont pas encore dessinées.
 
 **À trancher au grilling.** La précision acceptable et le nombre de portions à réussir d’affilée.

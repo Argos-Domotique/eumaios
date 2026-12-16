@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="168" viewBox="0 0 760 168" role="img" aria-label="Feuille de route : 11 %">
-  <title>Feuille de route : 11 % (1 versions livrées sur 9)</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="168" viewBox="0 0 760 168" role="img" aria-label="Feuille de route : 22 %">
+  <title>Feuille de route : 22 % (2 versions livrées sur 9)</title>
   <defs>
     <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0f2338"/>
@@ -13,10 +13,10 @@
   <rect width="760" height="168" rx="16" fill="url(#fond)"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="32" y="44" fill="#ffffff" fill-opacity="0.65" font-size="13" font-weight="600" letter-spacing="2">FEUILLE DE ROUTE · EUMAIOS</text>
-    <text x="32" y="74" fill="#ffffff" font-size="22" font-weight="700">1 version livrée sur 9</text>
-    <text x="728" y="74" text-anchor="end" fill="url(#rempli)" font-size="48" font-weight="800">11 %</text>
+    <text x="32" y="74" fill="#ffffff" font-size="22" font-weight="700">2 versions livrées sur 9</text>
+    <text x="728" y="74" text-anchor="end" fill="url(#rempli)" font-size="48" font-weight="800">22 %</text>
     <rect x="32.00" y="92" width="73.78" height="18" rx="3" fill="url(#rempli)"/>
-    <rect x="109.78" y="92" width="73.78" height="18" rx="3" fill="#2a4a73" fill-opacity="0.55"/>
+    <rect x="109.78" y="92" width="73.78" height="18" rx="3" fill="url(#rempli)"/>
     <rect x="187.56" y="92" width="73.78" height="18" rx="3" fill="#2a4a73" fill-opacity="0.55"/>
     <rect x="265.33" y="92" width="73.78" height="18" rx="3" fill="#2a4a73" fill-opacity="0.55"/>
     <rect x="343.11" y="92" width="73.78" height="18" rx="3" fill="#2a4a73" fill-opacity="0.55"/>
@@ -24,7 +24,7 @@
     <rect x="498.67" y="92" width="73.78" height="18" rx="3" fill="#2a4a73" fill-opacity="0.55"/>
     <rect x="576.44" y="92" width="73.78" height="18" rx="3" fill="#2a4a73" fill-opacity="0.55"/>
     <rect x="654.22" y="92" width="73.78" height="18" rx="3" fill="#2a4a73" fill-opacity="0.55"/>
-    <text x="32" y="140" fill="#ffffff" fill-opacity="0.8" font-size="14">Prochaine : Carte électronique</text>
-    <text x="728" y="140" text-anchor="end" fill="#ffffff" fill-opacity="0.8" font-size="14">8 versions restantes</text>
+    <text x="32" y="140" fill="#ffffff" fill-opacity="0.8" font-size="14">Prochaine : Plans du distributeur</text>
+    <text x="728" y="140" text-anchor="end" fill="#ffffff" fill-opacity="0.8" font-size="14">7 versions restantes</text>
   </g>
 </svg>

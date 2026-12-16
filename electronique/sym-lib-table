@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "eumaios") (type "KiCad") (uri "${KIPRJMOD}/eumaios.kicad_sym") (options "") (descr "Symboles de la carte Eumaios"))
+)

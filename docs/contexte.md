@@ -42,6 +42,25 @@ Spec : [`docs/specs/choix-doseur.md`](specs/choix-doseur.md). Sources : `docs/de
 - **Matières au contact des croquettes** : PA12 alimentaire de Sculpteo (repli Oceanz) pour la roue, son carter, le bac de la pesée et le bec ; silicone de Persicaner pour les palettes. Aucune commande avant d’avoir reçu leurs déclarations.
 - **Budget** : un repère de 350 € pour le doseur, la pesée, le bec, les moteurs, les capteurs et la batterie. Ce n’est pas le coût du distributeur entier. Le total estimé le dépasse : 478 à 971 €, surtout à cause des pièces imprimées.
 
+## Décidé le 15 décembre 2026 (grilling de `carte-electronique`)
+
+Spec : [`docs/specs/carte-electronique.md`](specs/carte-electronique.md).
+
+- **Une seule carte, commandée assemblée** ([ADR 0003](adr/0003-une-seule-carte-assemblee.md)) : ni circuit nu ni câblage à la main, contrairement à thyra. 120 × 100 mm au plus, avec un ESP32-S3 DevKitC-1 enfiché. Repère de 150 € pour deux cartes livrées ; le devis du 16 décembre 2026 le dépasse : 273,50 €, dont 98 € hors taxes pour charger les composants peu courants.
+- **Rien à souder ni à sertir** : prise d’origine de chaque composant, ou bornier à vis. Tous les replis de `choix-doseur` se branchent, et des sorties de réserve restent libres.
+- **La puce HX711 est sur la carte** ; le module livré avec le capteur de poids ne sert pas. Repli : un convertisseur externe sur son connecteur (Grove HX711), à la place de la puce ADS1232.
+- **Horloge** : un DS3231 et sa pile CR2032 ; environ une minute d’écart par an. **Voyant** à anode commune.
+- **Contact « doseur en place »** : ouvert, il coupe tous les moteurs par le circuit, sans passer par le programme.
+- **Batterie** : charge à 13,6 V par défaut ; un cavalier passe à 14,4 V, pour la LiFePO4 seulement. Coupée à 11,3 V, rebranchée vers 12,9 V au retour du secteur.
+- **Secteur ou batterie : deux diodes**, sans commande. Le module prend son énergie avant le chargeur (BQ24650), qui ne mesure donc que la batterie. Calculs et tests : [`electronique/`](../electronique/README.md).
+- **Moteur du doseur** : 2 A réglés par le programme, 3 A au plus par le circuit (DRV8701P ; le DRV8874, plus simple, n’avait que 498 pièces en stock). Au freinage, le courant tourne dans le pont sans passer par la résistance de mesure : ni mesuré ni limité, donc le programme devra ralentir avant de freiner.
+- **Commandes lentes sur un extenseur I2C** (TCA9535) : l’ESP32-S3 n’a pas assez de broches. ~~Il en reste 4 libres et 7 sur l’extenseur, pour les capteurs~~ : les capteurs les ont toutes prises. La prise I2C de réserve accepte un second extenseur.
+- **Circuit dessiné** : 120 × 100 mm, deux couches, composants d’un seul côté, connecteurs sur les bords, USB à gauche. Pistes tracées par `electronique/router.py`, lancé à la main. La diode D6 interdit de laisser le moteur à 3 A sur une batterie presque vide : le programme garde 2 A et devra couper un moteur bloqué (`dissipation.py`).
+- **Achats en plus de la carte** : DevKitC-1, câbles, sonde, voyant et bouton, avec un total à part (`achatsCarte` dans `composants/composants.json`). DevKitC-1 en version « R8 », jamais « R16V » : GPIO47, dont la carte se sert, y passe à 1,8 V.
+- **Chez JLCPCB** : assemblage « Economic » et finition « HASL(with lead) », sans laquelle le site impose l’assemblage « Standard », plus cher. Un article réservé à « Standard » est donc à éviter. Fichiers déposés et aperçu contrôlé le 16 décembre 2026, sans commander.
+- **Première mise sous tension** : des contrôles au multimètre (`electronique/controles.py`), sur des bornes déjà nommées, donc sans toucher au circuit contrôlé chez JLCPCB. Sans batterie, la sortie du chargeur saute sans cesse : une résistance la remplace. Une alimentation réglable sert à vérifier la coupure basse.
+- **Rien n’est acheté dans cette version** : la carte est achetée et essayée au `banc-essai`.
+
 ## La structure, reprise de thyra
 
 Porter les composants de thyra (branche de développement la plus récente) au lieu de les réinterpréter, et comparer les deux pages en captures avant de dire que c’est fait.
@@ -78,7 +97,7 @@ Ces 10 animaux ensemble boivent environ 6 à 8 L par jour : le bidon de 10 L se 
 - **Le contact de plusieurs jours avec le PA12 imprimé** : les fabricants n’ont essayé qu’un contact court. À demander à Sculpteo avant toute commande ; la demande est prête sur la page « Choix du doseur et des composants ».
 - **Le prix des pièces imprimées** : à réduire au dessin, puis à confirmer par un devis (`plans-distributeur`).
 - **La distance et la hauteur des 6 gamelles devant le bec**, pour des chats comme pour de grands chiens (`plans-distributeur`).
-- **La mise à disposition d’un circuit nu ou d’un câblage à la main**, comme dans thyra, en plus de la carte assemblée (`carte-electronique`).
+- **La preuve de la carte** : jamais commandée ni essayée, comme celles de thyra (`banc-essai`).
 - **Le poids réel des chiens et la densité des croquettes** : ils changent l’autonomie, pas la conception.
 
 ## L’écosystème ArgOS

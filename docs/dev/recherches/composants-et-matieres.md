@@ -122,6 +122,16 @@ Retenu : 0,47 à 1,50 € par cm³ [D]. Livraison dans l’Union européenne : 1
 
 Livraison [GoTronic](https://www.gotronic.fr/page/livraison) : offerte dès 180 € [L]. Le panier retenu fait 182,30 € : un article en moins, et elle coûte jusqu’à 7,90 €.
 
+## Achats en plus de la carte
+
+Prix, liens et remplaçants : `achatsCarte`, dans `composants/composants.json`. Ce qui a décidé :
+
+- **DevKitC-1** : les rangées J1 et J3 du [guide d’Espressif](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html) sont celles de la carte [L]. Sur les modules « R16V », GPIO47 et GPIO48 travaillent en 1,8 V ([fiche du module](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf) [L]) : écartés, la carte se sert de GPIO47. En rupture chez GoTronic et BerryBase, en stock chez Reichelt [L].
+- **Sonde** : coefficient B de 3435 sur la page de GoTronic [L], comme la sonde 103AT-2 des calculs [D].
+- **Câble de batterie** : le seul trouvé avec des cosses de 4,8 mm et un porte-fusible. Les embouts de l’autre côté sont vus sur la photo, pas écrits [L].
+- **Voyant** : aucun modèle tricolore à anode commune déjà câblé n’a été trouvé, d’où une LED et des cordons.
+- **Pilote pas à pas** : GoTronic et BerryBase vendent le leur avec les broches à souder [L].
+
 ## Reste à chercher
 
 1. Les déclarations de conformité de Sculpteo et de Persicaner, et la durée de contact qu’elles couvrent.
@@ -129,6 +139,7 @@ Livraison [GoTronic](https://www.gotronic.fr/page/livraison) : offerte dès 180 
 3. Le port de Persicaner vers la France et sa quantité minimale.
 4. Le prix du bac à croquettes et des articles marqués [X].
 
-5. Les caractéristiques marquées « non trouvée » sur la page : à mesurer sur les pièces.
+5. Le courant que supporte l’adaptateur Delock 64281, et la livraison en France d’Amumot et de StepStick.pl.
+6. Les caractéristiques marquées « non trouvée » sur la page : à mesurer sur les pièces.
 
 Les prix GoTronic et Wattuneed des composants retenus et de leurs remplaçants ont été relus le 15 décembre 2026 : aucun n’a changé.

@@ -1,13 +1,13 @@
 ---
 sidebar_label: "Plans du distributeur"
-sidebar_position: 2
+sidebar_position: 1
 ---
 
 # Plans du distributeur
 
 > Extrait de la feuille de route.
 
-**État.** Bloquée : il reste [Carte électronique](./carte-electronique.md) (1 sur 2).
+**État.** Ouvrable.
 
 **Nom.** `plans-distributeur`
 
@@ -20,7 +20,7 @@ sidebar_position: 2
 **Bloquée par.**
 
 - **choix-doseur** — le doseur, la pesée et le bec à dessiner ne sont pas encore choisis.
-- [Carte électronique](./carte-electronique.md) — la taille de la carte et la place de ses connecteurs ne sont pas encore fixées.
+- **carte-electronique** — la taille de la carte et la place de ses connecteurs ne sont pas encore fixées.
 
 **À trancher au grilling.** La place des 6 gamelles autour du bec, et leur hauteur pour des chats ou de grands chiens.
 

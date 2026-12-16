@@ -134,6 +134,20 @@ test('un lien, un statut, une date ou un prix mal formés sont refusés', () => 
   }
 });
 
+test('la puce HX711 est sur la carte, et son repli est un convertisseur externe à brancher', () => {
+  const c = publiee.composants.find((x) => x.id === 'convertisseur-poids');
+  assert.deepEqual([c.reference, c.statut, c.comprisDans], ['HX711', 'compris', 'carte']);
+  assert.match(c.fonction, /sur la carte/);
+  assert.equal(c.remplacants.length, 1);
+  assert.match(c.remplacants[0].note, /externe/);
+  assert.match(publiee.techniques[c.remplacants[0].reference].connecteur.valeur, /rien à souder/);
+});
+
+test('une pièce comprise dans la carte ne demande pas de livraison à part', () => {
+  const puce = composant({id: 'puce', prixEur: 0, statut: 'compris', comprisDans: 'carte', vendeur: 'Fabricant'});
+  assert.deepEqual(erreurs(donnees([composant(), puce], 10.1)), []);
+});
+
 test('un prix de 0 € est accepté seulement si l’article est compris dans un autre', () => {
   const compris = (comprisDans) => composant({id: 'puce', prixEur: 0, statut: 'compris', comprisDans});
   assert.deepEqual(erreurs(donnees([composant(), compris('moteur')], 10.1)), []);
@@ -253,4 +267,90 @@ test('un remplaçant doit dire ce qu’il change pour la carte et pour les plans
     refuse(donnees([composant({remplacants: [muet]})], 10.1), new RegExp(`R-2.*${champ}`));
   }
   refuse(donnees([composant({remplacants: [remplacant({ecarts: undefined})]})], 10.1), /R-2.*carte/);
+});
+
+// --- Ce qui s’achète en plus de la carte électronique (achatsCarte) ---
+
+const achat = (champs = {}) =>
+  composant({
+    id: 'sonde',
+    branchement: 'Deux fils vissés',
+    remplacants: [article({reference: 'R-2', branchement: 'Deux fils vissés'})],
+    ...champs,
+  });
+const avecAchats = (achats, totalEur, champs = {}) =>
+  donnees([composant()], 10.1, {
+    achatsCarte: {composants: achats, livraisons: [livraison()], totalEur, nonCompte: ['Le contact'], ...champs},
+  });
+
+test('les achats en plus de la carte ont leur propre total, hors du total des composants', () => {
+  assert.deepEqual(erreurs(avecAchats([achat()], 10.1)), []);
+  refuse(avecAchats([achat()], 10.2), /achatsCarte.*total/);
+  refuse(avecAchats([achat()], 10.1, {nonCompte: []}), /achatsCarte.*nonCompte/);
+  refuse(avecAchats([], 0), /achatsCarte.*vide/);
+});
+
+test('un achat en plus suit les règles des autres articles', () => {
+  for (const champ of ['id', 'fonction', 'reference', 'vendeur', 'lien', 'prixEur', 'statut', 'date']) {
+    refuse(avecAchats([achat({[champ]: undefined})], 10.1), new RegExp(champ));
+  }
+  refuse(avecAchats([achat({remplacants: []})], 10.1), /sonde.*remplaçant/);
+  refuse(avecAchats([achat({id: 'moteur'})], 10.1), /moteur.*deux fois/);
+  refuse(avecAchats([achat()], 10.1, {livraisons: []}), /livraison.*Vendeur/);
+});
+
+test('un achat en plus, remplaçant compris, dit comment il se branche, sans souder ni sertir', () => {
+  for (const branchement of [undefined, 'Broches à souder', 'Cosse à sertir']) {
+    refuse(avecAchats([achat({branchement})], 10.1), /sonde : branchement/);
+    const r = article({reference: 'R-2', branchement});
+    refuse(avecAchats([achat({remplacants: [r]})], 10.1), /R-2 : branchement/);
+  }
+  assert.deepEqual(erreurs(avecAchats([achat({branchement: 'Broches déjà soudées'})], 10.1)), []);
+});
+
+test('un article utile au repli seulement dit quand, et ne compte ni dans le total ni dans la livraison', () => {
+  const repli = achat({id: 'pilote', vendeur: 'Autre', repli: 'Si le bec passe au moteur pas à pas'});
+  assert.deepEqual(erreurs(avecAchats([achat(), repli], 10.1)), []);
+  refuse(avecAchats([achat(), {...repli, repli: ' '}], 10.1), /pilote : repli/);
+});
+
+const achats = publiee.achatsCarte.composants;
+const achete = (id) => achats.find((a) => a.id === id);
+
+test('la liste publiée contient tout ce que JLCPCB ne fournit pas', () => {
+  const retenus = achats.filter((a) => !a.repli).map((a) => a.id);
+  for (const id of [
+    'devkit', 'pile-horloge', 'cable-batterie', 'fusible-batterie', 'sonde-batterie', 'voyant', 'bouton',
+    'cordon-secteur', 'cordon-qwiic', 'cordon-usb', 'cordons-male-femelle', 'cordons-male-male', 'cavaliers',
+  ]) {
+    assert.ok(retenus.includes(id), `${id} manque`);
+  }
+  for (const id of ['devkit', 'cable-batterie', 'fusible-batterie', 'sonde-batterie', 'cordon-secteur']) {
+    assert.ok(achete(id).critique, `${id} doit être critique`);
+  }
+});
+
+test('l’adaptateur du bloc de 19 V et le pilote pas à pas ne servent qu’au repli', () => {
+  assert.match(achete('adaptateur-bloc-19v').repli, /19 V/);
+  assert.match(achete('pilote-pas-a-pas').repli, /pas à pas/);
+});
+
+const carte = JSON.parse(
+  readFileSync(new URL('../docs-site/static/electronique/carte.json', import.meta.url), 'utf8'),
+);
+
+test('la DevKitC-1 choisie porte chaque broche là où la carte l’attend', () => {
+  const {brochage, brochesPrises, reference} = achete('devkit');
+  assert.match(reference, /^ESP32-S3-DevKitC-1-N\d+R8$/); // R16V : GPIO47 en 1,8 V
+  assert.deepEqual([brochage.J1.length, brochage.J3.length], [22, 22]);
+  assert.ok(carte.broches_esp32.length > 0);
+  for (const {broche, connecteur, signal} of carte.broches_esp32) {
+    const [rangee, rang] = connecteur.split('-');
+    assert.equal(brochage[rangee][rang - 1], broche, connecteur);
+    if (signal) assert.ok(!brochesPrises.includes(broche), `${broche} est prise par la DevKitC-1`);
+  }
+});
+
+test('le fusible acheté est celui que la carte attend', () => {
+  assert.match(achete('fusible-batterie').reference, new RegExp(`\\b${carte.fusible_A} A\\b`));
 });

@@ -19,8 +19,12 @@
 | `fiches` | les fiches techniques citées : `id`, `nom`, `lien`. Leur rang est le numéro affiché |
 | `matieres` | ce que le fabricant déclare (`declare`) et ce qui reste à confirmer (`aConfirmer`) |
 | `impression` | les tarifs bas et haut, en € TTC par cm³ |
-| `livraisons` | une ligne par vendeur retenu, 0 € si elle est offerte |
+| `livraisons` | une ligne par vendeur retenu, 0 € si elle est offerte, ou `dejaComptee` avec une autre commande |
 | `repereEur` | le repère de budget, comparé au total sur la page |
+| `achatsCarte` | ce qui s’achète en plus de la carte électronique, affiché par la page [Cartes électroniques](../docs/distributeur/cartes-electroniques.mdx) : ses propres `composants`, `livraisons`, `totalEur` et `nonCompte`, hors des totaux ci-dessous |
+| `branchement` | dans `achatsCarte`, remplaçants compris, à la place de `techniques` et d’`ecarts` : comment l’article se branche, sans souder ni sertir |
+| `repli` | dans `achatsCarte` : quand l’article devient utile. Il reste hors du total |
+| `brochage`, `brochesPrises` | sur la DevKitC-1 : ses broches, dans l’ordre du guide d’Espressif, et celles que le module occupe. Le test les compare à celles de la carte |
 | `totalEur`, `totalMaxEur`, `nonCompte` | la somme basse et la somme haute, livraison comprise et hors remplaçants, et ce qu’elles ne comptent pas |
 
 `npm test`, dans ce dossier, refuse une liste incomplète ou un total faux ([`verifier.mjs`](verifier.mjs)). La CI le lance sur chaque PR.

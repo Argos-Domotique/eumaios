@@ -44,6 +44,7 @@ roles:
   test-roots:
     paths:
       - composants/
+      - electronique/
   agent-adapter:
     paths:
       - AGENTS.md

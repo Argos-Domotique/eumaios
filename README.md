@@ -8,22 +8,22 @@ Le nom vient du grec *Εὔμαιος* : Eumée est le serviteur fidèle d’Uly
 
 <!-- sync:avancement-feuille-de-route -->
 <p align="center">
-  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="docs/img/avancement-feuille-de-route.svg" alt="Feuille de route : 11 % (1 versions livrées sur 9, 8 restantes)" width="760" /></a>
+  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="docs/img/avancement-feuille-de-route.svg" alt="Feuille de route : 22 % (2 versions livrées sur 9, 7 restantes)" width="760" /></a>
 </p>
 <p align="center">
   <b>Ouvrable maintenant</b><br />
-  Carte électronique <i>(Prochaine)</i>
+  Plans du distributeur <i>(Prochaine)</i>
 </p>
 <p align="center">
   <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/ouvrables-1-1b6b3a?style=for-the-badge" alt="1 versions ouvrables" /></a>
-  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/bloqu%C3%A9es-7-1e3a5f?style=for-the-badge" alt="7 versions bloquées" /></a>
+  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/bloqu%C3%A9es-6-1e3a5f?style=for-the-badge" alt="6 versions bloquées" /></a>
   <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/feuille_de_route-%E2%86%92-0f2338?style=for-the-badge" alt="Toute la feuille de route" /></a>
 </p>
 <!-- /sync:avancement-feuille-de-route -->
 
 ## Où en est le projet
 
-Rien n’est encore dessiné ni construit. Le doseur et les composants sont choisis sur dossier, pas encore essayés : une roue à palettes souples, expliquée et chiffrée sur la page [Choix du doseur et des composants](https://argos-domotique.github.io/eumaios/docs/distributeur/choix-du-doseur). La prochaine version dessine la carte électronique.
+Rien n’est encore construit ni essayé. Le doseur et les composants sont choisis sur dossier : une roue à palettes souples, expliquée et chiffrée sur la page [Choix du doseur et des composants](https://argos-domotique.github.io/eumaios/docs/distributeur/choix-du-doseur). La carte électronique est dessinée : son [schéma](https://argos-domotique.github.io/eumaios/docs/distributeur/schema-electronique), ses fichiers, son devis et sa [commande pas à pas](https://argos-domotique.github.io/eumaios/docs/distributeur/cartes-electroniques) sont publiés, mais ne la commandez pas avant le banc d’essai. La prochaine version dessine les plans du distributeur.
 
 ## Le distributeur en bref
 

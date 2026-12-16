@@ -2,28 +2,13 @@
   "versions": [
     {
       "version": null,
-      "titre": "Carte électronique",
-      "resume": "Le propriétaire peut commander la carte du distributeur déjà assemblée chez JLCPCB : le schéma, les fichiers à envoyer, le devis et la commande pas à pas en images sont publiés,…",
-      "href": "/docs/feuille-de-route/carte-electronique",
-      "slug": "carte-electronique",
-      "etat": "ouvrable",
-      "attend": [],
-      "prochaine": true
-    },
-    {
-      "version": null,
       "titre": "Plans du distributeur",
       "resume": "Le propriétaire voit son distributeur avant de le construire : la vue 3D, les plans cotés, la liste des pièces chiffrée, le catalogue de quincaillerie et une première notice de…",
       "href": "/docs/feuille-de-route/plans-distributeur",
       "slug": "plans-distributeur",
-      "etat": "bloquee",
-      "attend": [
-        {
-          "titre": "Carte électronique",
-          "href": "/docs/feuille-de-route/carte-electronique"
-        }
-      ],
-      "prochaine": false
+      "etat": "ouvrable",
+      "attend": [],
+      "prochaine": true
     },
     {
       "version": null,
@@ -33,10 +18,6 @@
       "slug": "banc-essai",
       "etat": "bloquee",
       "attend": [
-        {
-          "titre": "Carte électronique",
-          "href": "/docs/feuille-de-route/carte-electronique"
-        },
         {
           "titre": "Plans du distributeur",
           "href": "/docs/feuille-de-route/plans-distributeur"
@@ -67,10 +48,6 @@
       "slug": "programme-autonome",
       "etat": "bloquee",
       "attend": [
-        {
-          "titre": "Carte électronique",
-          "href": "/docs/feuille-de-route/carte-electronique"
-        },
         {
           "titre": "Banc d’essai",
           "href": "/docs/feuille-de-route/banc-essai"

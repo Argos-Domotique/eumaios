@@ -1,6 +1,6 @@
 ---
 sidebar_label: "Connexion à ArgOS"
-sidebar_position: 8
+sidebar_position: 7
 ---
 
 # Connexion à ArgOS
