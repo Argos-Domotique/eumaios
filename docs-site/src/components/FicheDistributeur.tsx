@@ -62,6 +62,7 @@ export function TableauEncombrement(): ReactNode {
 /** Le résultat en une phrase : la poussée du chien, le pire cas, le lest. */
 export function ResultatStabilite(): ReactNode {
   const pire = stabilite.cas.reduce((a, b) => (b.poussee_max_n < a.poussee_max_n ? b : a));
+  const marge = Math.round((stabilite.marge_masses - 1) * 100);
   const tient = pire.poussee_max_n >= stabilite.chien.poussee_n;
   return (
     <p>
@@ -69,10 +70,32 @@ export function ResultatStabilite(): ReactNode {
         Selon ce calcul, l’îlot {tient ? 'reste debout' : 'bascule'} avec {stabilite.lest_kg} kg de lest.
       </strong>{' '}
       Un chien de {stabilite.chien.masse_kg} kg pousse {stabilite.chien.poussee_n} N ; dans le pire cas (réservoir{' '}
-      {plein(pire.reservoir_plein)}, bidon {plein(pire.bidon_plein)}), l’îlot en supporte {pire.poussee_max_n}. Il faut
-      au moins {stabilite.lest_necessaire_kg.toLocaleString('fr-FR')} kg de lest pour garder{' '}
-      {Math.round((stabilite.marge_masses - 1) * 100)} % de marge.
+      {plein(pire.reservoir_plein)}, bidon {plein(pire.bidon_plein)}), l’îlot en supporte {pire.poussee_max_n}.{' '}
+      {stabilite.lest_necessaire_kg > 0
+        ? `Il faut au moins ${nombre(stabilite.lest_necessaire_kg, 1)} kg de lest pour garder ${marge} % de marge.`
+        : `Sans lest, il garderait tout juste ${marge} % de marge. Nous gardons le lest, car les poids sont estimés.`}
     </p>
+  );
+}
+
+/** Le réservoir tel que dessiné. */
+export function ReservoirDessine(): ReactNode {
+  const {reservoir: r} = fiche;
+  return (
+    <ul>
+      <li>
+        <strong>Contenance</strong> : {nombre(volumes.reservoir, 1)} L à ras bord.
+      </li>
+      <li>
+        <strong>Cotes</strong> : {r.diametre_mm} mm de diamètre, {r.hauteur_mm} mm de haut.
+      </li>
+      <li>
+        <strong>Sortie</strong> : {r.sortie_mm} mm de diamètre, pour 140 à 180 conseillés.
+      </li>
+      <li>
+        <strong>Pente de l’entonnoir</strong> : {r.pente_deg}°, pour plus de 58° conseillés.
+      </li>
+    </ul>
   );
 }
 

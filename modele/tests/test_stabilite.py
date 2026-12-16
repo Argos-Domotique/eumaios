@@ -39,8 +39,10 @@ def test_le_lest_couvre_le_besoin_sans_depasser_15_kg(cas):
 
 
 def test_le_lest_necessaire_suffit_tout_juste():
-    sans = calculer(construire(replace(PARAMETRES, lest_kg=0)), CHIEN)
+    """Avec un chien plus lourd que le cas publié, qui se passe presque de lest."""
+    chien = replace(CHIEN, masse_kg=50)
+    sans = calculer(construire(replace(PARAMETRES, lest_kg=0)), chien)
     besoin = max(c.lest_necessaire_kg for c in sans)
     assert besoin > 0
-    juste = calculer(construire(replace(PARAMETRES, lest_kg=besoin)), CHIEN)
-    assert min(c.poussee_max_n for c in juste) == pytest.approx(poussee(CHIEN) * MARGE_MASSES, rel=1e-6)
+    juste = calculer(construire(replace(PARAMETRES, lest_kg=besoin)), chien)
+    assert min(c.poussee_max_n for c in juste) == pytest.approx(poussee(chien) * MARGE_MASSES, rel=1e-6)

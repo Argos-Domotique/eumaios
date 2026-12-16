@@ -4,21 +4,27 @@
   "encombrement_mm": {
     "largeur": 900,
     "longueur": 1320,
-    "hauteur": 1300
+    "hauteur": 1323
   },
   "versement_mm": {
-    "hauteur": 1270,
+    "hauteur": 1293,
     "repere": 1300
   },
   "poids_kg": {
-    "vide": 61,
+    "vide": 68,
     "croquettes": 14,
     "eau": 10,
-    "plein": 85
+    "plein": 92
   },
   "volumes_l": {
-    "reservoir": 40.3,
+    "reservoir": 40.2,
     "bidon": 10.3
+  },
+  "reservoir": {
+    "diametre_mm": 400,
+    "hauteur_mm": 438,
+    "sortie_mm": 140,
+    "pente_deg": 60
   },
   "stabilite": {
     "chien": {
@@ -30,39 +36,39 @@
     },
     "marge_masses": 1.2,
     "lest_kg": 10,
-    "lest_necessaire_kg": 6.9,
+    "lest_necessaire_kg": 0.0,
     "cas": [
       {
         "reservoir_plein": true,
         "bidon_plein": true,
-        "masse_kg": 79,
-        "poussee_max_sans_lest_n": 256,
-        "poussee_max_n": 293,
-        "chien_max_kg": 73
+        "masse_kg": 87,
+        "poussee_max_sans_lest_n": 284,
+        "poussee_max_n": 321,
+        "chien_max_kg": 80
       },
       {
         "reservoir_plein": true,
         "bidon_plein": false,
-        "masse_kg": 69,
-        "poussee_max_sans_lest_n": 219,
-        "poussee_max_n": 256,
-        "chien_max_kg": 64
+        "masse_kg": 77,
+        "poussee_max_sans_lest_n": 247,
+        "poussee_max_n": 284,
+        "chien_max_kg": 71
       },
       {
         "reservoir_plein": false,
         "bidon_plein": true,
-        "masse_kg": 65,
-        "poussee_max_sans_lest_n": 204,
-        "poussee_max_n": 241,
-        "chien_max_kg": 60
+        "masse_kg": 73,
+        "poussee_max_sans_lest_n": 232,
+        "poussee_max_n": 269,
+        "chien_max_kg": 67
       },
       {
         "reservoir_plein": false,
         "bidon_plein": false,
-        "masse_kg": 55,
-        "poussee_max_sans_lest_n": 167,
-        "poussee_max_n": 204,
-        "chien_max_kg": 51
+        "masse_kg": 63,
+        "poussee_max_sans_lest_n": 195,
+        "poussee_max_n": 232,
+        "chien_max_kg": 58
       }
     ]
   },

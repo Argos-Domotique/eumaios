@@ -18,6 +18,7 @@
 | `techniques` | par `reference` : `tension`, `courantNormal`, `courantMax`, `commande`, `connecteur`, `cotes`, `masse`, `fixation`. Chacun a une `valeur` et ses `fiches` ; `valeur: null` s’affiche « non trouvée ». Obligatoire pour tout article, remplaçants compris, sauf avec `contactAlimentaire`. La liste des champs est dans [`champs.mjs`](champs.mjs), relue par le site |
 | `fiches` | les fiches techniques citées : `id`, `nom`, `lien`. Leur rang est le numéro affiché |
 | `matieres` | ce que le fabricant déclare (`declare`) et ce qui reste à confirmer (`aConfirmer`) |
+| `reservoirs` | les cuves comparées pour le réservoir : `cotes`, `fond`, `sortie`, ce que le vendeur déclare (`declare`, et `declaration` si le document est publié), notre `avis` et un `role` (`retenu`, `repli` ou `ecarte`). `prixEur: null` : sur devis, expliqué par `prixNote`. La cuve retenue porte `diametreMm`, `epaisseurMm` et `penteDeg`, que le modèle 3D relit |
 | `impression` | les tarifs bas et haut, en € TTC par cm³ |
 | `livraisons` | une ligne par vendeur retenu, 0 € si elle est offerte, ou `dejaComptee` avec une autre commande |
 | `repereEur` | le repère de budget, comparé au total sur la page |

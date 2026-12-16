@@ -16,7 +16,8 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from distributeur.modele import Modele, interieur_bidon, interieur_reservoir, points_patins
+from distributeur.corps import interieur_reservoir
+from distributeur.modele import Modele, interieur_bidon, points_patins
 from parametres import CROQUETTES_KG_PAR_LITRE, MARGE_MASSES, ChienDresse
 
 G = 9.81

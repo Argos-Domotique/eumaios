@@ -105,6 +105,8 @@ Persicaner livre à 14,40 € en Allemagne et sur demande en France [L]. La quan
 
 **Réservoir.** [Fût PEHD de 60 L](https://www.hellopro.fr/fut-a-ouverture-totale-de-60-litres-2006858-8621696-produit.html) vendu comme alimentaire, 24,50 € [L]. [Bac à croquettes de 40 L](https://www.zoomalia.com/animalerie/conteneur-a-croquettes-pour-chien-optimus-40l-soit-14kg-p-120070.html), 19,99 € ou 39,99 € selon l’extrait [X], sans déclaration trouvée. [Bac incliné Plast Team de 40 L](https://www.boites-de-rangement.com/bac-de-rangement/4103-bac-de-rangement-couvercle-incline-40-l-plast-team.html), polypropylène, 21,48 € TTC, « convient à un usage alimentaire, pour aliments secs, croquettes pour animaux », sans règlement cité [L]. [Bac à ingrédients de 40 L](https://www.ops.fr/p-191-bac-a-ingredients-40l.html) en PEHD, 48,00 € TTC sans couvercle [L]. Autres bacs de 40 L : 55 à 57 € [X].
 
+Cuves comparées le 16 décembre 2026 pour `plans-distributeur` : `reservoirs` de `composants/composants.json` [L]. La [déclaration de Sterk Plast](https://www.plasteelaste.de/media/pdf/a0/2c/56/KE-STERK-Konformitatserklarung-2023K66zpA1zLVxqi.pdf) (20 juillet 2023) cite 1935/2004 et 10/2011, des aliments solides (« vegetables, fruits, sugar, rice, pasta »), un an et 40 °C au plus, et un usage conforme à la destination [L]. Aucune cuve en plastique à entonnoir avec une déclaration européenne n’a été trouvée. L’inox relève en France de l’arrêté du 13 janvier 1976 : déclaration écrite et bulletin d’analyse, selon la DGCCRF [X].
+
 Le règlement 1935/2004 vise les denrées alimentaires, dont l’aliment pour animaux ne fait pas partie : il sert ici d’exigence choisie [D].
 
 ## Prix des pièces imprimées

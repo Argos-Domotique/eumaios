@@ -96,6 +96,28 @@ function erreursComposants(composants, {ids, regles, erreursPropres}) {
   return trouvees;
 }
 
+/** Les cuves comparées pour le réservoir : une seule retenue, avec les cotes que le modèle relit. */
+function erreursReservoirs(reservoirs) {
+  const trouvees = [];
+  reservoirs.forEach((r, i) => {
+    const nom = `réservoir ${r.reference ?? `n° ${i + 1}`}`;
+    trouvees.push(...manques(r, ['reference', 'vendeur', 'prixNote', 'cotes', 'fond', 'sortie', 'declare', 'avis'], nom));
+    if (!lienValide(r.lien)) trouvees.push(`${nom} : lien absent ou sans https://`);
+    if (r.declaration !== undefined && !lienValide(r.declaration)) trouvees.push(`${nom} : declaration sans https://`);
+    if (!dateValide(r.date)) trouvees.push(`${nom} : date attendue sous la forme AAAA-MM-JJ`);
+    // Sans prix publié : null, jamais 0.
+    if (r.prixEur !== null && !(r.prixEur > 0)) trouvees.push(`${nom} : prixEur absent (null s’il est sur devis)`);
+    if (!['retenu', 'repli', 'ecarte'].includes(r.role)) trouvees.push(`${nom} : role attendu`);
+    if (r.role === 'retenu') {
+      for (const champ of ['diametreMm', 'epaisseurMm', 'penteDeg']) {
+        if (!(r[champ] > 0)) trouvees.push(`${nom} : ${champ} manque`);
+      }
+    }
+  });
+  if (reservoirs.filter((r) => r.role === 'retenu').length !== 1) trouvees.push('réservoirs : une seule cuve retenue');
+  return trouvees;
+}
+
 /** Une ligne de livraison par vendeur retenu. */
 function erreursLivraisons(livraisons, composants) {
   const trouvees = [];
@@ -148,7 +170,7 @@ function erreursAchatsCarte({composants = [], livraisons = [], totalEur, nonComp
 /** Les erreurs de la liste, en français ; un tableau vide si tout est juste. */
 export function erreurs(liste) {
   const {composants = [], livraisons = [], matieres = [], impression, repereEur, nonCompte = []} = liste;
-  const {techniques = {}, fiches = [], achatsCarte} = liste;
+  const {techniques = {}, fiches = [], achatsCarte, reservoirs} = liste;
   const trouvees = [];
   const ids = [...composants, ...(achatsCarte?.composants ?? [])].map((c) => c.id);
   const regles = {matieres, impression};
@@ -174,6 +196,8 @@ export function erreurs(liste) {
   for (const m of matieres) {
     trouvees.push(...manques(m, ['id', 'nom', 'lien', 'declare', 'aConfirmer'], `matière ${m.id ?? '?'}`));
   }
+
+  if (reservoirs) trouvees.push(...erreursReservoirs(reservoirs));
 
   trouvees.push(...erreursLivraisons(livraisons, composants));
 

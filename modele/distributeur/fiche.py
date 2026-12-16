@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 
+from distributeur import sources
 from distributeur.dosage import GROUPE, charge_pesee, poche_g
 from distributeur.impression import fiche_impression
 from distributeur.modele import Modele
@@ -30,6 +31,12 @@ def fiche(modele: Modele, chien: ChienDresse) -> dict:
             "plein": round(modele.masse_kg + croquettes + p.bidon_litres),
         },
         "volumes_l": {"reservoir": round(reservoir, 1), "bidon": round(bidon, 1)},
+        "reservoir": {
+            "diametre_mm": sources.reservoir()["diametreMm"],
+            "hauteur_mm": round(p.reservoir_haut - p.reservoir_bas),
+            "sortie_mm": p.reservoir_sortie,
+            "pente_deg": sources.reservoir()["penteDeg"],
+        },
         "stabilite": {
             "chien": {
                 "masse_kg": chien.masse_kg,

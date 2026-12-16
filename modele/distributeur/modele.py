@@ -1,7 +1,8 @@
-"""L’îlot entier, aux grands volumes : socle, gamelles, corps, réservoir, bloc de
-dosage, carte et batterie, bloc d’eau. Cotes dans parametres.py, composants et
-carte dans sources.py. Le bloc de dosage est dessiné en détail dans dosage.py ;
-les assemblages du reste (aimants, loquets, réservoir, eau) ne le sont pas encore.
+"""L’îlot entier : socle, gamelles, corps, réservoir, bloc de dosage, carte et
+batterie, bloc d’eau. Cotes dans parametres.py, composants et carte dans
+sources.py. Le bloc de dosage est dessiné en détail dans dosage.py ; le corps, le
+réservoir, la carte et la batterie dans corps.py. Le socle et l’eau ne sont encore
+que de grands volumes.
 """
 
 from __future__ import annotations
@@ -13,16 +14,15 @@ from functools import cached_property
 import FreeCAD
 import Part
 
-from distributeur import dosage, sources
+from distributeur import corps, dosage, sources
+from distributeur.corps import a_l_angle, dessus_socle
 from distributeur.piece import (
-    ACIER, BOULEAU, CAOUTCHOUC, CINTRABLE, CIRCUIT, COMPOSANT, DENSITES_G_CM3, INOX, PEINT, PLASTIQUE,
-    Collecte, Piece, boite, cylindre, cylindre_x, tronc,
+    ACIER, BOULEAU, CAOUTCHOUC, COMPOSANT, DENSITES_G_CM3, INOX, PEINT, PLASTIQUE, Collecte, Piece, boite, cylindre,
+    cylindre_x,
 )
 from parametres import Parametres
 
 GROUPES = ("Socle", "Gamelles", "Corps", "Réservoir", dosage.GROUPE, "Carte et batterie", "Bloc d’eau")
-JEU = 2.0  # mm, entre deux pièces dont l’une bouge ou se retire
-MASSE_CARTE_G = 150  # estimée : carte assemblée et ESP32-S3 enfiché
 VIDE = 1.0  # mm³ : en dessous, deux pièces ne font que se toucher
 
 
@@ -76,12 +76,6 @@ def angles_gamelles(p: Parametres) -> list[float]:
     return [(i - (p.gamelles - 1) / 2) * p.gamelle_pas for i in range(p.gamelles)]
 
 
-def a_l_angle(distance: float, angle: float) -> tuple[float, float]:
-    """Le point (x, y) à cette distance de l’axe du bec, à cet angle de l’avant."""
-    a = math.radians(angle)
-    return distance * math.sin(a), -distance * math.cos(a)
-
-
 def points_patins(p: Parametres) -> list[tuple[float, float]]:
     """Les patins suivent le bord du socle : c’est sur eux que l’îlot bascule."""
     r = p.socle_rayon - p.patin_retrait
@@ -106,10 +100,6 @@ def _contour_socle(p: Parametres) -> Part.Shape:
         Part.makeLine(_v(-r, c[1]), _v(-r, 0)),
     ]
     return Part.Face(Part.Wire(aretes))
-
-
-def dessus_socle(p: Parametres) -> float:
-    return p.patin_hauteur + p.socle_epaisseur
 
 
 def _socle(c: Collecte, p: Parametres) -> None:
@@ -138,112 +128,6 @@ def _gamelles(c: Collecte, p: Parametres) -> None:
         x, y = a_l_angle(p.gamelle_distance, angle)
         c.ajouter("Gamelles", "Gamelle", INOX, f"Ø {p.gamelle_diametre:g} × {p.gamelle_hauteur:g} mm au plus",
                   _bol(p.gamelle_diametre, dessus_socle(p), p.gamelle_hauteur, x, y))
-
-
-def _pied(p: Parametres) -> Part.Shape:
-    """Une boîte ouverte à l’arrière, au-dessus du bloc d’eau ; une étagère."""
-    x, e = p.pied_demi_largeur, p.pied_paroi
-    z0, z1 = dessus_socle(p), p.corps_bas
-    caisse = boite(-x, x, p.pied_avant, p.pied_arriere, z0, z1)
-    dedans = (-x + e, x - e, p.pied_avant + e)
-    bas = boite(*dedans, p.pied_arriere - e, z0, p.pied_etagere - e)
-    haut = boite(*dedans, p.pied_arriere, p.pied_etagere, z1 - e)
-    return caisse.cut(bas).cut(haut)
-
-
-def _corps(c: Collecte, p: Parametres) -> None:
-    R, r = p.corps_rayon, p.corps_rayon - p.corps_peau
-    fond_haut = p.corps_bas + p.fond_epaisseur
-    c.ajouter("Corps", "Pied", PEINT, f"Contreplaqué de {p.pied_paroi:g} mm", _pied(p))
-    jupe = tronc(p.jupe_rayon_bas, R, p.jupe_bas, p.corps_bas).cut(
-        tronc(p.jupe_rayon_bas - p.jupe_epaisseur, R - p.jupe_epaisseur, p.jupe_bas, p.corps_bas))
-    x = p.pied_demi_largeur + JEU
-    jupe = jupe.cut(boite(-x, x, p.pied_avant - JEU, p.pied_arriere + JEU, p.jupe_bas - 1, p.corps_bas + 1))
-    c.ajouter("Corps", "Cône fixe", CINTRABLE, f"Épaisseur {p.jupe_epaisseur:g} mm", jupe)
-    c.ajouter("Corps", "Fond du corps", PEINT, f"Ø {2 * R:g} × {p.fond_epaisseur:g} mm",
-              cylindre(R, p.corps_bas, fond_haut).cut(cylindre(p.fond_passage, p.corps_bas, fond_haut)))
-
-    peau = cylindre(R, fond_haut, p.corps_haut).cut(cylindre(r, fond_haut, p.corps_haut))
-
-    def secteur(demi_angle, z0, z1):
-        coin = Part.makeCylinder(R + 10, z1 - z0, _v(0, 0, z0), _v(0, 0, 1), 2 * demi_angle)
-        coin.rotate(_v(0, 0, 0), _v(0, 0, 1), 90 - demi_angle)
-        return coin
-
-    jeu_angle = math.degrees(JEU / R)
-    porte = peau.common(secteur(p.porte_angle, p.porte_bas, p.porte_haut))
-    peau = peau.cut(secteur(p.porte_angle + jeu_angle, p.porte_bas - JEU, p.porte_haut + JEU))
-    c.ajouter("Corps", "Peau du corps", CINTRABLE, f"Ø {2 * R:g} mm, épaisseur {p.corps_peau:g} mm", peau)
-    c.ajouter("Corps", "Porte arrière", CINTRABLE, f"Hauteur {p.porte_haut - p.porte_bas:g} mm", porte)
-
-    e = p.anneau_epaisseur
-    z = p.anneau_porteur_bas
-    passage = rayon_reservoir(p, z + e) + JEU
-    c.ajouter("Corps", "Anneau porteur", PEINT, f"Ø {2 * r:g} × {e:g} mm",
-              cylindre(r, z, z + e).cut(cylindre(passage, z, z + e)))
-    z = p.corps_haut - e
-    c.ajouter("Corps", "Anneau du haut", PEINT, f"Ø {2 * r:g} × {e:g} mm",
-              cylindre(r, z, z + e).cut(cylindre(p.reservoir_rayon + JEU, z, z + e)))
-    c.ajouter("Corps", "Couvercle", BOULEAU, f"Ø {2 * R:g} × {p.couvercle_epaisseur:g} mm",
-              cylindre(R, p.corps_haut, p.corps_haut + p.couvercle_epaisseur))
-
-
-def _hauteur_entonnoir(p: Parametres, rayon: float, sortie: float) -> float:
-    return (rayon - sortie) * math.tan(math.radians(p.reservoir_pente))
-
-
-def rayon_reservoir(p: Parametres, z: float) -> float:
-    """Le rayon extérieur du réservoir à cette hauteur."""
-    sortie = p.reservoir_sortie / 2 + p.reservoir_paroi
-    return min(p.reservoir_rayon, sortie + (z - p.reservoir_bas) / math.tan(math.radians(p.reservoir_pente)))
-
-
-def interieur_reservoir(p: Parametres) -> Part.Shape:
-    """Ce que le réservoir contient, plein à ras bord."""
-    sortie, r = p.reservoir_sortie / 2, p.reservoir_rayon - p.reservoir_paroi
-    z = p.reservoir_bas + _hauteur_entonnoir(p, r, sortie)
-    return tronc(sortie, r, p.reservoir_bas, z).fuse(cylindre(r, z, p.reservoir_haut))
-
-
-def _reservoir(c: Collecte, p: Parametres) -> None:
-    sortie = p.reservoir_sortie / 2 + p.reservoir_paroi
-    z = p.reservoir_bas + _hauteur_entonnoir(p, p.reservoir_rayon, sortie)
-    dehors = tronc(sortie, p.reservoir_rayon, p.reservoir_bas, z).fuse(cylindre(p.reservoir_rayon, z, p.reservoir_haut))
-    c.ajouter("Réservoir", "Réservoir", PLASTIQUE, f"{p.reservoir_litres:g} L, sortie Ø {p.reservoir_sortie:g} mm",
-              dehors.cut(interieur_reservoir(p)))
-    l, w, h = sources.cotes("niveau-reservoir")
-    c.ajouter("Réservoir", "Capteur de niveau", COMPOSANT, f"{l:g} × {w:g} × {h:g} mm",
-              boite(-l / 2, l / 2, -w / 2, w / 2, p.corps_haut - h, p.corps_haut), sources.masse_g("niveau-reservoir"))
-
-
-def _carte_et_batterie(c: Collecte, p: Parametres) -> None:
-    G = "Carte et batterie"
-    z = p.pied_etagere
-    milieu = (p.pied_avant + p.pied_paroi + p.pied_arriere) / 2
-    lb, eb, _ = sources.cotes("batterie")
-    hb, = sources.cotes("batterie", "# mm avec les cosses")
-    x = -p.pied_demi_largeur + p.pied_paroi + JEU
-    c.ajouter(G, "Batterie", COMPOSANT, f"{lb:g} × {eb:g} × {hb:g} mm",
-              boite(x, x + eb, milieu - lb / 2, milieu + lb / 2, z, z + hb), sources.masse_g("batterie"))
-
-    # La carte est debout, sa prise USB (bord gauche) vers l’arrière. Dessinée à
-    # plat dans son repère, puis relevée : x → −y, y → z, dessus → +x.
-    f = sources.carte()
-    l, h, e = f["largeur_mm"], f["hauteur_mm"], f["epaisseur_mm"]
-    circuit = boite(0, l, 0, h, 0, e)
-    for t in f["trous_de_vis"]:
-        circuit = circuit.cut(cylindre(t["diametre_mm"] / 2, 0, e, t["x"], t["y"]))
-    blocs = [(circuit, "circuit vert")]
-    for k in f["connecteurs"]:
-        blocs.append((boite(*k["emprise_mm"], e, e + k["hauteur_mm"]), "bornier vert"))
-    esp = f["esp32"]
-    dessous = esp["usb"]["z_mm"][0] - 2  # la DevKitC-1, sur ses barrettes
-    blocs.append((boite(*esp["emprise_mm"], e + dessous, e + esp["hauteur_mm"]), "circuit noir"))
-
-    matrice = FreeCAD.Matrix(0, 0, 1, x + eb + 20, -1, 0, 0, p.pied_arriere - 15, 0, 1, 0, z + 5, 0, 0, 0, 1)
-    poses = [(b.transformGeometry(matrice), t) for b, t in blocs]
-    entiere = poses[0][0].fuse([b for b, _ in poses[1:]])
-    c.ajouter(G, "Carte", CIRCUIT, f"{l:g} × {h:g} mm", entiere, MASSE_CARTE_G, poses)
 
 
 def _bloc_d_eau(c: Collecte, p: Parametres) -> None:
@@ -277,7 +161,8 @@ def interieur_bidon(p: Parametres) -> Part.Shape:
 
 def construire(p: Parametres) -> Modele:
     c = Collecte(GROUPES)
-    for dessiner in (_socle, _gamelles, _corps, _reservoir, dosage.ajouter, _carte_et_batterie, _bloc_d_eau):
+    for dessiner in (_socle, _gamelles, corps.ajouter_corps, corps.ajouter_reservoir, dosage.ajouter,
+                     corps.ajouter_carte_et_batterie, _bloc_d_eau):
         dessiner(c, p)
     return Modele(p, tuple(c.liste()))
 

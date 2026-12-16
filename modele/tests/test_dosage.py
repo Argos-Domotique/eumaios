@@ -9,7 +9,8 @@ import pytest
 from distributeur import dosage, sources
 from distributeur.dosage import bac, bec, interieur_bac, pignon, sortie_bec, taquets
 from distributeur.impression import fiche_impression, part_mince, tient_dans_la_machine
-from distributeur.modele import angles_gamelles, bloc_seul, construire, rayon_reservoir
+from distributeur.corps import rayon_reservoir
+from distributeur.modele import angles_gamelles, bloc_seul, construire
 from distributeur.piece import boite, cylindre
 from parametres import CAPTEUR_POIDS_MAX_G, CROQUETTES_KG_PAR_LITRE, PARAMETRES, PAROI_MIN_MM
 
@@ -173,7 +174,7 @@ def test_ce_qui_est_pese_ne_touche_rien_d_autre_que_le_capteur(modele):
 # --- Sortir ce qui se lave, sans outil ------------------------------------------------
 
 
-SANS_PORTE = ("Porte arrière", *dosage.LOQUETS, *(f"Vis du {n[0].lower()}{n[1:]}" for n in dosage.LOQUETS[:2]))
+SANS_PORTE = ("Porte arrière", "Ergots de la porte", "Aimants de la porte", "Loquet de la porte", *dosage.LOQUETS, *(f"Vis du {n[0].lower()}{n[1:]}" for n in dosage.LOQUETS[:2]))
 
 
 def test_le_doseur_sort_par_la_porte_et_quitte_son_moteur(modele):

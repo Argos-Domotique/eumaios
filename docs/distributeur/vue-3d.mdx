@@ -7,6 +7,7 @@ import Vue3D from '@site/src/components/Vue3D';
 import {
   ChargePesee,
   HypothesesStabilite,
+  ReservoirDessine,
   ResultatStabilite,
   TableauEncombrement,
   TableauPiecesImprimees,
@@ -19,7 +20,7 @@ Le distributeur à l’échelle : un îlot posé au sol, six gamelles devant et 
 
 :::warning[Un dessin, pas un appareil]
 
-Le distributeur n’a été ni construit ni essayé. Le bloc de dosage est dessiné en détail ; le reste montre les grands volumes, sans les assemblages. Les cotes peuvent changer.
+Le distributeur n’a été ni construit ni essayé. Le bloc de dosage, le corps et le réservoir sont dessinés en détail ; le socle et l’eau ne montrent que les grands volumes. Les cotes peuvent changer.
 
 :::
 
@@ -34,13 +35,46 @@ Le distributeur n’a été ni construit ni essayé. Le bloc de dosage est dessi
 | --- | --- |
 | **Socle** | Un plateau en bois clair sur des patins. Il porte tout le reste ; le lest est caché au-dessus, dans le pied. |
 | **Gamelles** | Six places identiques, pour des gamelles de 24 cm de diamètre au plus. |
-| **Corps** | Le pied, le corps rond, sa porte arrière, son couvercle, et le cône fixe qui cache le bec sauf le bout. |
-| **Réservoir** | 40 L, rempli par le haut, fini en entonnoir. |
+| **Corps** | Le pied, le corps rond et ses anneaux, la porte arrière, le couvercle, le bouton et le voyant, et le cône fixe qui cache le bec sauf le bout. |
+| **Réservoir** | Une cuve en inox de 40 L, finie en entonnoir, avec son couvercle et le capteur de niveau. |
 | **Bloc de dosage** | De haut en bas : la roue et son moteur, la pesée qui bascule, le bec qui tourne. |
-| **Carte et batterie** | Dans le haut du pied, au-dessus de l’eau, accessibles par l’arrière. |
+| **Carte et batterie** | Dans le haut du pied, au-dessus de l’eau, derrière une trappe. |
 | **Bloc d’eau** | Un bidon de 10 L dans sa caisse, et la gamelle d’eau derrière. |
 
 Le bloc secteur n’est pas dessiné : il reste près de la prise, hors du meuble.
+
+## Le corps et le réservoir
+
+<ReservoirDessine />
+
+La cuve pend par son entonnoir dans un anneau du corps. [Pourquoi cette cuve](./choix-du-doseur.mdx#le-réservoir), et ce que son fabricant doit encore confirmer.
+
+### Remplir
+
+1. À l’arrière, tirez le bouton du verrou.
+2. Tournez le couvercle en bois de quelques degrés, puis soulevez-le. Le capteur de niveau y reste fixé : débranchez son câble pour poser le couvercle plus loin.
+3. Ôtez le couvercle en inox, par son trou, et versez.
+
+Un animal ne l’ouvre pas d’un coup de museau : il faut tirer le verrou **et** tourner en même temps.
+
+### Laver le réservoir
+
+Servez jusqu’à ce qu’il soit **vide** : rien ne ferme sa sortie. Puis ôtez les deux couvercles et soulevez la cuve par ses deux anses. Elle pèse environ 6 kg (estimé).
+
+### Ouvrir l’arrière
+
+- **La porte** : un quart de tour du loquet, puis penchez-la vers vous et soulevez-la. Des aimants la tiennent quand on la referme. Derrière : le doseur, la pesée et le bec.
+- **La trappe**, plus bas : un quart de tour aussi. Derrière : la batterie, la carte et sa prise USB. La batterie de remplacement y tient aussi.
+
+### Devant
+
+Le bouton et le voyant, à environ 95 cm du sol. **Aucune vis** : elles sont toutes à l’arrière, et devant la peau est seulement collée.
+
+:::note[Câbles à rallonger]
+
+La carte est dans le pied, loin du bouton et du couvercle. Les cordons déjà listés, de 15 à 50 cm, seront trop courts : il faudra environ 70 cm jusqu’au bouton et 1,20 m jusqu’au capteur de niveau (estimé). La liste des pièces chiffrée en tiendra compte.
+
+:::
 
 ## Le bloc de dosage seul
 
@@ -84,7 +118,7 @@ Les remplaçants des moteurs et des capteurs du bloc ont leur place.
 
 - un nouveau carter, plus long, et un châssis à sa mesure ;
 - une goulotte pour ramener les croquettes au-dessus du bac ;
-- environ 7 cm de hauteur en plus (estimé). Le sac se verserait vers 1,34 m, au-dessus de notre limite de 1,30 m, sauf avec un réservoir plus large et plus bas.
+- environ 7 cm de hauteur en plus (estimé). Le sac se verserait vers 1,36 m, au-dessus de notre limite de 1,30 m.
 
 Le moteur, la pesée et le bec ne changeraient pas.
 

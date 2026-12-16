@@ -106,30 +106,32 @@ class Parametres:
     corps_bas: float = 488            # dessous du fond
     fond_epaisseur: float = 12
     fond_passage: float = 100         # rayon du trou où passent les croquettes
-    corps_haut: float = 1270          # sous le couvercle
+    corps_haut: float = 1293          # sous le couvercle
     couvercle_epaisseur: float = 30
+    couvercle_debord: float = 5       # pour le prendre à deux mains
     jupe_bas: float = 325
     jupe_rayon_bas: float = 215
     jupe_epaisseur: float = 5
     porte_bas: float = 515
-    porte_haut: float = 856
+    porte_haut: float = 870
     porte_angle: float = 45           # degrés, de part et d’autre de l’arrière
     anneau_epaisseur: float = 18
+    anneau_interieur: float = 205     # rayon ; la cuve passe dedans
     anneau_porteur_bas: float = 1000
+    facade_hauteur: float = 940       # le bouton ; le voyant est 30 mm au-dessus
     pied_demi_largeur: float = 92
     pied_avant: float = 155
     pied_arriere: float = 350
     pied_paroi: float = 12
     pied_etagere: float = 335         # dessus de l’étagère de la batterie et de la carte
 
-    # Réservoir
+    # Réservoir : diamètre, épaisseur et pente viennent de la cuve retenue
+    # (composants.json, reservoirs)
     reservoir_litres: float = 40
     reservoir_bas: float = 850
-    reservoir_haut: float = 1265
-    reservoir_rayon: float = 215
-    reservoir_paroi: float = 4
-    reservoir_sortie: float = 140     # diamètre ; 140 à 180 mm selon la recherche
-    reservoir_pente: float = 60       # degrés sur l’horizontale ; plus de 58
+    reservoir_haut: float = 1288
+    reservoir_sortie: float = 140     # diamètre intérieur ; 140 à 180 mm selon la recherche
+    vue_capteur: float = 15           # rayon du trou par où le capteur voit le niveau
 
     dosage: Dosage = field(default_factory=Dosage)
 

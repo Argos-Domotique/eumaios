@@ -67,7 +67,7 @@ def test_le_reservoir_et_le_bidon_contiennent_ce_qu_ils_annoncent(modele):
 
 def test_la_sortie_et_la_pente_du_reservoir_suivent_la_recherche():
     assert 140 <= PARAMETRES.reservoir_sortie <= 180
-    assert PARAMETRES.reservoir_pente > 58
+    assert sources.reservoir()["penteDeg"] > 58
 
 
 def test_le_sac_se_verse_sous_1_30_m(modele):

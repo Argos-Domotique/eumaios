@@ -65,16 +65,17 @@ Spec : [`docs/specs/carte-electronique.md`](specs/carte-electronique.md).
 
 Spec : [`docs/specs/plans-distributeur.md`](specs/plans-distributeur.md). Les cotes viennent d’esquisses ; le modèle les fixera.
 
-- **Un îlot posé au sol, sans fixation** ([ADR 0004](adr/0004-un-ilot-pose-au-sol.md)) : environ 90 cm de large, 1,32 m de long, 1,27 m de haut. Un lest caché de 10 à 15 kg si le calcul de stabilité le demande.
+- **Un îlot posé au sol, sans fixation** ([ADR 0004](adr/0004-un-ilot-pose-au-sol.md)) : environ 90 cm de large, 1,32 m de long, 1,32 m de haut. Un lest caché de 10 à 15 kg si le calcul de stabilité le demande.
 - **Six places identiques**, au sol, pour des gamelles de 24 cm au plus, autour du bec sur environ 260°. ~~Gamelles surélevées pour les grands chiens~~ : écartées, les études se contredisent et le sol est jugé plus prudent.
 - **Corps rond blanc cassé, socle et couvercle en bois clair** : contreplaqué cintrable sur des anneaux découpés sur commande. Le propriétaire colle, visse, ponce et peint.
-- **Réservoir rempli par le haut, retiré vide**, sans fenêtre. Plastique alimentaire avec déclaration si possible, sinon inox.
+- **Réservoir rempli par le haut, retiré vide**, sans fenêtre. ~~Plastique alimentaire~~ : aucune cuve en plastique n’a à la fois l’entonnoir et une déclaration européenne. **Inox** retenu : trémie ITRMG 50 de Fût INOX, Ø 400 mm, à faire adapter (sortie de 140 mm, 40 L). Repli : la cuve de 50 L de Polsinelli, recoupée.
 - **Bec caché par un cône fixe**, sauf le bout. **Porte arrière** pour sortir doseur, pesée et bec sans outil ; carte et batterie dans un compartiment fermé.
 - **Eau dans le meuble**, à l’arrière du socle, dans son propre compartiment.
 - **Câble 18 V** au ras du sol, à l’arrière, avec rallonge et passe-câble : jusqu’à 2 m de la prise. Position conseillée : l’arrière à environ 80 cm d’un mur.
 - **Bloc de dosage** monté et essayé seul au `banc-essai`, avant d’acheter le reste.
-- **Modèle** ([`modele/`](../modele/README.md)) : 0,90 × 1,32 × 1,30 m, sac versé à 1,27 m, environ 60 kg à vide. **Lest de 10 kg** dans le pied : il en faut 7 pour qu’un chien de 40 kg dressé contre l’îlot vide ne le renverse pas, avec 20 % de marge. Poussée supposée, aucune mesure publiée trouvée ; au-delà d’environ 50 kg de chien, l’îlot vide peut basculer.
+- **Modèle** ([`modele/`](../modele/README.md)) : 0,90 × 1,32 × 1,32 m, sac versé à 1,29 m, environ 68 kg à vide. **Lest de 10 kg** dans le pied, gardé car les poids sont estimés : sans lui, un chien de 40 kg dressé contre l’îlot vide ne le renverserait pas, avec tout juste 20 % de marge. Poussée supposée, aucune mesure publiée trouvée ; au-delà d’environ 58 kg de chien, l’îlot vide peut basculer.
 - **Bloc de dosage dessiné** (`modele/distributeur/dosage.py`) : la trémie du carter, sous une sortie de réservoir de 140 mm, ajoute 35 mm à la hauteur. Un bac en U, plus petit que la boîte estimée (90 × 95 mm), bascule vers l’avant. Le bec tourne par deux engrenages égaux, car le moteur ne peut pas être sur l’axe où tombent les croquettes. **La grosse vis de repli n’y tient pas** : nouveau carter et environ 7 cm de plus. Une poche pleine pèse environ 53 g, plus que les 20 à 30 g supposés : finir une portion à 5 g près est à éprouver au `banc-essai`.
+- **Corps dessiné** (`modele/distributeur/corps.py`) : quatre anneaux, vissés par l’arrière seulement. Couvercle à pions tournants, bloqué par un verrou à ressort à l’arrière. Porte et trappe à loquet. Les cordons listés sont trop courts jusqu’au bouton et au capteur de niveau.
 - **Contact « doseur en place »** : un second microrupteur MS12R, à ajouter à la liste chiffrée.
 - **Repère de 1 200 € pour le distributeur complet**, cartes comprises, sans plafond strict. Devis faits avec le propriétaire, sans commander.
 
@@ -114,7 +115,7 @@ Ces 10 animaux ensemble boivent environ 6 à 8 L par jour : le bidon de 10 L se 
 - **Le contact de plusieurs jours avec le PA12 imprimé** : les fabricants n’ont essayé qu’un contact court. À demander à Sculpteo avant toute commande ; la demande est prête sur la page « Choix du doseur et des composants ».
 - **Le prix des pièces imprimées** : à réduire au dessin, puis à confirmer par un devis (`plans-distributeur`).
 - **La stabilité de l’îlot sans fixation** : calculée sur des poids estimés, à refaire quand les pièces seront dessinées (`plans-distributeur`), puis à éprouver. Glissement non étudié.
-- **Le réservoir** : une cuve du commerce avec déclaration alimentaire, ou de l’inox (`plans-distributeur`).
+- **Le réservoir** : le prix de la cuve en inox, son adaptation et sa déclaration écrite sont à demander au fabricant (`plans-distributeur`).
 - **La preuve de la carte** : jamais commandée ni essayée, comme celles de thyra (`banc-essai`).
 - **Le poids réel des chiens et la densité des croquettes** : ils changent l’autonomie, pas la conception.
 

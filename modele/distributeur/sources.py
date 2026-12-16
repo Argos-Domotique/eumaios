@@ -1,5 +1,5 @@
 """Ce que le modèle relit ailleurs, sans le recopier : les cotes et les masses
-des composants achetés (composants/composants.json), la forme de la carte
+des composants achetés et de la cuve (composants/composants.json), la forme de la carte
 (docs-site/static/electronique/fabrication/fabrication.json).
 
 Une cote y est une phrase (« Ø 36,8 × 72,6 mm, plus 22 mm d’axe… »). On n’en lit
@@ -42,6 +42,16 @@ def _composants() -> dict:
 
 def composant(id_: str) -> dict:
     return next(c for c in _composants()["composants"] if c["id"] == id_)
+
+
+def achat_carte(id_: str) -> dict:
+    """Un article acheté en plus de la carte : le bouton, le voyant."""
+    return next(c for c in _composants()["achatsCarte"]["composants"] if c["id"] == id_)
+
+
+def reservoir() -> dict:
+    """La cuve retenue : son diamètre, son épaisseur, la pente de son entonnoir."""
+    return next(r for r in _composants()["reservoirs"] if r["role"] == "retenu")
 
 
 def _technique(id_: str, champ: str) -> str | None:

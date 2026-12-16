@@ -271,6 +271,34 @@ test('un remplaçant doit dire ce qu’il change pour la carte et pour les plans
   refuse(donnees([composant({remplacants: [remplacant({ecarts: undefined})]})], 10.1), /R-2.*carte/);
 });
 
+// --- Les cuves comparées pour le réservoir ---
+
+const cuve = (champs = {}) => ({
+  reference: 'C-1', vendeur: 'Vendeur', lien: 'https://exemple.fr/c-1', date: '2026-12-16', prixEur: 100,
+  prixNote: 'TTC', cotes: '40 L', fond: 'entonnoir', sortie: '140 mm', declare: 'rien', avis: 'bien',
+  role: 'retenu', diametreMm: 400, epaisseurMm: 1.5, penteDeg: 60, ...champs,
+});
+const avecCuves = (...reservoirs) => donnees([composant()], 10.1, {reservoirs});
+
+test('plusieurs cuves publiées, plastique et inox, dont une seule est retenue', () => {
+  const matiere = (motif) => publiee.reservoirs.filter((r) => motif.test(r.reference)).length;
+  assert.ok(matiere(/inox/) >= 2 && matiere(/PEHD|polyéthylène/) >= 2);
+  assert.equal(publiee.reservoirs.filter((r) => r.role === 'retenu').length, 1);
+});
+
+test('une cuve sur devis a un prix null, jamais 0 ni absent', () => {
+  assert.deepEqual(erreurs(avecCuves(cuve({prixEur: null}))), []);
+  for (const prixEur of [0, undefined]) refuse(avecCuves(cuve({prixEur})), /C-1.*prixEur/);
+});
+
+test('une cuve sans source, date, déclaration ou cote relue par le modèle est refusée', () => {
+  for (const champ of ['lien', 'date', 'declare', 'avis', 'cotes', 'diametreMm', 'penteDeg']) {
+    refuse(avecCuves(cuve({[champ]: undefined})), new RegExp(`C-1.*${champ}`));
+  }
+  refuse(avecCuves(cuve(), cuve()), /une seule/);
+  refuse(avecCuves(cuve({role: 'ecarte'})), /une seule/);
+});
+
 // --- Ce qui s’achète en plus de la carte électronique (achatsCarte) ---
 
 const achat = (champs = {}) =>

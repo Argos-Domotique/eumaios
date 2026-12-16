@@ -3,7 +3,7 @@ thyra (modele/porte/piece.py)."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import FreeCAD
 import Part
@@ -124,6 +124,15 @@ class Collecte:
                       locale(forme), position, masse_g, tuple((locale(f), t) for f, t in teintes), sous_groupe)
         self.par_groupe[groupe].append(piece)
         return piece
+
+    def percer(self, nom: str, outils: list[Part.Shape]) -> None:
+        """Retire ces formes, à leur place, d’une pièce déjà ajoutée."""
+        for pieces in self.par_groupe.values():
+            for i, piece in enumerate(pieces):
+                if piece.nom == nom:
+                    forme = piece.forme.cut(outils)
+                    forme.translate(-piece.position)
+                    pieces[i] = replace(piece, locale=forme)
 
     def liste(self) -> list[Piece]:
         return [piece for g in self.groupes for piece in self.par_groupe[g]]

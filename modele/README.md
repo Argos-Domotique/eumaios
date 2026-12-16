@@ -8,6 +8,7 @@ Le modèle paramétrique du distributeur, en Python, piloté par FreeCAD. Géné
 | `generer.py` | Script `freecadcmd` : régénère les livrables. |
 | `distributeur/sources.py` | Relit les cotes et les masses des composants dans `composants/composants.json`, et la forme de la carte dans `docs-site/static/electronique/fabrication/fabrication.json`. Une phrase qui ne donne plus sa cote est refusée. |
 | `distributeur/dosage.py` | Le bloc de dosage en détail : pièces, vis, positions du bec et du bac, charge du capteur, places des remplaçants. |
+| `distributeur/corps.py` | Le corps, le réservoir, la carte et la batterie : anneaux, porte, trappe, couvercle et son verrou, façade. La cuve est relue dans `composants.json` (`reservoirs`). |
 | `distributeur/impression.py` | Les pièces imprimées : paroi, taille, volume et prix, comparés à l’estimation de `composants.json`. |
 | `distributeur/modele.py` | Construit l’îlot, groupe par groupe, et trouve les pièces qui se traversent (`Modele.traversees`). |
 | `distributeur/piece.py` | Une pièce : forme, matière, masse (celle du vendeur, sinon volume × densité estimée). |
@@ -19,10 +20,14 @@ Le modèle paramétrique du distributeur, en Python, piloté par FreeCAD. Géné
 
 ## Ce qui reste à dessiner
 
-Le bloc de dosage est dessiné, sauf les vis et la colle de son châssis en bois, ses câbles et les leviers des microrupteurs. Du corps, du réservoir, du socle et de l’eau, seuls les grands volumes le sont.
+Le bloc de dosage est dessiné, sauf les vis et la colle de son châssis en bois, ses câbles et les leviers des microrupteurs. Le corps l’est, sauf les vis du pied, de la trappe et des tasseaux, et les câbles. Du socle et de l’eau, seuls les grands volumes le sont.
 
 À savoir pour la suite :
 
+- **Cuve** : sortie de 140 mm, hauteur de 438 mm, anses et couvercle percé sont à confirmer par le fabricant, avec le prix et une déclaration écrite.
+- **Façade** : la longueur du bouton et du voyant dans le corps est estimée.
+- **Cordons** : ceux de `composants.json` sont trop courts jusqu’au bouton (environ 70 cm) et au capteur de niveau (environ 1,20 m).
+- **Lest** : le calcul s’en passe de justesse ; les 10 kg restent, car les masses sont estimées.
 - **Réservoir** : rien ne le ferme quand le doseur est retiré. Il faut le vider avant, ou dessiner une tirette.
 - **Servomoteurs** : la hauteur de leurs pattes est estimée (`AXE_SERVO`, `PATTES_SERVO`), à mesurer sur la pièce.
 - **Grosse vis de repli** : elle n’a pas sa place. Les 7 cm annoncés sur la page : un tube d’environ 110 mm, une goulotte de 70 mm et une trémie de 60 mm, soit 240 mm, contre 167 mm pour le carter actuel et sa trémie.
