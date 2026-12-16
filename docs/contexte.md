@@ -20,7 +20,7 @@ Nourrir des chiens et des chats demande une présence à chaque repas. Eumaios g
 - **À l’intérieur, au sec.**
 - **Réservoir de 40 L**, environ 14 kg. Objectif : au moins 7 jours pour 6 chats et 4 chiens ; moins pour 10 grands chiens (tableau plus bas). À ne pas remplir pour plus de 2 à 3 semaines, pour garder les croquettes fraîches.
 - **Deux repas par jour par défaut, réglables de 1 à 6**, en grammes par gamelle et par repas, avec un maximum par gamelle et par jour, réglable.
-- **L’eau dans un bloc séparé**, pour garder croquettes et électronique au sec : bidon amovible de 10 L, remplissage par gravité sans moteur ni courant, capteur de niveau bas.
+- **L’eau** ~~dans un bloc séparé~~ dans un compartiment séparé du même meuble depuis `plans-distributeur` (ci-dessous), pour garder croquettes et électronique au sec : bidon amovible de 10 L, remplissage par gravité sans moteur ni courant, capteur de niveau bas.
 - **Prise de courant et batterie de secours** : une coupure ne fait sauter aucun repas.
 - **Blocage** : le doseur recule, réessaie 3 fois, s’arrête, allume un voyant et le signale sur la page. **Repas manqué** : servi s’il a moins de 2 heures de retard, sinon sauté. Jamais de double portion.
 - **Wi-Fi de la maison** : le module rejoint un réseau existant et n’en crée jamais. Le nom et le mot de passe du réseau se donnent par USB, depuis une page du site, comme l’installation du programme de thyra. Les repas continuent sans Wi-Fi.
@@ -37,7 +37,7 @@ Spec : [`docs/specs/choix-doseur.md`](specs/choix-doseur.md). Sources : `docs/de
 - **Doseur : une roue à palettes souples**, la grosse vis en repli ([ADR 0002](adr/0002-une-roue-a-palettes-souples.md)). Choisi sur dossier, à éprouver au `banc-essai`.
 - **Croquettes jusqu’à 20 mm.**
 - **Pesée basculante, 250 g au plus par versement** ; ± 5 g par portion, l’écart étant reporté sur le repas suivant. Cela précise l’[ADR 0001](adr/0001-une-seule-pesee-et-un-bec-pivotant.md) : une portion de plus de 250 g demande plusieurs versements avant de passer à la gamelle suivante.
-- **Gamelles en arc de cercle devant le module**, dos au mur, pour un bec mû par un servomoteur.
+- ~~**Gamelles en arc de cercle devant le module**, dos au mur~~, remplacé par l’îlot de `plans-distributeur` (ci-dessous). Le bec reste mû par un servomoteur.
 - **Bloc secteur hors du module**, 18 V et 60 W (calcul sur la page « Choix du doseur et des composants ») : jamais de 230 V à l’intérieur. **Batterie au plomb 12 V 7 Ah** rechargée par la carte, pour au moins 24 heures. ~~Piles à changer~~ : écartées, la recharge doit être automatique.
 - **Matières au contact des croquettes** : PA12 alimentaire de Sculpteo (repli Oceanz) pour la roue, son carter, le bac de la pesée et le bec ; silicone de Persicaner pour les palettes. Aucune commande avant d’avoir reçu leurs déclarations.
 - **Budget** : un repère de 350 € pour le doseur, la pesée, le bec, les moteurs, les capteurs et la batterie. Ce n’est pas le coût du distributeur entier. Le total estimé le dépasse : 478 à 971 €, surtout à cause des pièces imprimées.
@@ -60,6 +60,20 @@ Spec : [`docs/specs/carte-electronique.md`](specs/carte-electronique.md).
 - **Chez JLCPCB** : assemblage « Economic » et finition « HASL(with lead) », sans laquelle le site impose l’assemblage « Standard », plus cher. Un article réservé à « Standard » est donc à éviter. Fichiers déposés et aperçu contrôlé le 16 décembre 2026, sans commander.
 - **Première mise sous tension** : des contrôles au multimètre (`electronique/controles.py`), sur des bornes déjà nommées, donc sans toucher au circuit contrôlé chez JLCPCB. Sans batterie, la sortie du chargeur saute sans cesse : une résistance la remplace. Une alimentation réglable sert à vérifier la coupure basse.
 - **Rien n’est acheté dans cette version** : la carte est achetée et essayée au `banc-essai`.
+
+## Décidé le 16 décembre 2026 (grilling de `plans-distributeur`)
+
+Spec : [`docs/specs/plans-distributeur.md`](specs/plans-distributeur.md). Les cotes viennent d’esquisses ; le modèle les fixera.
+
+- **Un îlot posé au sol, sans fixation** ([ADR 0004](adr/0004-un-ilot-pose-au-sol.md)) : environ 90 cm de large, 1,32 m de long, 1,27 m de haut. Un lest caché de 10 à 15 kg si le calcul de stabilité le demande.
+- **Six places identiques**, au sol, pour des gamelles de 24 cm au plus, autour du bec sur environ 260°. ~~Gamelles surélevées pour les grands chiens~~ : écartées, les études se contredisent et le sol est jugé plus prudent.
+- **Corps rond blanc cassé, socle et couvercle en bois clair** : contreplaqué cintrable sur des anneaux découpés sur commande. Le propriétaire colle, visse, ponce et peint.
+- **Réservoir rempli par le haut, retiré vide**, sans fenêtre. Plastique alimentaire avec déclaration si possible, sinon inox.
+- **Bec caché par un cône fixe**, sauf le bout. **Porte arrière** pour sortir doseur, pesée et bec sans outil ; carte et batterie dans un compartiment fermé.
+- **Eau dans le meuble**, à l’arrière du socle, dans son propre compartiment.
+- **Câble 18 V** au ras du sol, à l’arrière, avec rallonge et passe-câble : jusqu’à 2 m de la prise. Position conseillée : l’arrière à environ 80 cm d’un mur.
+- **Bloc de dosage** monté et essayé seul au `banc-essai`, avant d’acheter le reste.
+- **Repère de 1 200 € pour le distributeur complet**, cartes comprises, sans plafond strict. Devis faits avec le propriétaire, sans commander.
 
 ## La structure, reprise de thyra
 
@@ -96,7 +110,8 @@ Ces 10 animaux ensemble boivent environ 6 à 8 L par jour : le bidon de 10 L se 
 - **Des croquettes de tailles différentes**, du chat au grand chien, dans un même doseur (`banc-essai`).
 - **Le contact de plusieurs jours avec le PA12 imprimé** : les fabricants n’ont essayé qu’un contact court. À demander à Sculpteo avant toute commande ; la demande est prête sur la page « Choix du doseur et des composants ».
 - **Le prix des pièces imprimées** : à réduire au dessin, puis à confirmer par un devis (`plans-distributeur`).
-- **La distance et la hauteur des 6 gamelles devant le bec**, pour des chats comme pour de grands chiens (`plans-distributeur`).
+- **La stabilité de l’îlot sans fixation**, face à un grand chien (`plans-distributeur`).
+- **Le réservoir** : une cuve du commerce avec déclaration alimentaire, ou de l’inox (`plans-distributeur`).
 - **La preuve de la carte** : jamais commandée ni essayée, comme celles de thyra (`banc-essai`).
 - **Le poids réel des chiens et la densité des croquettes** : ils changent l’autonomie, pas la conception.
 

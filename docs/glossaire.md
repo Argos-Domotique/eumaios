@@ -13,6 +13,9 @@
 - **Report** — l’écart entre les grammes voulus et les grammes servis, rattrapé au repas suivant de la même gamelle. Un repas sauté n’est pas reporté.
 - **Maximum par jour** — les grammes qu’une gamelle ne peut pas dépasser en une journée, quels que soient les réglages.
 - **Blocage** — les croquettes ne descendent plus alors que le réservoir n’est pas vide : le moteur du doseur force, ne tourne plus, ou le poids ne monte plus.
-- **Bloc d’eau** — l’élément séparé, posé à côté du module, dont le bidon amovible remplit une gamelle d’eau par gravité.
+- **Bloc d’eau** — le compartiment à l’arrière du socle, séparé des croquettes et de l’électronique, dont le bidon amovible remplit une gamelle d’eau par gravité.
+- **Socle** — la base en bois du module, posée au sol, qui porte le corps, les gamelles et le bloc d’eau.
+- **Corps** — la partie haute et ronde du module, qui cache le réservoir, le bloc de dosage, la carte et la batterie.
+- **Bloc de dosage** — le doseur, la pesée et le bec, assemblés pour se monter et s’essayer seuls, puis entrer dans le corps.
 - **Page de réglages** — la page servie par le module sur le Wi-Fi de la maison, pour lire son état et changer ses repas.
 - **Repli** — le composant ou la solution à prendre si celui qui est retenu ne convient pas. Il se branche sur la même carte.
