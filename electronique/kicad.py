@@ -198,30 +198,24 @@ def _gabarit_dipole(forme: str) -> Gabarit:
                [Sym("polyline"), [Sym("pts"), _xy(0.508, 0), _xy(2.54, 0)], trait, _remplissage()],
                [Sym("polyline"), [Sym("pts"), _xy(-1.778, 1.778), _xy(-1.016, 1.778)], _trait(0.1524), _remplissage()],
                [Sym("polyline"), [Sym("pts"), _xy(-1.397, 2.159), _xy(-1.397, 1.397)], _trait(0.1524), _remplissage()]],
-        "D": [[Sym("polyline"), [Sym("pts"), _xy(-1.27, 1.27), _xy(-1.27, -1.27), _xy(1.27, 0), _xy(-1.27, 1.27)],
-               trait, _remplissage()],
-              [Sym("polyline"), [Sym("pts"), _xy(1.27, 1.27), _xy(1.27, -1.27)], trait, _remplissage()],
-              [Sym("polyline"), [Sym("pts"), _xy(-2.54, 0), _xy(2.54, 0)], trait, _remplissage()]],
+        "DK": [[Sym("polyline"), [Sym("pts"), _xy(-1.27, 1.27), _xy(-1.27, -1.27), _xy(1.27, 0), _xy(-1.27, 1.27)],
+                trait, _remplissage()],
+               [Sym("polyline"), [Sym("pts"), _xy(1.27, 1.27), _xy(1.27, -1.27)], trait, _remplissage()],
+               [Sym("polyline"), [Sym("pts"), _xy(-2.54, 0), _xy(2.54, 0)], trait, _remplissage()]],
         "L": [[Sym("rectangle"), [Sym("start"), -2.54, 1.016], [Sym("end"), 2.54, -1.016], trait,
                _remplissage("outline")]],
-        "SW": [[Sym("circle"), [Sym("center"), -1.778, 0], [Sym("radius"), 0.508], trait, _remplissage()],
-               [Sym("circle"), [Sym("center"), 1.778, 0], [Sym("radius"), 0.508], trait, _remplissage()],
-               [Sym("polyline"), [Sym("pts"), _xy(-1.27, 0.254), _xy(1.778, 1.524)], trait, _remplissage()],
-               [Sym("polyline"), [Sym("pts"), _xy(-2.54, 0), _xy(-2.286, 0)], trait, _remplissage()],
-               [Sym("polyline"), [Sym("pts"), _xy(2.286, 0), _xy(2.54, 0)], trait, _remplissage()]],
     }
     # « DK » : la diode des empreintes, dont la broche 1 est la cathode (à droite).
-    dessins["DK"] = dessins["D"]
     gauche, droite = ("2", "1") if forme == "DK" else ("1", "2")
     corps = [Sym("symbol"), f"{forme}_0_1", *dessins[forme]]
     unite = [Sym("symbol"), f"{forme}_1_1", _broche(gauche, "~", -3.81, 0, 0, 1.27),
              _broche(droite, "~", 3.81, 0, 180, 1.27)]
-    lettre = {"R": "R", "F": "F", "C": "C", "CP": "C", "D": "D", "SW": "S", "L": "L", "DK": "D"}[forme]
+    lettre = {"R": "R", "F": "F", "C": "C", "CP": "C", "L": "L", "DK": "D"}[forme]
     expr = _entete(nom, lettre, False) + [corps, unite]
     return Gabarit(nom, expr, {gauche: (-3.81, 0, "gauche"), droite: (3.81, 0, "droite")}, 2.54, 3.81)
 
 
-DIPOLES = ("R", "F", "C", "CP", "D", "SW", "L", "DK")
+DIPOLES = ("R", "F", "C", "CP", "L", "DK")
 
 
 def gabarits(composants=COMPOSANTS) -> dict[str, Gabarit]:

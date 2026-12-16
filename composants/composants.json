@@ -61,7 +61,7 @@
           "date": "2026-12-15",
           "note": "capteur à effet Hall, qui repère le départ du 17HM15-0904S",
           "ecarts": {
-            "carte": "Une entrée de plus, avec résistance de rappel ; sous 5 V, vérifier que le signal ne dépasse pas 3,3 V",
+            "carte": "Aucun : il se branche sur son propre connecteur, J13, qui accepte son signal en 5 V",
             "plans": "Une place de 29 × 15 × 7 mm près du bec, et un aimant sur le bec"
           }
         }
@@ -221,7 +221,7 @@
           "statut": "verifie",
           "date": "2026-12-15",
           "ecarts": {
-            "carte": "Cosses de 6,35 mm au lieu de 4,8 ; charge à 14,4 V sans maintien à 13,5 V ; jamais de charge sous 0 °C",
+            "carte": "Aucun : même connecteur, J2, avec des cosses de 6,35 mm au lieu de 4,8 ; poser le cavalier JP1 pour charger à 14,4 V, sinon 13,6 V",
             "plans": "Aucun pour le logement : même base, 2 mm de moins en hauteur ; 1,1 kg de moins"
           }
         }
@@ -248,7 +248,7 @@
           "date": "2026-12-15",
           "note": "fiche de 5,5 × 2,5 mm au lieu de 5,5 × 2,1 mm",
           "ecarts": {
-            "carte": "Une embase de 5,5 × 2,5 mm au lieu de 5,5 × 2,1 ; jusqu’à 19,76 V en entrée",
+            "carte": "Aucun : un adaptateur de fiche, de 5,5 × 2,5 à 5,5 × 2,1 mm ; la carte accepte ses 19,76 V",
             "plans": "Aucun dans le module ; bloc plus grand, posé dehors"
           }
         }

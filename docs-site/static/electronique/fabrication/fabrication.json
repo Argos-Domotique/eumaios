@@ -4702,7 +4702,6 @@
       "stock": 27272,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C7498148",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "BT2"
@@ -4715,7 +4714,6 @@
       "stock": 55409,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C2836442",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "C1",
@@ -4732,7 +4730,6 @@
       "stock": 34038497,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C14663",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "C2",
@@ -4780,7 +4777,6 @@
       "stock": 14143907,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C15849",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "C4",
@@ -4803,7 +4799,6 @@
       "stock": 3679836,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C13585",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "C5",
@@ -4824,7 +4819,6 @@
       "stock": 2317550,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C1653",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "C14"
@@ -4837,7 +4831,6 @@
       "stock": 5492935,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C15850",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "C16",
@@ -4855,7 +4848,6 @@
       "stock": 465916,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C64705",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "C19"
@@ -4868,7 +4860,6 @@
       "stock": 2519126,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C12891",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "C22",
@@ -4889,7 +4880,6 @@
       "stock": 770809,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C21117",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "C29",
@@ -4904,7 +4894,6 @@
       "stock": 7950,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C151257",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "D1",
@@ -4918,7 +4907,6 @@
       "stock": 28337,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C135499",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "D2",
@@ -4934,7 +4922,6 @@
       "stock": 1643828,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C8598",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "D4"
@@ -4947,7 +4934,6 @@
       "stock": 1541004,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C2986030",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "D5"
@@ -4960,7 +4946,6 @@
       "stock": 44778,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C381116",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "J1"
@@ -4973,7 +4958,6 @@
       "stock": 34500,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C2915639",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "J2",
@@ -4993,7 +4977,6 @@
       "stock": 3390,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C190819",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "J5",
@@ -5007,7 +4990,6 @@
       "stock": 854553,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C2691448",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "J7",
@@ -5022,7 +5004,6 @@
       "stock": 50096,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C7430359",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "J9",
@@ -5038,7 +5019,6 @@
       "stock": 13657,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C42431840",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "J10",
@@ -5052,7 +5032,6 @@
       "stock": 47761,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C2915641",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "J12",
@@ -5067,7 +5046,6 @@
       "stock": 94719,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C160404",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "J18",
@@ -5081,7 +5059,6 @@
       "stock": 115512,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C32713268",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "JP1",
@@ -5095,7 +5072,6 @@
       "stock": 112919,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C177243",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "L1"
@@ -5108,7 +5084,6 @@
       "stock": 18866,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C705343",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "L2",
@@ -5122,7 +5097,6 @@
       "stock": 19110,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C57254",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "L3"
@@ -5135,7 +5109,6 @@
       "stock": 22801,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C41376161",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "P1",
@@ -5149,7 +5122,6 @@
       "stock": 32591,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C16072",
-      "stock_a_confirmer": false,
       "remplacant": "AO4407C (C469397), mêmes broches",
       "references": [
         "Q1",
@@ -5165,7 +5137,6 @@
       "stock": 4717,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C477943",
-      "stock_a_confirmer": false,
       "remplacant": "AO4828 (C357835), mêmes broches",
       "references": [
         "Q2",
@@ -5182,7 +5153,6 @@
       "stock": 4838449,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C8545",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "Q3",
@@ -5200,7 +5170,6 @@
       "stock": 17803441,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C25803",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R1",
@@ -5227,7 +5196,6 @@
       "stock": 2612374,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C22809",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R4",
@@ -5242,7 +5210,6 @@
       "stock": 4909033,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C22859",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R5",
@@ -5256,7 +5223,6 @@
       "stock": 8441,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C137800",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R6"
@@ -5269,7 +5235,6 @@
       "stock": 43180432,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C25804",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R7",
@@ -5316,7 +5281,6 @@
       "stock": 37736,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C5375473",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R8"
@@ -5329,7 +5293,6 @@
       "stock": 32849166,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C21190",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R9",
@@ -5351,7 +5314,6 @@
       "stock": 216660,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C728585",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R10"
@@ -5364,7 +5326,6 @@
       "stock": 25712,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C136964",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R11"
@@ -5377,7 +5338,6 @@
       "stock": 3413059,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C23193",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R12",
@@ -5401,7 +5361,6 @@
       "stock": 5380509,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C4190",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R13",
@@ -5415,7 +5374,6 @@
       "stock": 8544,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C185324",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R14",
@@ -5430,7 +5388,6 @@
       "stock": 13600214,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C23186",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R15"
@@ -5443,7 +5400,6 @@
       "stock": 614529,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C23153",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R16",
@@ -5458,7 +5414,6 @@
       "stock": 5591764,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C22935",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R17",
@@ -5474,7 +5429,6 @@
       "stock": 83436,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C515607",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R20"
@@ -5487,7 +5441,6 @@
       "stock": 14972,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C326732",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R21"
@@ -5500,7 +5453,6 @@
       "stock": 27430,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C141689",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R22"
@@ -5513,7 +5465,6 @@
       "stock": 2266804,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C31850",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R26"
@@ -5526,7 +5477,6 @@
       "stock": 468827,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C123419",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R28"
@@ -5539,7 +5489,6 @@
       "stock": 6334970,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C4184",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R30"
@@ -5552,7 +5501,6 @@
       "stock": 197697,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C22897",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R32"
@@ -5565,7 +5513,6 @@
       "stock": 3563,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C2985727",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R40",
@@ -5579,7 +5526,6 @@
       "stock": 2133054,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C4216",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R43",
@@ -5593,7 +5539,6 @@
       "stock": 17470982,
       "de_base": true,
       "page": "https://jlcpcb.com/partdetail/C23162",
-      "stock_a_confirmer": false,
       "remplacant": null,
       "references": [
         "R98",
@@ -5607,7 +5552,6 @@
       "stock": 5700,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C53712",
-      "stock_a_confirmer": false,
       "remplacant": "aucun de même forme chez un autre fabricant ; même puce en petite bobine : BQ24650RVAT (C2876745)",
       "references": [
         "U2"
@@ -5620,7 +5564,6 @@
       "stock": 10396,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C33002",
-      "stock_a_confirmer": false,
       "remplacant": "aucun de même forme ; même puce en petite bobine : TPS3700DDCT (C702147)",
       "references": [
         "U3"
@@ -5633,7 +5576,6 @@
       "stock": 10181,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C841384",
-      "stock_a_confirmer": false,
       "remplacant": "LMR33640DDDAR (C1852154), 4 A, mêmes broches",
       "references": [
         "U4"
@@ -5646,7 +5588,6 @@
       "stock": 13873,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C3200405",
-      "stock_a_confirmer": false,
       "remplacant": "TPS62933FDRLR (C5219272), mêmes broches",
       "references": [
         "U5",
@@ -5660,7 +5601,6 @@
       "stock": 93463,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C23380830",
-      "stock_a_confirmer": false,
       "remplacant": "TPAP2112K-3.3TRG1 (C3021085), mêmes broches",
       "references": [
         "U6"
@@ -5673,7 +5613,6 @@
       "stock": 2539,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C114178",
-      "stock_a_confirmer": false,
       "remplacant": "aucun de même forme chez un autre fabricant ; le DRV8701E a les mêmes broches mais une autre commande",
       "references": [
         "U7",
@@ -5687,7 +5626,6 @@
       "stock": 5524,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C485072",
-      "stock_a_confirmer": false,
       "remplacant": "toute porte 74LVC00A en SO-14, mêmes broches ; aucune autre relevée en stock",
       "references": [
         "U8",
@@ -5701,7 +5639,6 @@
       "stock": 12802,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C80500",
-      "stock_a_confirmer": false,
       "remplacant": "SN74LVC2G17DCKR (C50714), mêmes broches",
       "references": [
         "U9",
@@ -5715,7 +5652,6 @@
       "stock": 6092,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C130204",
-      "stock_a_confirmer": false,
       "remplacant": "TCA9555PWR (C465732), mêmes broches",
       "references": [
         "U13"
@@ -5728,7 +5664,6 @@
       "stock": 185710,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C6705483",
-      "stock_a_confirmer": false,
       "remplacant": "aucun de même forme chez un autre fabricant ; même puce sous un autre article (C43656), ou un convertisseur externe sur J16",
       "references": [
         "U15"
@@ -5741,7 +5676,6 @@
       "stock": 1072,
       "de_base": false,
       "page": "https://jlcpcb.com/partdetail/C9866",
-      "stock_a_confirmer": false,
       "remplacant": "DS3231S#T&R (C2651514), mêmes broches, stock non relevé",
       "references": [
         "U16"

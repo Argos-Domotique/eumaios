@@ -4,8 +4,10 @@ import json
 import pytest
 
 import capteurs
+import courants
 import energie
 import moteurs
+import pcb
 from carte import AFFECTATION_ESP32, AFFECTATION_EXTENSION, COMPOSANTS, CONNECTEURS, composant, reseaux
 from generer import DEPOT
 
@@ -37,12 +39,12 @@ def test_chaque_capteur_et_chaque_repli_a_un_connecteur_a_la_bonne_tension_et_au
     pieces = {p["reference"] for a in achats if a["groupe"] == "Capteurs" for p in [a, *a["remplacants"]]}
     assert pieces - {"HX711"} == set(BESOINS)  # la puce HX711 est posée sur la carte
     for piece, (mini, maxi, courant) in BESOINS.items():
-        branchements = [c for c in CONNECTEURS if piece in c.get("pieces", ())]
+        branchements = [c for c in CONNECTEURS if piece in c.pieces]
         assert branchements, piece
         for c in branchements:
-            a = capteurs.alimentation(c["reference"])
-            assert mini <= a.mini_V and a.maxi_V <= maxi, (piece, c["reference"])
-            assert a.courant_A >= courant, (piece, c["reference"])
+            a = capteurs.alimentation(c.reference)
+            assert mini <= a.mini_V and a.maxi_V <= maxi, (piece, c.reference)
+            assert a.courant_A >= courant, (piece, c.reference)
 
 
 @pytest.mark.parametrize("reference, broches", [
@@ -57,7 +59,7 @@ def test_les_broches_de_chaque_connecteur_de_capteur(reference, broches):
 
 
 def test_la_reserve_a_deux_contacts_et_une_prise_i2c():
-    references = {c["reference"] for c in CONNECTEURS if c.get("reserve")}
+    references = {c.reference for c in CONNECTEURS if c.reserve}
     assert {"J23", "J24", "J25"} <= references
     assert [(b.nom, b.reseau) for b in composant("J25").broches] == [
         (b.nom, b.reseau) for b in composant("J18").broches]
@@ -190,7 +192,7 @@ def test_chaque_couleur_se_voit_sans_depasser_ce_qu_une_led_supporte():
 # --- Consommation ------------------------------------------------------------------------------------
 
 def test_chaque_tension_suffit_quand_tout_consomme_en_meme_temps():
-    for rail, disponible in (("3,3 V", 0.6), ("5 V", 3.0)):
+    for rail, disponible in energie.COURANTS_MAX_A.items():
         assert 0 < capteurs.courant_total(rail) < disponible
 
 
@@ -199,7 +201,15 @@ def test_la_consommation_tient_dans_la_pointe_comptee_par_le_bilan():
 
 
 def test_le_regulateur_3_3_volts_ne_surchauffe_pas():
-    assert capteurs.temperature_regulateur_3v3(ambiante=40) < 125
+    assert capteurs.temperature_regulateur_3v3(40, energie.COURANTS_MAX_A["3,3 V"]) < 125
+
+
+def test_les_pistes_les_plus_fines_portent_le_courant_annonce_en_5_volts():
+    pistes, traversees = pcb.pistes_du_routeur()
+    courant = energie.COURANTS_MAX_A["5 V"]
+    for reseau in ("5V_SW", "+5V"):
+        assert min(p.largeur for p in pistes if p.reseau == reseau) >= courants.largeur_min(courant)
+    assert min(courants.courant_d_une_traversee(t.percage) for t in traversees if t.reseau == "+5V") >= courant
 
 
 def test_chaque_connecteur_de_capteur_est_dans_la_consommation():

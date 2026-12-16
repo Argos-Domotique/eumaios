@@ -11,12 +11,10 @@ import math
 from dataclasses import dataclass
 
 import energie
+import moteurs
 
-PUISSANCE_BLOC_W = 60
-TENSION_MOTEUR_V = 12
 RENDEMENT_PILOTE = 0.95       # pilote du moteur, sans convertisseur : 0,2 Ω sous 3 A
 RENDEMENT_CHARGEUR = 0.90
-RENDEMENT_6V = 0.90
 COURANT_SERVOMOTEUR_BLOQUE_A = 1.8
 
 PUISSANCE_MOYENNE_W = 1.0     # carte et Wi-Fi, prise sur V_MODULE
@@ -48,7 +46,7 @@ def puissance_du_bloc(courant_doseur_A: float, cavalier: bool = False) -> dict:
     diode = _perte_diode(energie.ENTREE_V[0])
     charge = (energie.tension_de_charge(cavalier).maxi * energie.courant_de_charge().maxi
               / RENDEMENT_CHARGEUR * diode)
-    doseur = TENSION_MOTEUR_V * courant_doseur_A / RENDEMENT_PILOTE * diode
+    doseur = moteurs.TENSION_MOTEUR_V * courant_doseur_A / RENDEMENT_PILOTE * diode
     carte = energie.PUISSANCE_CARTE_POINTE_W / energie.RENDEMENT_CARTE * diode
     total = charge + doseur + carte
     return {
@@ -59,13 +57,13 @@ def puissance_du_bloc(courant_doseur_A: float, cavalier: bool = False) -> dict:
             {"poste": "Carte et Wi-Fi, en pointe", "puissance_W": round(carte, 1)},
         ],
         "total_W": round(total, 1),
-        "marge_W": round(PUISSANCE_BLOC_W - total, 1),
+        "marge_W": round(energie.PUISSANCE_BLOC_W - total, 1),
     }
 
 
 def puissance_servomoteurs_W() -> float:
     """Les deux servomoteurs bloqués ensemble, sans le doseur ni la charge."""
-    return (2 * COURANT_SERVOMOTEUR_BLOQUE_A * energie.tension_6v().nominal / RENDEMENT_6V
+    return (2 * COURANT_SERVOMOTEUR_BLOQUE_A * energie.tension_6v().nominal / energie.RENDEMENT_6V
             * _perte_diode(energie.ENTREE_V[0]))
 
 

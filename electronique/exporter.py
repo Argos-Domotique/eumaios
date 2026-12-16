@@ -42,7 +42,7 @@ def normaliser_svg(contenu: str) -> str:
     return _DATE_SVG.sub(r"\1</title>", contenu)
 
 
-def _kicad_cli(sortie: Path, arguments: list[str], docker: bool = False) -> None:
+def lancer_kicad_cli(sortie: Path, arguments: list[str], docker: bool = False) -> None:
     """Lance kicad-cli. ``{depot}`` et ``{sortie}`` dans les arguments désignent
     le dépôt et le dossier de sortie, montés en /w et /out sous Docker."""
     if shutil.which("kicad-cli") and not docker:
@@ -61,8 +61,8 @@ def exporter(docker: bool = False) -> dict[str, bytes]:
     """Les exports du schéma, normalisés : nom de fichier → contenu."""
     with tempfile.TemporaryDirectory() as tmp:
         sortie = Path(tmp)
-        _kicad_cli(sortie, ["sch", "export", "pdf", "-o", f"{{sortie}}/{NOM}.pdf", _SOURCE], docker)
-        _kicad_cli(sortie, ["sch", "export", "svg", "-o", "{sortie}", _SOURCE], docker)
+        lancer_kicad_cli(sortie, ["sch", "export", "pdf", "-o", f"{{sortie}}/{NOM}.pdf", _SOURCE], docker)
+        lancer_kicad_cli(sortie, ["sch", "export", "svg", "-o", "{sortie}", _SOURCE], docker)
         pdf = normaliser_pdf((sortie / f"{NOM}.pdf").read_bytes())
         svg = normaliser_svg((sortie / f"{SCHEMA.stem}.svg").read_text("utf-8"))
     return {f"{NOM}.pdf": pdf, f"{NOM}.svg": svg.encode("utf-8")}
@@ -71,8 +71,24 @@ def exporter(docker: bool = False) -> dict[str, bytes]:
 def verifier_erc(docker: bool = False) -> None:
     """Échoue sur la moindre violation des règles électriques de KiCad."""
     with tempfile.TemporaryDirectory() as tmp:
-        _kicad_cli(Path(tmp), ["sch", "erc", "--severity-all", "--exit-code-violations",
-                               "-o", "{sortie}/erc.rpt", _SOURCE], docker)
+        lancer_kicad_cli(Path(tmp), ["sch", "erc", "--severity-all", "--exit-code-violations",
+                                     "-o", "{sortie}/erc.rpt", _SOURCE], docker)
+
+
+def ecrire_ou_comparer(dossier: Path, fichiers: dict[str, bytes], source: str, verifier: bool) -> int:
+    """Écrit ``fichiers`` dans ``dossier`` ou, pour ``verifier``, les compare à ceux
+    qui y sont. Rend le code de sortie du script."""
+    if not verifier:
+        dossier.mkdir(parents=True, exist_ok=True)
+        for nom, contenu in fichiers.items():
+            (dossier / nom).write_bytes(contenu)
+            print((dossier / nom).relative_to(DEPOT))
+        return 0
+    differents = [nom for nom, contenu in fichiers.items()
+                  if not (dossier / nom).is_file() or (dossier / nom).read_bytes() != contenu]
+    for nom in differents:
+        print(f"{nom} ne correspond plus à {source}", file=sys.stderr)
+    return 1 if differents else 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -82,18 +98,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--docker", action="store_true", help="kicad-cli de l’image Docker même s’il est installé")
     args = parser.parse_args(argv)
     exports = exporter(args.docker)
-    if not args.verifier:
-        LIVRABLES.mkdir(parents=True, exist_ok=True)
-        for nom, contenu in exports.items():
-            (LIVRABLES / nom).write_bytes(contenu)
-            print((LIVRABLES / nom).relative_to(DEPOT))
-        return 0
-    verifier_erc(args.docker)
-    differents = [nom for nom, contenu in exports.items()
-                  if not (LIVRABLES / nom).is_file() or (LIVRABLES / nom).read_bytes() != contenu]
-    for nom in differents:
-        print(f"{nom} ne correspond plus à electronique/eumaios.kicad_sch", file=sys.stderr)
-    return 1 if differents else 0
+    if args.verifier:
+        verifier_erc(args.docker)
+    return ecrire_ou_comparer(LIVRABLES, exports, "electronique/eumaios.kicad_sch", args.verifier)
 
 
 if __name__ == "__main__":

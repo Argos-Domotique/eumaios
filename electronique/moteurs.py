@@ -12,7 +12,7 @@ from math import log
 
 import energie
 from carte import COMPOSANTS, composant
-from energie import Plage, _autour, _pire_cas, _resistance
+from energie import Plage, autour, pire_cas, resistance
 
 # Les résistances de chaque sortie : mesure du courant, puis diviseur de la consigne.
 _RESISTANCES = {"DOSEUR": ("R40", "R41", "R42"), "RESERVE": ("R60", "R61", "R62")}
@@ -39,14 +39,14 @@ def limite_de_courant(sortie: str, consigne: float) -> Plage:
     def limite(gain, decalage, alimentation, chute, mesure, haut, bas):
         reference = consigne * max(0.0, alimentation - chute) * bas / (haut + bas)
         return max(0.0, reference - decalage) / (gain * mesure)
-    p = _pire_cas(limite, GAIN_DRV8701, DECALAGE_DRV8701_V, (v33.nominal, v33.mini, v33.maxi), CHUTE_PORTE_V,
-                  references=_RESISTANCES[sortie])
+    p = pire_cas(limite, GAIN_DRV8701, DECALAGE_DRV8701_V, (v33.nominal, v33.mini, v33.maxi), CHUTE_PORTE_V,
+                 references=_RESISTANCES[sortie])
     return Plage(p.nominal, p.mini, p.maxi + _depassement_A() if consigne else p.maxi)
 
 
 def consigne_pour(sortie: str, courant: float) -> float:
     """La consigne à envoyer pour un courant limite donné, pièces à leur valeur prévue."""
-    mesure, haut, bas = (_resistance(r)[0] for r in _RESISTANCES[sortie])
+    mesure, haut, bas = (resistance(r)[0] for r in _RESISTANCES[sortie])
     return (courant * GAIN_DRV8701[0] * mesure + DECALAGE_DRV8701_V[0]) * (haut + bas) / bas / 3.3
 
 
@@ -66,12 +66,12 @@ def signaux_lus() -> dict[str, float]:
     lus = {}
     for sortie, (mesure, haut, bas) in _RESISTANCES.items():
         # L’amplificateur s’arrête à la consigne, plus ce que le courant gagne avant la coupure.
-        consigne = _pire_cas(lambda h, b: v33 * b / (h + b), references=(haut, bas)).maxi
-        lus[f"{sortie}_COURANT"] = consigne + _depassement_A() * GAIN_DRV8701[2] * _resistance(mesure)[0]
+        consigne = pire_cas(lambda h, b: v33 * b / (h + b), references=(haut, bas)).maxi
+        lus[f"{sortie}_COURANT"] = consigne + _depassement_A() * GAIN_DRV8701[2] * resistance(mesure)[0]
         for voie in "AB":  # puce alimentée par le 3,3 V de la carte
             lus[f"{sortie}_ENCODEUR_{voie}"] = v33
     for retour, diviseur in (("RETOUR_BEC", ("R86", "R87")), ("RETOUR_BASCULE", ("R88", "R89"))):
-        lus[retour] = _pire_cas(lambda h, b: RETOUR_SERVOMOTEUR_MAX_V * b / (h + b), references=diviseur).maxi
+        lus[retour] = pire_cas(lambda h, b: RETOUR_SERVOMOTEUR_MAX_V * b / (h + b), references=diviseur).maxi
     return lus
 
 
@@ -84,36 +84,36 @@ RAPPEL_INTERNE_MINI_OHM = 64e3  # nSLEEP de chaque DRV8701P
 
 def _rappel_du_contact() -> float:
     """R34 et les rappels internes des deux pilotes."""
-    return 1 / (1 / _resistance("R34")[0] + 2 / RAPPEL_INTERNE_MINI_OHM)
+    return 1 / (1 / resistance("R34")[0] + 2 / RAPPEL_INTERNE_MINI_OHM)
 
 
 def tension_du_contact(contact_ferme: bool) -> float:
     if not contact_ferme:
         return 0.0
     rappel = _rappel_du_contact()
-    return energie.tension_5v().mini * rappel / (rappel + _resistance("R33")[0])
+    return energie.tension_5v().mini * rappel / (rappel + resistance("R33")[0])
 
 
 def contact_force_par_l_extenseur() -> float:
     """Contact ouvert, extenseur réglé par erreur en sortie haute."""
-    rappel = _resistance("R34")[0]
-    return energie.tension_3v3().maxi * rappel / (rappel + _resistance("R35")[0])
+    rappel = resistance("R34")[0]
+    return energie.tension_3v3().maxi * rappel / (rappel + resistance("R35")[0])
 
 
 def contact_lu(ferme: bool) -> float:
     """À l’entrée de l’extenseur, dont la fuite (1 µA) traverse R35."""
-    return tension_du_contact(ferme) - 1e-6 * _resistance("R35")[0]
+    return tension_du_contact(ferme) - 1e-6 * resistance("R35")[0]
 
 
 def grille_de_l_interrupteur(tension: float, contact_ferme: bool) -> float:
     """La tension entre source et grille de Q8."""
     if tension_du_contact(contact_ferme) <= 2.5:  # seuil au plus haut du 2N7002
         return 0.0
-    haut, bas = _resistance("R36")[0], _resistance("R37")[0]
+    haut, bas = resistance("R36")[0], resistance("R37")[0]
     return tension * haut / (haut + bas)
 
 
-def _farads(valeur: str) -> float:
+def capacite_F(valeur: str) -> float:
     nombre = valeur.split()[0]
     return float(nombre[:-1]) * {"µ": 1e-6, "n": 1e-9, "p": 1e-12}[nombre[-1]]
 
@@ -121,8 +121,8 @@ def _farads(valeur: str) -> float:
 def duree_de_coupure_s() -> float:
     """Contact ouvert : C34 se vide, Q8 se ferme, puis V_MOTEURS tombe au
     rythme de C35. Les deux ponts, eux, s’arrêtent dès que C34 est vide."""
-    contact = _resistance("R34")[0] * _farads(composant("C34").valeur) * log(5.25 / SEUIL_MINI_2N7002_V)
-    haut, c = _resistance("R36")[0], _farads(composant("C35").valeur)
+    contact = resistance("R34")[0] * capacite_F(composant("C34").valeur) * log(5.25 / SEUIL_MINI_2N7002_V)
+    haut, c = resistance("R36")[0], capacite_F(composant("C35").valeur)
     tension = energie.ENTREE_V[1]
     grille = haut * c * log(grille_de_l_interrupteur(tension, True) / SEUIL_AO4407A_V)
     descente = tension * c * haut / SEUIL_AO4407A_V
@@ -131,11 +131,11 @@ def duree_de_coupure_s() -> float:
 
 def appel_a_la_fermeture_A() -> float:
     """Le courant qui remplit les condensateurs de V_MOTEURS quand le contact se referme."""
-    reserve = sum(_farads(c.valeur) for c in COMPOSANTS if c.forme in ("C", "CP")
+    reserve = sum(capacite_F(c.valeur) for c in COMPOSANTS if c.forme in ("C", "CP")
                   and {b.reseau for b in c.broches} == {"V_MOTEURS", "GND"})
     tension = energie.ENTREE_V[1]
-    grille = (tension - SEUIL_AO4407A_V) / _resistance("R37")[0] - SEUIL_AO4407A_V / _resistance("R36")[0]
-    return reserve * grille / _farads(composant("C35").valeur)
+    grille = (tension - SEUIL_AO4407A_V) / resistance("R37")[0] - SEUIL_AO4407A_V / resistance("R36")[0]
+    return reserve * grille / capacite_F(composant("C35").valeur)
 
 
 # SMBJ20A : 24,5 V au plus sous 1 mA, 32,4 V sous 18,5 A.
@@ -160,8 +160,8 @@ RDSON_AO4882_OHM = 0.027 * 1.5   # fiche, à 4,5 V, transistor chaud
 
 def tension_12v() -> Plage:
     """Sur secteur. Sur batterie, la sortie suit la batterie, un peu plus bas."""
-    return _pire_cas(lambda v, haut, appoint, bas: v * (1 + (haut + appoint) / bas), _autour(0.8, 0.015),
-                     references=("R95", "R96", "R97"))
+    return pire_cas(lambda v, haut, appoint, bas: v * (1 + (haut + appoint) / bas), autour(0.8, 0.015),
+                    references=("R95", "R96", "R97"))
 
 
 def v_moteurs_mini() -> float:
@@ -187,7 +187,7 @@ def alimentation(connecteur: str) -> Alimentation | None:
     if connecteur in ("J5", "J6"):
         sortie = {"J5": "DOSEUR", "J6": "RESERVE"}[connecteur]
         v = v_moteurs_mini()
-        pertes = COURANT_PROGRAMME_A * (2 * RDSON_AO4882_OHM + _resistance(_RESISTANCES[sortie][0])[0])
+        pertes = COURANT_PROGRAMME_A * (2 * RDSON_AO4882_OHM + resistance(_RESISTANCES[sortie][0])[0])
         return Alimentation(rapport_cyclique(v) * v - pertes, TENSION_MOTEUR_V, COURANT_PROGRAMME_A,
                             "12 V dans les deux sens, 2 A réglés, 3 A au plus ; encodeur en 5 V")
     if connecteur in ("J7", "J8", "J9"):

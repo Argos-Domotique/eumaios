@@ -77,8 +77,8 @@ def test_une_carte_juste_passe_toujours(cle, plage):
 ])
 def test_changer_une_piece_de_la_source_change_la_valeur_attendue(monkeypatch, resistance, valeur, cle):
     avant = _controles()[cle].attendu
-    vraie = energie._resistance
-    monkeypatch.setattr(energie, "_resistance",
+    vraie = energie.resistance
+    monkeypatch.setattr(energie, "resistance",
                         lambda r: (energie.ohms(valeur), 0.01) if r == resistance else vraie(r))
     assert _controles()[cle].attendu != avant
 
@@ -96,7 +96,7 @@ def test_la_page_ne_recopie_aucune_valeur():
 
 def test_moteurs_coupes_il_ne_reste_que_la_fuite_de_l_interrupteur():
     fuite_A = 5e-6  # AO4407A, au plus, à 55 °C
-    assert fuite_A * energie._resistance("R38")[0] < controles.MOTEURS_COUPES_MAX_V / 2
+    assert fuite_A * energie.resistance("R38")[0] < controles.MOTEURS_COUPES_MAX_V / 2
     assert controles.attente_s() >= moteurs.duree_de_coupure_s()
 
 

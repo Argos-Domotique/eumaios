@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import energie
-from energie import Plage, _pire_cas, _resistance
+from energie import Plage, pire_cas, resistance
 from moteurs import Alimentation
 
 ADRESSES_I2C = {
@@ -30,8 +30,8 @@ BRUIT_HX711_V = 50e-9             # gain de 128, 10 mesures par seconde
 def excitation() -> Plage:
     """Entre E+ et E−, derrière R100 : la puce et le capteur y prennent leur courant."""
     v33 = energie.tension_3v3()
-    return _pire_cas(lambda v, serie: (v - COURANT_HX711_A * serie) / (1 + serie / PONT_DE_JAUGES_MINI_OHM),
-                     (v33.nominal, v33.mini, v33.maxi), references=("R100",))
+    return pire_cas(lambda v, serie: (v - COURANT_HX711_A * serie) / (1 + serie / PONT_DE_JAUGES_MINI_OHM),
+                    (v33.nominal, v33.mini, v33.maxi), references=("R100",))
 
 
 def bruit_de_pesee_g(capacite_g: float) -> float:
@@ -49,11 +49,11 @@ def signaux_lus_par_l_esp32() -> dict[str, float]:
 
 def niveau_eau_lu(tension_du_capteur: float) -> Plage:
     """À l’entrée de l’extenseur, capteur à l’état haut."""
-    return _pire_cas(lambda serie, rappel: tension_du_capteur * rappel / (serie + rappel), references=("R107", "R108"))
+    return pire_cas(lambda serie, rappel: tension_du_capteur * rappel / (serie + rappel), references=("R107", "R108"))
 
 
 def courant_d_un_contact_A() -> float:
-    return energie.tension_3v3().maxi / (_resistance("R110")[0] * (1 - _resistance("R110")[1]))
+    return energie.tension_3v3().maxi / (resistance("R110")[0] * (1 - resistance("R110")[1]))
 
 
 # --- Voyant -------------------------------------------------------------------------------------
@@ -61,7 +61,7 @@ def courant_d_un_contact_A() -> float:
 def courant_du_voyant(tension_led: float) -> Plage:
     """Dans une couleur ; le transistor ne perd presque rien à ce courant."""
     v5 = energie.tension_5v()
-    return _pire_cas(lambda v, r: (v - tension_led) / r, (v5.nominal, v5.mini, v5.maxi), references=("R130",))
+    return pire_cas(lambda v, r: (v - tension_led) / r, (v5.nominal, v5.mini, v5.maxi), references=("R130",))
 
 
 # --- Horloge (DS3231) ------------------------------------------------------------------------------
@@ -121,9 +121,9 @@ def courant_total(rail: str) -> float:
 RESISTANCE_THERMIQUE_AP2112K = 187  # °C/W, SOT-23-5, fiche
 
 
-def temperature_regulateur_3v3(ambiante: float) -> float:
+def temperature_regulateur_3v3(ambiante: float, courant_A: float) -> float:
     chute = energie.tension_5v().maxi - energie.tension_3v3().mini
-    return ambiante + chute * courant_total("3,3 V") * RESISTANCE_THERMIQUE_AP2112K
+    return ambiante + chute * courant_A * RESISTANCE_THERMIQUE_AP2112K
 
 
 # --- Connecteurs ------------------------------------------------------------------------------------------

@@ -1,9 +1,7 @@
 """Les articles du catalogue de JLCPCB que le fabricant posera, et leur précision.
 
 Stock lu sur le catalogue du fabricant à ``DATE_RELEVE`` ; la page de chaque
-article est ``Article.page``. Rien n’a été commandé. ``stock_a_confirmer`` : le
-nombre vient d’ailleurs que du catalogue ; à relire avant de commander (aucun
-article aujourd’hui).
+article est ``Article.page``. Rien n’a été commandé.
 """
 
 from __future__ import annotations
@@ -25,7 +23,6 @@ class Article:
     tolerance: float = 0.0  # résistances : écart à 25 °C
     derive_ppm: float = 0.0  # résistances : dérive par °C
     fiche: str = ""
-    stock_a_confirmer: bool = False
     remplacant: str = ""    # même forme, mêmes broches ; ou la mention qu’il n’y en a pas
 
     @property

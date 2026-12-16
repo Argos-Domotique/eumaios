@@ -1,18 +1,13 @@
 import type {ReactNode} from 'react';
 import carte from '@site/static/electronique/carte.json';
 import styles from './carteElectronique.module.css';
+import {jourEnLettres, nombre} from './formats';
 
 // carte.json est écrit par electronique/generer.py depuis electronique/carte.py.
-
-const nombre = (x: number, chiffres = 2) =>
-  x.toLocaleString('fr-FR', {maximumFractionDigits: chiffres});
 
 const pourcent = (x: number) => `${nombre(x * 100, 0)} %`;
 
 const duree = (jours: number) => `${nombre(jours, 1)} ${jours < 2 ? 'jour' : 'jours'}`;
-
-const jour = (date: string) =>
-  new Date(`${date}T12:00:00`).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
 
 type Plage = {nominal: number; mini: number; maxi: number};
 
@@ -221,8 +216,7 @@ export function ListePuces(): ReactNode {
   return (
     <>
       <p>
-        Stock lu chez JLCPCB le {jour(carte.date_releve)}. « À confirmer » : lu dans une copie non datée de la page, à
-        relire avant de commander.
+        Stock lu chez JLCPCB le {jourEnLettres(carte.date_releve)}.
       </p>
       <Defilement>
         <table>
@@ -249,7 +243,6 @@ export function ListePuces(): ReactNode {
                 </td>
                 <td className={styles.nombre}>
                   {nombre(p.stock, 0)}
-                  {p.stock_a_confirmer && ' (à confirmer)'}
                 </td>
                 <td>{p.remplacant}</td>
               </tr>

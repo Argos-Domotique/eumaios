@@ -29,6 +29,7 @@ import json
 import math
 import random
 from dataclasses import dataclass, field
+from typing import NamedTuple
 
 import numba
 import numpy as np
@@ -69,15 +70,28 @@ RAYONS_VIA = {n: g[0] for n, g in GROUPES.items()}
 RAYONS = tuple(sorted({*DEMIS, *RAYONS_VIA.values()}))
 
 
+class Cuivre(NamedTuple):
+    """Un élément d’un tracé : un bout de piste, ou un groupe de traversées."""
+    faces: tuple[int, ...]          # une seule pour une piste
+    rayon: float
+    a: tuple[float, float]
+    b: tuple[float, float]          # la même place que ``a`` pour des traversées
+    traversees: int = 0             # combien, dans GROUPES ; 0 : une piste
+
+
 @dataclass
 class Travail:
-    cle: str
+    cle: str                        # commence par son genre : mesure, trajet, reste ou masse
     reseau: str
     rang: int                       # largeur voulue, dans LARGEURS
     groupes: list                   # pastilles à relier : listes d’indices
     vias: int = 1
     vers_la_masse: bool = False
-    trace: list = field(default_factory=list)
+    trace: list[Cuivre] = field(default_factory=list)
+
+    @property
+    def genre(self) -> str:
+        return self.cle.split()[0]
 
 
 @numba.njit(cache=True)
@@ -307,7 +321,7 @@ class Routeur:
                 sortie.append(Travail(f"reste {reseau}", reseau, rang, list(groupes.values())))
 
         def ordre(t):
-            genre = ("mesure", "trajet", "reste", "masse").index(t.cle.split()[0])
+            genre = ("mesure", "trajet", "reste", "masse").index(t.genre)
             points = [self.pastilles[i] for g in t.groupes for i in g]
             return (genre, max(q.x for q in points) - min(q.x for q in points)
                     + max(q.y for q in points) - min(q.y for q in points))
@@ -320,16 +334,16 @@ class Routeur:
         return v // self.n, round(i * G, 4), round(j * G, 4)
 
     def _marquer(self, trace, valeur):
-        for genre, face, r, a, b in trace:
+        for e in trace:
             for demi, m in self.occupe.items():
-                d = r + demi + pcb.ISOLEMENT + MARGE
-                for f in ((0, 1) if genre == "via" else (face,)):
-                    _disque(m[f], *a, *b, d, valeur, G)
+                d = e.rayon + demi + pcb.ISOLEMENT + MARGE
+                for f in e.faces:
+                    _disque(m[f], *e.a, *e.b, d, valeur, G)
 
     def _peindre(self, masque, trace):
-        for genre, face, r, a, b in trace:
-            for f in ((0, 1) if genre == "via" else (face,)):
-                _disque(masque[f], *a, *b, max(G * 0.6, r - 0.08), 1, G)
+        for e in trace:
+            for f in e.faces:
+                _disque(masque[f], *e.a, *e.b, max(G * 0.6, e.rayon - 0.08), 1, G)
 
     def tracer(self, t: Travail, meme_reseau: list[Travail], pression: float):
         """Le cuivre déjà tracé du même réseau ne gêne pas : on le retire des occupés."""
@@ -355,15 +369,15 @@ class Routeur:
         rang_ici = np.full(base.shape, -1, np.int8)
         for k in rangs:
             rang_ici[~durs[k]] = k
-        resserre = COUT_RESSERRE if t.cle.startswith("trajet") else 2.0
+        resserre = COUT_RESSERRE if t.genre == "trajet" else 2.0
         cout = np.full(base.shape, np.inf, np.float32)
         for k in rangs:
             ici = (base + pression * self.occupe[DEMIS[k]]) * (resserre if k < t.rang else 1.0)
             # Un trajet de puissance ne se resserre pas pour laisser passer un voisin.
-            mieux = (rang_ici == k) if t.cle.startswith("trajet") else (~durs[k] & (ici <= cout))
+            mieux = (rang_ici == k) if t.genre == "trajet" else (~durs[k] & (ici <= cout))
             cout[mieux] = ici[mieux]
             rang_ici[mieux] = k
-        if t.cle.startswith("trajet"):  # la règle que les tests relisent
+        if t.genre == "trajet":  # la règle que les tests relisent
             col = np.zeros(base.shape, np.int16)
             self._pastilles(col, propres, COL_MM - G)
             cout[(rang_ici < t.rang) & (col == 0)] = np.inf
@@ -383,10 +397,10 @@ class Routeur:
             bloque |= dans > 0
         # Une traversée ne se perce pas contre une autre du même réseau.
         for u in (*meme_reseau, t):
-            for genre, _, r, a, _b in u.trace:
-                if genre == "via":
+            for e in u.trace:
+                if e.traversees:
                     m = np.zeros((self.ny, self.nx), np.int16)
-                    _disque(m, *a, *a, rv + r + 0.06, 1, G)
+                    _disque(m, *e.a, *e.a, rv + e.rayon + 0.06, 1, G)
                     bloque |= m > 0
         cout_via = (COUT_TRAVERSEE * t.vias ** 0.5 + pression * self.occupe[rv].sum(axis=0)
                     + self.histoire.sum(axis=0)).astype(np.float32)
@@ -401,9 +415,9 @@ class Routeur:
             self._ajouter(trace, route, rang_ici, t, propres, masse=True)
         else:
             groupes = [self._cuivre(g) for g in t.groupes]
-            if t.cle.startswith("reste"):
+            if t.genre == "reste":
                 for u in meme_reseau:
-                    if not u.cle.startswith("mesure"):
+                    if u.genre != "mesure":
                         self._fondre(groupes, u.trace)
             while len(groupes) > 1:
                 groupes.sort(key=lambda m: int(m.sum()))
@@ -432,9 +446,6 @@ class Routeur:
 
     def _fondre(self, groupes, trace):
         """Réunit les groupes que ce tracé relie."""
-        m = np.zeros((2, self.ny, self.nx), np.int16)
-        self._peindre(m, trace)
-        restants = []
         # Un tracé peut être en plusieurs morceaux : chacun ne réunit que ce qu’il touche.
         for morceau in self._morceaux(trace):
             m = np.zeros((2, self.ny, self.nx), np.int16)
@@ -454,14 +465,14 @@ class Routeur:
             while points[p] != p:
                 p = points[p]
             return p
-        for genre, face, r, a, b in trace:
-            cles = [(0, *a), (1, *a)] if genre == "via" else [(face, *a), (face, *b)]
+        for e in trace:
+            cles = [(e.faces[0], *e.a), (e.faces[-1], *e.b)]
             for c in cles:
                 points.setdefault(c, c)
             points[racine(cles[0])] = racine(cles[1])
         sortie: dict = {}
         for e in trace:
-            sortie.setdefault(racine((0 if e[0] == "via" else e[1], *e[3])), []).append(e)
+            sortie.setdefault(racine((e.faces[0], *e.a)), []).append(e)
         return list(sortie.values())
 
     def _ajouter(self, trace, route, rang_ici, t, propres, masse=False):
@@ -483,14 +494,14 @@ class Routeur:
         for p in (pts[0], *(() if masse else (pts[-1],))):
             axe = vers_l_axe(p)
             if axe and axe != p[1:3]:
-                trace.append(("piste", p[0], DEMIS[0], p[1:3], axe))
+                trace.append(Cuivre((p[0],), DEMIS[0], p[1:3], axe))
         debut = 0
         for k in range(1, len(pts)):
             p, q = pts[k - 1], pts[k]
             if p[0] != q[0]:
                 if k - 1 > debut:
                     self._segment(trace, pts[debut], p)
-                trace.append(("via", t.vias, RAYONS_VIA[t.vias], q[1:3], q[1:3]))
+                trace.append(Cuivre((0, 1), RAYONS_VIA[t.vias], q[1:3], q[1:3], t.vias))
                 debut = k
                 continue
             if k - 1 == debut:
@@ -508,7 +519,7 @@ class Routeur:
     def _segment(trace, a, b, rang=None):
         rang = min(a[3], b[3]) if rang is None else rang
         if a[1:3] != b[1:3]:
-            trace.append(("piste", a[0], DEMIS[rang], a[1:3], b[1:3]))
+            trace.append(Cuivre((a[0],), DEMIS[rang], a[1:3], b[1:3]))
 
     # --- Tout, tour après tour --------------------------------------------------------
 
@@ -548,15 +559,15 @@ class Routeur:
                 conflits = self._en_conflit(travaux)
                 refaits = {id(t) for t in travaux if any(
                     abs(p[0] - x) < rayon and abs(p[1] - y) < rayon
-                    for _, _, _, *bouts in t.trace for p in bouts for x, y in self.points_de_conflit)}
+                    for e in t.trace for p in (e.a, e.b) for x, y in self.points_de_conflit)}
                 hasard.shuffle(travaux)
             else:
                 refaits = {id(t) for t in conflits}
             # « reste » s’appuie sur les trajets de son réseau : il se refait avec eux, après eux.
-            touches = {t.reseau for t in travaux if id(t) in refaits and t.cle.startswith("trajet")}
-            travaux.sort(key=lambda t: not t.cle.startswith(("mesure", "trajet")))
+            touches = {t.reseau for t in travaux if id(t) in refaits and t.genre == "trajet"}
+            travaux.sort(key=lambda t: t.genre not in ("mesure", "trajet"))
             a_faire = [t for t in travaux if id(t) in refaits
-                       or (t.cle.startswith("reste") and t.reseau in touches)]
+                       or (t.genre == "reste" and t.reseau in touches)]
             pression = min(pression * 1.25, 200)
         self.ecrire(travaux)
         raise SystemExit("conflits restants")
@@ -569,7 +580,7 @@ class Routeur:
             reseau = [u for u in travaux if u.reseau == t.reseau]
             avant = [(u, u.trace) for u in reseau]
             # Le reste du réseau s’appuie sur ses trajets de puissance.
-            refaits = [t, *(u for u in reseau if t.cle.startswith("trajet") and u.cle.startswith("reste"))]
+            refaits = [t, *(u for u in reseau if t.genre == "trajet" and u.genre == "reste")]
             for u in refaits:
                 self._marquer(u.trace, -1)
                 u.trace = []
@@ -604,14 +615,14 @@ class Routeur:
         for t in travaux:
             if t.reseau == "GND":
                 self._marquer(t.trace, 1)
-        deja = [a for t in travaux if t.reseau == "GND" for genre, _, _, a, _b in t.trace if genre == "via"]
+        deja = [e.a for t in travaux if t.reseau == "GND" for e in t.trace if e.traversees]
         pas = round(1 / G)
         for j in range(pas, self.ny - pas, pas // 2):
             for i in range(pas, self.nx - pas, pas // 2):
                 p = (i * G, j * G)
                 if not pris[j, i] and all(math.dist(p, q) >= PAS_COUTURE for q in deja):
                     deja.append(p)
-                    couture.trace.append(("via", 1, RAYONS_VIA[1], p, p))
+                    couture.trace.append(Cuivre((0, 1), RAYONS_VIA[1], p, p, 1))
         return couture
 
     def _masse(self, travaux):
@@ -639,13 +650,11 @@ class Routeur:
             while parent[a] != a:
                 a = parent[a]
             return a
-        liens = [[e] for t in masse for e in t.trace]
         masques = []
-        for lien in liens:
-            genre, face, _r, a, b = lien[0]
+        for e in (e for t in masse for e in t.trace):
             m = np.zeros(numero.shape, np.int16)
-            for f in ((0, 1) if genre == "via" else (face,)):
-                _disque(m[f], *a, *b, G * 1.1, 1, G)
+            for f in e.faces:
+                _disque(m[f], *e.a, *e.b, G * 1.1, 1, G)
             masques.append(m > 0)
         autour = np.zeros((self.ny, self.nx), np.int16)
         for i in self.par_reseau["GND"]:
@@ -684,9 +693,9 @@ class Routeur:
                 self._cuivre = cuivre
                 self._marquer(t.trace, 1)
                 genes = [u for u in self._en_conflit([t, *ailleurs]) if u is not t]
-                trous = [e[3] for e in t.trace if e[0] == "via"]
+                trous = [e.a for e in t.trace if e.traversees]
                 serres = any(math.dist(a, b) < 0.62 for k, a in enumerate(trous) for b in trous[:k])
-                if not serres and (pression < INTERDIT or not genes) and all(u.cle.startswith("reste") for u in genes):
+                if not serres and (pression < INTERDIT or not genes) and all(u.genre == "reste" for u in genes):
                     try:
                         for u in genes:
                             self._marquer(u.trace, -1)
@@ -768,12 +777,13 @@ class Routeur:
                 self._marquer(t.trace, -1)
             for t in liste:
                 conflit = False
-                for genre, face, r, a, b in t.trace:
+                for e in t.trace:
+                    a, b = e.a, e.b
                     n = max(1, math.ceil(max(abs(a[0] - b[0]), abs(a[1] - b[1])) / G))
                     for s in range(n + 1):
                         i, j = round((a[0] + (b[0] - a[0]) * s / n) / G), round((a[1] + (b[1] - a[1]) * s / n) / G)
-                        for f in ((0, 1) if genre == "via" else (face,)):
-                            if self.occupe[r][f, j, i] > 0:
+                        for f in e.faces:
+                            if self.occupe[e.rayon][f, j, i] > 0:
                                 conflit = True
                                 self.points_de_conflit.add((i * G, j * G))
                                 self.histoire[f, max(0, j - 1):j + 2, max(0, i - 1):i + 2] += 0.35
@@ -786,9 +796,10 @@ class Routeur:
     def ecrire(self, travaux):
         pistes, trous = [], []
         for t in sorted(travaux, key=lambda t: t.cle):
-            for genre, face, r, a, b in t.trace:
-                if genre == "via":
-                    places = GROUPES[face][1]
+            for e in t.trace:
+                a = e.a
+                if e.traversees:
+                    places = GROUPES[e.traversees][1]
                     for dx, dy in places:
                         trous.append({"reseau": t.reseau, "x": round(a[0] + dx, 4), "y": round(a[1] + dy, 4),
                                       "diametre": pcb.TRAVERSEE[0], "percage": pcb.TRAVERSEE[1]})
@@ -801,13 +812,14 @@ class Routeur:
                                 [round(a[0] + dx, 4), round(a[1] + dy, 4)] for dx, dy in
                                 (tour[0], tour[len(tour) // 2])]})
                     continue
+                couche = COUCHES[e.faces[0]]
                 avant = pistes[-1] if pistes else None
                 if avant and (avant["reseau"], avant["couche"], avant["largeur"], avant["points"][-1]) == (
-                        t.reseau, COUCHES[face], 2 * r, list(a)):
-                    avant["points"].append(list(b))
+                        t.reseau, couche, 2 * e.rayon, list(a)):
+                    avant["points"].append(list(e.b))
                 else:
-                    pistes.append({"reseau": t.reseau, "couche": COUCHES[face], "largeur": 2 * r,
-                                   "points": [list(a), list(b)]})
+                    pistes.append({"reseau": t.reseau, "couche": couche, "largeur": 2 * e.rayon,
+                                   "points": [list(a), list(e.b)]})
         blocs = [",\n".join(json.dumps(e, ensure_ascii=False) for e in liste) for liste in (pistes, trous)]
         pcb.PISTES.write_text(f'{{"pistes": [\n{blocs[0]}\n],\n"traversees": [\n{blocs[1]}\n]}}\n', "utf-8")
         print(f"{len(pistes)} pistes, {len(trous)} traversées")

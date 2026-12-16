@@ -34,7 +34,7 @@ import dissipation
 import implantation
 import pcb
 from catalogue import ARTICLES, DATE_RELEVE
-from exporter import DEPOT, LIVRABLES, _kicad_cli, normaliser_svg
+from exporter import DEPOT, LIVRABLES, ecrire_ou_comparer, lancer_kicad_cli, normaliser_svg
 from implantation import HAUTEUR, LARGEUR, PIECES, VIS, Piece
 
 DOSSIER = LIVRABLES / "fabrication"
@@ -112,10 +112,10 @@ def _connecteurs() -> list[dict]:
     """Ce qui se branche, et où. P1 et P2 reçoivent la DevKitC-1."""
     lignes = []
     for c in carte.CONNECTEURS:
-        p = implantation.piece(c["reference"])
+        p = implantation.piece(c.reference)
         sur_un_bord = p.reference in implantation.SUR_UN_BORD
         lignes.append({
-            "reference": p.reference, "branche": c["branche"], "bord": _bord(p) if sur_un_bord else None,
+            "reference": p.reference, "branche": c.branche, "bord": _bord(p) if sur_un_bord else None,
             "emprise_mm": [round(v, 2) for v in pcb.emprise(p)], "hauteur_mm": p.boitier.hauteur,
             "bornes": [{"nom": b.nom, "x": x, "y": y} for b in p.composant.broches
                        for x, y in [pcb.broche_en(p.reference, b.numero)]],
@@ -147,7 +147,7 @@ def description() -> dict:
         "articles": [{
             "code": ARTICLES[a].code, "modele": ARTICLES[a].modele, "boitier": ARTICLES[a].boitier,
             "stock": ARTICLES[a].stock, "de_base": ARTICLES[a].base, "page": ARTICLES[a].page,
-            "stock_a_confirmer": ARTICLES[a].stock_a_confirmer, "remplacant": ARTICLES[a].remplacant or None,
+            "remplacant": ARTICLES[a].remplacant or None,
             "references": refs,
         } for a, refs in par_article().items()],
         "fichiers": [GERBERS, COMPOSANTS, POSITIONS],
@@ -181,10 +181,10 @@ def gerbers(docker: bool = False) -> bytes:
     """L’archive à envoyer au fabricant. KiCad remplit d’abord les plans de masse."""
     with tempfile.TemporaryDirectory() as tmp:
         sortie = Path(tmp)
-        _kicad_cli(sortie, ["pcb", "export", "gerbers", "--layers", ",".join(COUCHES), "--check-zones",
-                            "--use-drill-file-origin", "-o", "{sortie}/", _SOURCE], docker)
-        _kicad_cli(sortie, ["pcb", "export", "drill", "--format", "excellon", "--drill-origin", "plot",
-                            "--excellon-separate-th", "-o", "{sortie}/", _SOURCE], docker)
+        lancer_kicad_cli(sortie, ["pcb", "export", "gerbers", "--layers", ",".join(COUCHES), "--check-zones",
+                                  "--use-drill-file-origin", "-o", "{sortie}/", _SOURCE], docker)
+        lancer_kicad_cli(sortie, ["pcb", "export", "drill", "--format", "excellon", "--drill-origin", "plot",
+                                  "--excellon-separate-th", "-o", "{sortie}/", _SOURCE], docker)
         contenus = {f.name: normaliser(f.read_text("utf-8")) for f in sorted(sortie.iterdir())
                     if f.suffix != ".gbrjob"}
     archive = io.BytesIO()
@@ -199,9 +199,9 @@ def gerbers(docker: bool = False) -> bytes:
 def dessin(docker: bool = False) -> bytes:
     """La carte vue de dessus : contour, pastilles et textes imprimés, sur fond blanc."""
     with tempfile.TemporaryDirectory() as tmp:
-        _kicad_cli(Path(tmp), ["pcb", "export", "svg", "--layers", "F.Mask,F.SilkS,Edge.Cuts", "--mode-single",
-                               "--page-size-mode", "2", "--exclude-drawing-sheet", "--black-and-white",
-                               "-o", "{sortie}/" + DESSIN, _SOURCE], docker)
+        lancer_kicad_cli(Path(tmp), ["pcb", "export", "svg", "--layers", "F.Mask,F.SilkS,Edge.Cuts", "--mode-single",
+                                     "--page-size-mode", "2", "--exclude-drawing-sheet", "--black-and-white",
+                                     "-o", "{sortie}/" + DESSIN, _SOURCE], docker)
         svg = normaliser_svg((Path(tmp) / DESSIN).read_text("utf-8"))
     svg = re.sub(r'width="[\d.]+mm" height="[\d.]+mm"', f'width="{LARGEUR * 10}" height="{HAUTEUR * 10}"', svg, count=1)
     return svg.replace("</desc>", '</desc>\n<rect width="100%" height="100%" fill="#fff"/>', 1).encode("utf-8")
@@ -216,8 +216,8 @@ def verifier_drc(docker: bool = False) -> None:
     écart entre le circuit et son schéma."""
     with tempfile.TemporaryDirectory() as tmp:
         try:
-            _kicad_cli(Path(tmp), ["pcb", "drc", "--severity-all", "--schematic-parity", "--refill-zones",
-                                   "--exit-code-violations", "-o", "{sortie}/drc.rpt", _SOURCE], docker)
+            lancer_kicad_cli(Path(tmp), ["pcb", "drc", "--severity-all", "--schematic-parity", "--refill-zones",
+                                         "--exit-code-violations", "-o", "{sortie}/drc.rpt", _SOURCE], docker)
         except Exception:
             rapport = Path(tmp) / "drc.rpt"
             if rapport.is_file():
@@ -234,17 +234,7 @@ def main(argv: list[str] | None = None) -> int:
         verifier_drc(args.docker)
         print("DRC sans violation, tout est relié")
     fichiers = fichiers_de_kicad(args.docker)
-    if not args.verifier:
-        DOSSIER.mkdir(parents=True, exist_ok=True)
-        for nom, contenu in fichiers.items():
-            (DOSSIER / nom).write_bytes(contenu)
-            print((DOSSIER / nom).relative_to(DEPOT))
-        return 0
-    differents = [nom for nom, contenu in fichiers.items()
-                  if not (DOSSIER / nom).is_file() or (DOSSIER / nom).read_bytes() != contenu]
-    for nom in differents:
-        print(f"{nom} ne correspond plus à electronique/{pcb.NOM}.kicad_pcb", file=sys.stderr)
-    return 1 if differents else 0
+    return ecrire_ou_comparer(DOSSIER, fichiers, f"electronique/{pcb.NOM}.kicad_pcb", args.verifier)
 
 
 if __name__ == "__main__":

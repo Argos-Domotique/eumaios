@@ -23,7 +23,7 @@ import energie
 import moteurs
 import pcb
 from carte import COMPOSANTS, composant
-from energie import Plage, _resistance
+from energie import Plage, resistance
 from implantation import piece
 
 # --- Ce qu’on attend ---------------------------------------------------------------
@@ -75,9 +75,9 @@ PONT_FREINE_MAX_V = 0.1        # entre M1 et M2, les deux reliées à la masse
 def attente_s() -> int:
     """Le temps de vider V_MOTEURS dans R38, moteurs débranchés, à la dizaine de
     secondes. Le convertisseur y renvoie aussi la réserve du 6 V, par son transistor."""
-    farads = sum(moteurs._farads(c.valeur) for c in COMPOSANTS if c.forme in ("C", "CP")
+    farads = sum(moteurs.capacite_F(c.valeur) for c in COMPOSANTS if c.forme in ("C", "CP")
                  and {b.reseau for b in c.broches} in ({"V_MOTEURS", "GND"}, {"+6V", "GND"}))
-    duree = _resistance("R38")[0] * farads * 1.2 * log(energie.ENTREE_V[1] / MOTEURS_COUPES_MAX_V)
+    duree = resistance("R38")[0] * farads * 1.2 * log(energie.ENTREE_V[1] / MOTEURS_COUPES_MAX_V)
     return ceil(duree / 10) * 10
 
 
@@ -97,7 +97,7 @@ VFB_FIN_DU_DEPART_V = 1.56 + 0.1          # au-dessus : charge à plein courant
 def resistance_prise_pour_une_batterie(ohms: float) -> bool:
     """Au pire cas, sans cavalier : la recherche ne l’amène pas au seuil « absente »,
     et le courant du départ la fait quand même monter jusqu’à la pleine charge."""
-    mesure, ecart = _resistance("R8")
+    mesure, ecart = resistance("R8")
     charge = energie.tension_de_charge(False)
     recherche = RECHERCHE_MAX_V / (mesure * (1 - ecart)) * ohms * (1 + RESISTANCE_ECART)
     depart = DEPART_MINI_V * (1 - ECART_PETITS_COURANTS) / (mesure * (1 + ecart)) * ohms * (1 - RESISTANCE_ECART)
@@ -107,7 +107,7 @@ def resistance_prise_pour_une_batterie(ohms: float) -> bool:
 
 def charge_maintenue_avec_cavalier(ohms: float) -> bool:
     """Le cavalier autorise l’arrêt « batterie pleine » : il faut tirer plus que ce seuil."""
-    mesure, ecart = _resistance("R8")
+    mesure, ecart = resistance("R8")
     arret = ARRET_MAXI_V * (1 + ECART_PETITS_COURANTS) / (mesure * (1 - ecart))
     return energie.tension_de_charge(True).mini / (ohms * (1 + RESISTANCE_ECART)) > arret
 
@@ -124,7 +124,7 @@ class Point:
     @property
     def imprime(self) -> str:
         """Le nom imprimé à côté de la broche."""
-        return self.broche.replace("−", "-").replace(" V", "V").replace(",", ".")
+        return composant(self.reference).broche(self.broche).nom_imprime
 
     @property
     def reseau(self) -> str | None:

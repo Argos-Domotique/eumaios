@@ -52,7 +52,6 @@ def _puces() -> list[dict]:
         "page": ARTICLES[cle].page,
         "fiche": ARTICLES[cle].fiche,
         "stock": ARTICLES[cle].stock,
-        "stock_a_confirmer": ARTICLES[cle].stock_a_confirmer,
         "remplacant": ARTICLES[cle].remplacant,
     } for cle, composants in modeles.items()]
 
@@ -61,11 +60,11 @@ def _connecteurs() -> list[dict]:
     """Chaque connecteur et, pour un moteur ou un capteur, ce que la carte lui fournit."""
     lignes = []
     for c in carte.CONNECTEURS:
-        a = moteurs.alimentation(c["reference"]) or capteurs.alimentation(c["reference"])
+        a = moteurs.alimentation(c.reference) or capteurs.alimentation(c.reference)
         lignes.append({
-            "reference": c["reference"], "branche": c["branche"], "pieces": list(c.get("pieces", ())),
-            "moteur": c.get("moteur", False), "reserve": c.get("reserve", False), "sens": c["sens"],
-            "broches": [b.nom for b in carte.composant(c["reference"]).broches],
+            "reference": c.reference, "branche": c.branche, "pieces": list(c.pieces),
+            "moteur": c.moteur, "reserve": c.reserve, "sens": c.sens,
+            "broches": [b.nom for b in carte.composant(c.reference).broches],
             "fournit": a and {"texte": a.texte, "mini_V": round(a.mini_V, 2), "maxi_V": round(a.maxi_V, 2),
                               "courant_A": round(a.courant_A, 4)},
         })
@@ -139,12 +138,12 @@ def donnees() -> dict:
             {"nom": "6 V", "usage": "Servomoteurs du bec et de la pesée", "tension_V": _plage(energie.tension_6v()),
              "courant_A": round(energie.courant_disponible_6v(), 1)},
             {"nom": "5 V", "usage": "ESP32-S3, encodeurs, capteur d’eau, voyant",
-             "tension_V": _plage(energie.tension_5v()), "courant_A": 3.0},
+             "tension_V": _plage(energie.tension_5v()), "courant_A": energie.COURANTS_MAX_A["5 V"]},
             {"nom": "3,3 V", "usage": "Autres capteurs, horloge", "tension_V": _plage(energie.tension_3v3()),
-             "courant_A": 0.6},
+             "courant_A": energie.COURANTS_MAX_A["3,3 V"]},
         ],
         "bilan": {
-            "bloc_W": bilan.PUISSANCE_BLOC_W,
+            "bloc_W": energie.PUISSANCE_BLOC_W,
             "sans_cavalier": [bilan.puissance_du_bloc(a) for a in (2, 3)],
             "avec_cavalier": [bilan.puissance_du_bloc(a, cavalier=True) for a in (2, 3)],
             "servomoteurs_bloques_W": round(bilan.puissance_servomoteurs_W(), 1),

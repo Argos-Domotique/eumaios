@@ -42,6 +42,11 @@ class Broche:
     reseau: str | None  # None : non connectée (croix sur le schéma)
     cote: str = "gauche"  # côté du symbole : gauche ou droite
 
+    @property
+    def nom_imprime(self) -> str:
+        """Le nom tel qu’il est écrit sur la carte, à côté de la broche."""
+        return self.nom.replace("−", "-").replace(" V", "V").replace(",", ".")
+
 
 @dataclass(frozen=True)
 class Composant:
@@ -618,68 +623,76 @@ COMPOSANTS: tuple[Composant, ...] = (
            f"VOYANT_{couleur}", "GND"))),
 )
 
-# Ce qui se branche sur la carte. ``pieces`` : les références de
-# composants/composants.json, replis compris. ``moteur`` : coupé quand le doseur
-# est retiré. ``alimente_par`` : le connecteur qui porte l’énergie de la pièce.
-# Les tensions et les courants fournis sont dans ``moteurs.alimentation`` et
-# ``capteurs.alimentation``.
+@dataclass(frozen=True)
+class Connecteur:
+    """Ce qui se branche sur la carte. Les tensions et les courants fournis sont
+    dans ``moteurs.alimentation`` et ``capteurs.alimentation``."""
+    reference: str
+    branche: str
+    sens: str
+    pieces: tuple[str, ...] = ()  # références de composants/composants.json, replis compris
+    moteur: bool = False          # coupé quand le doseur est retiré
+    alimente_par: str = ""        # le connecteur qui porte l’énergie du moteur
+    reserve: bool = False
+
+
 _MOTEURS_CONTINUS = ("Pololu 4756", "37Y3530-131")
 _SENS_MOTEUR = ("Pololu : rouge sur M1, puis noir, vert, bleu, jaune et blanc sur B. "
                 "37Y3530-131 : ordre des fils non publié, à relever avant de brancher")
 _SENS_SERVO = "Masse (noir ou marron) sur 0 V, rouge sur 6 V, commande sur SIGNAL"
 
-CONNECTEURS = (
-    {"reference": "J1", "branche": "Bloc secteur", "sens": "Fiche de 5,5 × 2,1 mm, positif au centre"},
-    {"reference": "J2", "branche": "Batterie, par son fusible", "sens": "+ et − marqués sur la carte"},
-    {"reference": "J3", "branche": "Sonde de température de la batterie", "sens": "Les deux fils se valent"},
-    {"reference": "JP1", "branche": "Cavalier", "sens": "Seulement avec une batterie LiFePO4"},
-    {"reference": "J4", "branche": "Contact « doseur en place »", "sens": "Les deux fils se valent"},
-    {"reference": "JP2", "branche": "Cavalier, à la place du contact",
-     "sens": "Au banc d’essai seulement : il supprime la sécurité"},
-    {"reference": "J5", "branche": "Moteur du doseur et son encodeur", "pieces": _MOTEURS_CONTINUS,
-     "moteur": True, "alimente_par": "J5", "sens": _SENS_MOTEUR},
-    {"reference": "J7", "branche": "Servomoteur du bec", "pieces": ("DSS-M15S-FB",),
-     "moteur": True, "alimente_par": "J7", "sens": f"{_SENS_SERVO}, quatrième fil sur RETOUR"},
-    {"reference": "J8", "branche": "Servomoteur de la pesée", "pieces": ("DSS-M15S-FB", "SER0030"),
-     "moteur": True, "alimente_par": "J8",
-     "sens": f"{_SENS_SERVO}, quatrième fil sur RETOUR. Le SER0030 n’en a pas : RETOUR reste vide"},
-    {"reference": "J10", "branche": "Pilote A4988 ou DRV8825, seulement pour le moteur pas à pas",
-     "moteur": True, "alimente_par": "J11",
-     "sens": "Sur J10 et J11 : EN du pilote sur EN, VMOT sur VMOT. À l’envers, il est détruit"},
-    {"reference": "J12", "branche": "Moteur pas à pas du bec", "pieces": ("17HM15-0904S",),
-     "moteur": True, "alimente_par": "J11",
-     "sens": "Noir sur A+, vert sur A−, rouge sur B+, bleu sur B−. Jamais carte allumée"},
-    {"reference": "J13", "branche": "Capteur à effet Hall du bec", "pieces": ("KY003HMS (A3141)",),
-     "sens": "Signal, alimentation et masse du capteur sur SIGNAL, 5 V et 0 V"},
-    {"reference": "J6", "branche": "Réserve : un moteur comme celui du doseur", "pieces": _MOTEURS_CONTINUS,
-     "moteur": True, "alimente_par": "J6", "reserve": True, "sens": "Comme J5"},
-    {"reference": "J9", "branche": "Réserve : un servomoteur", "pieces": ("SER0030",),
-     "moteur": True, "alimente_par": "J9", "reserve": True, "sens": _SENS_SERVO},
-    {"reference": "J14", "branche": "Réserve : une charge en 12 V", "moteur": True, "alimente_par": "J14",
-     "reserve": True, "sens": "+ sur 12 V, − sur 0 V"},
-    {"reference": "J15", "branche": "Capteur de poids", "pieces": ("SEN-HX711-01, 1 kg", "CZL635, 5 kg"),
-     "sens": "Rouge sur E+, noir sur E−. Capteur de 1 kg : blanc sur A+, vert sur A−. CZL635 : vert sur A+, "
-             "blanc sur A−"},
-    {"reference": "J16", "branche": "Convertisseur de poids externe, seulement si la puce HX711 ne convient pas",
-     "pieces": ("Grove HX711 (101020712)",),
-     "sens": "GND sur 0 V, VCC sur 3,3 V, DOUT sur DT, PSCK sur SCK. Le capteur de poids se visse alors sur ce "
-             "module, pas sur J15"},
-    {"reference": "J17", "branche": "Contact de fin de bascule", "pieces": ("MS12R",),
-     "sens": "Commun et contact ouvert au repos ; les deux fils se valent"},
-    {"reference": "J18", "branche": "Capteur du niveau du réservoir", "pieces": ("VL53L4CD (ADA5396)",),
-     "sens": "Un seul sens possible"},
-    {"reference": "J19", "branche": "Capteur du niveau d’eau, en 5 V", "pieces": ("SEN0204",),
-     "sens": "Sortie OUT, VCC et GND de sa platine sur SIGNAL, 5 V et 0 V"},
-    {"reference": "J20", "branche": "Capteur du niveau d’eau, en 3,3 V", "pieces": ("SEN0715",),
-     "sens": "Noir sur SIGNAL, marron sur 3,3 V, bleu sur 0 V. Jamais avec J19"},
-    {"reference": "J21", "branche": "Voyant tricolore en façade",
-     "sens": "Fil commun sur 5 V : il faut un voyant à anode commune (+ commun). Puis rouge, vert et bleu"},
-    {"reference": "J22", "branche": "Bouton en façade", "sens": "Les deux fils se valent"},
-    {"reference": "BT2", "branche": "Pile CR2032 de l’horloge", "sens": "Face marquée + vers le contact +"},
-    {"reference": "J23", "branche": "Réserve : un contact", "reserve": True, "sens": "Les deux fils se valent"},
-    {"reference": "J24", "branche": "Réserve : un contact", "reserve": True, "sens": "Les deux fils se valent"},
-    {"reference": "J25", "branche": "Réserve : un capteur I2C en 3,3 V", "reserve": True,
-     "sens": "Prise Qwiic ou Stemma QT, un seul sens possible"},
+CONNECTEURS: tuple[Connecteur, ...] = (
+    Connecteur(reference="J1", branche="Bloc secteur", sens="Fiche de 5,5 × 2,1 mm, positif au centre"),
+    Connecteur(reference="J2", branche="Batterie, par son fusible", sens="+ et − marqués sur la carte"),
+    Connecteur(reference="J3", branche="Sonde de température de la batterie", sens="Les deux fils se valent"),
+    Connecteur(reference="JP1", branche="Cavalier", sens="Seulement avec une batterie LiFePO4"),
+    Connecteur(reference="J4", branche="Contact « doseur en place »", sens="Les deux fils se valent"),
+    Connecteur(reference="JP2", branche="Cavalier, à la place du contact",
+               sens="Au banc d’essai seulement : il supprime la sécurité"),
+    Connecteur(reference="J5", branche="Moteur du doseur et son encodeur", pieces=_MOTEURS_CONTINUS,
+               moteur=True, alimente_par="J5", sens=_SENS_MOTEUR),
+    Connecteur(reference="J7", branche="Servomoteur du bec", pieces=("DSS-M15S-FB",),
+               moteur=True, alimente_par="J7", sens=f"{_SENS_SERVO}, quatrième fil sur RETOUR"),
+    Connecteur(reference="J8", branche="Servomoteur de la pesée", pieces=("DSS-M15S-FB", "SER0030"),
+               moteur=True, alimente_par="J8",
+               sens=f"{_SENS_SERVO}, quatrième fil sur RETOUR. Le SER0030 n’en a pas : RETOUR reste vide"),
+    Connecteur(reference="J10", branche="Pilote A4988 ou DRV8825, seulement pour le moteur pas à pas",
+               moteur=True, alimente_par="J11",
+               sens="Sur J10 et J11 : EN du pilote sur EN, VMOT sur VMOT. À l’envers, il est détruit"),
+    Connecteur(reference="J12", branche="Moteur pas à pas du bec", pieces=("17HM15-0904S",),
+               moteur=True, alimente_par="J11",
+               sens="Noir sur A+, vert sur A−, rouge sur B+, bleu sur B−. Jamais carte allumée"),
+    Connecteur(reference="J13", branche="Capteur à effet Hall du bec", pieces=("KY003HMS (A3141)",),
+               sens="Signal, alimentation et masse du capteur sur SIGNAL, 5 V et 0 V"),
+    Connecteur(reference="J6", branche="Réserve : un moteur comme celui du doseur", pieces=_MOTEURS_CONTINUS,
+               moteur=True, alimente_par="J6", reserve=True, sens="Comme J5"),
+    Connecteur(reference="J9", branche="Réserve : un servomoteur", pieces=("SER0030",),
+               moteur=True, alimente_par="J9", reserve=True, sens=_SENS_SERVO),
+    Connecteur(reference="J14", branche="Réserve : une charge en 12 V", moteur=True, alimente_par="J14",
+               reserve=True, sens="+ sur 12 V, − sur 0 V"),
+    Connecteur(reference="J15", branche="Capteur de poids", pieces=("SEN-HX711-01, 1 kg", "CZL635, 5 kg"),
+               sens="Rouge sur E+, noir sur E−. Capteur de 1 kg : blanc sur A+, vert sur A−. CZL635 : vert sur A+, "
+                    "blanc sur A−"),
+    Connecteur(reference="J16", branche="Convertisseur de poids externe, seulement si la puce HX711 ne convient pas",
+               pieces=("Grove HX711 (101020712)",),
+               sens="GND sur 0 V, VCC sur 3,3 V, DOUT sur DT, PSCK sur SCK. Le capteur de poids se visse alors sur ce "
+                    "convertisseur, pas sur J15"),
+    Connecteur(reference="J17", branche="Contact de fin de bascule", pieces=("MS12R",),
+               sens="Commun et contact ouvert au repos ; les deux fils se valent"),
+    Connecteur(reference="J18", branche="Capteur du niveau du réservoir", pieces=("VL53L4CD (ADA5396)",),
+               sens="Un seul sens possible"),
+    Connecteur(reference="J19", branche="Capteur du niveau d’eau, en 5 V", pieces=("SEN0204",),
+               sens="Sortie OUT, VCC et GND de sa platine sur SIGNAL, 5 V et 0 V"),
+    Connecteur(reference="J20", branche="Capteur du niveau d’eau, en 3,3 V", pieces=("SEN0715",),
+               sens="Noir sur SIGNAL, marron sur 3,3 V, bleu sur 0 V. Jamais avec J19"),
+    Connecteur(reference="J21", branche="Voyant tricolore en façade",
+               sens="Fil commun sur 5 V : il faut un voyant à anode commune (+ commun). Puis rouge, vert et bleu"),
+    Connecteur(reference="J22", branche="Bouton en façade", sens="Les deux fils se valent"),
+    Connecteur(reference="BT2", branche="Pile CR2032 de l’horloge", sens="Face marquée + vers le contact +"),
+    Connecteur(reference="J23", branche="Réserve : un contact", reserve=True, sens="Les deux fils se valent"),
+    Connecteur(reference="J24", branche="Réserve : un contact", reserve=True, sens="Les deux fils se valent"),
+    Connecteur(reference="J25", branche="Réserve : un capteur I2C en 3,3 V", reserve=True,
+               sens="Prise Qwiic ou Stemma QT, un seul sens possible"),
 )
 
 

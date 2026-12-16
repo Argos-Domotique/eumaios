@@ -3,15 +3,14 @@ import {Fragment, type ReactNode} from 'react';
 import {
   composants,
   donnees,
-  euros,
   fourchette,
   groupesDe,
-  jour,
   livraisons,
   prix,
   type Composant,
   type Livraison,
 } from './donneesComposants';
+import {euros, jour} from './formats';
 import styles from './tableauComposants.module.css';
 
 function Acheter({article}: {article: Livraison}): ReactNode {

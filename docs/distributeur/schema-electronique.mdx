@@ -39,7 +39,7 @@ Un **fusible de 5 A** se place dans le câble, tout près de la batterie : il co
 
 ## Retirer le doseur coupe les moteurs
 
-Un contact sent que le doseur est en place. Quand vous le retirez, le contact s’ouvre et **le circuit coupe tous les moteurs en moins d’un dixième de seconde** : doseur, bec, pesée, moteur pas à pas et sorties de réserve. Le programme n’intervient pas, et ne peut pas l’empêcher. Un fil débranché ou coupé a le même effet.
+Un contact sent que le doseur est en place. Quand vous le retirez, le contact s’ouvre et **le circuit coupe l’alimentation de tous les moteurs en moins d’un dixième de seconde** : doseur, bec, pesée, moteur pas à pas et sorties de réserve. Le programme n’intervient pas, et ne peut pas l’empêcher. Un fil débranché ou coupé a le même effet. Les condensateurs de la carte gardent une petite réserve, qui se vide ensuite : un servomoteur peut finir un très court mouvement.
 
 - **Au retour du doseur, les moteurs retrouvent leur courant.** Le programme lit ce contact : il devra attendre un ordre avant de repartir.
 - **Au banc d’essai**, un cavalier sur JP2 remplace le contact. Il supprime la sécurité : retirez-le avant d’utiliser le distributeur.
@@ -53,7 +53,9 @@ Un contact sent que le doseur est en place. Quand vous le retirez, le contact s�
 | **Moteur pas à pas**, si le servomoteur du bec ne convient pas | reçoit un pilote du commerce (A4988 ou DRV8825) sur un support vide, et un capteur à effet Hall |
 | **Réserve** | une sortie identique à celle du doseur, un servomoteur et une sortie 12 V |
 
-**Le doseur ne dépasse jamais 3 A.** Le programme règle la limite, 2 A prévus. S’il se trompe, le circuit l’arrête quand même sous 3 A, même avec toutes ses pièces à leur pire valeur.
+**La carte n’envoie jamais plus de 3 A au doseur.** Le programme règle la limite, 2 A prévus. S’il se trompe, le circuit l’arrête quand même sous 3 A, même avec toutes ses pièces à leur pire valeur.
+
+Cette limite ne voit pas le freinage : un moteur lancé qu’on freine d’un coup produit son propre courant, que la carte ne mesure pas. Le programme devra donc le ralentir avant de le freiner.
 
 ## Lire les capteurs
 

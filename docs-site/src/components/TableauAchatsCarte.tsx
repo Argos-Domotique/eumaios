@@ -1,6 +1,7 @@
 import type {ReactNode} from 'react';
 
-import {achatsCarte, euros} from './donneesComposants';
+import {achatsCarte} from './donneesComposants';
+import {euros} from './formats';
 import {NonCompte, TableauArticles} from './TableauComposants';
 
 const retenus = achatsCarte.composants.filter((c) => !c.repli);

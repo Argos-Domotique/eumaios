@@ -314,7 +314,7 @@
       ],
       "moteur": false,
       "reserve": false,
-      "sens": "GND sur 0 V, VCC sur 3,3 V, DOUT sur DT, PSCK sur SCK. Le capteur de poids se visse alors sur ce module, pas sur J15",
+      "sens": "GND sur 0 V, VCC sur 3,3 V, DOUT sur DT, PSCK sur SCK. Le capteur de poids se visse alors sur ce convertisseur, pas sur J15",
       "broches": [
         "0 V",
         "3,3 V",
@@ -539,7 +539,6 @@
       "page": "https://jlcpcb.com/partdetail/C16072",
       "fiche": "https://www.aosmd.com/pdfs/datasheet/AO4407A.pdf",
       "stock": 32591,
-      "stock_a_confirmer": false,
       "remplacant": "AO4407C (C469397), mêmes broches"
     },
     {
@@ -554,7 +553,6 @@
       "page": "https://jlcpcb.com/partdetail/C53712",
       "fiche": "https://www.ti.com/lit/ds/symlink/bq24650.pdf",
       "stock": 5700,
-      "stock_a_confirmer": false,
       "remplacant": "aucun de même forme chez un autre fabricant ; même puce en petite bobine : BQ24650RVAT (C2876745)"
     },
     {
@@ -577,7 +575,6 @@
       "page": "https://jlcpcb.com/partdetail/C477943",
       "fiche": "https://www.aosmd.com/pdfs/datasheet/AO4882.pdf",
       "stock": 4717,
-      "stock_a_confirmer": false,
       "remplacant": "AO4828 (C357835), mêmes broches"
     },
     {
@@ -592,7 +589,6 @@
       "page": "https://jlcpcb.com/partdetail/C33002",
       "fiche": "https://www.ti.com/lit/ds/symlink/tps3700.pdf",
       "stock": 10396,
-      "stock_a_confirmer": false,
       "remplacant": "aucun de même forme ; même puce en petite bobine : TPS3700DDCT (C702147)"
     },
     {
@@ -607,7 +603,6 @@
       "page": "https://jlcpcb.com/partdetail/C841384",
       "fiche": "https://www.ti.com/lit/ds/symlink/lmr33630.pdf",
       "stock": 10181,
-      "stock_a_confirmer": false,
       "remplacant": "LMR33640DDDAR (C1852154), 4 A, mêmes broches"
     },
     {
@@ -624,7 +619,6 @@
       "page": "https://jlcpcb.com/partdetail/C3200405",
       "fiche": "https://www.ti.com/lit/ds/symlink/tps62933.pdf",
       "stock": 13873,
-      "stock_a_confirmer": false,
       "remplacant": "TPS62933FDRLR (C5219272), mêmes broches"
     },
     {
@@ -639,7 +633,6 @@
       "page": "https://jlcpcb.com/partdetail/C23380830",
       "fiche": "https://www.diodes.com/assets/Datasheets/AP2112.pdf",
       "stock": 93463,
-      "stock_a_confirmer": false,
       "remplacant": "TPAP2112K-3.3TRG1 (C3021085), mêmes broches"
     },
     {
@@ -656,7 +649,6 @@
       "page": "https://jlcpcb.com/partdetail/C114178",
       "fiche": "https://www.ti.com/lit/ds/symlink/drv8701.pdf",
       "stock": 2539,
-      "stock_a_confirmer": false,
       "remplacant": "aucun de même forme chez un autre fabricant ; le DRV8701E a les mêmes broches mais une autre commande"
     },
     {
@@ -673,7 +665,6 @@
       "page": "https://jlcpcb.com/partdetail/C485072",
       "fiche": "https://www.ti.com/lit/ds/symlink/sn74lvc00a.pdf",
       "stock": 5524,
-      "stock_a_confirmer": false,
       "remplacant": "toute porte 74LVC00A en SO-14, mêmes broches ; aucune autre relevée en stock"
     },
     {
@@ -690,7 +681,6 @@
       "page": "https://jlcpcb.com/partdetail/C80500",
       "fiche": "https://www.ti.com/lit/ds/symlink/sn74lvc2g17.pdf",
       "stock": 12802,
-      "stock_a_confirmer": false,
       "remplacant": "SN74LVC2G17DCKR (C50714), mêmes broches"
     },
     {
@@ -705,7 +695,6 @@
       "page": "https://jlcpcb.com/partdetail/C130204",
       "fiche": "https://www.ti.com/lit/ds/symlink/tca9535.pdf",
       "stock": 6092,
-      "stock_a_confirmer": false,
       "remplacant": "TCA9555PWR (C465732), mêmes broches"
     },
     {
@@ -720,7 +709,6 @@
       "page": "https://jlcpcb.com/partdetail/C6705483",
       "fiche": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/73/HX711.pdf",
       "stock": 185710,
-      "stock_a_confirmer": false,
       "remplacant": "aucun de même forme chez un autre fabricant ; même puce sous un autre article (C43656), ou un convertisseur externe sur J16"
     },
     {
@@ -735,7 +723,6 @@
       "page": "https://jlcpcb.com/partdetail/C9866",
       "fiche": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231.pdf",
       "stock": 1072,
-      "stock_a_confirmer": false,
       "remplacant": "DS3231S#T&R (C2651514), mêmes broches, stock non relevé"
     }
   ],
@@ -2806,7 +2793,7 @@
         "mini": 4.8,
         "maxi": 5.18
       },
-      "courant_A": 3.0
+      "courant_A": 1.0
     },
     {
       "nom": "3,3 V",
@@ -2816,7 +2803,7 @@
         "mini": 3.25,
         "maxi": 3.35
       },
-      "courant_A": 0.6
+      "courant_A": 0.2
     }
   ],
   "bilan": {

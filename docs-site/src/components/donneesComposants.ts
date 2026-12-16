@@ -2,6 +2,7 @@
 
 import {CHAMPS_CARTE, CHAMPS_PLANS} from '../../../composants/champs.mjs';
 import donnees from '../../../composants/composants.json';
+import {euros} from './formats';
 
 export {CHAMPS_CARTE, CHAMPS_PLANS, donnees};
 
@@ -62,10 +63,6 @@ export const achatsCarte = donnees.achatsCarte as unknown as {
 export const imprimees = composants.filter((c) => c.volumeCm3 !== undefined);
 // Pas de [...new Set()] : le build du site le compile en un tableau d’un seul élément.
 export const groupesDe = (liste: Composant[]) => Array.from(new Set(liste.map((c) => c.groupe)));
-export const groupes = groupesDe(composants);
-
-export const euros = (valeur: number) => `${valeur.toFixed(2).replace('.', ',')}\u00a0€`;
-export const jour = (iso: string) => iso.split('-').reverse().join('/');
 
 // Une fourchette est arrondie à l’euro : des centimes feraient croire à une précision qu’elle n’a pas.
 export const fourchette = (bas: number, haut: number) => `${Math.round(bas)} à ${Math.round(haut)}\u00a0€`;

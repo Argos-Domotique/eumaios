@@ -2,6 +2,7 @@ import {useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import tutoriel from './commanderCartes.json';
+import {euros, jour} from './formats';
 import notice from './noticeMontage.module.css';
 import styles from './commanderPasAPas.module.css';
 
@@ -27,9 +28,6 @@ type Etape = {titre: string; ecrans: Ecran[]};
 const ETAPES = tutoriel.etapes as Etape[];
 const PAGES = ETAPES.flatMap((e, i) => e.ecrans.map((ecran, j) => ({etape: e, numero: i + 1, ecran, rang: j + 1})));
 
-const date = (iso: string) => iso.split('-').reverse().join('/');
-const euros = (x: number) =>
-  `${x.toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} €`;
 
 /** Le texte du JSON : **gras**, `fichier` et [lien](adresse). */
 function Texte({children}: {children: string}): ReactNode {
@@ -59,7 +57,7 @@ function Budget(): ReactNode {
   return (
     <p>
       Budget : environ <strong>{euros(enEuros(retenu.total_usd))}</strong> pour {releve.cartes} cartes livrées, port et
-      TVA compris, le {date(releve.date)}.
+      TVA compris, le {jour(releve.date)}.
     </p>
   );
 }
@@ -82,7 +80,7 @@ export function DevisCarte(): ReactNode {
           {euros(enEuros(retenu.total_usd))} pour {releve.cartes} cartes livrées
         </strong>
         , soit {euros(Math.abs(ecart))} {ecart > 0 ? 'de plus' : 'de moins'} que le repère de {releve.repere_eur} €. Lu
-        chez JLCPCB le {date(releve.date)}, juste avant de payer, pour une livraison en France et sans bon d’achat.
+        chez JLCPCB le {jour(releve.date)}, juste avant de payer, pour une livraison en France et sans bon d’achat.
       </p>
       <div className={styles.defilement}>
         <table>
@@ -118,7 +116,7 @@ export function DevisCarte(): ReactNode {
       </div>
       <p>
         1 € = {releve.euro_en_dollars.toLocaleString('fr-FR', {maximumFractionDigits: 4})} $, cours de la Banque
-        centrale européenne du {date(releve.euro_du)}.
+        centrale européenne du {jour(releve.euro_du)}.
       </p>
       <p>Ce que ce devis ne sait pas :</p>
       <ul>
@@ -140,7 +138,7 @@ function Capture({image, alt, du}: {image: string; alt: string; du: string}): Re
         <img className={notice.image} src={src} alt={alt} />
       </a>
       <figcaption>
-        Capture du site de JLCPCB, le {date(du)}. Cliquer pour agrandir.
+        Capture du site de JLCPCB, le {jour(du)}. Cliquer pour agrandir.
       </figcaption>
     </figure>
   );

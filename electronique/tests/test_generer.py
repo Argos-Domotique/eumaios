@@ -7,6 +7,7 @@ import carte
 import energie
 import generer
 import kicad
+from catalogue import CATALOGUE
 from exporter import normaliser_pdf, normaliser_svg
 
 DISTRIBUTEUR = generer.DEPOT / "docs" / "distributeur"
@@ -113,7 +114,7 @@ def test_la_page_liste_chaque_connecteur_avec_sa_piece_et_son_sens(donnees):
     assert "<Connecteurs />" in page
     for champ in ("c.branche", "c.pieces", "c.fournit", "c.sens"):
         assert champ in tableau
-    assert {c["reference"] for c in donnees["connecteurs"]} == {c["reference"] for c in carte.CONNECTEURS}
+    assert {c["reference"] for c in donnees["connecteurs"]} == {c.reference for c in carte.CONNECTEURS}
     # L’énergie, la sécurité, les cavaliers et la pile ont leurs propres sections.
     sans_fourniture = {"J1", "J2", "J3", "J4", "JP1", "JP2", "BT2"}
     assert {c["reference"] for c in donnees["connecteurs"] if c["fournit"] is None} == sans_fourniture
@@ -144,9 +145,7 @@ def test_la_page_du_choix_dit_que_le_hx711_est_sur_la_carte():
 
 
 def test_tous_les_stocks_sont_lus_au_catalogue_du_fabricant(donnees):
-    composants = (generer.DEPOT / "docs-site/src/components/CarteElectronique.tsx").read_text("utf-8")
-    assert "stock_a_confirmer" in composants
-    assert [p["modele"] for p in donnees["puces"] if p["stock_a_confirmer"]] == []
+    assert all(p["stock"] >= 1000 and p["page"].startswith(CATALOGUE) for p in donnees["puces"])
 
 
 def test_les_pages_citent_le_plafond_de_3_amperes(donnees):

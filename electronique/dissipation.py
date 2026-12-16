@@ -88,13 +88,14 @@ def echauffements() -> tuple[Echauffement, ...]:
         Echauffement(("U7", "U10"), "Bloc au plus haut", energie.ENTREE_V[1] * COURANT_DRV8701_A, VQFN_DRV8701, 150),
         Echauffement(("R40", "R60"), "Moteur à 3 A, sans fin", doseur ** 2 * 0.06, R2512, 155, True),
         Echauffement(("U4",), "Servomoteurs à 3 A, sans fin",
-                     _perte(energie.COURANT_ANNONCE_6V_A * energie.tension_6v().nominal, bilan.RENDEMENT_6V,
+                     _perte(energie.COURANT_ANNONCE_6V_A * energie.tension_6v().nominal, energie.RENDEMENT_6V,
                             energie.COURANT_ANNONCE_6V_A, 0.045), HSOIC_LMR33630, 125, True),
         Echauffement(("U5",), "Toute l’électronique allumée", _perte(cinq * 5, 0.85), SOT583_TPS62933, 150),
         Echauffement(("U14",), "1 A en 12 V, sans fin", _perte(12 * moteurs.COURANT_12V_A, 0.93,
                                                               moteurs.COURANT_12V_A, 0.045), SOT583_TPS62933, 150),
         Echauffement(("U6",), "Tous les capteurs en 3,3 V",
-                     (capteurs.temperature_regulateur_3v3(0)) / capteurs.RESISTANCE_THERMIQUE_AP2112K,
+                     capteurs.temperature_regulateur_3v3(0, capteurs.courant_total("3,3 V"))
+                     / capteurs.RESISTANCE_THERMIQUE_AP2112K,
                      capteurs.RESISTANCE_THERMIQUE_AP2112K, 125),
     )
 

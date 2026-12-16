@@ -1,6 +1,7 @@
 import type {ReactNode} from 'react';
 
-import {donnees, euros, fourchette, imprimees, matieres, type Composant} from './donneesComposants';
+import {donnees, fourchette, imprimees, matieres, type Composant} from './donneesComposants';
+import {euros} from './formats';
 import styles from './tableauComposants.module.css';
 
 /** Les tarifs d’impression au cm³, pour les citer dans le texte de la page. */

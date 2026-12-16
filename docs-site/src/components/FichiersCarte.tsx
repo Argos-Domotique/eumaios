@@ -2,13 +2,12 @@ import type {ReactNode} from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import fabrication from '@site/static/electronique/fabrication/fabrication.json';
 import styles from './carteElectronique.module.css';
+import {jourEnLettres, nombre as nombreA} from './formats';
 
 // fabrication.json est écrit par electronique/generer.py (electronique/fabrication.py).
 
-const nombre = (x: number, chiffres = 1) => x.toLocaleString('fr-FR', {maximumFractionDigits: chiffres});
-
-const jour = (date: string) =>
-  new Date(`${date}T12:00:00`).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
+/** Les cotes : un dixième de millimètre suffit. */
+const nombre = (x: number, chiffres = 1) => nombreA(x, chiffres);
 
 // Dans l’ordre de fabrication.fichiers : où chacun se dépose sur le site du fabricant.
 const USAGES = [
@@ -117,7 +116,7 @@ export function ArticlesCarte(): ReactNode {
   return (
     <>
       <p>
-        Stock lu chez {fabrication.catalogue.fabricant} le {jour(fabrication.catalogue.releve_le)}. À relire avant de
+        Stock lu chez {fabrication.catalogue.fabricant} le {jourEnLettres(fabrication.catalogue.releve_le)}. À relire avant de
         commander.
       </p>
       <div className={styles.defilement}>

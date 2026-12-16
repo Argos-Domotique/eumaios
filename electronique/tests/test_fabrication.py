@@ -70,7 +70,7 @@ def test_aucune_piece_n_en_recouvre_une_autre_ni_un_trou_de_vis():
 def test_chaque_connecteur_a_brancher_est_sur_un_bord():
     """Restent à l’intérieur : les cavaliers, la pile et le pilote pas à pas, qui n’ont pas de fil."""
     interieurs = {"JP1", "JP2", "BT2", "J10", "J11"}
-    assert set(implantation.SUR_UN_BORD) == {c["reference"] for c in carte.CONNECTEURS} - interieurs
+    assert set(implantation.SUR_UN_BORD) == {c.reference for c in carte.CONNECTEURS} - interieurs
     for ref in implantation.SUR_UN_BORD:
         x0, x1, y0, y1 = pcb.emprise(piece(ref))
         assert min(x0, y0, LARGEUR - x1, HAUTEUR - y1) <= 3, ref
@@ -82,22 +82,22 @@ def test_le_nom_et_le_sens_de_chaque_connecteur_sont_imprimes_a_cote():
     def a_cote(t, x, y, distance):
         return abs(t.x - x) <= distance and abs(t.y - y) <= distance
     for c in carte.CONNECTEURS:
-        x0, x1, y0, y1 = pcb.emprise(piece(c["reference"]))
-        noms = [t for t in textes if c["reference"] in t.texte.split()]
-        assert noms, c["reference"]
-        assert any(x0 - 3 <= t.x <= x1 + 3 and y0 - 3 <= t.y <= y1 + 3 for t in noms), c["reference"]
+        x0, x1, y0, y1 = pcb.emprise(piece(c.reference))
+        noms = [t for t in textes if c.reference in t.texte.split()]
+        assert noms, c.reference
+        assert any(x0 - 3 <= t.x <= x1 + 3 and y0 - 3 <= t.y <= y1 + 3 for t in noms), c.reference
     for ref in implantation.BORNES_IMPRIMEES:
         for b in piece(ref).composant.broches:
-            nom = b.nom.replace("−", "-").replace(" V", "V").replace(",", ".")
+            nom = b.nom_imprime
             x, y = pcb.broche_en(ref, b.numero)
             voisins = [t for t in textes if a_cote(t, x, y, 7) and (abs(t.x - x) < .1 or abs(t.y - y) < .1)]
             assert nom in {t.texte for t in voisins}, (ref, nom)
     # Les autres n’ont pas de sens, un seul sens possible, ou le disent autrement.
     seul_sens = {"J18", "J25"}
-    valent = {c["reference"] for c in carte.CONNECTEURS if "se valent" in c["sens"]}
+    valent = {c.reference for c in carte.CONNECTEURS if "se valent" in c.sens}
     autrement = {"J1": "+ AU CENTRE", "BT2": "+", "J10": "EN", "JP1": "JP1 LiFePO4", "JP2": "JP2 ESSAI"}
     assert set(autrement.values()) <= {t.texte for t in textes}
-    assert ({c["reference"] for c in carte.CONNECTEURS}
+    assert ({c.reference for c in carte.CONNECTEURS}
             == set(implantation.BORNES_IMPRIMEES) | seul_sens | valent | set(autrement))
 
 
@@ -236,14 +236,14 @@ def test_les_plans_trouvent_les_cotes_les_vis_la_hauteur_et_les_connecteurs(donn
     for c in donnees["connecteurs"]:
         assert (c["bord"] is not None) == (c["reference"] in implantation.SUR_UN_BORD)
         assert len(c["emprise_mm"]) == 4 and c["hauteur_mm"] > 0 and c["bornes"], c["reference"]
-    assert {c["reference"] for c in donnees["connecteurs"]} == {c["reference"] for c in carte.CONNECTEURS}
+    assert {c["reference"] for c in donnees["connecteurs"]} == {c.reference for c in carte.CONNECTEURS}
 
 
 def test_chaque_article_a_son_stock_sa_date_et_chaque_puce_son_remplacant(donnees):
     assert donnees["catalogue"]["releve_le"] == DATE_RELEVE
     puces = {c.reference for c in carte.COMPOSANTS if c.puce}
     for a in donnees["articles"]:
-        assert a["stock"] >= 1000 and not a["stock_a_confirmer"], a["code"]
+        assert a["stock"] >= 1000, a["code"]
         if puces & set(a["references"]):
             assert a["remplacant"], a["code"]
 

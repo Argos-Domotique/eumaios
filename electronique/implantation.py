@@ -294,7 +294,7 @@ def _textes_des_connecteurs() -> tuple[Texte, ...]:
         for b in piece(ref).composant.broches:
             x, y = _borne(ref, b.numero)
             x, y = (ligne, y) if axe == "x" else (x, ligne)
-            sortie.append(Texte(b.nom.replace("−", "-").replace(" V", "V").replace(",", "."), round(x, 3), round(y, 3),
+            sortie.append(Texte(b.nom_imprime, round(x, 3), round(y, 3),
                                 0.9, angle))
     return tuple(sortie)
 

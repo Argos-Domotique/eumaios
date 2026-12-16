@@ -139,9 +139,9 @@ def test_tous_les_moteurs_passent_par_le_meme_interrupteur(source, alimentation)
 
 def test_chaque_connecteur_de_moteur_est_dans_la_liste_des_alimentations_coupees():
     for c in CONNECTEURS:
-        if c.get("moteur"):
-            reseaux_du_connecteur = {b.reseau for b in composant(c["alimente_par"]).broches}
-            assert reseaux_du_connecteur & set(ALIMENTATIONS_DES_MOTEURS), c["reference"]
+        if c.moteur:
+            reseaux_du_connecteur = {b.reseau for b in composant(c.alimente_par).broches}
+            assert reseaux_du_connecteur & set(ALIMENTATIONS_DES_MOTEURS), c.reference
 
 
 def test_contact_ouvert_ou_debranche_l_alimentation_des_moteurs_est_coupee():
@@ -203,24 +203,24 @@ def test_chaque_moteur_et_chaque_repli_a_un_connecteur_a_la_bonne_tension_et_au_
     pieces = {p["reference"] for a in achats if a["groupe"] == "Moteurs" for p in [a, *a["remplacants"]]}
     assert pieces == set(BESOINS)
     for piece, (mini, maxi, courant) in BESOINS.items():
-        branchements = [c for c in CONNECTEURS if piece in c.get("pieces", ())]
+        branchements = [c for c in CONNECTEURS if piece in c.pieces]
         assert branchements, piece
         for c in branchements:
-            a = moteurs.alimentation(c["reference"])
-            assert mini <= a.mini_V and a.maxi_V <= maxi, (piece, c["reference"])
-            assert a.courant_A >= courant, (piece, c["reference"])
+            a = moteurs.alimentation(c.reference)
+            assert mini <= a.mini_V and a.maxi_V <= maxi, (piece, c.reference)
+            assert a.courant_A >= courant, (piece, c.reference)
 
 
 def test_le_bec_et_la_bascule_ont_chacun_leur_connecteur(achats):
     """Le même servomoteur sert aux deux : il faut deux sorties."""
-    assert [c["reference"] for c in CONNECTEURS if "DSS-M15S-FB" in c.get("pieces", ())] == ["J7", "J8"]
+    assert [c.reference for c in CONNECTEURS if "DSS-M15S-FB" in c.pieces] == ["J7", "J8"]
     for reference, retour in (("J7", "RETOUR_BEC"), ("J8", "RETOUR_BASCULE")):
         assert [b.nom for b in composant(reference).broches] == ["0 V", "6 V", "SIGNAL", "RETOUR"]
         assert composant(reference).broche("RETOUR").reseau == f"{retour}_BRUT"
 
 
 def test_la_reserve_a_ses_trois_sorties():
-    references = {c["reference"] for c in CONNECTEURS if c.get("reserve") and c.get("moteur")}
+    references = {c.reference for c in CONNECTEURS if c.reserve and c.moteur}
     assert references == {"J6", "J9", "J14"}
     assert composant("J14").broche("12 V").reseau == "+12V_RESERVE"
 
@@ -249,5 +249,5 @@ def test_le_support_du_pas_a_pas_suit_le_brochage_des_pilotes_du_commerce():
 
 def test_les_connecteurs_se_branchent_sans_soudure():
     for c in CONNECTEURS:
-        assert composant(c["reference"]).article, c["reference"]
-        assert c["sens"] and c["branche"], c["reference"]
+        assert composant(c.reference).article, c.reference
+        assert c.sens and c.branche, c.reference
