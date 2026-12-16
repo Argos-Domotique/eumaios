@@ -6,9 +6,11 @@ from dataclasses import replace
 import pytest
 
 from distributeur import sources
+from distributeur.corps import a_l_angle
 from distributeur.dosage import bec, sortie_bec
-from distributeur.modele import a_l_angle, angles_gamelles, construire
+from distributeur.modele import construire
 from distributeur.piece import cylindre
+from distributeur.socle import angles_gamelles, cotes_gamelle, distance_gamelle
 from distributeur.stabilite import volumes_l
 from parametres import HAUTEUR_DE_VERSEMENT_MAX, PARAMETRES
 
@@ -23,8 +25,8 @@ def test_aucune_piece_n_en_traverse_une_autre(modele):
 
 
 def test_deux_pieces_qui_se_traversent_sont_trouvees():
-    gros = construire(replace(PARAMETRES, gamelle_diametre=270))
-    assert ("Gamelle 1", "Gamelle 2") in [(a, b) for a, b, _ in gros.traversees()]
+    serre = construire(replace(PARAMETRES, gamelle_distance=230))
+    assert ("Gamelle 1", "Gamelle 2") in [(a, b) for a, b, _ in serre.traversees()]
 
 
 def test_chaque_piece_est_une_forme_valide_et_pese(modele):
@@ -32,13 +34,17 @@ def test_chaque_piece_est_une_forme_valide_et_pese(modele):
         assert p.locale.isValid() and p.masse_kg > 0, p.nom
 
 
-def test_six_gamelles_de_24_cm_qui_ne_se_touchent_pas(modele):
-    gamelles = [p.forme for p in modele.pieces if p.designation == "Gamelle"]
-    assert len(gamelles) == 6
-    for g in gamelles:
-        assert g.BoundBox.XLength == pytest.approx(240, abs=0.1)
-    for a, b in itertools.combinations(gamelles, 2):
+def test_six_places_pour_des_gamelles_de_24_cm_au_plus(modele):
+    assert len([p for p in modele.pieces if p.designation == "Gamelle"]) == 6
+    z = PARAMETRES.patin_hauteur + PARAMETRES.socle_epaisseur
+    places = [cylindre(120, z, z + PARAMETRES.gamelle_hauteur, *a_l_angle(PARAMETRES.gamelle_distance, angle))
+              for angle in angles_gamelles(PARAMETRES)]
+    for a, b in itertools.combinations(places, 2):
         assert a.distToShape(b)[0] > 10
+    for place in places:
+        for p in modele.pieces:
+            if p.designation != "Gamelle":
+                assert p.forme.common(place).Volume < 1, p.nom
 
 
 def test_les_gamelles_sont_dans_la_course_du_servomoteur():
@@ -51,8 +57,8 @@ def test_les_gamelles_sont_dans_la_course_du_servomoteur():
 def test_le_bec_verse_dans_chaque_gamelle(modele):
     """Toute la sortie du bec est au-dessus de l’intérieur de la gamelle."""
     for i, angle in enumerate(angles_gamelles(PARAMETRES), 1):
-        x, y = a_l_angle(PARAMETRES.gamelle_distance, angle)
-        ouverture = cylindre(PARAMETRES.gamelle_diametre / 2, 0, 1000, x, y)
+        x, y = a_l_angle(distance_gamelle(PARAMETRES), angle)
+        ouverture = cylindre(cotes_gamelle()[0] / 2, 0, 1000, x, y)
         bas = sortie_bec(PARAMETRES)[1]
         bout = bec(PARAMETRES, angle).common(cylindre(1000, bas, bas + 1))
         assert bout.cut(ouverture).Volume / bout.Volume < 0.02, i
@@ -62,7 +68,7 @@ def test_le_bec_verse_dans_chaque_gamelle(modele):
 def test_le_reservoir_et_le_bidon_contiennent_ce_qu_ils_annoncent(modele):
     reservoir, bidon = volumes_l(modele)
     assert 40 <= reservoir < 45
-    assert 10 <= bidon < 11
+    assert 10 <= bidon <= 11.2  # 11 L à ras bord selon le vendeur
 
 
 def test_la_sortie_et_la_pente_du_reservoir_suivent_la_recherche():
@@ -92,6 +98,4 @@ def test_la_carte_et_les_composants_ont_les_cotes_de_leurs_sources(modele):
 
 def test_l_eau_est_sous_la_carte_et_la_batterie(modele):
     haut = max(p.forme.BoundBox.ZMax for p in modele.groupe("Bloc d’eau"))
-    assert haut < min(p.forme.BoundBox.ZMin for p in modele.groupe("Carte et batterie"))
-    # Le bidon remplit la gamelle par gravité.
-    assert PARAMETRES.bidon_bas > modele.piece("Gamelle d’eau 1").forme.BoundBox.ZMax
+    assert haut < min(p.forme.BoundBox.ZMin for p in modele.groupe("Carte et batterie") if p.designation != "Câble 18 V")

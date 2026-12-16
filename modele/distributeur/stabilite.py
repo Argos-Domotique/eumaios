@@ -17,7 +17,8 @@ import math
 from dataclasses import dataclass
 
 from distributeur.corps import interieur_reservoir
-from distributeur.modele import Modele, interieur_bidon, points_patins
+from distributeur.modele import Modele
+from distributeur.socle import interieur_bidon, lieu_lest, points_patins
 from parametres import CROQUETTES_KG_PAR_LITRE, MARGE_MASSES, ChienDresse
 
 G = 9.81
@@ -32,7 +33,7 @@ class Cas:
     poussee_max_sans_lest_n: float
     poussee_max_n: float
     chien_max_kg: float  # le chien qui pousse autant, élan compris
-    lest_necessaire_kg: float  # dans le pied, marge comprise ; 0 si rien
+    lest_necessaire_kg: float  # à sa place, marge comprise ; 0 si rien
 
 
 def poussee(chien: ChienDresse) -> float:
@@ -94,8 +95,7 @@ def calculer(modele: Modele, chien: ChienDresse) -> list[Cas]:
     """Les quatre cas : réservoir et bidon, pleins et vides."""
     p = modele.parametres
     contour = enveloppe(points_patins(p))
-    lieu_lest = (0.0, (p.pied_avant + p.pied_arriere) / 2)
-    bras_lest = distances_aux_bords(lieu_lest, contour)
+    bras_lest = distances_aux_bords(lieu_lest(p), contour)
     voulu = poussee(chien) * chien.hauteur_pattes / G * MARGE_MASSES  # kg·mm
     cas = []
     for reservoir_plein in (True, False):

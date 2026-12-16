@@ -1,6 +1,7 @@
 """Ce que le modèle relit ailleurs, sans le recopier : les cotes et les masses
 des composants achetés et de la cuve (composants/composants.json), la forme de la carte
-(docs-site/static/electronique/fabrication/fabrication.json).
+(docs-site/static/electronique/fabrication/fabrication.json), ce qu’elle demande
+à son alimentation (docs-site/static/electronique/carte.json).
 
 Une cote y est une phrase (« Ø 36,8 × 72,6 mm, plus 22 mm d’axe… »). On n’en lit
 que ce dont on a besoin ; une phrase qui ne se lit plus est refusée.
@@ -16,6 +17,7 @@ from pathlib import Path
 DEPOT = Path(__file__).resolve().parents[2]
 COMPOSANTS = DEPOT / "composants" / "composants.json"
 CARTE = DEPOT / "docs-site" / "static" / "electronique" / "fabrication" / "fabrication.json"
+DONNEES_CARTE = DEPOT / "docs-site" / "static" / "electronique" / "carte.json"
 NOMBRE = r"(\d+(?:,\d+)?)"
 
 
@@ -54,8 +56,22 @@ def reservoir() -> dict:
     return next(r for r in _composants()["reservoirs"] if r["role"] == "retenu")
 
 
+def socle(id_: str) -> dict:
+    """Ce qui se pose sur le socle : gamelle, bidon, rallonge, passe-câble."""
+    return next(a for a in _composants()["socle"] if a["id"] == id_)
+
+
+def cotes_socle(id_: str, motif: str) -> tuple[float, ...]:
+    return lire(motif, socle(id_)["cotes"])
+
+
+def technique(reference: str, champ: str) -> str | None:
+    """Une caractéristique d’un article, par sa référence."""
+    return _composants()["techniques"][reference][champ]["valeur"]
+
+
 def _technique(id_: str, champ: str) -> str | None:
-    return _composants()["techniques"][composant(id_)["reference"]][champ]["valeur"]
+    return technique(composant(id_)["reference"], champ)
 
 
 def cotes(id_: str, motif: str = "# × # × # mm") -> tuple[float, ...]:
@@ -84,7 +100,14 @@ def forme(id_: str, motif: str) -> tuple[float, ...]:
 
 def masse_g(id_: str) -> float | None:
     """La masse annoncée, la plus haute d’une fourchette ; None si non trouvée."""
-    texte = _technique(id_, "masse")
+    return _grammes(id_, _technique(id_, "masse"))
+
+
+def masse_socle_g(id_: str) -> float | None:
+    return _grammes(id_, socle(id_)["masse"])
+
+
+def _grammes(id_: str, texte: str | None) -> float | None:
     if texte is None:
         return None
     trouve = re.fullmatch(rf"(?:{NOMBRE} à )?{NOMBRE} (g|kg)", texte)
@@ -101,3 +124,9 @@ def course_du_bec() -> float:
 @cache
 def carte() -> dict:
     return json.loads(CARTE.read_text("utf-8"))
+
+
+@cache
+def alimentation_carte() -> dict:
+    """Les tensions et les puissances que la carte publie."""
+    return json.loads(DONNEES_CARTE.read_text("utf-8"))

@@ -1,11 +1,12 @@
 """Les chiffres que le site affiche, tous tirés du modèle : encombrement, poids,
-hauteur de versement, stabilité, charge de la pesée et pièces imprimées."""
+hauteur de versement, câble 18 V, stabilité, charge de la pesée et pièces imprimées."""
 
 from __future__ import annotations
 
 import json
 
 from distributeur import sources
+from distributeur.alimentation import DISTANCE_PRISE_M, alimentation
 from distributeur.dosage import GROUPE, charge_pesee, poche_g
 from distributeur.impression import fiche_impression
 from distributeur.modele import Modele
@@ -37,6 +38,7 @@ def fiche(modele: Modele, chien: ChienDresse) -> dict:
             "sortie_mm": p.reservoir_sortie,
             "pente_deg": sources.reservoir()["penteDeg"],
         },
+        "cable": fiche_cable(modele),
         "stabilite": {
             "chien": {
                 "masse_kg": chien.masse_kg,
@@ -58,6 +60,25 @@ def fiche(modele: Modele, chien: ChienDresse) -> dict:
             } for c in cas],
         },
         "bloc_de_dosage": fiche_bloc(modele),
+    }
+
+
+def fiche_cable(modele: Modele) -> dict:
+    """Jusqu’où va le câble, et ce que la carte reçoit au pire."""
+    a = alimentation(modele.parametres)
+    return {
+        "bloc_m": a.cable_bloc_m,
+        "rallonge_m": a.rallonge_m,
+        "dans_le_meuble_m": round(a.dans_le_meuble_m, 2),
+        "portee_m": round(a.portee_m, 2),
+        "prise_m": DISTANCE_PRISE_M,
+        "puissance_w": a.puissance_w,
+        "courant_a": round(a.courant_a, 2),
+        "courant_max_a": a.courant_max_a,
+        "tension_bloc_v": a.tension_bloc_v,
+        "chute_v": round(a.chute_v, 2),
+        "tension_carte_v": round(a.tension_carte_v, 2),
+        "entree_min_v": a.entree_min_v,
     }
 
 

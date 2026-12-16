@@ -2729,6 +2729,11 @@
       "mini": 14.25,
       "maxi": 14.56
     },
+    "bloc_faible_V": {
+      "nominal": 16.08,
+      "mini": 15.58,
+      "maxi": 16.73
+    },
     "froid_C": {
       "nominal": 4.8,
       "mini": 1.6,

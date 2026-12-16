@@ -36,6 +36,7 @@ ANGLES_VIS = (120, 160, 200, 240)
 ANGLES_VIS_PORTE = (112, 128, 232, 248)  # de part et d’autre de la porte, jamais dedans
 COURSE_COUVERCLE = 8  # degrés, entre couvercle posé et couvercle fermé
 RAYON_PIONS = 218
+LOQUET_TRAPPE_X = 45  # à côté de la carte
 
 
 def _v(x, y, z=0.0) -> FreeCAD.Vector:
@@ -296,11 +297,11 @@ def ajouter_corps(c: Collecte, p: Parametres) -> None:
 
 def loquet_trappe(p: Parametres, ouvert: bool = False) -> Part.Shape:
     """Sa came passe derrière un tasseau, sous le dessus du pied."""
-    y, axe = p.pied_arriere, p.corps_bas - p.pied_paroi - 22
-    came = boite(-6, 6, y - 19, y - 15, axe - 6, axe + 18)
+    x, y, axe = LOQUET_TRAPPE_X, p.pied_arriere, p.corps_bas - p.pied_paroi - 22
+    came = boite(x - 6, x + 6, y - 19, y - 15, axe - 6, axe + 18)
     if ouvert:
-        came.rotate(_v(0, 0, axe), _v(0, 1, 0), 90)
-    return cylindre_y(4, y - 19, y + 10, 0, axe).fuse(came).fuse(cylindre_y(10, y + 10, y + 20, 0, axe))
+        came.rotate(_v(x, 0, axe), _v(0, 1, 0), 90)
+    return cylindre_y(4, y - 19, y + 10, x, axe).fuse(came).fuse(cylindre_y(10, y + 10, y + 20, x, axe))
 
 
 def place_batterie(p: Parametres, id_reference: str | None = None) -> Part.Shape:
@@ -325,7 +326,7 @@ def ajouter_carte_et_batterie(c: Collecte, p: Parametres) -> None:
     # plat dans son repère, puis relevée : x → −y, y → z, dessus → +x.
     f = sources.carte()
     l, h, e = f["largeur_mm"], f["hauteur_mm"], f["epaisseur_mm"]
-    x, x_cloison = b.XMax + 20, b.XMax + JEU
+    x, x_cloison = p.carte_x, b.XMax + JEU
     matrice = FreeCAD.Matrix(0, 0, 1, x, -1, 0, 0, fond - 15, 0, 1, 0, z + 5, 0, 0, 0, 1)
     circuit = boite(0, l, 0, h, 0, e)
     cloison = boite(x_cloison, x_cloison + 6, fond - 15 - l, fond - 15, z, z + 5 + h)
@@ -362,7 +363,7 @@ def ajouter_carte_et_batterie(c: Collecte, p: Parametres) -> None:
             trappe = trappe.cut(aimants[-1])
     loquet = loquet_trappe(p)
     c.ajouter(G, "Trappe", PEINT, f"{2 * X:g} × {haut - z + 3:g} × 8 mm",
-              trappe.cut(cylindre_y(4.2, fond - 1, fond + 9, 0, p.corps_bas - p.pied_paroi - 22)))
+              trappe.cut(cylindre_y(4.2, fond - 1, fond + 9, LOQUET_TRAPPE_X, p.corps_bas - p.pied_paroi - 22)))
     c.ajouter(G, "Aimants de la trappe", ACIER, f"{len(aimants)} × Ø 8 × 3 mm", Part.makeCompound(aimants))
     c.ajouter(G, "Loquet de la trappe", ACIER, "Un quart de tour", loquet)
     dessus = haut - p.pied_paroi

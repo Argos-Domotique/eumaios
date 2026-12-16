@@ -23,7 +23,7 @@ Le nom vient du grec *Εὔμαιος* : Eumée est le serviteur fidèle d’Uly
 
 ## Où en est le projet
 
-Rien n’est encore construit ni essayé. Le doseur et les composants sont choisis sur dossier : une roue à palettes souples, expliquée et chiffrée sur la page [Choix du doseur et des composants](https://argos-domotique.github.io/eumaios/docs/distributeur/choix-du-doseur). La carte électronique est dessinée : son [schéma](https://argos-domotique.github.io/eumaios/docs/distributeur/schema-electronique), ses fichiers, son devis et sa [commande pas à pas](https://argos-domotique.github.io/eumaios/docs/distributeur/cartes-electroniques) sont publiés, mais ne la commandez pas avant le banc d’essai. Les plans du distributeur sont en cours : la [vue 3D](https://argos-domotique.github.io/eumaios/docs/distributeur/vue-3d) montre ses pièces déjà dessinées, sa place et un premier calcul de stabilité.
+Rien n’est encore construit ni essayé. Le doseur et les composants sont choisis sur dossier : une roue à palettes souples, expliquée et chiffrée sur la page [Choix du doseur et des composants](https://argos-domotique.github.io/eumaios/docs/distributeur/choix-du-doseur). La carte électronique est dessinée : son [schéma](https://argos-domotique.github.io/eumaios/docs/distributeur/schema-electronique), ses fichiers, son devis et sa [commande pas à pas](https://argos-domotique.github.io/eumaios/docs/distributeur/cartes-electroniques) sont publiés, mais ne la commandez pas avant le banc d’essai. Les plans du distributeur sont en cours : la [vue 3D](https://argos-domotique.github.io/eumaios/docs/distributeur/vue-3d) montre ses pièces, sa place et un calcul de stabilité.
 
 ## Le distributeur en bref
 

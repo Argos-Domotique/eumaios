@@ -384,3 +384,15 @@ test('la DevKitC-1 choisie porte chaque broche là où la carte l’attend', () 
 test('le fusible acheté est celui que la carte attend', () => {
   assert.match(achete('fusible-batterie').reference, new RegExp(`\\b${carte.fusible_A} A\\b`));
 });
+
+test('ce qui se pose sur le socle est un article du commerce, daté, avec ses cotes', () => {
+  assert.deepEqual(publiee.socle.map((a) => a.id), ['gamelle', 'bidon', 'rallonge', 'passe-cable']);
+  const pose = (champs = {}) => ({...publiee.socle[0], ...champs});
+  const avec = (...socle) => donnees([composant()], 10.1, {socle});
+  assert.deepEqual(erreurs(avec(pose())), []);
+  assert.deepEqual(erreurs(avec(pose({masse: null}))), []);
+  for (const champ of ['id', 'fonction', 'reference', 'vendeur', 'lien', 'date', 'prixEur', 'quantite', 'cotes', 'masse', 'declare']) {
+    refuse(avec(pose({[champ]: undefined})), new RegExp(`socle.*${champ}`));
+  }
+  refuse(avec(pose(), pose()), /id présent deux fois/);
+});

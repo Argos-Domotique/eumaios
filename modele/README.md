@@ -9,6 +9,8 @@ Le modèle paramétrique du distributeur, en Python, piloté par FreeCAD. Géné
 | `distributeur/sources.py` | Relit les cotes et les masses des composants dans `composants/composants.json`, et la forme de la carte dans `docs-site/static/electronique/fabrication/fabrication.json`. Une phrase qui ne donne plus sa cote est refusée. |
 | `distributeur/dosage.py` | Le bloc de dosage en détail : pièces, vis, positions du bec et du bac, charge du capteur, places des remplaçants. |
 | `distributeur/corps.py` | Le corps, le réservoir, la carte et la batterie : anneaux, porte, trappe, couvercle et son verrou, façade. La cuve est relue dans `composants.json` (`reservoirs`). |
+| `distributeur/socle.py` | Le socle, le lest, les gamelles, le bloc d’eau et le câble 18 V. Gamelle, bidon et rallonge sont relus dans `composants.json` (`socle`). |
+| `distributeur/alimentation.py` | Le câble 18 V : sa portée et la tension qui reste à la carte, comparée au seuil que publie `carte.json`. |
 | `distributeur/impression.py` | Les pièces imprimées : paroi, taille, volume et prix, comparés à l’estimation de `composants.json`. |
 | `distributeur/modele.py` | Construit l’îlot, groupe par groupe, et trouve les pièces qui se traversent (`Modele.traversees`). |
 | `distributeur/piece.py` | Une pièce : forme, matière, masse (celle du vendeur, sinon volume × densité estimée). |
@@ -20,13 +22,16 @@ Le modèle paramétrique du distributeur, en Python, piloté par FreeCAD. Géné
 
 ## Ce qui reste à dessiner
 
-Le bloc de dosage est dessiné, sauf les vis et la colle de son châssis en bois, ses câbles et les leviers des microrupteurs. Le corps l’est, sauf les vis du pied, de la trappe et des tasseaux, et les câbles. Du socle et de l’eau, seuls les grands volumes le sont.
+Le bloc de dosage est dessiné, sauf les vis et la colle de son châssis en bois, ses câbles et les leviers des microrupteurs. Le corps l’est, sauf les vis du pied, de la trappe et des tasseaux, et les câbles. Le socle et l’eau le sont, sauf les vis et la colle de la caisse, et le câble du capteur d’eau.
 
 À savoir pour la suite :
 
 - **Cuve** : sortie de 140 mm, hauteur de 438 mm, anses et couvercle percé sont à confirmer par le fabricant, avec le prix et une déclaration écrite.
 - **Façade** : la longueur du bouton et du voyant dans le corps est estimée.
-- **Cordons** : ceux de `composants.json` sont trop courts jusqu’au bouton (environ 70 cm) et au capteur de niveau (environ 1,20 m).
+- **Cordons** : ceux de `composants.json` sont trop courts jusqu’au bouton (environ 70 cm), au capteur de niveau (environ 1,20 m) et au capteur du bidon (environ 80 cm).
+- **Bidon** : le vendeur ne publie ni les cotes du robinet, ni la place de l’ouverture, ni l’épaisseur de la paroi. Elles sont estimées d’après ses photos (constantes de `socle.py`), à mesurer avant de couper la caisse. `bidon_bas` règle la hauteur de l’eau.
+- **Passe-câble** : le vendeur ne dit pas si son canal est fendu. Sinon, la fiche n’y passe pas.
+- **Gamelles** : rien ne les retient. Plus petites que leur place, elles se posent au bord intérieur (`distance_gamelle`).
 - **Lest** : le calcul s’en passe de justesse ; les 10 kg restent, car les masses sont estimées.
 - **Réservoir** : rien ne le ferme quand le doseur est retiré. Il faut le vider avant, ou dessiner une tirette.
 - **Servomoteurs** : la hauteur de leurs pattes est estimée (`AXE_SERVO`, `PATTES_SERVO`), à mesurer sur la pièce.

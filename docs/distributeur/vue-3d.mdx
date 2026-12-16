@@ -4,7 +4,9 @@ title: Vue 3D
 ---
 
 import Vue3D from '@site/src/components/Vue3D';
+import TableauSocle from '@site/src/components/TableauSocle';
 import {
+  CableDessine,
   ChargePesee,
   HypothesesStabilite,
   ReservoirDessine,
@@ -20,7 +22,7 @@ Le distributeur à l’échelle : un îlot posé au sol, six gamelles devant et 
 
 :::warning[Un dessin, pas un appareil]
 
-Le distributeur n’a été ni construit ni essayé. Le bloc de dosage, le corps et le réservoir sont dessinés en détail ; le socle et l’eau ne montrent que les grands volumes. Les cotes peuvent changer.
+Le distributeur n’a été ni construit ni essayé. Les cotes peuvent changer.
 
 :::
 
@@ -33,13 +35,13 @@ Le distributeur n’a été ni construit ni essayé. Le bloc de dosage, le corps
 
 | Groupe | En bref |
 | --- | --- |
-| **Socle** | Un plateau en bois clair sur des patins. Il porte tout le reste ; le lest est caché au-dessus, dans le pied. |
+| **Socle** | Un plateau en bois clair sur des patins. Il porte tout le reste. Le lest est caché à l’arrière, sous le bidon d’eau. |
 | **Gamelles** | Six places identiques, pour des gamelles de 24 cm de diamètre au plus. |
 | **Corps** | Le pied, le corps rond et ses anneaux, la porte arrière, le couvercle, le bouton et le voyant, et le cône fixe qui cache le bec sauf le bout. |
 | **Réservoir** | Une cuve en inox de 40 L, finie en entonnoir, avec son couvercle et le capteur de niveau. |
 | **Bloc de dosage** | De haut en bas : la roue et son moteur, la pesée qui bascule, le bec qui tourne. |
-| **Carte et batterie** | Dans le haut du pied, au-dessus de l’eau, derrière une trappe. |
-| **Bloc d’eau** | Un bidon de 10 L dans sa caisse, et la gamelle d’eau derrière. |
+| **Carte et batterie** | Dans le haut du pied, au-dessus de l’eau, derrière une trappe. Le câble 18 V y monte. |
+| **Bloc d’eau** | Un bidon de 10 L couché dans sa caisse, son robinet, son capteur, et la gamelle d’eau derrière. |
 
 Le bloc secteur n’est pas dessiné : il reste près de la prise, hors du meuble.
 
@@ -72,9 +74,43 @@ Le bouton et le voyant, à environ 95 cm du sol. **Aucune vis** : elles sont tou
 
 :::note[Câbles à rallonger]
 
-La carte est dans le pied, loin du bouton et du couvercle. Les cordons déjà listés, de 15 à 50 cm, seront trop courts : il faudra environ 70 cm jusqu’au bouton et 1,20 m jusqu’au capteur de niveau (estimé). La liste des pièces chiffrée en tiendra compte.
+La carte est dans le pied, loin du bouton et du couvercle. Les cordons déjà listés, de 15 à 50 cm, seront trop courts : il faudra environ 70 cm jusqu’au bouton, 1,20 m jusqu’au capteur de niveau et 80 cm jusqu’au capteur du bidon (estimé). La liste des pièces chiffrée en tiendra compte.
 
 :::
+
+## Les gamelles, l’eau et le câble
+
+<TableauSocle />
+
+Les six gamelles de croquettes se retirent chacune sans toucher aux autres. **Reposez-les au plus près du pied** : plus loin, une partie des croquettes tomberait à côté.
+
+### L’eau
+
+Le robinet du bidon trempe dans la gamelle. Quand l’eau couvre son bout, l’air n’entre plus dans le bidon et l’eau s’arrête : environ 4 cm d’eau, sans moteur ni flotteur. Pour cela, le bidon doit être bien fermé.
+
+- **Remplir** : fermez le robinet, ôtez le couvercle de l’eau, puis sortez le bidon par le haut. Le reste du meuble reste fermé.
+- **Laver la gamelle d’eau** : fermez le robinet, poussez le bidon de 3 cm vers le pied, puis tirez la gamelle vers vous.
+- **Bidon presque vide** : un capteur plaqué contre sa paroi prévient quand il reste environ un quart de l’eau. Son remplaçant tient au même endroit.
+
+**Si le bidon fuit**, l’eau ressort à l’arrière, au ras du plancher de sa caisse, puis coule au sol. La carte, la batterie et le réservoir sont plus haut que le bidon.
+
+:::note[À éprouver au banc d’essai]
+
+L’arrêt de l’eau n’a pas été essayé. Les cotes du robinet et la place de l’ouverture du bidon sont estimées sur les photos du vendeur : à mesurer avant de couper le bois.
+
+:::
+
+### Le câble 18 V
+
+Il entre au ras du sol, à l’arrière, passe sous le socle et monte dans le pied. Le bloc secteur reste près de la prise : **aucun 230 V n’entre dans le meuble**.
+
+<CableDessine />
+
+Le passe-câble couvre le câble au sol. La jonction avec la rallonge est trop grosse pour y entrer : laissez-la contre le mur.
+
+### Le lest
+
+Deux plaques d’acier de 5 kg, posées en dernier. Ôtez la gamelle d’eau et la petite plinthe, puis glissez-les sous le bidon depuis l’arrière.
 
 ## Le bloc de dosage seul
 

@@ -118,6 +118,23 @@ function erreursReservoirs(reservoirs) {
   return trouvees;
 }
 
+/** Ce qui se pose sur le socle : des articles du commerce, avec les cotes que le modèle relit. */
+function erreursSocle(socle) {
+  const trouvees = [];
+  socle.forEach((a, i) => {
+    const nom = `socle, ${a.id ?? `n° ${i + 1}`}`;
+    trouvees.push(...manques(a, ['id', 'fonction', 'reference', 'vendeur', 'cotes', 'declare'], nom));
+    if (!lienValide(a.lien)) trouvees.push(`${nom} : lien absent ou sans https://`);
+    if (!dateValide(a.date)) trouvees.push(`${nom} : date attendue sous la forme AAAA-MM-JJ`);
+    if (!(a.prixEur > 0)) trouvees.push(`${nom} : prixEur absent`);
+    if (!(Number.isInteger(a.quantite) && a.quantite > 0)) trouvees.push(`${nom} : quantite attendue`);
+    // Cherchée, non trouvée : null, jamais absente.
+    if (a.masse === undefined) trouvees.push(`${nom} : masse manque (null si elle est introuvable)`);
+    if (socle.findIndex((autre) => autre.id === a.id) !== i) trouvees.push(`${nom} : id présent deux fois`);
+  });
+  return trouvees;
+}
+
 /** Une ligne de livraison par vendeur retenu. */
 function erreursLivraisons(livraisons, composants) {
   const trouvees = [];
@@ -170,7 +187,7 @@ function erreursAchatsCarte({composants = [], livraisons = [], totalEur, nonComp
 /** Les erreurs de la liste, en français ; un tableau vide si tout est juste. */
 export function erreurs(liste) {
   const {composants = [], livraisons = [], matieres = [], impression, repereEur, nonCompte = []} = liste;
-  const {techniques = {}, fiches = [], achatsCarte, reservoirs} = liste;
+  const {techniques = {}, fiches = [], achatsCarte, reservoirs, socle} = liste;
   const trouvees = [];
   const ids = [...composants, ...(achatsCarte?.composants ?? [])].map((c) => c.id);
   const regles = {matieres, impression};
@@ -198,6 +215,7 @@ export function erreurs(liste) {
   }
 
   if (reservoirs) trouvees.push(...erreursReservoirs(reservoirs));
+  if (socle) trouvees.push(...erreursSocle(socle));
 
   trouvees.push(...erreursLivraisons(livraisons, composants));
 

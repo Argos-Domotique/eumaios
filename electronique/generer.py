@@ -113,6 +113,8 @@ def donnees() -> dict:
             "courant_A": _plage(energie.courant_de_charge()),
             "sans_cavalier_V": _plage(energie.tension_de_charge(False)),
             "avec_cavalier_V": _plage(energie.tension_de_charge(True)),
+            # Sous cette tension à l’entrée, le chargeur réduit son courant.
+            "bloc_faible_V": _plage(energie.seuil_bloc_faible()),
             "froid_C": _plage(fenetre.froid, 1),
             "chaud_C": _plage(fenetre.chaud, 1),
         },

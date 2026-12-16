@@ -35,7 +35,7 @@ def test_les_livrables_commites_sont_a_jour(tmp_path):
 
 def test_rien_n_est_publie_si_deux_pieces_se_traversent(tmp_path):
     with pytest.raises(PiecesQuiSeTraversent, match="Gamelle 1 et Gamelle 2"):
-        ecrire_livrables(tmp_path / "sortie", replace(PARAMETRES, gamelle_diametre=270), CHIEN)
+        ecrire_livrables(tmp_path / "sortie", replace(PARAMETRES, gamelle_distance=230), CHIEN)
     assert not (tmp_path / "sortie").exists()
 
 

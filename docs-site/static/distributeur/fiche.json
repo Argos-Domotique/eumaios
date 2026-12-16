@@ -3,7 +3,7 @@
   "avertissement": "Distributeur ni construit ni essayé. Poids et stabilité : des estimations.",
   "encombrement_mm": {
     "largeur": 900,
-    "longueur": 1320,
+    "longueur": 1370,
     "hauteur": 1323
   },
   "versement_mm": {
@@ -11,20 +11,34 @@
     "repere": 1300
   },
   "poids_kg": {
-    "vide": 68,
+    "vide": 65,
     "croquettes": 14,
     "eau": 10,
-    "plein": 92
+    "plein": 89
   },
   "volumes_l": {
     "reservoir": 40.2,
-    "bidon": 10.3
+    "bidon": 11.1
   },
   "reservoir": {
     "diametre_mm": 400,
     "hauteur_mm": 438,
     "sortie_mm": 140,
     "pente_deg": 60
+  },
+  "cable": {
+    "bloc_m": 1.5,
+    "rallonge_m": 2.0,
+    "dans_le_meuble_m": 1.24,
+    "portee_m": 2.26,
+    "prise_m": 2.0,
+    "puissance_w": 47.1,
+    "courant_a": 2.77,
+    "courant_max_a": 3.0,
+    "tension_bloc_v": 17.46,
+    "chute_v": 0.48,
+    "tension_carte_v": 16.98,
+    "entree_min_v": 16.73
   },
   "stabilite": {
     "chien": {
@@ -41,34 +55,34 @@
       {
         "reservoir_plein": true,
         "bidon_plein": true,
-        "masse_kg": 87,
-        "poussee_max_sans_lest_n": 284,
-        "poussee_max_n": 321,
-        "chien_max_kg": 80
+        "masse_kg": 88,
+        "poussee_max_sans_lest_n": 289,
+        "poussee_max_n": 326,
+        "chien_max_kg": 81
       },
       {
         "reservoir_plein": true,
         "bidon_plein": false,
-        "masse_kg": 77,
-        "poussee_max_sans_lest_n": 247,
-        "poussee_max_n": 284,
-        "chien_max_kg": 71
+        "masse_kg": 78,
+        "poussee_max_sans_lest_n": 252,
+        "poussee_max_n": 289,
+        "chien_max_kg": 72
       },
       {
         "reservoir_plein": false,
         "bidon_plein": true,
-        "masse_kg": 73,
-        "poussee_max_sans_lest_n": 232,
-        "poussee_max_n": 269,
-        "chien_max_kg": 67
+        "masse_kg": 74,
+        "poussee_max_sans_lest_n": 238,
+        "poussee_max_n": 275,
+        "chien_max_kg": 68
       },
       {
         "reservoir_plein": false,
         "bidon_plein": false,
-        "masse_kg": 63,
-        "poussee_max_sans_lest_n": 195,
-        "poussee_max_n": 232,
-        "chien_max_kg": 58
+        "masse_kg": 64,
+        "poussee_max_sans_lest_n": 201,
+        "poussee_max_n": 238,
+        "chien_max_kg": 59
       }
     ]
   },

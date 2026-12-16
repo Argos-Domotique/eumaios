@@ -86,7 +86,7 @@ class Dosage:
 class Parametres:
     # Socle : demi-disque devant, côtés droits, angles arrondis derrière
     socle_rayon: float = 450          # sa moitié de largeur
-    socle_arriere: float = 870        # de l’axe du bec au bord arrière
+    socle_arriere: float = 920        # de l’axe du bec au bord arrière
     socle_angle: float = 250          # rayon des angles arrière
     socle_epaisseur: float = 30
     patin_hauteur: float = 10
@@ -95,9 +95,9 @@ class Parametres:
 
     # Gamelles : six places identiques
     gamelles: int = 6
-    gamelle_diametre: float = 240
-    gamelle_hauteur: float = 70
-    gamelle_distance: float = 290     # de l’axe du bec à celui de la gamelle
+    gamelle_diametre: float = 240     # au plus ; celle du commerce est dans composants.json
+    gamelle_hauteur: float = 70       # au plus
+    gamelle_distance: float = 286     # de l’axe du bec au milieu de la place
     gamelle_pas: float = 52           # degrés entre deux gamelles
 
     # Corps : peau en contreplaqué cintrable, pied, jupe conique fixe
@@ -123,7 +123,7 @@ class Parametres:
     pied_avant: float = 155
     pied_arriere: float = 350
     pied_paroi: float = 12
-    pied_etagere: float = 335         # dessus de l’étagère de la batterie et de la carte
+    pied_etagere: float = 348         # dessus de l’étagère de la batterie et de la carte
 
     # Réservoir : diamètre, épaisseur et pente viennent de la cuve retenue
     # (composants.json, reservoirs)
@@ -135,19 +135,33 @@ class Parametres:
 
     dosage: Dosage = field(default_factory=Dosage)
 
-    # Bloc d’eau
-    eau_avant: float = 355
-    eau_arriere: float = 600
-    eau_demi_largeur: float = 175
-    eau_haut: float = 330
-    eau_paroi: float = 12
-    bidon_litres: float = 10
-    bidon: tuple[float, float, float] = (280, 210, 185)
-    bidon_bas: float = 124            # au-dessus du bord de la gamelle d’eau
-    bidon_paroi: float = 2
-    gamelle_eau_centre: float = 735
+    carte_x: float = 7                # sa face arrière, derrière sa cloison
 
-    # Lest caché dans le bas du pied (kg) ; 0 : aucune pièce. Un test refuse moins
+    # Bloc d’eau : une caisse étroite, le bidon couché dedans, la gamelle derrière.
+    # Les cotes du bidon et de la gamelle viennent de composants.json (socle).
+    eau_avant: float = 360      # le couvercle passe devant la trappe
+    eau_arriere: float = 716
+    eau_demi_largeur: float = 136
+    eau_haut: float = 343             # sous la trappe de la carte
+    eau_paroi: float = 10
+    eau_fente: float = 50             # demi-largeur, pour le robinet
+    bidon_litres: float = 10
+    bidon_bas: float = 103
+    bidon_paroi: float = 1.3          # d’après sa masse
+    bidon_avance: float = 28          # vers le pied, pour libérer la gamelle d’eau
+    gamelle_eau_jeu: float = 6        # du bout du robinet au bord extérieur
+    capteur_eau_y: float = 540
+    capteur_eau_hauteur: float = 62   # sur la partie plate de la paroi
+    capteur_eau_creux: tuple[float, float] = (36, 31)
+
+    # Câble 18 V : sous le plateau, puis debout dans le pied
+    cable_x: float = 55
+    cable_y: float = 180
+    cable_passage: float = 8          # rayon : la fiche y passe
+    cable_rainure: float = 8          # profondeur, sous le plateau
+    cable_fiche: float = 11           # diamètre du corps de la fiche, estimé
+
+    # Lest caché sous le bidon (kg) ; 0 : aucune pièce. Un test refuse moins
     # que ce que demande le calcul de stabilité.
     lest_kg: float = 10
 

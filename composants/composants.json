@@ -1604,6 +1604,64 @@
       "role": "ecarte"
     }
   ],
+  "socle": [
+    {
+      "id": "gamelle",
+      "fonction": "Recevoir les croquettes (six) et l’eau (une)",
+      "quantite": 7,
+      "reference": "Flamingo, gamelle en inox de 1,6 L (5415245012407)",
+      "vendeur": "zooplus",
+      "lien": "https://www.zooplus.fr/shop/chats/ecuelles_distributeurs_nourriture_chat/gamelle/9980003598",
+      "date": "2026-12-16",
+      "prixEur": 6.99,
+      "cotes": "Ø 21 × 7 cm",
+      "masse": "130 g",
+      "declare": "« acier inoxydable », pour des croquettes, de la pâtée ou de l’eau ; aucun règlement cité",
+      "note": "Une autre gamelle convient, jusqu’à 24 cm de diamètre et 7 cm de haut"
+    },
+    {
+      "id": "bidon",
+      "fonction": "Garder 10 L d’eau et remplir la gamelle, robinet compris",
+      "quantite": 1,
+      "reference": "Bidon de 10 L avec robinet DIN 51 (ZB8110111)",
+      "vendeur": "Profichemie",
+      "lien": "https://www.profichemie.com/kanister-10Ltr-Kunststoff-mit-Auslaufhahn",
+      "date": "2026-12-16",
+      "prixEur": 9.9,
+      "cotes": "22,8 × 20,4 × 30,6 cm ; robinet : sortie de 20 mm",
+      "masse": "435 g",
+      "declare": "« lebensmittelecht » (apte au contact alimentaire), polyéthylène sans BPA ; aucun règlement cité",
+      "note": "Contient 11 L à ras bord. Les cotes du robinet, la place de l’ouverture et l’épaisseur de la paroi ne sont pas publiées : estimées d’après les photos"
+    },
+    {
+      "id": "rallonge",
+      "fonction": "Amener le 18 V jusqu’à la carte",
+      "quantite": 1,
+      "reference": "HQ Power PSS6EDC2MW, rallonge blanche de 2 m",
+      "vendeur": "Pearl",
+      "lien": "https://www.pearl.fr/article/TG2841/rallonge-dc-male-vers-femelle-2-m-blanc",
+      "date": "2026-12-16",
+      "prixEur": 6.95,
+      "cotes": "2 m ; câble de 3,5 mm ; fiches de 5,5 × 2,1 mm ; conducteurs de 21 × 0,19 mm",
+      "masse": null,
+      "declare": "24 V et 3 A au plus",
+      "note": "Une rallonge de 3 m plus fine (0,43 mm²) ferait trop baisser la tension"
+    },
+    {
+      "id": "passe-cable",
+      "fonction": "Couvrir le câble au sol",
+      "quantite": 1,
+      "reference": "Adam Hall 859C 10 M3, 3 m, à recouper",
+      "vendeur": "Thomann",
+      "lien": "https://www.thomann.fr/adam_hall_859c_10_m3.htm",
+      "date": "2026-12-16",
+      "prixEur": 23.4,
+      "cotes": "3000 × 66 × 12 mm ; câble de 8 mm au plus",
+      "masse": "2,3 kg",
+      "declare": "PVC souple et antidérapant",
+      "note": "Le vendeur ne dit pas si le canal est fendu : à vérifier, sinon la fiche n’y passe pas"
+    }
+  ],
   "impression": {
     "tarifMinEurCm3": 0.47,
     "tarifMaxEurCm3": 1.5
@@ -1652,7 +1710,7 @@
     "Le polissage à la vapeur des pièces imprimées : si Sculpteo l’exige pour sa déclaration de conformité, le total augmentera",
     "La carte électronique, avec le circuit de charge et les commandes des moteurs",
     "Les câbles et le fusible de la batterie, comptés au même endroit, et la visserie",
-    "Le coffret, les gamelles et le bidon d’eau"
+    "Le meuble, et ce qui se pose sur le socle : gamelles, bidon d’eau, rallonge et passe-câble (page « Vue 3D »)"
   ],
   "achatsCarte": {
     "composants": [

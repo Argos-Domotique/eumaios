@@ -19,6 +19,7 @@
 | `fiches` | les fiches techniques citées : `id`, `nom`, `lien`. Leur rang est le numéro affiché |
 | `matieres` | ce que le fabricant déclare (`declare`) et ce qui reste à confirmer (`aConfirmer`) |
 | `reservoirs` | les cuves comparées pour le réservoir : `cotes`, `fond`, `sortie`, ce que le vendeur déclare (`declare`, et `declaration` si le document est publié), notre `avis` et un `role` (`retenu`, `repli` ou `ecarte`). `prixEur: null` : sur devis, expliqué par `prixNote`. La cuve retenue porte `diametreMm`, `epaisseurMm` et `penteDeg`, que le modèle 3D relit |
+| `socle` | ce qui se pose sur le socle, que la page [Vue 3D](../docs/distributeur/vue-3d.mdx) affiche et que le modèle relit : `quantite`, `cotes`, `masse` (`null` si elle est introuvable), ce que le vendeur déclare (`declare`). Hors des totaux ci-dessous |
 | `impression` | les tarifs bas et haut, en € TTC par cm³ |
 | `livraisons` | une ligne par vendeur retenu, 0 € si elle est offerte, ou `dejaComptee` avec une autre commande |
 | `repereEur` | le repère de budget, comparé au total sur la page |

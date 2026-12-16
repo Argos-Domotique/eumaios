@@ -99,6 +99,28 @@ export function ReservoirDessine(): ReactNode {
   );
 }
 
+/** Jusqu’où va le câble 18 V, et la tension qui reste à la carte. */
+export function CableDessine(): ReactNode {
+  const {cable: c} = fiche;
+  return (
+    <ul>
+      <li>
+        <strong>Longueur</strong> : {nombre(c.bloc_m, 1)} m de câble du bloc et {nombre(c.rallonge_m)} m de rallonge. Le
+        meuble en prend {nombre(c.dans_le_meuble_m, 2)} m ; il en reste {nombre(c.portee_m, 2)} pour aller jusqu’à la
+        prise, à {nombre(c.prise_m)} m au plus.
+      </li>
+      <li>
+        <strong>Tension à la carte</strong> : {nombre(c.tension_carte_v, 2)} V au pire (calculé). La recharge
+        de la batterie ralentirait sous {nombre(c.entree_min_v, 2)} V. Le câble en perd {nombre(c.chute_v, 2)}.
+      </li>
+      <li>
+        <strong>Courant</strong> : {nombre(c.courant_a, 2)} A au pire, pour {nombre(c.courant_max_a)} A admis par la
+        rallonge.
+      </li>
+    </ul>
+  );
+}
+
 /** Ce que voit le capteur de poids, au pire. */
 export function ChargePesee(): ReactNode {
   const {pesee_g: g} = bloc;

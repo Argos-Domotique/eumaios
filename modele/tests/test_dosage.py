@@ -10,8 +10,9 @@ from distributeur import dosage, sources
 from distributeur.dosage import bac, bec, interieur_bac, pignon, sortie_bec, taquets
 from distributeur.impression import fiche_impression, part_mince, tient_dans_la_machine
 from distributeur.corps import rayon_reservoir
-from distributeur.modele import angles_gamelles, bloc_seul, construire
+from distributeur.modele import bloc_seul, construire
 from distributeur.piece import boite, cylindre
+from distributeur.socle import angles_gamelles
 from parametres import CAPTEUR_POIDS_MAX_G, CROQUETTES_KG_PAR_LITRE, PARAMETRES, PAROI_MIN_MM
 
 P, D = PARAMETRES, PARAMETRES.dosage
