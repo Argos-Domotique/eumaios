@@ -72,8 +72,10 @@ ARTICLES: dict[str, Article] = {
                                    "broches mais une autre commande"),
     "SN74LVC00A": Article("C485072", "SN74LVC00ADR", "SO-14", 5524, fiche=_TI + "sn74lvc00a.pdf",
                           remplacant="toute porte 74LVC00A en SO-14, mêmes broches ; aucune autre relevée en stock"),
-    "74LVC2G17": Article("C80500", "74LVC2G17GW,125", "SOT-363", 13709, fiche=_TI + "sn74lvc2g17.pdf",
-                         remplacant="SN74LVC2G17DCKR de TI, dont la fiche est citée ici : mêmes broches, stock non relevé"),
+    # Boîtier SOT-363, que le fabricant nomme TSSOP-6 : sous l’autre nom, il laisse la ligne décochée.
+    # Stock relevé le 16 décembre 2026.
+    "74LVC2G17": Article("C80500", "74LVC2G17GW,125", "TSSOP-6", 12802, fiche=_TI + "sn74lvc2g17.pdf",
+                         remplacant="SN74LVC2G17DCKR (C50714), mêmes broches"),
     "TCA9535": Article("C130204", "TCA9535PWR", "TSSOP-24", 6092, fiche=_TI + "tca9535.pdf",
                        remplacant="TCA9555PWR (C465732), mêmes broches"),
     "HX711": Article("C6705483", "HX711", "SOP-16", 185710,
@@ -129,7 +131,8 @@ ARTICLES: dict[str, Article] = {
     "10µ 25V": Article("C15850", "CL21A106KAYNNNE", "0805", 5492935, True),
     "10µ 50V": Article("C13585", "CL31A106KBHNNNE", "1206", 3679836, True),
     "22µ 25V": Article("C12891", "CL31A226KAHNNNE", "1206", 2519126, True),
-    "100µ 35V": Article("C72478", "RVT1V101M0607", "Ø 6,3×7,7", 372141),
+    # Pas C72478 : le fabricant le réserve à l’assemblage « Standard », plus cher. Stock relevé le 16 décembre 2026.
+    "100µ 35V": Article("C2836442", "RVT100UF35V67RV0034", "Ø 6,3×7,7", 55409),
     # Connecteurs
     "Prise du bloc": Article("C381116", "DC-005-5A-2.0", "traversant", 44778),
     "Bornier 2": Article("C2915639", "DB128V-5.08-2P-GN-S", "traversant, pas 5,08", 34500),

@@ -689,9 +689,9 @@
       "article": "C80500",
       "page": "https://jlcpcb.com/partdetail/C80500",
       "fiche": "https://www.ti.com/lit/ds/symlink/sn74lvc2g17.pdf",
-      "stock": 13709,
+      "stock": 12802,
       "stock_a_confirmer": false,
-      "remplacant": "SN74LVC2G17DCKR de TI, dont la fiche est citée ici : mêmes broches, stock non relevé"
+      "remplacant": "SN74LVC2G17DCKR (C50714), mêmes broches"
     },
     {
       "references": [
@@ -780,7 +780,7 @@
       "reference": "C1",
       "valeur": "100µ 35V",
       "role": "Amortit le branchement du bloc",
-      "article": "C72478"
+      "article": "C2836442"
     },
     {
       "reference": "D2",
@@ -816,7 +816,7 @@
       "reference": "C3",
       "valeur": "100µ 35V",
       "role": "Réserve du module",
-      "article": "C72478"
+      "article": "C2836442"
     },
     {
       "reference": "U2",
@@ -1386,7 +1386,7 @@
       "reference": "C36",
       "valeur": "100µ 35V",
       "role": "Réserve des moteurs",
-      "article": "C72478"
+      "article": "C2836442"
     },
     {
       "reference": "D7",
@@ -1842,7 +1842,7 @@
       "reference": "C82",
       "valeur": "100µ 35V",
       "role": "Réserve des servomoteurs",
-      "article": "C72478"
+      "article": "C2836442"
     },
     {
       "reference": "J10",
@@ -1884,7 +1884,7 @@
       "reference": "C83",
       "valeur": "100µ 35V",
       "role": "Réserve du pilote, au plus près",
-      "article": "C72478"
+      "article": "C2836442"
     },
     {
       "reference": "J13",

@@ -35,6 +35,17 @@ python3 electronique/fabrication.py
 
 `exporter.py` et `fabrication.py` prennent `kicad-cli` s’il est installé, sinon l’image Docker `kicad/kicad` (`IMAGE_KICAD`, même version que la CI) ; `--docker` force l’image. Commite tout ce qu’ils écrivent. La CI (`.github/workflows/electronique.yml`) relance les tests et les trois scripts, et échoue si un fichier diffère ; elle garde alors les exports régénérés dans l’artefact `electronique-regeneree`.
 
+## Quand une liste du fabricant change
+
+La page du site dit que JLCPCB reconnaît chaque pièce et la pose dans le bon sens. C’est vrai des deux listes contrôlées sur son site, dont l’empreinte est dans `docs-site/src/components/commanderCartes.json` (`listes_controlees`). Si `test_commande.py` signale une liste différente :
+
+1. dépose les fichiers sur [la page du devis](https://cart.jlcpcb.com/quote), en suivant le guide de la page « Cartes électroniques » ;
+2. vérifie que **toutes les cases « Select » sont cochées** : le compteur « confirmed » ne suffit pas ;
+3. contrôle le sens des pièces dans l’aperçu ;
+4. mets à jour l’empreinte, le devis (`releve`) et les captures qui montrent la carte, sans numéro de commande ni adresse.
+
+Il faut un compte JLCPCB connecté. Ne paie rien.
+
 ## Refaire les pistes
 
 Quand une pièce ou une connexion change, ou si un test dit qu’une piste est trop étroite. Compte une dizaine de minutes.

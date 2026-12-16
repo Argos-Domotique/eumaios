@@ -45,8 +45,8 @@ COUCHES = ("F.Cu", "B.Cu", "F.Mask", "B.Mask", "F.Paste", "B.Paste", "F.SilkS", 
 
 # Le zéro d’un boîtier n’est pas tourné pareil dans KiCad et chez le fabricant :
 # degrés à ajouter. Calculés en superposant nos pastilles à celles de son
-# catalogue, article par article, le 15 décembre 2026. À contrôler dans son
-# aperçu avant de payer.
+# catalogue, article par article, le 15 décembre 2026, et contrôlés dans son
+# aperçu le 16 (``tests/test_commande.py`` retient les listes contrôlées).
 ROTATIONS = {
     "SOT-23": 180, "SOT-23-5": 180, "SOT-583-8": 180, "SOT-363_SC-70-6": 180, "LED_0603_1608Metric": 180,
     **{f"PinHeader_1x0{n}_P2.54mm_Vertical": 270 for n in (2, 3, 4, 6)}, "PinSocket_1x08_P2.54mm_Vertical": 270,

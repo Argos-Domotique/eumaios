@@ -1,0 +1,73 @@
+/* Portée de thyra : une étape à la fois, image sur fond blanc. Le guide de
+   commande s’en sert déjà ; la notice de montage la complétera. */
+.etape {
+  margin: 1rem 0 2.5rem;
+}
+
+/* Une étape à la fois : la barre Précédent / Suivant au-dessus de l’étape. */
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 1000px;
+}
+
+.position {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Sur un téléphone, la barre tient dans la page : la position passe sur deux lignes. */
+@media (max-width: 500px) {
+  .navigation {
+    gap: 0.4rem;
+  }
+
+  .navigation :global(.button) {
+    padding-inline: 0.75rem;
+  }
+
+  .position {
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+.titre {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sousTitre {
+  margin: -0.4rem 0 0;
+  color: var(--ifm-color-emphasis-700);
+  font-weight: 600;
+}
+
+.numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: #d9480f;
+  color: #fff;
+  font-weight: 700;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0.5rem 0 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.consignes li {
+  margin-bottom: 0.3rem;
+}

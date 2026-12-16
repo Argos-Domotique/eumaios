@@ -211,6 +211,13 @@ def test_les_deux_listes_decrivent_les_memes_pieces():
     assert all(ligne["LCSC Part #"] in codes for ligne in composants)
 
 
+def test_le_site_du_fabricant_coche_chaque_article():
+    """Les deux lignes qu’il a laissées décochées le 16 décembre 2026, dans l’assemblage économique."""
+    lignes = {ligne["LCSC Part #"]: ligne for ligne in _lire(fabrication.COMPOSANTS)}
+    assert "C72478" not in lignes, "condensateur réservé à l’assemblage « Standard », plus cher"
+    assert lignes["C80500"]["Footprint"] == "TSSOP-6", "sous un autre nom de boîtier, le site n’en compte aucun"
+
+
 def test_chaque_position_est_dans_la_carte():
     for ligne in _lire(fabrication.POSITIONS):
         assert 0 < float(ligne["Mid X"].removesuffix("mm")) < LARGEUR
