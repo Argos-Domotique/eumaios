@@ -1,13 +1,13 @@
 ---
 sidebar_label: "Programme autonome"
-sidebar_position: 5
+sidebar_position: 4
 ---
 
 # Programme autonome
 
 > Extrait de la feuille de route.
 
-**État.** Bloquée : il reste [Carte électronique](./carte-electronique.md) et [Banc d’essai](./banc-essai.md).
+**État.** Bloquée : il reste [Banc d’essai](./banc-essai.md) (1 sur 2).
 
 **Nom.** `programme-autonome`
 
@@ -19,7 +19,7 @@ sidebar_position: 5
 
 **Bloquée par.**
 
-- [Carte électronique](./carte-electronique.md) — la carte à programmer n’existe pas encore.
+- **carte-electronique** — la carte à programmer n’existe pas encore.
 - [Banc d’essai](./banc-essai.md) — le programme s’éprouve sur le banc d’essai.
 
 **Hors périmètre.**

@@ -5,33 +5,11 @@ Eumaios, le distributeur de croquettes automatique d’ArgOS. Il ne nourrit aucu
 ## Déjà livré
 
 - **choix-doseur** — Choisir le doseur et les composants ([#1](https://github.com/Argos-Domotique/eumaios/issues/1), [spec](../../specs/choix-doseur.md)) : une page du site compare les doseurs et retient une roue à palettes souples, avec une grosse vis en repli, pour des croquettes jusqu’à 20 mm. Moteurs, capteurs, batterie et matières y sont choisis et chiffrés, de 478 à 971 €, avec ce que la carte et les plans doivent savoir. Choisi sur dossier : `banc-essai` doit encore le prouver. Sans Release.
+- **carte-electronique** — Carte électronique ([#8](https://github.com/Argos-Domotique/eumaios/issues/8), [spec](../../specs/carte-electronique.md)) : deux pages du site montrent le schéma de la carte, ses connecteurs, les fichiers à envoyer à JLCPCB, la commande pas à pas en images, ce qui s’achète en plus et les contrôles à faire avant de brancher la batterie. Tout s’y branche sans souder ni sertir, replis compris, et retirer le doseur coupe les moteurs. Devis du 16 décembre 2026 : 273,50 € pour deux cartes livrées. Ni commandée ni essayée : `banc-essai` doit encore la prouver. Sans Release.
 
-## Prochaine : Carte électronique
+## Prochaine : Plans du distributeur
 
 **État.** Ouvrable.
-
-**Nom.** `carte-electronique`
-
-**Type.** documentation
-
-**N° prévu.** Aucun (pas de Release).
-
-**Objectif.** Le propriétaire peut commander la carte du distributeur déjà assemblée chez JLCPCB : le schéma, les fichiers à envoyer, le devis et la commande pas à pas en images sont publiés, dans la même forme que thyra. Tout s’y branche sur des connecteurs, avec des sorties de réserve et de la marge de puissance.
-
-**Bloquée par.**
-
-- **choix-doseur** — les moteurs et les capteurs à brancher ne sont pas encore choisis.
-
-**À trancher au grilling.** Proposer aussi, comme thyra, un circuit nu à souder ou un câblage à la main.
-
-**Hors périmètre.**
-
-- Le programme de la carte → `programme-autonome`.
-- L’essai de la carte → `banc-essai`.
-
-## Ensuite : Plans du distributeur
-
-**État.** Bloquée : il reste **carte-electronique** (1 sur 2).
 
 **Nom.** `plans-distributeur`
 
@@ -55,7 +33,7 @@ Eumaios, le distributeur de croquettes automatique d’ArgOS. Il ne nourrit aucu
 
 ## Ensuite : Banc d’essai
 
-**État.** Bloquée : il reste **carte-electronique** et **plans-distributeur**.
+**État.** Bloquée : il reste **plans-distributeur** (1 sur 2).
 
 **Nom.** `banc-essai`
 
@@ -98,7 +76,7 @@ Eumaios, le distributeur de croquettes automatique d’ArgOS. Il ne nourrit aucu
 
 ## Ensuite : Programme autonome
 
-**État.** Bloquée : il reste **carte-electronique** et **banc-essai**.
+**État.** Bloquée : il reste **banc-essai** (1 sur 2).
 
 **Nom.** `programme-autonome`
 
