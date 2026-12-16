@@ -1,28 +1,26 @@
 """L’îlot entier, aux grands volumes : socle, gamelles, corps, réservoir, bloc de
 dosage, carte et batterie, bloc d’eau. Cotes dans parametres.py, composants et
-carte dans sources.py.
-
-Les assemblages fins (poches, aimants, logements, bascule, entraînement du bec)
-ne sont pas encore dessinés.
+carte dans sources.py. Le bloc de dosage est dessiné en détail dans dosage.py ;
+les assemblages du reste (aimants, loquets, réservoir, eau) ne le sont pas encore.
 """
 
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cached_property
 
 import FreeCAD
 import Part
 
-from distributeur import sources
+from distributeur import dosage, sources
 from distributeur.piece import (
-    ACIER, BOULEAU, CAOUTCHOUC, CINTRABLE, CIRCUIT, COMPOSANT, DENSITES_G_CM3, INOX, PA12, PEINT,
-    PLASTIQUE, SILICONE, Collecte, Piece, boite, cylindre, cylindre_x, tronc,
+    ACIER, BOULEAU, CAOUTCHOUC, CINTRABLE, CIRCUIT, COMPOSANT, DENSITES_G_CM3, INOX, PEINT, PLASTIQUE,
+    Collecte, Piece, boite, cylindre, cylindre_x, tronc,
 )
 from parametres import Parametres
 
-GROUPES = ("Socle", "Gamelles", "Corps", "Réservoir", "Bloc de dosage", "Carte et batterie", "Bloc d’eau")
+GROUPES = ("Socle", "Gamelles", "Corps", "Réservoir", dosage.GROUPE, "Carte et batterie", "Bloc d’eau")
 JEU = 2.0  # mm, entre deux pièces dont l’une bouge ou se retire
 MASSE_CARTE_G = 150  # estimée : carte assemblée et ESP32-S3 enfiché
 VIDE = 1.0  # mm³ : en dessous, deux pièces ne font que se toucher
@@ -36,9 +34,10 @@ def _v(x, y, z=0.0) -> FreeCAD.Vector:
 class Modele:
     parametres: Parametres
     pieces: tuple[Piece, ...]
+    noms_groupes: tuple[str, ...] = GROUPES
 
     def groupes(self) -> list[str]:
-        return list(GROUPES)
+        return list(self.noms_groupes)
 
     def groupe(self, nom: str) -> list[Piece]:
         return [p for p in self.pieces if p.groupe == nom]
@@ -217,100 +216,6 @@ def _reservoir(c: Collecte, p: Parametres) -> None:
               boite(-l / 2, l / 2, -w / 2, w / 2, p.corps_haut - h, p.corps_haut), sources.masse_g("niveau-reservoir"))
 
 
-def bec(p: Parametres, angle: float = 0.0) -> Part.Shape:
-    """Le bec tourné vers `angle` (degrés depuis l’avant), coupé à plat en haut
-    et en bas."""
-    diametre, longueur, paroi = sources.forme("bec", "Tube de # mm de diamètre intérieur et # mm de long, paroi de # mm")
-    pente = math.radians(p.bec_pente)
-    axe = _v(0, -math.cos(pente), -math.sin(pente))
-    entree = _v(0, -p.bec_decalage, p.bec_entree)
-    marge = diametre + 2 * paroi
-    depart = entree - axe * marge
-    total = longueur + 2 * marge
-    r = diametre / 2
-    tube = Part.makeCylinder(r + paroi, total, depart, axe).cut(Part.makeCylinder(r, total, depart, axe))
-    tranche = boite(-500, 500, -800, 800, sortie_bec(p)[1], p.bec_entree)
-    forme = tube.common(tranche)
-    forme.rotate(_v(0, 0, 0), _v(0, 0, 1), angle)
-    return forme
-
-
-def sortie_bec(p: Parametres) -> tuple[float, float]:
-    """Distance à l’axe de rotation et hauteur du centre de la sortie du bec."""
-    _, longueur, _ = sources.forme("bec", "Tube de # mm de diamètre intérieur et # mm de long, paroi de # mm")
-    pente = math.radians(p.bec_pente)
-    return p.bec_decalage + longueur * math.cos(pente), p.bec_entree - longueur * math.sin(pente)
-
-
-def _bloc_de_dosage(c: Collecte, p: Parametres) -> None:
-    G = "Bloc de dosage"
-    z_fond = p.corps_bas + p.fond_epaisseur
-
-    # Châssis : deux joues, du fond au réservoir.
-    for cote in (-1, 1):
-        x = sorted((cote * p.chassis_demi_largeur, cote * (p.chassis_demi_largeur - 10)))
-        c.ajouter(G, "Joue du châssis", PEINT, "Contreplaqué de 10 mm",
-                  boite(*x, -80, 130, z_fond, p.porte_haut))
-
-    # Doseur : le carter, la roue, ses palettes, le moteur.
-    d_int, long, d_ext, paroi = sources.forme(
-        "carter-roue", "Tube de # mm de diamètre intérieur et # mm de long, fermé par 2 disques de # mm, paroi de # mm")
-    z, l = p.doseur_axe, long / 2
-    axe_moteur, = sources.cotes("moteur-doseur", "axe de Ø # mm")
-    carter = cylindre_x(d_ext / 2, -l - paroi, l + paroi, 0, z).cut(cylindre_x(d_int / 2, -l, l, 0, z))
-    ouverture = d_int / 2 - 15
-    carter = carter.cut(boite(-l, l, -ouverture, ouverture, z - d_ext, z + d_ext))
-    carter = carter.cut(cylindre_x(axe_moteur / 2 + 1, 0, l + paroi, 0, z))
-    c.ajouter(G, "Carter du doseur", PA12, f"Ø {d_ext:g} × {long + 2 * paroi:g} mm", carter)
-
-    d_roue, l_roue, e_roue, nombre, e_porte, _, h_porte = sources.forme(
-        "roue", "Tube de # mm de diamètre et # mm de long, paroi de # mm, et # porte-palettes de # × # × # mm")
-    m = l_roue / 2
-    roue = cylindre_x(d_roue / 2, -m, m, 0, z).cut(cylindre_x(d_roue / 2 - e_roue, -m, m, 0, z))
-    palettes = []
-    for i in range(int(nombre)):
-        def tournee(f, i=i):
-            f.rotate(_v(0, 0, z), _v(1, 0, 0), i * 360 / nombre)
-            return f
-        porte = boite(-m, m, -e_porte / 2, e_porte / 2, z + d_roue / 2 - e_roue / 2, z + d_roue / 2 + h_porte)
-        roue = roue.fuse(tournee(porte))
-        palettes.append(tournee(boite(-m, m, -1, 1, z + d_roue / 2 + h_porte, z + d_int / 2 - 1)))
-    c.ajouter(G, "Roue du doseur", PA12, f"Ø {d_roue:g} × {l_roue:g} mm, {nombre:g} porte-palettes", roue)
-    c.ajouter(G, "Palettes souples", SILICONE, f"{nombre:g} palettes de 2 mm", Part.makeCompound(palettes))
-
-    d_mot, l_mot = sources.cotes("moteur-doseur", "Ø # × # mm")
-    l_axe, = sources.cotes("moteur-doseur", "plus # mm d’axe")
-    decalage, = sources.cotes("moteur-doseur", "décalé de # mm")
-    x = l + paroi
-    moteur = cylindre_x(d_mot / 2, x, x + l_mot, 0, z - decalage).fuse(cylindre_x(axe_moteur / 2, x - l_axe, x, 0, z))
-    c.ajouter(G, "Moteur du doseur", COMPOSANT, f"Ø {d_mot:g} × {l_mot:g} mm", moteur, sources.masse_g("moteur-doseur"))
-
-    # Pesée : le bac bascule autour d’un axe qui passe par son milieu.
-    lx, ly, lz, e = sources.forme("bac-pesee", "Boîte ouverte de # × # × # mm, paroi de # mm")
-    z = p.pesee_axe
-    bac = boite(-lx / 2, lx / 2, -ly / 2, ly / 2, z - lz / 2, z + lz / 2).cut(
-        boite(-lx / 2 + e, lx / 2 - e, -ly / 2 + e, ly / 2 - e, z - lz / 2 + e, z + lz / 2))
-    c.ajouter(G, "Bac de la pesée", PA12, f"{lx:g} × {ly:g} × {lz:g} mm", bac)
-    s_l, s_e, s_h = sources.cotes("moteur-bascule")
-    c.ajouter(G, "Moteur de bascule", COMPOSANT, f"{s_l:g} × {s_e:g} × {s_h:g} mm",
-              boite(lx / 2 + JEU, lx / 2 + JEU + s_h, -10, s_l - 10, z - s_e / 2, z + s_e / 2),
-              sources.masse_g("moteur-bascule"))
-    a, b, h = sources.cotes("fin-bascule")
-    c.ajouter(G, "Contact de bascule", COMPOSANT, f"{a:g} × {b:g} × {h:g} mm",
-              boite(-lx / 2 - JEU - a, -lx / 2 - JEU, -b / 2, b / 2, z - h / 2, z + h / 2), sources.masse_g("fin-bascule"))
-    a, b, h = sources.cotes("capteur-poids")
-    y = p.fond_passage
-    c.ajouter(G, "Capteur de poids", COMPOSANT, f"{a:g} × {b:g} × {h:g} mm",
-              boite(-a / 2, a / 2, y, y + b, z_fond, z_fond + h), sources.masse_g("capteur-poids"))
-
-    # Bec, vers l’avant, et son moteur posé sur le fond.
-    c.ajouter(G, "Bec", PA12, sources.composant("bec")["forme"], bec(p))
-    s_l, s_e, s_h = sources.cotes("moteur-bec")
-    c.ajouter(G, "Moteur du bec", COMPOSANT, f"{s_l:g} × {s_e:g} × {s_h:g} mm",
-              boite(-s_l / 2, s_l / 2, -p.fond_passage - 40 - s_e, -p.fond_passage - 40, z_fond, z_fond + s_h),
-              sources.masse_g("moteur-bec"))
-
-
 def _carte_et_batterie(c: Collecte, p: Parametres) -> None:
     G = "Carte et batterie"
     z = p.pied_etagere
@@ -372,6 +277,12 @@ def interieur_bidon(p: Parametres) -> Part.Shape:
 
 def construire(p: Parametres) -> Modele:
     c = Collecte(GROUPES)
-    for dessiner in (_socle, _gamelles, _corps, _reservoir, _bloc_de_dosage, _carte_et_batterie, _bloc_d_eau):
+    for dessiner in (_socle, _gamelles, _corps, _reservoir, dosage.ajouter, _carte_et_batterie, _bloc_d_eau):
         dessiner(c, p)
     return Modele(p, tuple(c.liste()))
+
+
+def bloc_seul(modele: Modele) -> Modele:
+    """Le bloc de dosage sans le meuble, rangé par fonction."""
+    pieces = tuple(replace(piece, groupe=piece.sous_groupe) for piece in modele.groupe(dosage.GROUPE))
+    return Modele(modele.parametres, pieces, dosage.SOUS_GROUPES)

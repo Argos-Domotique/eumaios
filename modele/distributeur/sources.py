@@ -49,7 +49,22 @@ def _technique(id_: str, champ: str) -> str | None:
 
 
 def cotes(id_: str, motif: str = "# × # × # mm") -> tuple[float, ...]:
-    return lire(motif, _technique(id_, "cotes") or "")
+    return cotes_de(composant(id_)["reference"], motif)
+
+
+def cotes_de(reference: str, motif: str = "# × # × # mm") -> tuple[float, ...]:
+    """Les cotes d’un article par sa référence : un remplaçant, par exemple."""
+    return lire(motif, _composants()["techniques"][reference]["cotes"]["valeur"] or "")
+
+
+def fixation(id_: str) -> str:
+    return _technique(id_, "fixation") or ""
+
+
+def tarif_impression() -> tuple[float, float]:
+    """Le prix bas et haut d’une pièce imprimée, en € par cm³."""
+    tarif = _composants()["impression"]
+    return tarif["tarifMinEurCm3"], tarif["tarifMaxEurCm3"]
 
 
 def forme(id_: str, motif: str) -> tuple[float, ...]:

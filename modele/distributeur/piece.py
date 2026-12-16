@@ -15,6 +15,7 @@ CINTRABLE = "Contreplaqué cintrable peint"
 PEINT = "Contreplaqué peint"
 PLASTIQUE = "Plastique alimentaire"
 PA12 = "PA12 alimentaire bleu"
+PA12_ORDINAIRE = "PA12 ordinaire"  # imprimé aussi, jamais au contact des croquettes
 SILICONE = "Silicone alimentaire"
 INOX = "Inox"
 CAOUTCHOUC = "Caoutchouc"
@@ -23,8 +24,10 @@ COMPOSANT = "Composant du commerce"
 CIRCUIT = "Carte électronique"
 DENSITES_G_CM3 = {
     BOULEAU: 0.68, CINTRABLE: 0.50, PEINT: 0.50, PLASTIQUE: 0.95, PA12: 1.01,
+    PA12_ORDINAIRE: 1.01,
     SILICONE: 1.15, INOX: 7.9, CAOUTCHOUC: 1.2, ACIER: 7.85, COMPOSANT: 1.4, CIRCUIT: 1.85,
 }
+IMPRIMES = (PA12, PA12_ORDINAIRE)
 
 
 @dataclass(frozen=True)
@@ -39,6 +42,12 @@ class Piece:
     masse_annoncee_g: float | None = None  # celle du vendeur, sinon estimée au volume
     # Ses éléments colorés (forme dans son repère, teinte de export.TEINTES).
     teintes: tuple[tuple[Part.Shape, str], ...] = ()
+    # Sa place dans le bloc de dosage montré seul (dosage.SOUS_GROUPES).
+    sous_groupe: str = ""
+
+    @property
+    def imprimee(self) -> bool:
+        return self.materiau in IMPRIMES
 
     @property
     def forme(self) -> Part.Shape:
@@ -79,6 +88,11 @@ def cylindre_x(rayon, x0, x1, y, z) -> Part.Shape:
     return Part.makeCylinder(rayon, x1 - x0, FreeCAD.Vector(x0, y, z), FreeCAD.Vector(1, 0, 0))
 
 
+def cylindre_y(rayon, y0, y1, x, z) -> Part.Shape:
+    """Un cylindre couché le long de y."""
+    return Part.makeCylinder(rayon, y1 - y0, FreeCAD.Vector(x, y0, z), FreeCAD.Vector(0, 1, 0))
+
+
 def tronc(r0, r1, z0, z1) -> Part.Shape:
     """Un tronc de cône debout, sur l’axe du bec."""
     return Part.makeCone(r0, r1, z1 - z0, FreeCAD.Vector(0, 0, z0))
@@ -93,7 +107,8 @@ class Collecte:
         self.par_groupe: dict[str, list[Piece]] = {g: [] for g in groupes}
         self.compte: dict[str, int] = {}
 
-    def ajouter(self, groupe, designation, materiau, section, forme, masse_g=None, teintes=()) -> Piece:
+    def ajouter(self, groupe, designation, materiau, section, forme, masse_g=None, teintes=(),
+                sous_groupe="") -> Piece:
         """`forme` est à sa place : le repère de la pièce est posé au coin bas
         de sa boîte englobante."""
         self.compte[designation] = self.compte.get(designation, 0) + 1
@@ -106,7 +121,7 @@ class Collecte:
             return f
 
         piece = Piece(f"{designation} {self.compte[designation]}", groupe, designation, materiau, section,
-                      locale(forme), position, masse_g, tuple((locale(f), t) for f, t in teintes))
+                      locale(forme), position, masse_g, tuple((locale(f), t) for f, t in teintes), sous_groupe)
         self.par_groupe[groupe].append(piece)
         return piece
 

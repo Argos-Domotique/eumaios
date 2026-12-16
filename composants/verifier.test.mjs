@@ -99,10 +99,12 @@ test('dans la liste publiée, les pièces sans lesquelles aucun repas ne sort so
   }
 });
 
-test('la demande à Sculpteo cite les volumes des pièces imprimées', () => {
+test('la demande à Sculpteo cite les volumes des pièces dessinées qui touchent les croquettes', () => {
   const page = readFileSync(new URL('../docs/distributeur/choix-du-doseur.mdx', import.meta.url), 'utf8');
   const cites = page.match(/pièces d'environ ([\d, et]+) cm³/)?.[1].match(/\d+/g)?.map(Number);
-  const volumes = publiee.composants.filter((c) => c.volumeCm3).map((c) => c.volumeCm3);
+  // Les volumes dessinés, tirés du modèle (modele/distributeur/impression.py).
+  const fiche = JSON.parse(readFileSync(new URL('../docs-site/static/distributeur/fiche.json', import.meta.url), 'utf8'));
+  const volumes = fiche.bloc_de_dosage.impression.pieces.filter((p) => p.alimentaire).map((p) => p.volume_cm3);
   const tries = (liste) => [...(liste ?? [])].sort((a, b) => a - b);
   assert.deepEqual(tries(cites), tries(volumes));
 });

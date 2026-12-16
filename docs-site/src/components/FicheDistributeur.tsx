@@ -1,8 +1,9 @@
 import type {ReactNode} from 'react';
 
+import {composants, fourchette} from './donneesComposants';
 import fiche from '@site/static/distributeur/fiche.json';
 
-const {encombrement_mm: cotes, versement_mm: versement, poids_kg: poids, volumes_l: volumes, stabilite} = fiche;
+const {encombrement_mm: cotes, versement_mm: versement, poids_kg: poids, volumes_l: volumes, stabilite, bloc_de_dosage: bloc} = fiche;
 
 const nombre = (valeur: number, decimales = 0) =>
   valeur.toLocaleString('fr-FR', {minimumFractionDigits: decimales, maximumFractionDigits: decimales});
@@ -72,6 +73,89 @@ export function ResultatStabilite(): ReactNode {
       au moins {stabilite.lest_necessaire_kg.toLocaleString('fr-FR')} kg de lest pour garder{' '}
       {Math.round((stabilite.marge_masses - 1) * 100)} % de marge.
     </p>
+  );
+}
+
+/** Ce que voit le capteur de poids, au pire. */
+export function ChargePesee(): ReactNode {
+  const {pesee_g: g} = bloc;
+  return (
+    <p>
+      Le capteur de poids porte au plus <strong>environ {g.total} g</strong>, pour une limite de {nombre(g.limite)} g :{' '}
+      {g.pieces} g pour le bac, son support et son moteur, {g.croquettes} g de croquettes, et {g.choc} g pour le choc de
+      leur chute (estimé).
+    </p>
+  );
+}
+
+/** Les pièces imprimées telles que dessinées, à côté de l’estimation faite avant les plans. */
+export function TableauPiecesImprimees(): ReactNode {
+  const {impression} = bloc;
+  const estimes: Record<string, number> = impression.estimations_cm3;
+  // Le carter et son couvercle étaient estimés ensemble.
+  const lignes = Object.keys(estimes).map((id) => {
+    const pieces = impression.pieces.filter((p) => p.estimation === id);
+    return {
+      id,
+      nom: composants.find((c) => c.id === id)?.fonction ?? id,
+      cotes: pieces.map((p) => `${p.cotes_mm.join(' × ')} mm`).join(' ; '),
+      volume: pieces.reduce((total, p) => total + p.volume_cm3, 0),
+      estime: estimes[id],
+    };
+  });
+  const entonnoir = impression.pieces.filter((p) => p.alimentaire && !p.estimation);
+  const autres = impression.pieces.filter((p) => !p.alimentaire);
+  const somme = (pieces: typeof autres) => pieces.reduce((total, p) => total + p.volume_cm3, 0);
+  return (
+    <div className="tableau-large">
+      <table>
+        <thead>
+          <tr>
+            <th>Pièce</th>
+            <th>Encombrement</th>
+            <th>Estimé</th>
+            <th>Dessiné</th>
+          </tr>
+        </thead>
+        <tbody>
+          {lignes.map((l) => (
+            <tr key={l.id}>
+              <td>{l.nom}</td>
+              <td>{l.cotes}</td>
+              <td>{l.estime} cm³</td>
+              <td>{l.volume} cm³</td>
+            </tr>
+          ))}
+          {entonnoir.map((p) => (
+            <tr key={p.designation}>
+              <td>{p.designation}</td>
+              <td>{p.cotes_mm.join(' × ')} mm</td>
+              <td>non prévu</td>
+              <td>{p.volume_cm3} cm³</td>
+            </tr>
+          ))}
+          <tr>
+            <td>{autres.length} petites pièces, sans contact avec les croquettes</td>
+            <td>—</td>
+            <td>non prévues</td>
+            <td>{somme(autres)} cm³</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row" colSpan={2}>
+              Total
+            </th>
+            <td>
+              {impression.total_estime_cm3} cm³, {fourchette(impression.prix_estime_eur[0], impression.prix_estime_eur[1])}
+            </td>
+            <td>
+              {impression.total_cm3} cm³, {fourchette(impression.prix_eur[0], impression.prix_eur[1])}
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
   );
 }
 

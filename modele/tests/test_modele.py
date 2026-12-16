@@ -1,13 +1,13 @@
 """Ce que l’îlot garantit, vérifié sur sa géométrie."""
 
 import itertools
-import math
 from dataclasses import replace
 
 import pytest
 
 from distributeur import sources
-from distributeur.modele import a_l_angle, angles_gamelles, bec, construire, sortie_bec
+from distributeur.dosage import bec, sortie_bec
+from distributeur.modele import a_l_angle, angles_gamelles, construire
 from distributeur.piece import cylindre
 from distributeur.stabilite import volumes_l
 from parametres import HAUTEUR_DE_VERSEMENT_MAX, PARAMETRES
@@ -16,11 +16,6 @@ from parametres import HAUTEUR_DE_VERSEMENT_MAX, PARAMETRES
 @pytest.fixture(scope="module")
 def modele():
     return construire(PARAMETRES)
-
-
-def _bec_touche(modele, angle):
-    tourne = bec(PARAMETRES, angle)
-    return [p.nom for p in modele.pieces if p.designation != "Bec" and p.forme.common(tourne).Volume > 1]
 
 
 def test_aucune_piece_n_en_traverse_une_autre(modele):
@@ -62,25 +57,6 @@ def test_le_bec_verse_dans_chaque_gamelle(modele):
         bout = bec(PARAMETRES, angle).common(cylindre(1000, bas, bas + 1))
         assert bout.cut(ouverture).Volume / bout.Volume < 0.02, i
         assert modele.piece(f"Gamelle {i}").forme.BoundBox.ZMax < bas
-
-
-def test_le_bec_tourne_sur_toute_sa_course_sans_rien_toucher(modele):
-    demi = int(sources.course_du_bec() / 2)
-    for angle in range(-demi, demi + 1, 5):
-        assert _bec_touche(modele, angle) == [], angle
-
-
-def test_le_bac_de_la_pesee_bascule_sans_rien_toucher(modele):
-    """Le bac entier tient dans le cylindre qu’il balaie autour de son axe."""
-    import FreeCAD
-    import Part
-
-    b = modele.piece("Bac de la pesée 1").forme.BoundBox
-    rayon = math.hypot(b.YLength, b.ZLength) / 2
-    balaye = Part.makeCylinder(rayon, b.XLength, FreeCAD.Vector(b.XMin, 0, PARAMETRES.pesee_axe),
-                               FreeCAD.Vector(1, 0, 0))
-    touches = [p.nom for p in modele.pieces if p.designation != "Bac de la pesée" and p.forme.common(balaye).Volume > 1]
-    assert touches == []
 
 
 def test_le_reservoir_et_le_bidon_contiennent_ce_qu_ils_annoncent(modele):

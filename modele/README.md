@@ -7,17 +7,26 @@ Le modèle paramétrique du distributeur, en Python, piloté par FreeCAD. Géné
 | `parametres.py` | **Le seul fichier de paramètres** : les cotes de l’îlot, le lest, et les hypothèses du calcul de stabilité. |
 | `generer.py` | Script `freecadcmd` : régénère les livrables. |
 | `distributeur/sources.py` | Relit les cotes et les masses des composants dans `composants/composants.json`, et la forme de la carte dans `docs-site/static/electronique/fabrication/fabrication.json`. Une phrase qui ne donne plus sa cote est refusée. |
+| `distributeur/dosage.py` | Le bloc de dosage en détail : pièces, vis, positions du bec et du bac, charge du capteur, places des remplaçants. |
+| `distributeur/impression.py` | Les pièces imprimées : paroi, taille, volume et prix, comparés à l’estimation de `composants.json`. |
 | `distributeur/modele.py` | Construit l’îlot, groupe par groupe, et trouve les pièces qui se traversent (`Modele.traversees`). |
 | `distributeur/piece.py` | Une pièce : forme, matière, masse (celle du vendeur, sinon volume × densité estimée). |
 | `distributeur/stabilite.py` | La poussée d’un grand chien dressé, celle que l’îlot supporte dans quatre cas, et le lest nécessaire. |
-| `distributeur/fiche.py` | Les chiffres que la page affiche. |
+| `distributeur/fiche.py` | Les chiffres que le site affiche. |
 | `distributeur/export.py` | La vue 3D glTF binaire, un matériau par matière. |
-| `distributeur/livrables.py` | Écrit `distributeur.glb` et `fiche.json` ; refuse si deux pièces se traversent. |
+| `distributeur/livrables.py` | Écrit `distributeur.glb`, `bloc-de-dosage.glb` (le bloc seul) et `fiche.json` ; refuse si deux pièces se traversent. |
 | `comparer_livrables.py` | Compare les livrables commités à une régénération (le `.glb` par ce qu’il dit du modèle, à 2 mm près). |
 
 ## Ce qui reste à dessiner
 
-Ce premier modèle place les grands volumes. Les assemblages, les logements, l’entraînement du bec et l’axe de la bascule viennent avec les tickets suivants. Un point à régler avec le bloc de dosage : la sortie ronde du réservoir (150 mm) est plus large que l’entrée du carter (84 mm).
+Le bloc de dosage est dessiné, sauf les vis et la colle de son châssis en bois, ses câbles et les leviers des microrupteurs. Du corps, du réservoir, du socle et de l’eau, seuls les grands volumes le sont.
+
+À savoir pour la suite :
+
+- **Réservoir** : rien ne le ferme quand le doseur est retiré. Il faut le vider avant, ou dessiner une tirette.
+- **Servomoteurs** : la hauteur de leurs pattes est estimée (`AXE_SERVO`, `PATTES_SERVO`), à mesurer sur la pièce.
+- **Grosse vis de repli** : elle n’a pas sa place. Les 7 cm annoncés sur la page : un tube d’environ 110 mm, une goulotte de 70 mm et une trémie de 60 mm, soit 240 mm, contre 167 mm pour le carter actuel et sa trémie.
+- **Palettes** : elles dépassent de 15 mm sous le carter et plient sur la tablette quand on sort le doseur.
 
 ## Régénérer
 

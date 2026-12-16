@@ -5,9 +5,11 @@ title: Vue 3D
 
 import Vue3D from '@site/src/components/Vue3D';
 import {
+  ChargePesee,
   HypothesesStabilite,
   ResultatStabilite,
   TableauEncombrement,
+  TableauPiecesImprimees,
   TableauStabilite,
 } from '@site/src/components/FicheDistributeur';
 
@@ -17,7 +19,7 @@ Le distributeur à l’échelle : un îlot posé au sol, six gamelles devant et 
 
 :::warning[Un dessin, pas un appareil]
 
-Le distributeur n’a été ni construit ni essayé. Les grands volumes sont à leur place ; les assemblages ne sont pas encore dessinés. Les cotes peuvent changer.
+Le distributeur n’a été ni construit ni essayé. Le bloc de dosage est dessiné en détail ; le reste montre les grands volumes, sans les assemblages. Les cotes peuvent changer.
 
 :::
 
@@ -39,6 +41,58 @@ Le distributeur n’a été ni construit ni essayé. Les grands volumes sont à 
 | **Bloc d’eau** | Un bidon de 10 L dans sa caisse, et la gamelle d’eau derrière. |
 
 Le bloc secteur n’est pas dessiné : il reste près de la prise, hors du meuble.
+
+## Le bloc de dosage seul
+
+Le doseur, la pesée et le bec tiennent sur une platine ronde. Ce bloc se monte et s’essaiera seul, puis se pose dans le corps, par le haut. Le bec s’ajoute ensuite, par-dessous.
+
+<Vue3D src="/distributeur/bloc-de-dosage.glb" description="Vue 3D du bloc de dosage seul" />
+
+Masquez « Châssis » pour mieux voir le reste.
+
+1. **La roue** pousse les croquettes du réservoir vers le bac.
+2. **Le bac** les pèse, puis bascule vers l’avant.
+3. **L’entonnoir**, fixe, les guide dans le bec.
+4. **Le bec** tourne vers la gamelle. Le cône du meuble le cache, sauf le bout.
+
+<ChargePesee />
+
+### Le sortir pour le laver
+
+Sans outil, **réservoir vide** : rien ne retient les croquettes quand le doseur est retiré.
+
+1. Ouvrez la porte arrière et tournez les deux loquets du doseur.
+2. Poussez le doseur de 13 mm vers votre droite, puis tirez-le vers vous. Les moteurs s’arrêtent : le contact « doseur en place » s’est ouvert.
+3. Soulevez le bac de la pesée d’environ 2 cm et tirez-le. Faites de même avec l’entonnoir, en le levant d’environ 5 cm.
+4. Pour le bec, retirez une gamelle et placez-le au-dessus du vide. Tournez ses trois taquets, puis descendez-le.
+
+Les moteurs et le capteur de poids restent en place.
+
+### Si un composant est remplacé
+
+Les remplaçants des moteurs et des capteurs du bloc ont leur place.
+
+| Remplaçant | Ce qui change |
+| --- | --- |
+| Moteur du doseur 37Y3530-131 | Rien : mêmes trous. Son axe, plus court, entre moins loin dans l’entraîneur. |
+| Moteur pas à pas 17HM15-0904S | D’autres vis et un pignon percé pour son axe de 5 mm. Son capteur KY003HMS va sous la platine, et un aimant sur le bec. |
+| Servomoteur SER0030 | Les perçages de sa plaque et la pièce qui entraîne le bac. |
+| Capteur de poids CZL635 de 5 kg | Les perçages et les deux cales : il est plus court. |
+| Convertisseur Grove HX711 | Rien : il se pose à l’arrière de la platine. |
+
+**La grosse vis de repli, elle, n’a pas sa place.** Avec la roue, les croquettes entrent et sortent à la même verticale. Une vis doit les pousser de côté, d’au moins un pas, soit 6 cm : sinon elles tomberaient tout droit. Il faudrait :
+
+- un nouveau carter, plus long, et un châssis à sa mesure ;
+- une goulotte pour ramener les croquettes au-dessus du bac ;
+- environ 7 cm de hauteur en plus (estimé). Le sac se verserait vers 1,34 m, au-dessus de notre limite de 1,30 m, sauf avec un réservoir plus large et plus bas.
+
+Le moteur, la pesée et le bec ne changeraient pas.
+
+### Les pièces à imprimer
+
+<TableauPiecesImprimees />
+
+La roue, le carter et le bac sont plus légers que dans l’estimation ; le bec est plus lourd. Il faut aussi d’autres pièces : le total ne baisse presque pas. Les prix restent des **estimations**, au même tarif au cm³. Les parois font 1,5 mm au moins, le minimum du fabricant.
 
 ## La place qu’il prend
 

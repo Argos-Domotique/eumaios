@@ -1,13 +1,15 @@
-"""Les chiffres que la page « Vue 3D » affiche : encombrement, poids, hauteur de
-versement et stabilité, tous tirés du modèle."""
+"""Les chiffres que le site affiche, tous tirés du modèle : encombrement, poids,
+hauteur de versement, stabilité, charge de la pesée et pièces imprimées."""
 
 from __future__ import annotations
 
 import json
 
+from distributeur.dosage import GROUPE, charge_pesee, poche_g
+from distributeur.impression import fiche_impression
 from distributeur.modele import Modele
 from distributeur.stabilite import calculer, poussee, volumes_l
-from parametres import CROQUETTES_KG_PAR_LITRE, HAUTEUR_DE_VERSEMENT_MAX, MARGE_MASSES, ChienDresse
+from parametres import CAPTEUR_POIDS_MAX_G, CROQUETTES_KG_PAR_LITRE, HAUTEUR_DE_VERSEMENT_MAX, MARGE_MASSES, ChienDresse
 
 
 def fiche(modele: Modele, chien: ChienDresse) -> dict:
@@ -48,6 +50,24 @@ def fiche(modele: Modele, chien: ChienDresse) -> dict:
                 "chien_max_kg": round(c.chien_max_kg),
             } for c in cas],
         },
+        "bloc_de_dosage": fiche_bloc(modele),
+    }
+
+
+def fiche_bloc(modele: Modele) -> dict:
+    """Le bloc de dosage : sa masse, ce que porte le capteur, l’impression."""
+    charge = charge_pesee(modele.parametres, modele.pieces)
+    return {
+        "masse_kg": round(sum(p.masse_kg for p in modele.groupe(GROUPE)), 1),
+        "poche_g": round(poche_g(modele.parametres)),
+        "pesee_g": {
+            "pieces": round(charge.pieces_g),
+            "croquettes": round(charge.croquettes_g),
+            "choc": round(charge.choc_g),
+            "total": round(charge.total_g),
+            "limite": CAPTEUR_POIDS_MAX_G,
+        },
+        "impression": fiche_impression(modele),
     }
 
 

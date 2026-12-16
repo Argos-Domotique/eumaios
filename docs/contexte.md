@@ -73,7 +73,9 @@ Spec : [`docs/specs/plans-distributeur.md`](specs/plans-distributeur.md). Les co
 - **Eau dans le meuble**, à l’arrière du socle, dans son propre compartiment.
 - **Câble 18 V** au ras du sol, à l’arrière, avec rallonge et passe-câble : jusqu’à 2 m de la prise. Position conseillée : l’arrière à environ 80 cm d’un mur.
 - **Bloc de dosage** monté et essayé seul au `banc-essai`, avant d’acheter le reste.
-- **Premier modèle** ([`modele/`](../modele/README.md)) : 0,90 × 1,32 × 1,27 m, sac versé à 1,24 m, environ 60 kg à vide. **Lest de 10 kg** dans le pied : il en faut 8 pour qu’un chien de 40 kg dressé contre l’îlot vide ne le renverse pas, avec 20 % de marge. Poussée supposée, aucune mesure publiée trouvée ; au-delà d’environ 50 kg de chien, l’îlot vide peut basculer.
+- **Modèle** ([`modele/`](../modele/README.md)) : 0,90 × 1,32 × 1,30 m, sac versé à 1,27 m, environ 60 kg à vide. **Lest de 10 kg** dans le pied : il en faut 7 pour qu’un chien de 40 kg dressé contre l’îlot vide ne le renverse pas, avec 20 % de marge. Poussée supposée, aucune mesure publiée trouvée ; au-delà d’environ 50 kg de chien, l’îlot vide peut basculer.
+- **Bloc de dosage dessiné** (`modele/distributeur/dosage.py`) : la trémie du carter, sous une sortie de réservoir de 140 mm, ajoute 35 mm à la hauteur. Un bac en U, plus petit que la boîte estimée (90 × 95 mm), bascule vers l’avant. Le bec tourne par deux engrenages égaux, car le moteur ne peut pas être sur l’axe où tombent les croquettes. **La grosse vis de repli n’y tient pas** : nouveau carter et environ 7 cm de plus. Une poche pleine pèse environ 53 g, plus que les 20 à 30 g supposés : finir une portion à 5 g près est à éprouver au `banc-essai`.
+- **Contact « doseur en place »** : un second microrupteur MS12R, à ajouter à la liste chiffrée.
 - **Repère de 1 200 € pour le distributeur complet**, cartes comprises, sans plafond strict. Devis faits avec le propriétaire, sans commander.
 
 ## La structure, reprise de thyra

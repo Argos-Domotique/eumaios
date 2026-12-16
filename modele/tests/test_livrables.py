@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from comparer_livrables import comparer_dossiers
+from distributeur.dosage import SOUS_GROUPES
 from distributeur.export import MATERIAUX, glb
 from distributeur.fiche import fiche
 from distributeur.livrables import PiecesQuiSeTraversent, ecrire_livrables
@@ -76,6 +77,20 @@ def test_la_page_lit_la_fiche_et_dit_que_rien_n_est_construit():
     composant = (DEPOT / "docs-site/src/components/FicheDistributeur.tsx").read_text("utf-8")
     assert "static/distributeur/fiche.json" in composant
     assert json.loads((PUBLIES / "fiche.json").read_text("utf-8"))["stabilite"]["cas"]
+    assert "/distributeur/bloc-de-dosage.glb" in page  # le bloc, montré seul
+    bloc = lire((PUBLIES / "bloc-de-dosage.glb").read_bytes())[0]
+    assert [bloc["nodes"][i]["name"] for i in bloc["scenes"][0]["nodes"]] == list(SOUS_GROUPES)
+
+
+def test_la_page_du_doseur_suit_les_plans():
+    """Plus de gamelles en arc, dos au mur ; la demande à Sculpteo donne la taille de la plus longue pièce
+    (ses volumes sont vérifiés dans composants/verifier.test.mjs)."""
+    page = (DEPOT / "docs" / "distributeur" / "choix-du-doseur.mdx").read_text("utf-8")
+    assert not re.search(r"arc de cercle|dos au mur|demi-tour|36°", page)
+    impression = json.loads((PUBLIES / "fiche.json").read_text("utf-8"))["bloc_de_dosage"]["impression"]
+    alimentaires = [p for p in impression["pieces"] if p["alimentaire"]]
+    plus_grand = max(alimentaires, key=lambda p: max(p["cotes_mm"]))["cotes_mm"]
+    assert " x ".join(str(c) for c in sorted(plus_grand)) in page
 
 
 def test_la_racine_de_tests_est_declaree_et_lancee_par_la_ci():

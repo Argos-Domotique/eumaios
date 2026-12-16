@@ -15,7 +15,71 @@ distributeur/sources.py). Aucune cote n’a été essayée.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+
+
+@dataclass(frozen=True)
+class Dosage:
+    """Le bloc de dosage. Les hauteurs s’empilent depuis le fond du corps : une
+    cote qui grandit pousse le réservoir, donc la hauteur où verser le sac."""
+
+    paroi: float = 1.5                # la plus fine que le fabricant accepte
+    jeu_impression: float = 0.5       # entre deux pièces imprimées qui glissent
+
+    # Platine : elle porte tout le bloc et loge les deux engrenages
+    platine_rayon: float = 165
+    platine_epaisseur: float = 15
+    logement: float = 7.5             # profondeur, sous la platine
+
+    # Bec : un col debout qui tourne sur l’axe, puis un tube en pente
+    bec_col: float = 36               # rayon intérieur
+    bec_coude: float = 478            # hauteur où le tube quitte l’axe
+    bec_portee: float = 222           # de l’axe au centre de la sortie
+    bec_pente: float = 45
+    denture_module: float = 2
+    denture_dents: int = 48           # autant au pignon : le servomoteur fait 270°
+    denture_epaisseur: float = 6
+    denture_jeu: float = 0.25
+
+    # Entonnoir fixe, entre la pesée et le bec
+    entonnoir_sortie: float = 34      # rayon
+    entonnoir_pente: float = 50
+    entonnoir_demi_largeur: float = 60
+    entonnoir_avant: float = 64
+    entonnoir_arriere: float = 40
+
+    # Pesée : un bac en U, qui bascule vers l’avant
+    bac_longueur: float = 116
+    bac_largeur: float = 90
+    bac_hauteur: float = 95
+    pesee_axe: float = 605
+    bascule: float = 145              # degrés
+    versement_g: float = 250
+    tourillon: float = 8              # rayon
+    tourillon_bout: float = 72        # du milieu au bout du tourillon
+    bac_levee: float = 18             # pour sortir le bac de ses berceaux
+    choc_arret_s: float = 0.05        # hypothèse : une poche s’arrête en 1/20 s
+
+    # Doseur
+    doseur_axe: float = 731
+    palette: tuple[float, float] = (80, 50)
+    palette_epaisseur: float = 2
+    roue_paroi: float = 2
+    carter_paroi: float = 2
+    carter_coupe: float = 50          # du dessous du carter à l’axe de la roue
+    carter_entree: float = 50         # demi-ouverture, en haut
+    carter_sortie: float = 41         # demi-ouverture, en bas
+    tremie_rayon: float = 72          # à peine plus large que la sortie du réservoir
+    tremie_hauteur: float = 52
+    doseur_glisse: float = 13         # vers la gauche, pour quitter le moteur
+
+    # Châssis
+    joue_gauche: float = 88           # de l’axe à sa face intérieure
+    joue_droite: float = 78
+    joue_epaisseur: float = 10
+    joue_haut: float = 770
+    tablette_epaisseur: float = 8
+    tole: float = 5                   # plaques du support de la pesée
 
 
 @dataclass(frozen=True)
@@ -42,13 +106,13 @@ class Parametres:
     corps_bas: float = 488            # dessous du fond
     fond_epaisseur: float = 12
     fond_passage: float = 100         # rayon du trou où passent les croquettes
-    corps_haut: float = 1235          # sous le couvercle
+    corps_haut: float = 1270          # sous le couvercle
     couvercle_epaisseur: float = 30
-    jupe_bas: float = 352
-    jupe_rayon_bas: float = 230
+    jupe_bas: float = 325
+    jupe_rayon_bas: float = 215
     jupe_epaisseur: float = 5
     porte_bas: float = 515
-    porte_haut: float = 795
+    porte_haut: float = 856
     porte_angle: float = 45           # degrés, de part et d’autre de l’arrière
     anneau_epaisseur: float = 18
     anneau_porteur_bas: float = 1000
@@ -60,20 +124,14 @@ class Parametres:
 
     # Réservoir
     reservoir_litres: float = 40
-    reservoir_bas: float = 810
-    reservoir_haut: float = 1230
+    reservoir_bas: float = 850
+    reservoir_haut: float = 1265
     reservoir_rayon: float = 215
     reservoir_paroi: float = 4
-    reservoir_sortie: float = 150     # diamètre ; 140 à 180 mm selon la recherche
+    reservoir_sortie: float = 140     # diamètre ; 140 à 180 mm selon la recherche
     reservoir_pente: float = 60       # degrés sur l’horizontale ; plus de 58
 
-    # Bloc de dosage
-    bec_entree: float = 460           # hauteur du plan d’entrée du bec
-    bec_decalage: float = 45          # de l’axe de rotation au centre de l’entrée
-    bec_pente: float = 45
-    pesee_axe: float = 590            # hauteur de l’axe de bascule
-    doseur_axe: float = 735           # hauteur de l’axe de la roue
-    chassis_demi_largeur: float = 135
+    dosage: Dosage = field(default_factory=Dosage)
 
     # Bloc d’eau
     eau_avant: float = 355
@@ -117,4 +175,10 @@ CROQUETTES_KG_PAR_LITRE = 0.35        # docs/dev/recherches/doseurs-et-croquette
 # Les masses des pièces sont estimées : l’îlot doit tenir 20 % de plus que la
 # poussée du chien.
 MARGE_MASSES = 1.2
+# Impression (docs/dev/recherches/composants-et-matieres.md) : la paroi vient de
+# Sculpteo ; la taille est la plus petite de Sculpteo (310 × 310 × 590) et
+# d’Oceanz, le repli (300 × 300 × 600).
+PAROI_MIN_MM = 1.5
+IMPRESSION_MAX_MM = (300, 300, 590)
+CAPTEUR_POIDS_MAX_G = 1000            # SEN-HX711-01, 1 kg
 LEST_MAX_KG = 15                      # spec plans-distributeur

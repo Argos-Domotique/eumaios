@@ -2,9 +2,9 @@
 
     freecadcmd modele/generer.py
 
-Écrit dans docs-site/static/distributeur/ la vue 3D (distributeur.glb) et les
-chiffres de la page « Vue 3D » (fiche.json). Ces fichiers sont commités ; la CI
-relance ce script et échoue s’ils ne correspondent plus au modèle.
+Écrit dans docs-site/static/distributeur/ les vues 3D (distributeur.glb
+et bloc-de-dosage.glb) et les chiffres du site (fiche.json). Ces fichiers sont
+commités ; la CI relance ce script et échoue s’ils ne correspondent plus au modèle.
 
 freecadcmd importe ce fichier comme un module (pas en __main__) et rend 0 même
 sur une exception : on sort donc explicitement avec un code d’erreur.

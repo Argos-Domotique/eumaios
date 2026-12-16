@@ -15,14 +15,20 @@ import struct
 from array import array
 from dataclasses import dataclass
 
+import MeshPart
+
 from distributeur.modele import Modele
 from distributeur.piece import (
-    ACIER, BOULEAU, CAOUTCHOUC, CINTRABLE, CIRCUIT, COMPOSANT, INOX, PA12, PEINT, PLASTIQUE, SILICONE, Piece,
+    ACIER, BOULEAU, CAOUTCHOUC, CINTRABLE, CIRCUIT, COMPOSANT, INOX, PA12, PA12_ORDINAIRE, PEINT, PLASTIQUE,
+    SILICONE, Piece,
 )
 
 # Écart de corde de la triangulation (mm) : des pièces bien plus grandes que
 # celles de thyra.
 TOLERANCE_MAILLAGE = 0.5
+# Angle entre deux facettes (radians) : il limite les petits cylindres, une vis par
+# exemple, que la flèche seule laisserait presque carrés.
+ANGLE_MAILLAGE = 0.4
 DECIMALES = 4  # en mètres : au dixième de millimètre
 
 
@@ -42,6 +48,7 @@ MATERIAUX = {
     PEINT: Rendu((0.55, 0.51, 0.43), 0.0, 0.65),
     PLASTIQUE: Rendu((0.55, 0.68, 0.74), 0.0, 0.35),
     PA12: Rendu((0.03, 0.16, 0.50), 0.0, 0.55),
+    PA12_ORDINAIRE: Rendu((0.75, 0.74, 0.70), 0.0, 0.60),
     SILICONE: Rendu((0.80, 0.30, 0.16), 0.0, 0.70),
     INOX: Rendu((0.70, 0.70, 0.72), 0.9, 0.25),
     CAOUTCHOUC: Rendu((0.03, 0.03, 0.03), 0.0, 0.90),
@@ -79,7 +86,8 @@ def _sommet(v) -> tuple[float, float, float]:
 
 def _triangles(forme) -> tuple[array, array]:
     """Positions et normales à plat (un sommet par coin de triangle)."""
-    points, faces = forme.tessellate(TOLERANCE_MAILLAGE)
+    points, faces = MeshPart.meshFromShape(Shape=forme, LinearDeflection=TOLERANCE_MAILLAGE,
+                                           AngularDeflection=ANGLE_MAILLAGE, Relative=False).Topology
     sommets = [_sommet(p) for p in points]
     positions, normales = array("f"), array("f")
     for a, b, c in faces:
