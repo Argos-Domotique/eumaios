@@ -73,6 +73,7 @@ Spec : [`docs/specs/plans-distributeur.md`](specs/plans-distributeur.md). Les co
 - **Eau dans le meuble**, à l’arrière du socle, dans son propre compartiment.
 - **Câble 18 V** au ras du sol, à l’arrière, avec rallonge et passe-câble : jusqu’à 2 m de la prise. Position conseillée : l’arrière à environ 80 cm d’un mur.
 - **Bloc de dosage** monté et essayé seul au `banc-essai`, avant d’acheter le reste.
+- **Premier modèle** ([`modele/`](../modele/README.md)) : 0,90 × 1,32 × 1,27 m, sac versé à 1,24 m, environ 60 kg à vide. **Lest de 10 kg** dans le pied : il en faut 8 pour qu’un chien de 40 kg dressé contre l’îlot vide ne le renverse pas, avec 20 % de marge. Poussée supposée, aucune mesure publiée trouvée ; au-delà d’environ 50 kg de chien, l’îlot vide peut basculer.
 - **Repère de 1 200 € pour le distributeur complet**, cartes comprises, sans plafond strict. Devis faits avec le propriétaire, sans commander.
 
 ## La structure, reprise de thyra
@@ -110,7 +111,7 @@ Ces 10 animaux ensemble boivent environ 6 à 8 L par jour : le bidon de 10 L se 
 - **Des croquettes de tailles différentes**, du chat au grand chien, dans un même doseur (`banc-essai`).
 - **Le contact de plusieurs jours avec le PA12 imprimé** : les fabricants n’ont essayé qu’un contact court. À demander à Sculpteo avant toute commande ; la demande est prête sur la page « Choix du doseur et des composants ».
 - **Le prix des pièces imprimées** : à réduire au dessin, puis à confirmer par un devis (`plans-distributeur`).
-- **La stabilité de l’îlot sans fixation**, face à un grand chien (`plans-distributeur`).
+- **La stabilité de l’îlot sans fixation** : calculée sur des poids estimés, à refaire quand les pièces seront dessinées (`plans-distributeur`), puis à éprouver. Glissement non étudié.
 - **Le réservoir** : une cuve du commerce avec déclaration alimentaire, ou de l’inox (`plans-distributeur`).
 - **La preuve de la carte** : jamais commandée ni essayée, comme celles de thyra (`banc-essai`).
 - **Le poids réel des chiens et la densité des croquettes** : ils changent l’autonomie, pas la conception.

@@ -3,12 +3,66 @@ sidebar_position: 2
 title: Vue 3D
 ---
 
+import Vue3D from '@site/src/components/Vue3D';
+import {
+  HypothesesStabilite,
+  ResultatStabilite,
+  TableauEncombrement,
+  TableauStabilite,
+} from '@site/src/components/FicheDistributeur';
+
 # Vue 3D
 
-Le distributeur en trois dimensions, que l’on tourne à la souris ou au doigt.
+Le distributeur à l’échelle : un îlot posé au sol, six gamelles devant et sur les côtés, l’eau à l’arrière.
 
-:::info[À venir]
+:::warning[Un dessin, pas un appareil]
 
-La vue 3D arrivera avec les plans du distributeur.
+Le distributeur n’a été ni construit ni essayé. Les grands volumes sont à leur place ; les assemblages ne sont pas encore dessinés. Les cotes peuvent changer.
 
 :::
+
+- **Glisser** pour tourner, **molette** ou **deux doigts** pour zoomer, **clic droit** ou **deux doigts** pour déplacer.
+- **Les cases** masquent un groupe : le corps pour voir le réservoir et le doseur.
+
+<Vue3D src="/distributeur/distributeur.glb" description="Vue 3D du distributeur" />
+
+## Ce que montre le modèle
+
+| Groupe | En bref |
+| --- | --- |
+| **Socle** | Un plateau en bois clair sur des patins. Il porte tout le reste ; le lest est caché au-dessus, dans le pied. |
+| **Gamelles** | Six places identiques, pour des gamelles de 24 cm de diamètre au plus. |
+| **Corps** | Le pied, le corps rond, sa porte arrière, son couvercle, et le cône fixe qui cache le bec sauf le bout. |
+| **Réservoir** | 40 L, rempli par le haut, fini en entonnoir. |
+| **Bloc de dosage** | De haut en bas : la roue et son moteur, la pesée qui bascule, le bec qui tourne. |
+| **Carte et batterie** | Dans le haut du pied, au-dessus de l’eau, accessibles par l’arrière. |
+| **Bloc d’eau** | Un bidon de 10 L dans sa caisse, et la gamelle d’eau derrière. |
+
+Le bloc secteur n’est pas dessiné : il reste près de la prise, hors du meuble.
+
+## La place qu’il prend
+
+<TableauEncombrement />
+
+Laissez environ 80 cm entre l’arrière et un mur, pour qu’un animal puisse boire.
+
+## Tient-il debout ?
+
+Le cas étudié : un grand chien dressé, les pattes avant contre le corps.
+
+<ResultatStabilite />
+
+La poussée que l’îlot supporte, sans lest puis avec, et le chien le plus lourd qu’il supporte avec le lest :
+
+<TableauStabilite />
+
+**Un chien plus lourd peut renverser l’îlot.** C’est un premier calcul, sur des poids estimés.
+
+<details>
+<summary>Ce que le calcul suppose</summary>
+
+<HypothesesStabilite />
+
+Nous n’avons trouvé aucune mesure publiée de la poussée d’un chien dressé : ces valeurs sont les nôtres. Le calcul ne dit pas si l’îlot glisse, ni ce qui se passe si le chien saute dessus ou si plusieurs chiens poussent ensemble.
+
+</details>

@@ -1,0 +1,69 @@
+{
+  "source": "modele/parametres.py",
+  "avertissement": "Distributeur ni construit ni essayé. Poids et stabilité : des estimations.",
+  "encombrement_mm": {
+    "largeur": 900,
+    "longueur": 1320,
+    "hauteur": 1265
+  },
+  "versement_mm": {
+    "hauteur": 1235,
+    "repere": 1300
+  },
+  "poids_kg": {
+    "vide": 60,
+    "croquettes": 14,
+    "eau": 10,
+    "plein": 84
+  },
+  "volumes_l": {
+    "reservoir": 42.1,
+    "bidon": 10.3
+  },
+  "stabilite": {
+    "chien": {
+      "masse_kg": 40,
+      "hauteur_pattes_mm": 1100,
+      "recul_centre_mm": 300,
+      "elan": 1.5,
+      "poussee_n": 161
+    },
+    "marge_masses": 1.2,
+    "lest_kg": 10,
+    "lest_necessaire_kg": 8.0,
+    "cas": [
+      {
+        "reservoir_plein": true,
+        "bidon_plein": true,
+        "masse_kg": 78,
+        "poussee_max_sans_lest_n": 252,
+        "poussee_max_n": 289,
+        "chien_max_kg": 72
+      },
+      {
+        "reservoir_plein": true,
+        "bidon_plein": false,
+        "masse_kg": 68,
+        "poussee_max_sans_lest_n": 215,
+        "poussee_max_n": 252,
+        "chien_max_kg": 63
+      },
+      {
+        "reservoir_plein": false,
+        "bidon_plein": true,
+        "masse_kg": 64,
+        "poussee_max_sans_lest_n": 200,
+        "poussee_max_n": 237,
+        "chien_max_kg": 59
+      },
+      {
+        "reservoir_plein": false,
+        "bidon_plein": false,
+        "masse_kg": 54,
+        "poussee_max_sans_lest_n": 163,
+        "poussee_max_n": 200,
+        "chien_max_kg": 50
+      }
+    ]
+  }
+}
