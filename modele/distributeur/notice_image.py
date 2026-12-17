@@ -255,7 +255,8 @@ def _vignette(autres) -> list[str]:
 
 def image(posee: Posee) -> str:
     """Les vis qu’on pose sont en symboles ; posées, elles rejoignent le dessin, en gris."""
-    valeur, reste, boite_uv = _classer(list(posee.en_valeur), list(posee.deja_posees), posee.vue)
+    grises = [p for p in posee.deja_posees if p.designation not in posee.sous_etape.masque]
+    valeur, reste, boite_uv = _classer(list(posee.en_valeur), grises, posee.vue)
     u, v, _ = axes(posee.vue)
 
     def ecran(point):

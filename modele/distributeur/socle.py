@@ -9,7 +9,7 @@ de son plancher. Le capteur de niveau touche le bidon, poussé par une mousse.
 
 Cotes dans parametres.py ; gamelle, bidon et rallonge dans sources.py. Les cotes du
 robinet, les arrondis du bidon et sa paroi sont estimés d’après les photos du
-vendeur. Ne sont pas encore dessinés : les vis et la colle de la caisse, le câble
+vendeur. Ne sont pas dessinés : les vis de la caisse (assemblage.py) et le câble
 du capteur d’eau.
 """
 
@@ -23,7 +23,7 @@ import Part
 from distributeur import sources
 from distributeur.corps import JEU, a_l_angle, dessus_socle
 from distributeur.piece import (
-    ACIER, BOULEAU, CAOUTCHOUC, COMPOSANT, DENSITES_G_CM3, INOX, PEINT, PLASTIQUE, Collecte, boite, cylindre,
+    ACIER, BOULEAU, CAOUTCHOUC, COMPOSANT, DENSITES_G_CM3, INOX, PEINT, PLASTIQUE, Collecte, Fixation, boite, cylindre,
     cylindre_x, cylindre_y,
 )
 from parametres import Parametres
@@ -100,7 +100,8 @@ def ajouter_socle(c: Collecte, p: Parametres) -> None:
     c.ajouter("Socle", "Plateau du socle", BOULEAU, f"Épaisseur {p.socle_epaisseur:g} mm", plateau)
     for xp, yp in points_patins(p):
         c.ajouter("Socle", "Patin", CAOUTCHOUC, f"Ø {2 * p.patin_rayon:g} × {p.patin_hauteur:g} mm",
-                  cylindre(p.patin_rayon, 0, p.patin_hauteur, xp, yp))
+                  cylindre(p.patin_rayon, 0, p.patin_hauteur, xp, yp),
+                  fixations=[Fixation((xp, yp, p.patin_hauteur / 2), (0.0, 0.0, 1.0), 20.0)])
     for plaque in places_lest(p):
         c.ajouter("Socle", "Lest", ACIER, f"{p.lest_kg / PLAQUES_LEST:g} kg, {LARGEUR_LEST} × {PROFONDEUR_LEST} × "
                   f"{plaque.BoundBox.ZLength:.1f} mm".replace(".", ","), plaque)
@@ -314,6 +315,7 @@ def ajouter_cable(c: Collecte, p: Parametres) -> None:
     z = p.patin_hauteur
     for y in (p.socle_arriere - 30, (p.socle_arriere + p.cable_y) / 2, p.cable_y + 60):
         c.ajouter("Socle", "Bride du câble", ACIER, "40 × 12 × 1 mm, vissée sous le plateau",
-                  boite(p.cable_x - 20, p.cable_x + 20, y - 6, y + 6, z - 1, z))
+                  boite(p.cable_x - 20, p.cable_x + 20, y - 6, y + 6, z - 1, z),
+                  fixations=[Fixation((p.cable_x + a, y, z - 1), (0.0, 0.0, 1.0), 16.0) for a in (-15, 15)])
     c.percer("Pied 1", [cylindre(p.cable_passage, p.pied_etagere - p.pied_paroi - 1, p.pied_etagere + 1,
                                  p.cable_x, p.cable_y)])

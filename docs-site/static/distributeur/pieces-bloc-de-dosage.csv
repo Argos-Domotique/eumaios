@@ -31,7 +31,7 @@ Bois et finitions;DECOUPE-BOIS-BLOC;Couper, percer et creuser les panneaux;Déco
 Quincaillerie;ECROU-M3;Vis du contact « doseur en place », Vis du contact de bascule;Écrou hexagonal M3, inox A2;Vis Express;4;u;1;lot de 10;1,20;1,20;1,20;1,20;relevé;2026-12-17;https://www.vis-express.fr/ecrou-hexagonale-inox-a2-wax-lubrifie-din-934-din-934-vs0100/36813-2517464-ecrou-hexagonal-hu-m3-inox-a2-wax-lubrifie.html;
 Quincaillerie;ECROU-M4;Vis du moteur de bascule;Écrou hexagonal M4, inox A2;Vis Express;4;u;1;lot de 10;0,13;0,13;0,13;0,13;relevé;2026-12-17;https://www.vis-express.fr/ecrou-hexagonale-inox-a2-wax-lubrifie-din-934-din-934-vs0100/36815-2516072-ecrou-hexagonal-hu-m4-inox-a2-wax-lubrifie.html;
 Quincaillerie;VIS-BOIS-3,5x20;Vis du moteur du bec;Vis à bois 3,5 × 20, tête fraisée, inox A2;Vis Express;4;u;1;lot de 10;4,44;4,44;4,44;4,44;relevé;2026-12-17;https://www.vis-express.fr/vis-bois-et-agglomere-vba-inox-a2-tete-fraisee-tf-pozi/34863-2615515-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-pozi-35x20.html;
-Quincaillerie;VIS-BOIS-3,5x25;Assembler les panneaux de bois (estimé);Vis à bois 3,5 × 25, tête fraisée, inox A2;Vis Express;16;u;1;lot de 200;5,76;5,76;5,76;5,76;relevé;2026-12-17;https://www.vis-express.fr/vis-bois-et-agglomere-vba-inox-a2-tete-fraisee-tf-pozi/34866-2602607-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-pozi-35x25.html;
+Quincaillerie;VIS-BOIS-3,5x25;Assembler les panneaux de bois;Vis à bois 3,5 × 25, tête fraisée, inox A2;Vis Express;16;u;1;lot de 200;5,76;5,76;5,76;5,76;relevé;2026-12-17;https://www.vis-express.fr/vis-bois-et-agglomere-vba-inox-a2-tete-fraisee-tf-pozi/34866-2602607-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-pozi-35x25.html;
 Quincaillerie;VIS-FRAISEE-M4x30;Vis basse du capteur;Vis FHC à tête fraisée M4 × 30, inox A2;Vis Express;2;u;1;lot de 10;4,44;4,44;4,44;4,44;relevé;2026-12-17;https://www.vis-express.fr/vis-metaux-inox-a2-fhc-tete-fraisee-empreinte-hexagonale-creuse-hexagonal-creux-filetage-total-din-7991/36680-2596760-vis-metaux-inox-a2-fhc-tete-fraisee-empreinte-hexagonale-creuse-cle-de-25-hc25-m4x30-filetage-total.html;
 Quincaillerie;VIS-M3x18;Vis du contact de bascule;Vis CHC M3 × 18, inox A2;Vis Express;2;u;1;lot de 10;4,44;4,44;4,44;4,44;relevé;2026-12-17;https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36734-2596394-vis-metaux-inox-a2-chc-btr-cle-de-25-hc25-m3x18-filetage-total.html;
 Quincaillerie;VIS-M3x25;Vis du contact « doseur en place »;Vis CHC M3 × 25, inox A2;Vis Express;2;u;1;lot de 10;4,44;4,44;4,44;4,44;relevé;2026-12-17;https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36736-2605759-vis-metaux-inox-a2-chc-btr-cle-de-25-hc25-m3x25-filetee-sur-18.html;
@@ -53,11 +53,12 @@ Outils;OUTIL-SIX-PANS;Visser les vis à six pans creux;Jeu de 7 clés six pans;G
 Outils;OUTIL-CLES;Tenir les écrous;Jeu de 8 clés mixtes;Brico Dépôt;1;u;1;jeu;3,90;3,90;3,90;3,90;relevé;2026-12-17;https://www.bricodepot.fr/p/3663602814207/jeu-de-8-cles-mixtes-tete-desaxee-plaquee-chrome;
 Outils;OUTIL-METRE;Mesurer;Mètre ruban de 5 m;Brico Dépôt;1;u;1;pièce;2,70;2,70;2,70;2,70;relevé;2026-12-17;https://www.bricodepot.fr/p/3663602816447/metre-ruban-simple-5-m-x-19-mm-ms48;
 Outils;OUTIL-NIVEAU;Mettre le distributeur d’aplomb;Niveau de 60 cm;Brico Dépôt;1;u;1;pièce;12,90;12,90;12,90;12,90;relevé;2026-12-17;https://www.bricodepot.fr/p/3663602815709/niveau-rectangulaire-60-cm-lv3801;
+Outils;OUTIL-SANGLES;Serrer la peau du corps pendant le collage;Sangles à cliquet, 5 m × 25 mm;Brico Dépôt;1;u;1;lot de 2;7,99;7,99;7,99;7,99;relevé;2026-12-17;https://www.bricodepot.fr/p/3233690279860/lot-2-sangles-polypropylene-avec-tendeur-a-cliquet-5-m-x-25-mm-80-kg;
 Outils;OUTIL-MULTIMETRE;Contrôler les branchements;Multimètre UNI-T UT131A;GoTronic;1;u;1;pièce;19,90;19,90;19,90;19,90;relevé;2026-12-17;https://www.gotronic.fr/art-multimetre-digital-ut131a-39561.htm;
 Sous-total;;Moteurs, capteurs et alimentation;;;;;;;;;155,96;155,96;;;;
 Sous-total;;Pièces imprimées;;;;;;;;;206,33;658,50;;;;
 Sous-total;;Bois et finitions;;;;;;;;;312,12;321,39;;;;
 Sous-total;;Quincaillerie;;;;;;;;;40,57;40,57;;;;
 Sous-total;;Livraisons;;;;;;;;;77,90;177,90;;;;
-Sous-total;;Outils (hors total);;;;;;;;;137,89;137,89;;;;
+Sous-total;;Outils (hors total);;;;;;;;;145,88;145,88;;;;
 Total;;Total;;;;;;;;;792,88;1354,32;;;;

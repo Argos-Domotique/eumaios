@@ -28,7 +28,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from functools import cached_property
 
-from distributeur import dosage, sources
+from distributeur import assemblage, dosage, sources
 from distributeur.fabrication import BOIS, CUVE, Element, elements
 from distributeur.modele import Modele
 from distributeur.piece import BOULEAU, CINTRABLE, Piece
@@ -106,11 +106,10 @@ ARTICLES = {
 }
 MATIERES = ("LEST-5KG", "FEUILLE-CAOUTCHOUC-3", "MOUSSE-6")  # à côté du bois : pas de la quincaillerie
 
-# Ce que le modèle ne dessine pas. Quantités estimées : (article, usage, complet, bloc).
+# Ce que le modèle ne dessine pas, sauf les vis à bois (assemblage.py). Quantités estimées : (article, usage, complet, bloc).
 NON_DESSINES = (
-    ("VIS-BOIS-3,5x25", "assembler les panneaux de bois (estimé)", 60, 16),
-    ("VIS-BOIS-3,5x16", "fixer les tasseaux et les loquets (estimé)", 16, 0),
     ("COLLE-BOIS", "coller les panneaux de bois", 1, 1),
+    ("COLLE-EPOXY", "coller les aimants, les ergots et les pions", 1, 0),
     ("PEINTURE", "peindre le bois", 1, 1),
     ("VERNIS", "vernir le socle et le couvercle", 1, 0),
     ("ABRASIF", "poncer avant la finition", 1, 1),
@@ -122,6 +121,7 @@ OUTILS = {
     "OUTIL-SERRE-JOINTS": "tenir les panneaux pendant le collage", "OUTIL-TOURNEVIS": "visser les vis à bois",
     "OUTIL-SIX-PANS": "visser les vis à six pans creux", "OUTIL-CLES": "tenir les écrous",
     "OUTIL-METRE": "mesurer", "OUTIL-NIVEAU": "mettre le distributeur d’aplomb",
+    "OUTIL-SANGLES": "serrer la peau du corps pendant le collage",
     "OUTIL-MULTIMETRE": "contrôler les branchements",
 }
 LIVRAISONS_A_LA_MAIN = ("VIS-EXPRESS", "SUPERMAGNETE", "THOMANN", "A-CHOISIR", "ATELIER", "GREEN-BATI", "ZOOPLUS",
@@ -200,7 +200,7 @@ def _au_centieme(x: float) -> float:
     return math.ceil(round(x * 100, 4)) / 100
 
 
-def _nombre_de(piece: Piece) -> int:
+def nombre_de(piece: Piece) -> int:
     """Une pièce du modèle peut réunir plusieurs vis : « 4 × M3 × 8 mm »."""
     trouve = re.match(r"(\d+) × (?:M|Ø )", piece.section)
     return int(trouve[1]) if trouve else 1
@@ -231,7 +231,7 @@ class _Devis:
         return [e for e in elements(self.modele) if e.piece in self.noms]
 
     def combien(self, designation: str) -> int:
-        return sum(_nombre_de(p) for p in self.pieces if p.designation == designation)
+        return sum(nombre_de(p) for p in self.pieces if p.designation == designation)
 
     # --- Relu dans composants.json ---
 
@@ -326,7 +326,9 @@ class _Devis:
         for reference, usage, complet, bloc in NON_DESSINES:
             if quantite := complet if self.complet else bloc:
                 besoins.setdefault(reference, _Besoin()).ajouter(quantite, usage)
-        visserie = {r.reference for regles in ARTICLES.values() for r in regles} - set(MATIERES)
+        for reference, nombre in assemblage.nombres(self.modele.parametres, bloc=not self.complet).items():
+            besoins.setdefault(reference, _Besoin()).ajouter(nombre, "assembler les panneaux de bois")
+        visserie = set(assemblage.LONGUEURS) | {r.reference for regles in ARTICLES.values() for r in regles} - set(MATIERES)
         lignes = []
         for reference, b in besoins.items():
             usages = ", ".join(b.usages)

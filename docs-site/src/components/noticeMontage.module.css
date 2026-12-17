@@ -13,6 +13,24 @@
   max-width: 1000px;
 }
 
+/* Aller droit à une étape. Sur un téléphone, la liste prend la largeur. */
+.choix {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.choix select {
+  max-width: 100%;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+  background: var(--ifm-background-color);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+
 .position {
   font-weight: 600;
   white-space: nowrap;

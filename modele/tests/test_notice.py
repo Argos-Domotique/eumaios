@@ -1,4 +1,4 @@
-"""La notice de montage du bloc de dosage : chaque pièce et chaque vis posée une fois, une
+"""La notice de montage du distributeur : chaque pièce et chaque vis posée une fois, une
 image par sous-étape où ce qu’on pose se distingue, les câbles situés, le montage
 possible dans cet ordre, et la même notice en PDF A4."""
 
@@ -12,10 +12,11 @@ import FreeCAD
 import Part
 import pytest
 
-from distributeur import dosage
-from distributeur.chiffrage import BLOC, BOIS_, COMPOSANTS, QUINCAILLERIE, chiffrer
+from distributeur import assemblage, dosage
+from distributeur.chiffrage import BOIS_, COMPLET, COMPOSANTS, MATIERES, QUINCAILLERIE, chiffrer
+from distributeur.fabrication import elements
 from distributeur.modele import construire
-from distributeur.notice import ETAPES, PieceOubliee, emplacements, nom_image, notice, poser, vis_du_chassis
+from distributeur.notice import ETAPES, SECHAGES, PieceOubliee, VisOubliee, emplacements, nom_image, notice, poser
 from distributeur.notice_image import COULEUR, GRIS, image
 from distributeur.notice_pdf import dessiner_svg, notice_pdf
 from distributeur.pdf import A4_PORTRAIT
@@ -35,7 +36,7 @@ def modele():
 
 @pytest.fixture(scope="module")
 def chiffrage(modele):
-    return chiffrer(modele, table_versionnee(), BLOC)
+    return chiffrer(modele, table_versionnee(), COMPLET)
 
 
 @pytest.fixture(scope="module")
@@ -60,13 +61,19 @@ def _sous_etapes(contenu):
 # --- Rien n’est oublié ------------------------------------------------------------
 
 
-def test_chaque_piece_du_bloc_est_posee_une_seule_fois(modele, posees):
-    assert sorted(p.nom for x in posees for p in x.nouvelles) == sorted(
-        p.nom for p in modele.groupe(dosage.GROUPE))
+def test_chaque_piece_est_posee_une_seule_fois(modele, posees):
+    assert sorted(p.nom for x in posees for p in x.nouvelles) == sorted(p.nom for p in modele.pieces)
+
+
+def test_a_la_fin_tout_est_reuni_dans_le_meuble(modele, posees):
+    """Rien ne reste sur l’établi."""
+    derniere = posees[-1]
+    assert not derniere.autres
+    assert {p.nom for p in (*derniere.deja_posees, *derniere.en_valeur, *derniere.nouvelles)} == {p.nom for p in modele.pieces}
 
 
 def test_une_piece_ou_une_vis_oubliee_est_refusee(modele):
-    for oubliee in ("Palonnier de bascule", "Vis des taquets"):
+    for oubliee in ("Palonnier de bascule", "Vis des taquets", "Vis de la carte", "Plinthe", "Patin"):
         etapes = [replace(e, sous_etapes=tuple(
             replace(s, pieces=tuple(p for p in s.pieces if p != oubliee)) for s in e.sous_etapes)) for e in ETAPES]
         with pytest.raises(PieceOubliee, match=oubliee):
@@ -79,19 +86,47 @@ def test_une_piece_posee_deux_fois_ou_inconnue_est_refusee(modele):
         poser(modele, double)
 
 
-def test_toute_la_visserie_achetee_pour_le_bloc_sert(chiffrage, contenu):
-    """Vis, écrous, et les vis du bois que le modèle ne dessine pas."""
+def test_une_vis_a_bois_oubliee_est_refusee(modele):
+    for oublie in (assemblage.PLATINE, assemblage.PIED, assemblage.CAISSE_SOCLE):
+        etapes = [replace(e, sous_etapes=tuple(
+            replace(s, joint="" if s.joint == oublie else s.joint) for s in e.sous_etapes)) for e in ETAPES]
+        with pytest.raises(VisOubliee, match=oublie):
+            poser(modele, etapes)
+
+
+def test_toute_la_quincaillerie_achetee_sert(chiffrage, contenu):
+    """Vis, écrous, vis du bois que le modèle ne dessine pas, aimants, loquets, patins…"""
     utilisee = Counter()
     for s in _sous_etapes(contenu):
         for q in s["visserie"]:
             utilisee[q["reference"]] += q["quantite"]
-    assert utilisee == {l.reference: l.besoin for l in chiffrage.lignes if l.categorie == QUINCAILLERIE}
+        for p in s["pieces"]:
+            for r in p["references"]:
+                if not r.startswith(("VIS", "ECROU")):
+                    utilisee[r] += p["quantite"]
+    achetee = {l.reference: l.besoin for l in chiffrage.lignes if l.categorie == QUINCAILLERIE}
+    assert {r: n for r, n in utilisee.items() if r in achetee} == achetee
+    assert len(achetee) > 20 and not set(MATIERES) & set(achetee)
 
 
 def test_la_colle_la_peinture_et_l_abrasif_servent(chiffrage, contenu):
     fournitures = {f["reference"] for s in _sous_etapes(contenu) for f in s["fournitures"]}
     assert fournitures == {l.reference for l in chiffrage.lignes
-                           if l.categorie == BOIS_ and not l.pieces and not l.reference.startswith("DECOUPE")}
+                           if l.categorie == BOIS_ and not l.pieces and not l.reference.startswith("DECOUPE")} | {"PASSE-CABLE"}
+
+
+def test_chaque_finition_a_son_etape_et_son_temps_de_sechage_source(contenu):
+    for titre in ("Poncer", "Peindre", "Vernir"):
+        assert any(s["titre"].startswith(titre) for s in _sous_etapes(contenu)), titre
+    assert any(s["titre"].startswith("Coller") for s in _sous_etapes(contenu))
+    assert set(SECHAGES) == {"COLLE-BOIS", "PEINTURE", "VERNIS"}
+    for sechage in SECHAGES.values():
+        assert re.search(r"\d+ h", sechage.texte) and sechage.lien.startswith("https://")
+    for s in _sous_etapes(contenu):
+        for f in s["fournitures"]:
+            assert (f["sechage"] != "") == (f["reference"] in SECHAGES), f
+    # Aucun temps n’est publié pour ce pot de peinture : la notice le dit.
+    assert "pas publié" in SECHAGES["PEINTURE"].texte
 
 
 def test_chaque_piece_posee_renvoie_a_sa_ligne_d_achat(chiffrage, contenu):
@@ -109,25 +144,42 @@ def _volume_commun(a, b):
 
 
 def test_chaque_vis_est_sur_les_pieces_qu_elle_tient(modele):
-    for piece in modele.groupe(dosage.GROUPE):
-        if not piece.designation.startswith("Vis "):
-            assert not piece.fixations
-            continue
+    for piece in modele.pieces:
+        assert bool(piece.fixations) == (piece.designation.startswith("Vis ")
+                                         or piece.designation in ("Patin", "Bride du câble")), piece.nom
         for reference, f in emplacements(piece):
             point = FreeCAD.Vector(*f.point)
             assert any(v.isInside(point, 0.01, True) for v in piece.forme.Solids), (piece.nom, reference)
             assert abs(sum(c * c for c in f.sens) - 1) < 1e-9
 
 
-def test_les_vis_du_chassis_prennent_dans_les_deux_pieces_et_rien_d_autre(modele):
+def _tige(reference, f):
+    rayon = float(re.search(r"([\d,]+)x", reference)[1].replace(",", ".")) / 2
+    return Part.makeCylinder(rayon, f.longueur, FreeCAD.Vector(*f.point), FreeCAD.Vector(*f.sens))
+
+
+def test_les_vis_a_bois_prennent_dans_les_deux_panneaux_et_rien_d_autre(modele):
     """Elles ne sont pas dans le modèle : les panneaux se percent au montage."""
-    pieces = modele.groupe(dosage.GROUPE)
-    for noms, places in vis_du_chassis(PARAMETRES).items():
-        for f in places:
-            tige = Part.makeCylinder(1.75, f.longueur, FreeCAD.Vector(*f.point), FreeCAD.Vector(*f.sens))
-            touchees = {p.designation for p in pieces if _volume_commun(p.forme, tige) > 1}
-            assert touchees == set(noms), f
-            assert sum(_volume_commun(p.forme, tige) for p in pieces) == pytest.approx(tige.Volume, rel=0.01), f
+    panneaux = {e.nom: e.forme for e in elements(modele)}
+    fabriquees = {e.piece for e in elements(modele)}
+    # Panneau par panneau ; les pièces du commerce, telles quelles. Les patins et les brides se posent après.
+    obstacles = [*panneaux.items(), *((p.nom, p.forme) for p in modele.pieces if p.designation not in fabriquees)]
+    for j in assemblage.joints(PARAMETRES):
+        assert set(j.pieces) <= set(panneaux), j.pieces
+        for f in j.places:
+            tige = _tige(j.reference, f)
+            communs = {nom: v for nom, forme in obstacles if (v := _volume_commun(forme, tige)) > 1}
+            assert set(communs) == set(j.pieces), (j.assemblage, f, communs)
+            assert sum(communs.values()) == pytest.approx(tige.Volume, rel=0.01), (j.assemblage, f)
+
+
+def test_deux_vis_ne_se_rencontrent_pas(modele):
+    tiges = [(j.assemblage, f, _tige(j.reference, f)) for j in assemblage.joints(PARAMETRES) for f in j.places]
+    tiges += [(p.nom, f, _tige(r, f)) for p in modele.pieces for r, f in emplacements(p) if r.startswith("VIS-BOIS")]
+    for i, (a, fa, ta) in enumerate(tiges):
+        for b, fb, tb in tiges[i + 1:]:
+            if ta.BoundBox.intersect(tb.BoundBox):
+                assert ta.distToShape(tb)[0] > 1, (a, fa, b, fb)
 
 
 def _glisse(pieces, obstacles, deplacements):
@@ -168,10 +220,69 @@ def test_le_doseur_entre_par_l_arriere_puis_glisse_sur_son_moteur(posees):
     assert {a for a, b in _glisse(x.reunies, obstacles, trajet)} <= {"Palettes souples 1"}
 
 
-def test_le_bec_se_monte_en_dernier_par_dessous(posees):
+def test_le_bec_se_monte_en_dernier_sur_le_bloc(posees):
     """Le bloc entre dans le corps sans lui : il se pose ensuite."""
-    derniere = [x for x in posees if x.nouvelles][-1]
+    derniere = [x for x in posees if any(p.groupe == dosage.GROUPE for p in x.nouvelles)][-1]
     assert [p.designation for p in derniere.nouvelles] == ["Bec", "Taquet du bec", "Vis des taquets"]
+
+
+def _apporte(posees, designation):
+    return next(x for x in posees if any(p.designation == designation for p in x.reunies))
+
+
+def test_le_bloc_entre_dans_le_corps_tel_qu_il_a_ete_monte(modele, posees):
+    """Entier, d’un seul coup, par le haut ; seul le bec s’ôte, puis revient par-dessous."""
+    x = _apporte(list(reversed(posees)), "Platine")
+    assert {p.nom for p in x.reunies} == {p.nom for p in modele.groupe(dosage.GROUPE)} and not x.nouvelles
+    sans_bec = [p for p in x.reunies if p.designation != "Bec"]
+    assert _glisse(sans_bec, x.deja_posees, [(0, 0, z) for z in range(0, 841, 40)]) == set()
+    autres = [p for p in (*x.deja_posees, *sans_bec) if p.designation not in ("Taquet du bec", "Vis des taquets")]
+    bec = [p for p in x.reunies if p.designation == "Bec"]
+    trajet = [(0, 0, -z) for z in range(0, 191, 10)] + [(0, -y, -190) for y in range(0, 501, 25)]
+    assert _glisse(bec, autres, trajet) == set()
+
+
+def _pose(posees, designation):
+    return next(x for x in posees if any(p.designation == designation for p in x.nouvelles))
+
+
+def test_chaque_piece_du_meuble_arrive_a_sa_place(posees):
+    """Avec ce qui est déjà monté à ce moment-là."""
+    haut = [(0, 0, z) for z in range(0, 481, 20)]
+    arriere = [(0, y, 0) for y in range(0, 401, 10)]
+    for designation, trajet in (
+            ("Réservoir", haut), ("Joint du réservoir", haut), ("Batterie", arriere), ("Carte", arriere),
+            ("Lest", arriere), ("Plinthe", [(0, 0, 0), (0, 40, 0)] + [(0, y, 0) for y in range(50, 301, 25)]),
+            ("Bidon d’eau", haut), ("Trappe", arriere)):
+        x = _pose(posees, designation)
+        mobiles = [p for p in x.nouvelles  # les vis se vissent une fois la pièce en place
+                   if p.designation not in ("Aimants de la trappe", "Loquet de la trappe") and not p.designation.startswith("Vis ")]
+        assert _glisse(mobiles, x.deja_posees, trajet) == set(), designation
+    for designation, trajet in (("Caisse de l’eau", haut),
+                                 ("Couvercle de l’eau", [(0, 0, 0), (0, 0, 14)] + [(0, y, 14) for y in range(20, 401, 20)])):
+        x = _apporte(posees, designation)
+        assert _glisse(x.reunies, x.deja_posees, trajet) == set(), designation
+
+
+def test_le_corps_se_ferme_apres_ce_qu_il_cache(posees):
+    rang = {p.designation: i for i, x in enumerate(posees) for p in (*x.nouvelles, *x.reunies)}
+    assert rang["Peau du corps"] < rang["Platine"] < rang["Réservoir"] < rang["Couvercle"]
+    assert rang["Bouton"] < rang["Réservoir"]  # son écrou se serre de l’intérieur
+    assert rang["Câble 18 V"] < rang["Carte"]
+    assert max(rang["Lest"], rang["Plinthe"]) < rang["Gamelle d’eau"]
+
+
+# --- La mise en place --------------------------------------------------------------------
+
+
+def test_la_mise_en_place_dit_ou_tourner_l_arriere_et_comment_proteger_le_cable(contenu):
+    etape = contenu["etapes"][-1]
+    assert etape["titre"] == "Mettre en place"
+    texte = " ".join(t for s in etape["sous_etapes"] for t in (*s["consignes"], *s["cables"]))
+    assert re.search(r"arrière vers un mur", texte) and "80 cm" in texte and "boire" in texte
+    assert "passe-câble" in texte and "2 m" in texte
+    assert "PASSE-CABLE" in {f["reference"] for s in etape["sous_etapes"] for f in s["fournitures"]}
+    assert "lest" in texte.lower()
 
 
 # --- Les images ------------------------------------------------------------------------
@@ -181,6 +292,9 @@ def test_chaque_sous_etape_a_son_image_qui_distingue_ce_qu_on_pose(posees, image
     assert [s["image"] for s in _sous_etapes(contenu)] == list(images)
     for x in posees:
         svg = images[nom_image(x)]
+        if x.sous_etape.masque:  # ce qui manque à l’image est dit
+            assert "dessinée sans" in " ".join(x.sous_etape.consignes), nom_image(x)
+            assert {d for d in x.sous_etape.masque} <= {p.designation for p in x.deja_posees}, nom_image(x)
         if x.apercu:
             assert 'class="finie"' in svg
             continue
@@ -227,7 +341,8 @@ def test_une_image_est_toujours_la_meme(posees, images):
 
 
 def test_chaque_moteur_et_chaque_capteur_dit_ou_va_son_cable(contenu):
-    a_fil = {n for n, id_ in COMPOSANTS.items() if id_.startswith(("moteur", "fin-bascule", "capteur"))}
+    a_fil = {n for n, id_ in COMPOSANTS.items() if id_.startswith((
+        "moteur", "fin-bascule", "capteur", "niveau", "batterie", "bouton", "voyant", "rallonge"))}
     vus = set()
     for s in _sous_etapes(contenu):
         ici = {p["designation"] for p in s["pieces"]} & a_fil
@@ -235,6 +350,11 @@ def test_chaque_moteur_et_chaque_capteur_dit_ou_va_son_cable(contenu):
         if ici:
             assert s["cables"], s["image"]
     assert vus == a_fil
+
+
+def test_la_carte_dit_ou_elle_va_sans_etre_branchee(contenu):
+    s = next(s for s in _sous_etapes(contenu) if "Carte" in {p["designation"] for p in s["pieces"]})
+    assert s["cables"]
 
 
 def test_les_cables_finissent_derriere_la_platine_sans_detailler_leur_branchement(contenu):
@@ -271,12 +391,15 @@ def test_le_pdf_a4_a_les_memes_etapes_que_la_page():
                 assert f"{p['designation']} ({p['section']})" in texte
             for q in s["visserie"]:
                 assert q["article"] in texte and q["reference"] in texte
+            for f in s["fournitures"]:
+                assert f["sechage"] in texte
 
 
 def test_la_page_publie_la_notice_et_dit_que_rien_n_est_essaye():
     page = (DEPOT / "docs/distributeur/monter-le-distributeur.mdx").read_text("utf-8")
     assert "NoticeMontage" in page and "n’a pas été essayé" in page
     composant = (DEPOT / "docs-site/src/components/NoticeMontage.tsx").read_text("utf-8")
+    assert "guide-montage" in page and "branchement" in page  # ce que la notice définitive ajoutera
     assert "static/distributeur/notice.json" in composant and "notice-de-montage.pdf" in composant
 
 

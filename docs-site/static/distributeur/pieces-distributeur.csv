@@ -60,6 +60,7 @@ Bois et finitions;LEST-5KG;Lest;Plaque d’acier de 5 kg, 240 × 200 mm au plus;
 Bois et finitions;FEUILLE-CAOUTCHOUC-3;Joint du réservoir;Feuille de silicone ou de caoutchouc alimentaire de 3 mm, 500 × 500 mm;À choisir;1;u;1;pièce;25,00;35,00;25,00;35,00;estimé;2026-12-17;;
 Bois et finitions;MOUSSE-6;Mousse du capteur;Mousse souple de 6 mm, une chute;À choisir;1;u;1;pièce;3,00;6,00;3,00;6,00;estimé;2026-12-17;;
 Bois et finitions;COLLE-BOIS;Coller les panneaux de bois;Colle à bois à séchage rapide, 750 g;Brico Dépôt;1;u;1;flacon;11,45;11,45;11,45;11,45;relevé;2026-12-17;https://www.bricodepot.fr/p/5410091267520/colle-a-bois-a-sechage-rapide-blanche-750-g;
+Bois et finitions;COLLE-EPOXY;Coller les aimants, les ergots et les pions;Colle époxy à deux composants, bois et métal, 25 ml environ;À choisir;1;u;1;tube;5,00;12,00;5,00;12,00;estimé;2026-12-17;;
 Bois et finitions;PEINTURE;Peindre le bois;Peinture intérieure satinée blanc cassé, lessivable, 2 L;Brico Dépôt;1;u;1;pot;47,90;47,90;47,90;47,90;relevé;2026-12-17;https://www.bricodepot.fr/p/3174269056980/peinture-interieur-satin-2-l-blanc-casse;
 Bois et finitions;VERNIS;Vernir le socle et le couvercle;Vernis meuble incolore mat, 0,5 L;Brico Dépôt;1;u;1;pot;14,50;14,50;14,50;14,50;relevé;2026-12-17;https://www.bricodepot.fr/p/5059340714752/vernis-meuble-incolore-0-5-l-mat;
 Bois et finitions;ABRASIF;Poncer avant la finition;Feuilles abrasives, grain 120;Brico Dépôt;1;u;1;lot de 10;3,69;3,69;3,69;3,69;relevé;2026-12-17;https://www.bricodepot.fr/catalogue/lot-de-10-feuilles-de-papier-abrasives-230-x-280-mm-grain-120/prod65745/;
@@ -75,10 +76,11 @@ Quincaillerie;GOUPILLE-5x20;Ergots de la porte;Goupille cylindrique 5 × 20, ino
 Quincaillerie;LOQUET-QUART-DE-TOUR;Loquet de la porte, Loquet de la trappe;Loquet quart de tour à came, bouton à tourner sans clé;À choisir;2;u;2;pièce;6,00;15,00;12,00;30,00;estimé;2026-12-17;;
 Quincaillerie;PATIN-38x10;Patin;Adam Hall 4906, patin en caoutchouc Ø 38 × 10 mm;Thomann;13;u;4;lot de 4;2,39;2,39;9,56;9,56;relevé;2026-12-17;https://www.thomann.fr/adam_hall_4906_gummifuss_pack.htm;dessiné à Ø 40 mm
 Quincaillerie;PION-6x30;Pions du couvercle;Axe à épaulement Ø 6 mm, tête de 13 mm;À choisir;3;u;3;pièce;2,00;6,00;6,00;18,00;estimé;2026-12-17;;
-Quincaillerie;VIS-BOIS-3,5x16;Bride du câble, fixer les tasseaux et les loquets (estimé);Vis à bois 3,5 × 16, tête fraisée, inox A2;Vis Express;22;u;1;lot de 30;5,40;5,40;5,40;5,40;relevé;2026-12-17;https://www.vis-express.fr/vis-bois-et-agglomere-vba-inox-a2-tete-fraisee-tf-pozi/34862-2601078-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-pozi-35x16.html;
-Quincaillerie;VIS-BOIS-3,5x20;Vis du moteur du bec;Vis à bois 3,5 × 20, tête fraisée, inox A2;Vis Express;4;u;1;lot de 10;4,44;4,44;4,44;4,44;relevé;2026-12-17;https://www.vis-express.fr/vis-bois-et-agglomere-vba-inox-a2-tete-fraisee-tf-pozi/34863-2615515-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-pozi-35x20.html;
-Quincaillerie;VIS-BOIS-3,5x25;Vis des anneaux, assembler les panneaux de bois (estimé);Vis à bois 3,5 × 25, tête fraisée, inox A2;Vis Express;76;u;1;lot de 200;5,76;5,76;5,76;5,76;relevé;2026-12-17;https://www.vis-express.fr/vis-bois-et-agglomere-vba-inox-a2-tete-fraisee-tf-pozi/34866-2602607-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-pozi-35x25.html;
+Quincaillerie;VIS-BOIS-3,5x16;Bride du câble;Vis à bois 3,5 × 16, tête fraisée, inox A2;Vis Express;6;u;1;lot de 30;5,40;5,40;5,40;5,40;relevé;2026-12-17;https://www.vis-express.fr/vis-bois-et-agglomere-vba-inox-a2-tete-fraisee-tf-pozi/34862-2601078-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-pozi-35x16.html;
+Quincaillerie;VIS-BOIS-3,5x20;Vis du moteur du bec, assembler les panneaux de bois;Vis à bois 3,5 × 20, tête fraisée, inox A2;Vis Express;6;u;1;lot de 10;4,44;4,44;4,44;4,44;relevé;2026-12-17;https://www.vis-express.fr/vis-bois-et-agglomere-vba-inox-a2-tete-fraisee-tf-pozi/34863-2615515-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-pozi-35x20.html;
+Quincaillerie;VIS-BOIS-3,5x25;Vis des anneaux, assembler les panneaux de bois;Vis à bois 3,5 × 25, tête fraisée, inox A2;Vis Express;92;u;1;lot de 200;5,76;5,76;5,76;5,76;relevé;2026-12-17;https://www.vis-express.fr/vis-bois-et-agglomere-vba-inox-a2-tete-fraisee-tf-pozi/34866-2602607-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-pozi-35x25.html;
 Quincaillerie;VIS-BOIS-4,5x20;Patin;Vis à bois 4,5 × 20, tête fraisée, acier;Brico Dépôt;13;u;1;lot de 100;2,00;2,00;2,00;2,00;relevé;2026-12-17;https://www.bricodepot.fr/catalogue/vis-agglo-plates-35-x-25-mm-100-pieces/prod53735/;épuisée en ligne le jour du relevé
+Quincaillerie;VIS-BOIS-4x50;Assembler les panneaux de bois;Vis multi-usage 4 × 50, tête fraisée, inox A2;Brico Dépôt;14;u;1;sachet de 20;4,09;4,09;4,09;4,09;relevé;2026-12-17;https://www.bricodepot.fr/p/5063022017673/sachet-de-20-vis-multi-usage-tete-fraisee-posidriv-4-x-50-mm-acier-inoydable-a2;
 Quincaillerie;VIS-FRAISEE-M4x30;Vis basse du capteur;Vis FHC à tête fraisée M4 × 30, inox A2;Vis Express;2;u;1;lot de 10;4,44;4,44;4,44;4,44;relevé;2026-12-17;https://www.vis-express.fr/vis-metaux-inox-a2-fhc-tete-fraisee-empreinte-hexagonale-creuse-hexagonal-creux-filetage-total-din-7991/36680-2596760-vis-metaux-inox-a2-fhc-tete-fraisee-empreinte-hexagonale-creuse-cle-de-25-hc25-m4x30-filetage-total.html;
 Quincaillerie;VIS-M2x12;Vis du capteur de niveau;Vis CHC M2 × 12, inox A2;Vis Express;4;u;1;lot de 10;4,44;4,44;4,44;4,44;relevé;2026-12-17;https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36714-2618599-vis-metaux-inox-a2-chc-btr-cle-de-15-hc15-filetage-total-m2x12.html;
 Quincaillerie;VIS-M3x18;Vis du contact de bascule, Vis de la carte;Vis CHC M3 × 18, inox A2;Vis Express;6;u;1;lot de 10;4,44;4,44;4,44;4,44;relevé;2026-12-17;https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36734-2596394-vis-metaux-inox-a2-chc-btr-cle-de-25-hc25-m3x18-filetage-total.html;
@@ -111,13 +113,14 @@ Outils;OUTIL-SIX-PANS;Visser les vis à six pans creux;Jeu de 7 clés six pans;G
 Outils;OUTIL-CLES;Tenir les écrous;Jeu de 8 clés mixtes;Brico Dépôt;1;u;1;jeu;3,90;3,90;3,90;3,90;relevé;2026-12-17;https://www.bricodepot.fr/p/3663602814207/jeu-de-8-cles-mixtes-tete-desaxee-plaquee-chrome;
 Outils;OUTIL-METRE;Mesurer;Mètre ruban de 5 m;Brico Dépôt;1;u;1;pièce;2,70;2,70;2,70;2,70;relevé;2026-12-17;https://www.bricodepot.fr/p/3663602816447/metre-ruban-simple-5-m-x-19-mm-ms48;
 Outils;OUTIL-NIVEAU;Mettre le distributeur d’aplomb;Niveau de 60 cm;Brico Dépôt;1;u;1;pièce;12,90;12,90;12,90;12,90;relevé;2026-12-17;https://www.bricodepot.fr/p/3663602815709/niveau-rectangulaire-60-cm-lv3801;
+Outils;OUTIL-SANGLES;Serrer la peau du corps pendant le collage;Sangles à cliquet, 5 m × 25 mm;Brico Dépôt;1;u;1;lot de 2;7,99;7,99;7,99;7,99;relevé;2026-12-17;https://www.bricodepot.fr/p/3233690279860/lot-2-sangles-polypropylene-avec-tendeur-a-cliquet-5-m-x-25-mm-80-kg;
 Outils;OUTIL-MULTIMETRE;Contrôler les branchements;Multimètre UNI-T UT131A;GoTronic;1;u;1;pièce;19,90;19,90;19,90;19,90;relevé;2026-12-17;https://www.gotronic.fr/art-multimetre-digital-ut131a-39561.htm;
 Sous-total;;Moteurs, capteurs et alimentation;;;;;;;;;236,86;236,86;;;;
 Sous-total;;Carte et branchements;;;;;;;;;348,42;348,42;;;;
 Sous-total;;Réservoir, gamelles et eau;;;;;;;;;89,18;89,18;;;;
 Sous-total;;Pièces imprimées;;;;;;;;;206,33;658,50;;;;
-Sous-total;;Bois et finitions;;;;;;;;;750,11;1171,58;;;;
-Sous-total;;Quincaillerie;;;;;;;;;114,67;158,67;;;;
+Sous-total;;Bois et finitions;;;;;;;;;755,11;1183,58;;;;
+Sous-total;;Quincaillerie;;;;;;;;;118,76;162,76;;;;
 Sous-total;;Livraisons;;;;;;;;;176,73;356,73;;;;
-Sous-total;;Outils (hors total);;;;;;;;;137,89;137,89;;;;
-Total;;Total partiel, sans : Réservoir et son couvercle, sur mesure;;;;;;;;;1922,30;3019,94;;;;
+Sous-total;;Outils (hors total);;;;;;;;;145,88;145,88;;;;
+Total;;Total partiel, sans : Réservoir et son couvercle, sur mesure;;;;;;;;;1931,39;3036,03;;;;

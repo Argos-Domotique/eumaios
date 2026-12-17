@@ -332,12 +332,12 @@
   "matiere": "Acier inoxydable A2 (304)",
   "norme": "Aucune : vis à bois et aggloméré du commerce",
   "recherche": "vis bois aggloméré tête fraisée 3,5x16",
-  "besoin": 22,
+  "besoin": 6,
   "article": "Vis à bois 3,5 × 16, tête fraisée, inox A2",
   "conditionnement": "lot de 30",
   "vendeur": "Vis Express",
   "lien": "https://www.vis-express.fr/vis-bois-et-agglomere-vba-inox-a2-tete-fraisee-tf-pozi/34862-2601078-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-pozi-35x16.html",
-  "pieces": "Bride du câble, fixer les tasseaux et les loquets (estimé)"
+  "pieces": "Bride du câble"
  },
  {
   "reference": "VIS-BOIS-3,5x20",
@@ -363,12 +363,12 @@
   "matiere": "Acier inoxydable A2 (304)",
   "norme": "Aucune : vis à bois et aggloméré du commerce",
   "recherche": "vis bois aggloméré tête fraisée 3,5x20",
-  "besoin": 4,
+  "besoin": 6,
   "article": "Vis à bois 3,5 × 20, tête fraisée, inox A2",
   "conditionnement": "lot de 10",
   "vendeur": "Vis Express",
   "lien": "https://www.vis-express.fr/vis-bois-et-agglomere-vba-inox-a2-tete-fraisee-tf-pozi/34863-2615515-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-pozi-35x20.html",
-  "pieces": "Vis du moteur du bec"
+  "pieces": "Vis du moteur du bec, assembler les panneaux de bois"
  },
  {
   "reference": "VIS-BOIS-3,5x25",
@@ -394,12 +394,12 @@
   "matiere": "Acier inoxydable A2 (304)",
   "norme": "Aucune : vis à bois et aggloméré du commerce",
   "recherche": "vis bois aggloméré tête fraisée 3,5x25",
-  "besoin": 76,
+  "besoin": 92,
   "article": "Vis à bois 3,5 × 25, tête fraisée, inox A2",
   "conditionnement": "lot de 200",
   "vendeur": "Vis Express",
   "lien": "https://www.vis-express.fr/vis-bois-et-agglomere-vba-inox-a2-tete-fraisee-tf-pozi/34866-2602607-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-pozi-35x25.html",
-  "pieces": "Vis des anneaux, assembler les panneaux de bois (estimé)"
+  "pieces": "Vis des anneaux, assembler les panneaux de bois"
  },
  {
   "reference": "VIS-BOIS-4,5x20",
@@ -431,6 +431,37 @@
   "vendeur": "Brico Dépôt",
   "lien": "https://www.bricodepot.fr/catalogue/vis-agglo-plates-35-x-25-mm-100-pieces/prod53735/",
   "pieces": "Patin"
+ },
+ {
+  "reference": "VIS-BOIS-4x50",
+  "designation": "Vis à bois à tête fraisée 4 × 50",
+  "cotes": [
+   {
+    "cote": "Diamètre",
+    "valeur": "4 mm"
+   },
+   {
+    "cote": "Longueur",
+    "valeur": "50 mm, tête comprise"
+   },
+   {
+    "cote": "Tête",
+    "valeur": "fraisée, Ø 8 mm"
+   },
+   {
+    "cote": "Empreinte",
+    "valeur": "en croix ou en étoile, selon le vendeur"
+   }
+  ],
+  "matiere": "Acier inoxydable A2 (304)",
+  "norme": "Aucune : vis à bois et aggloméré du commerce",
+  "recherche": "vis bois aggloméré tête fraisée 4x50",
+  "besoin": 14,
+  "article": "Vis multi-usage 4 × 50, tête fraisée, inox A2",
+  "conditionnement": "sachet de 20",
+  "vendeur": "Brico Dépôt",
+  "lien": "https://www.bricodepot.fr/p/5063022017673/sachet-de-20-vis-multi-usage-tete-fraisee-posidriv-4-x-50-mm-acier-inoydable-a2",
+  "pieces": "Assembler les panneaux de bois"
  },
  {
   "reference": "VIS-FRAISEE-M4x30",

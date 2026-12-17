@@ -1,9 +1,10 @@
 {
- "titre": "Monter le bloc de dosage",
+ "titre": "Monter le distributeur",
  "etapes": [
   {
    "numero": 1,
    "titre": "Voir le bloc fini",
+   "partie": "Le bloc de dosage",
    "reprend": [],
    "sous_etapes": [
     {
@@ -29,6 +30,7 @@
   {
    "numero": 2,
    "titre": "Assembler les pièces en bois",
+   "partie": "Le bloc de dosage",
    "reprend": [],
    "sous_etapes": [
     {
@@ -50,6 +52,7 @@
        "designation": "Tablette du doseur",
        "section": "Contreplaqué de 8 mm",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "CONTREPLAQUE-8"
        ]
@@ -58,6 +61,7 @@
        "designation": "Butée du doseur",
        "section": "Tasseau de 8 × 8 mm",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "CONTREPLAQUE-8"
        ]
@@ -68,7 +72,9 @@
       {
        "reference": "COLLE-BOIS",
        "article": "Colle à bois à séchage rapide, 750 g",
-       "usage": "sous la butée"
+       "usage": "sous la butée",
+       "sechage": "assemblez dans les 10 minutes, serrez 5 minutes environ à 20 °C ; prise complète en 24 h. Pas sous 5 °C (fiche technique Pattex Bois Express)",
+       "lien_sechage": "https://datasheets.tdx.henkel.com/PATTEX-Wood-Express-fr_FR.pdf"
       }
      ]
     },
@@ -93,6 +99,7 @@
        "designation": "Joue gauche",
        "section": "Contreplaqué de 10 mm",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "CONTREPLAQUE-10"
        ]
@@ -101,6 +108,7 @@
        "designation": "Joue droite",
        "section": "Contreplaqué de 10 mm",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "CONTREPLAQUE-10"
        ]
@@ -117,7 +125,9 @@
       {
        "reference": "COLLE-BOIS",
        "article": "Colle à bois à séchage rapide, 750 g",
-       "usage": "sur les chants"
+       "usage": "sur les chants",
+       "sechage": "assemblez dans les 10 minutes, serrez 5 minutes environ à 20 °C ; prise complète en 24 h. Pas sous 5 °C (fiche technique Pattex Bois Express)",
+       "lien_sechage": "https://datasheets.tdx.henkel.com/PATTEX-Wood-Express-fr_FR.pdf"
       }
      ]
     },
@@ -144,6 +154,7 @@
        "designation": "Platine",
        "section": "Ø 330 × 15 mm",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "CONTREPLAQUE-15"
        ]
@@ -160,7 +171,9 @@
       {
        "reference": "COLLE-BOIS",
        "article": "Colle à bois à séchage rapide, 750 g",
-       "usage": "sous les joues"
+       "usage": "sous les joues",
+       "sechage": "assemblez dans les 10 minutes, serrez 5 minutes environ à 20 °C ; prise complète en 24 h. Pas sous 5 °C (fiche technique Pattex Bois Express)",
+       "lien_sechage": "https://datasheets.tdx.henkel.com/PATTEX-Wood-Express-fr_FR.pdf"
       }
      ]
     },
@@ -183,6 +196,7 @@
        "designation": "Support de la pesée",
        "section": "Contreplaqué de 5 et 8 mm",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "CONTREPLAQUE-8",
         "CONTREPLAQUE-5"
@@ -194,7 +208,9 @@
       {
        "reference": "COLLE-BOIS",
        "article": "Colle à bois à séchage rapide, 750 g",
-       "usage": "sous les trois panneaux"
+       "usage": "sous les trois panneaux",
+       "sechage": "assemblez dans les 10 minutes, serrez 5 minutes environ à 20 °C ; prise complète en 24 h. Pas sous 5 °C (fiche technique Pattex Bois Express)",
+       "lien_sechage": "https://datasheets.tdx.henkel.com/PATTEX-Wood-Express-fr_FR.pdf"
       }
      ]
     },
@@ -205,7 +221,7 @@
      "consignes": [
       "Poncez le châssis, le support de la pesée et les cales, puis ôtez la poussière.",
       "Peignez-les. Ne bouchez ni les trous ni les encoches des berceaux.",
-      "Respectez le temps de séchage écrit sur le pot avant de continuer."
+      "Laissez sécher avant de continuer : les temps sont plus bas."
      ],
      "cables": [],
      "cotes": [],
@@ -215,12 +231,16 @@
       {
        "reference": "ABRASIF",
        "article": "Feuilles abrasives, grain 120",
-       "usage": "avant la peinture"
+       "usage": "avant la peinture",
+       "sechage": "",
+       "lien_sechage": ""
       },
       {
        "reference": "PEINTURE",
        "article": "Peinture intérieure satinée blanc cassé, lessivable, 2 L",
-       "usage": "sur tout le bois"
+       "usage": "sur tout le bois",
+       "sechage": "le temps de séchage de ce pot n’est pas publié. Pour une autre peinture satinée de la marque Ripolin, O’Pur : sec au toucher en 2 h, seconde couche après 12 h. Lisez le pot",
+       "lien_sechage": "https://peinture-destock.com/peintures-multi-supports/12612-peinture-murs-boiseries-radiateurs-ripolin-opur-satin-blanc-casse-pas-cher.html"
       }
      ]
     },
@@ -244,6 +264,7 @@
        "designation": "Loquet arrière du doseur",
        "section": "40 × 8 × 4 mm",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "IMPRESSION-LOQUET-ARRIERE-DU-DOSEUR"
        ]
@@ -252,6 +273,7 @@
        "designation": "Loquet gauche du doseur",
        "section": "30 × 10 × 4 mm",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "IMPRESSION-LOQUET-GAUCHE-DU-DOSEUR"
        ]
@@ -271,6 +293,7 @@
   {
    "numero": 3,
    "titre": "Préparer la pesée sur l’établi",
+   "partie": "Le bloc de dosage",
    "reprend": [],
    "sous_etapes": [
     {
@@ -294,6 +317,7 @@
        "designation": "Moteur de bascule",
        "section": "53,6 × 19,6 × 44,9 mm",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "MOTEUR-BASCULE"
        ]
@@ -331,6 +355,7 @@
        "designation": "Palonnier de bascule",
        "section": "Languette de 2,8 × 15 mm",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "IMPRESSION-PALONNIER-DE-BASCULE"
        ]
@@ -360,6 +385,7 @@
        "designation": "Contact de bascule",
        "section": "27,8 × 10,3 × 15,9 mm",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "FIN-BASCULE"
        ]
@@ -401,6 +427,7 @@
        "designation": "Capteur de poids",
        "section": "80 × 15 × 14,2 mm",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "CAPTEUR-POIDS"
        ]
@@ -409,6 +436,7 @@
        "designation": "Cale haute du capteur",
        "section": "25 × 15 × 3 mm",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "CONTREPLAQUE-3"
        ]
@@ -428,6 +456,7 @@
   {
    "numero": 4,
    "titre": "Poser la pesée et l’entonnoir",
+   "partie": "Le bloc de dosage",
    "reprend": [
     2,
     3
@@ -455,6 +484,7 @@
        "designation": "Cale basse du capteur",
        "section": "25 × 15 × 4 mm",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "CONTREPLAQUE-4"
        ]
@@ -487,6 +517,7 @@
        "designation": "Entonnoir du bec",
        "section": "Sortie Ø 68 mm, posé sur la platine",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "IMPRESSION-ENTONNOIR-DU-BEC"
        ]
@@ -513,6 +544,7 @@
        "designation": "Bac de la pesée",
        "section": "116 × 90 × 95 mm, fond rond",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "IMPRESSION-BAC-DE-LA-PESEE"
        ]
@@ -526,6 +558,7 @@
   {
    "numero": 5,
    "titre": "Monter le doseur",
+   "partie": "Le bloc de dosage",
    "reprend": [],
    "sous_etapes": [
     {
@@ -549,6 +582,7 @@
        "designation": "Moteur du doseur",
        "section": "Ø 36,8 × 72,6 mm",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "MOTEUR-DOSEUR"
        ]
@@ -579,6 +613,7 @@
        "designation": "Entraîneur du doseur",
        "section": "Six pans de 10,5 mm, sur l’axe du moteur",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "IMPRESSION-ENTRAINEUR-DU-DOSEUR"
        ]
@@ -609,6 +644,7 @@
        "designation": "Contact « doseur en place »",
        "section": "27,8 × 10,3 × 15,9 mm",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "FIN-BASCULE"
        ]
@@ -645,6 +681,7 @@
        "designation": "Roue du doseur",
        "section": "Ø 50 × 80 mm, 6 fentes",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "IMPRESSION-ROUE-DU-DOSEUR"
        ]
@@ -653,6 +690,7 @@
        "designation": "Palettes souples",
        "section": "6 palettes de 80 × 50 × 2 mm",
        "quantite": 6,
+       "du_bloc": true,
        "references": [
         "PALETTES"
        ]
@@ -679,6 +717,7 @@
        "designation": "Carter du doseur",
        "section": "Intérieur Ø 130 × 84 mm, avec sa trémie",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "IMPRESSION-CARTER-DU-DOSEUR"
        ]
@@ -687,6 +726,7 @@
        "designation": "Couvercle du carter",
        "section": "Ø 134 mm, deux clips",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "IMPRESSION-COUVERCLE-DU-CARTER"
        ]
@@ -718,6 +758,7 @@
   {
    "numero": 6,
    "titre": "Monter le bec",
+   "partie": "Le bloc de dosage",
    "reprend": [],
    "sous_etapes": [
     {
@@ -741,6 +782,7 @@
        "designation": "Moteur du bec",
        "section": "53,6 × 19,6 × 44,9 mm",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "MOTEUR-BEC"
        ]
@@ -749,6 +791,7 @@
        "designation": "Cales du moteur du bec",
        "section": "2 cales de 12 mm",
        "quantite": 2,
+       "du_bloc": true,
        "references": [
         "CONTREPLAQUE-12"
        ]
@@ -782,6 +825,7 @@
        "designation": "Pignon du bec",
        "section": "48 dents, module 2",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "IMPRESSION-PIGNON-DU-BEC"
        ]
@@ -810,6 +854,7 @@
        "designation": "Bec",
        "section": "Tube de 70 mm de diamètre intérieur, couronne de 48 dents",
        "quantite": 1,
+       "du_bloc": true,
        "references": [
         "IMPRESSION-BEC"
        ]
@@ -818,6 +863,7 @@
        "designation": "Taquet du bec",
        "section": "3 pattes de 29 × 12 × 4 mm",
        "quantite": 3,
+       "du_bloc": true,
        "references": [
         "IMPRESSION-TAQUET-DU-BEC"
        ]
@@ -837,6 +883,7 @@
   {
    "numero": 7,
    "titre": "Ranger les câbles et vérifier",
+   "partie": "Le bloc de dosage",
    "reprend": [],
    "sous_etapes": [
     {
@@ -865,8 +912,1557 @@
      "consignes": [
       "Ouvrez les loquets, glissez le doseur vers la gauche et sortez-le. Le contact clique. Remettez-le.",
       "Levez le bac et sortez-le, puis l’entonnoir. Remettez-les.",
-      "Un quart de tour des trois taquets : le bec descend. Il se retire ainsi pour poser le bloc dans le meuble.",
+      "Un quart de tour des trois taquets : le bec descend. Il se retirera ainsi pour poser le bloc dans le meuble.",
       "Ne tournez pas les moteurs à la main : leurs engrenages s’useraient."
+     ],
+     "cables": [],
+     "cotes": [],
+     "pieces": [],
+     "visserie": [],
+     "fournitures": []
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "titre": "Voir le distributeur fini",
+   "partie": "Le meuble",
+   "reprend": [],
+   "sous_etapes": [
+    {
+     "numero": 1,
+     "titre": "Le meuble que vous allez monter",
+     "image": "notice-08-1.svg",
+     "consignes": [
+      "Le bloc de dosage est prêt. Reste à construire le meuble qui le porte : un socle, un pied, un corps rond, le réservoir et l’eau.",
+      "Les gamelles sont devant et sur les côtés, l’eau et les portes à l’arrière.",
+      "Prévoyez quelqu’un pour vous aider : le corps est haut et le meuble est lourd.",
+      "Percez toujours un avant-trou : 2 mm pour une vis de 3,5 mm, 2,5 mm pour une vis de 4 ou 4,5 mm."
+     ],
+     "cables": [],
+     "cotes": [
+      "Largeur : 900 mm",
+      "Longueur : 1370 mm",
+      "Hauteur : 1323 mm du sol au dessus du couvercle"
+     ],
+     "pieces": [],
+     "visserie": [],
+     "fournitures": []
+    }
+   ]
+  },
+  {
+   "numero": 9,
+   "titre": "Assembler le pied et le fond",
+   "partie": "Le meuble",
+   "reprend": [],
+   "sous_etapes": [
+    {
+     "numero": 1,
+     "titre": "Coller et visser le pied",
+     "image": "notice-09-1.svg",
+     "consignes": [
+      "Repérez les six panneaux sur la planche 3 des plans. Les creux ronds des aimants vont à l’arrière.",
+      "Encollez les bords du devant, du dos, de l’étagère et du dessus, puis serrez-les entre les deux côtés.",
+      "Vérifiez l’équerre, percez, puis vissez par les côtés, têtes au ras du bois : la peinture les couvrira."
+     ],
+     "cables": [],
+     "cotes": [
+      "Étagère : son dessus à 308 mm du bas",
+      "Dos : au ras du bord arrière ; son haut touche l’étagère, à 296 mm du bas",
+      "Côtés : à 160 mm l’un de l’autre",
+      "Vis du dos : la première à 60 mm du bas, au milieu de l’épaisseur"
+     ],
+     "pieces": [
+      {
+       "designation": "Pied",
+       "section": "Contreplaqué de 12 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "CONTREPLAQUE-12"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-BOIS-3,5x25",
+       "article": "Vis à bois 3,5 × 25, tête fraisée, inox A2",
+       "quantite": 20
+      }
+     ],
+     "fournitures": [
+      {
+       "reference": "COLLE-BOIS",
+       "article": "Colle à bois à séchage rapide, 750 g",
+       "usage": "sur les bords des quatre panneaux du milieu",
+       "sechage": "assemblez dans les 10 minutes, serrez 5 minutes environ à 20 °C ; prise complète en 24 h. Pas sous 5 °C (fiche technique Pattex Bois Express)",
+       "lien_sechage": "https://datasheets.tdx.henkel.com/PATTEX-Wood-Express-fr_FR.pdf"
+      }
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Fixer la cloison et le tasseau",
+     "image": "notice-09-2.svg",
+     "consignes": [
+      "Collez la cloison debout sur l’étagère, ses petits trous en face de la place de la carte. Elle est trop mince pour une vis : calez-la bien droite.",
+      "Collez le tasseau sous le dessus du pied, puis vissez-le par-dessous. Le loquet de la trappe s’y accrochera."
+     ],
+     "cables": [],
+     "cotes": [
+      "Cloison : sa face droite à 85 mm du côté droit du pied",
+      "Cloison : son bord arrière à 15 mm du bord du pied",
+      "Tasseau : à 4 mm du bord arrière",
+      "Vis du tasseau : à 120 mm l’une de l’autre"
+     ],
+     "pieces": [
+      {
+       "designation": "Cloison de la carte",
+       "section": "Contreplaqué de 6 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "CONTREPLAQUE-6"
+       ]
+      },
+      {
+       "designation": "Tasseau de la trappe",
+       "section": "Tasseau de 12 × 10 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "CONTREPLAQUE-10"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-BOIS-3,5x20",
+       "article": "Vis à bois 3,5 × 20, tête fraisée, inox A2",
+       "quantite": 2
+      }
+     ],
+     "fournitures": [
+      {
+       "reference": "COLLE-BOIS",
+       "article": "Colle à bois à séchage rapide, 750 g",
+       "usage": "sous la cloison et sur le tasseau",
+       "sechage": "assemblez dans les 10 minutes, serrez 5 minutes environ à 20 °C ; prise complète en 24 h. Pas sous 5 °C (fiche technique Pattex Bois Express)",
+       "lien_sechage": "https://datasheets.tdx.henkel.com/PATTEX-Wood-Express-fr_FR.pdf"
+      }
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Fixer le fond sur le pied",
+     "image": "notice-09-3.svg",
+     "consignes": [
+      "Posez le fond sur le pied, son petit trou au-dessus de celui du pied : les câbles passeront là.",
+      "Collez, percez, puis vissez par le dessus. Aucune tête ne doit dépasser : la platine s’y posera."
+     ],
+     "cables": [],
+     "cotes": [
+      "Fond : 480 mm de diamètre",
+      "Pied : sa face avant à 155 mm derrière le centre du grand trou",
+      "Vis de devant : à 80 mm l’une de l’autre"
+     ],
+     "pieces": [
+      {
+       "designation": "Fond du corps",
+       "section": "Ø 480 × 12 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "CONTREPLAQUE-12"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-BOIS-3,5x25",
+       "article": "Vis à bois 3,5 × 25, tête fraisée, inox A2",
+       "quantite": 6
+      }
+     ],
+     "fournitures": [
+      {
+       "reference": "COLLE-BOIS",
+       "article": "Colle à bois à séchage rapide, 750 g",
+       "usage": "sur le haut du pied",
+       "sechage": "assemblez dans les 10 minutes, serrez 5 minutes environ à 20 °C ; prise complète en 24 h. Pas sous 5 °C (fiche technique Pattex Bois Express)",
+       "lien_sechage": "https://datasheets.tdx.henkel.com/PATTEX-Wood-Express-fr_FR.pdf"
+      }
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Coller le cône",
+     "image": "notice-09-4.svg",
+     "consignes": [
+      "Retournez l’ensemble, le fond sur l’établi. L’image le montre par-dessous.",
+      "Cintrez le cône, sa fente sur le pied, et collez son grand bord sous le fond, au ras du bord.",
+      "Tenez-le avec une sangle jusqu’à la prise. Il cachera le bec et ne porte rien : ne soulevez jamais le meuble par lui."
+     ],
+     "cables": [],
+     "cotes": [
+      "Cône : 163 mm de haut",
+      "Cône : sa fente à 2 mm de chaque côté du pied"
+     ],
+     "pieces": [
+      {
+       "designation": "Cône fixe",
+       "section": "Épaisseur 5 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "CINTRABLE-5"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": [
+      {
+       "reference": "COLLE-BOIS",
+       "article": "Colle à bois à séchage rapide, 750 g",
+       "usage": "sur le grand bord du cône",
+       "sechage": "assemblez dans les 10 minutes, serrez 5 minutes environ à 20 °C ; prise complète en 24 h. Pas sous 5 °C (fiche technique Pattex Bois Express)",
+       "lien_sechage": "https://datasheets.tdx.henkel.com/PATTEX-Wood-Express-fr_FR.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 10,
+   "titre": "Monter le corps rond",
+   "partie": "Le meuble",
+   "reprend": [],
+   "sous_etapes": [
+    {
+     "numero": 1,
+     "titre": "Visser les deux montants de la porte",
+     "image": "notice-10-1.svg",
+     "consignes": [
+      "Posez les montants entre l’anneau le plus mince, en bas, et l’anneau de la porte. Leurs creux d’aimants regardent vers l’extérieur.",
+      "Collez, percez, puis vissez à travers chaque anneau, au milieu de sa largeur."
+     ],
+     "cables": [],
+     "cotes": [
+      "Montants : 345 mm entre les deux anneaux",
+      "Ouverture de la porte : 263,5 mm entre les bords arrière des montants",
+      "Hauteur : 378 mm en tout"
+     ],
+     "pieces": [
+      {
+       "designation": "Anneau du bas",
+       "section": "Ø 460 × 15 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "CONTREPLAQUE-15"
+       ]
+      },
+      {
+       "designation": "Montant de la porte",
+       "section": "Hauteur 345 mm",
+       "quantite": 2,
+       "du_bloc": false,
+       "references": [
+        "TASSEAU-50x27"
+       ]
+      },
+      {
+       "designation": "Anneau de la porte",
+       "section": "Ø 460 × 18 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "CONTREPLAQUE-18"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-BOIS-3,5x25",
+       "article": "Vis à bois 3,5 × 25, tête fraisée, inox A2",
+       "quantite": 4
+      }
+     ],
+     "fournitures": [
+      {
+       "reference": "COLLE-BOIS",
+       "article": "Colle à bois à séchage rapide, 750 g",
+       "usage": "aux deux bouts des montants",
+       "sechage": "assemblez dans les 10 minutes, serrez 5 minutes environ à 20 °C ; prise complète en 24 h. Pas sous 5 °C (fiche technique Pattex Bois Express)",
+       "lien_sechage": "https://datasheets.tdx.henkel.com/PATTEX-Wood-Express-fr_FR.pdf"
+      }
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Fixer cette cage sur le fond",
+     "image": "notice-10-2.svg",
+     "consignes": [
+      "Posez la cage sur le fond, l’ouverture de la porte à l’arrière, du côté du pied.",
+      "Collez l’anneau du bas au milieu du fond, puis vissez par le dessus."
+     ],
+     "cables": [],
+     "cotes": [
+      "Anneau du bas : en retrait de 10 mm tout autour : la place de la peau",
+      "Vis : au milieu de l’anneau ; les deux des côtés à 435 mm l’une de l’autre"
+     ],
+     "pieces": [],
+     "visserie": [
+      {
+       "reference": "VIS-BOIS-3,5x25",
+       "article": "Vis à bois 3,5 × 25, tête fraisée, inox A2",
+       "quantite": 6
+      }
+     ],
+     "fournitures": [
+      {
+       "reference": "COLLE-BOIS",
+       "article": "Colle à bois à séchage rapide, 750 g",
+       "usage": "sous l’anneau du bas",
+       "sechage": "assemblez dans les 10 minutes, serrez 5 minutes environ à 20 °C ; prise complète en 24 h. Pas sous 5 °C (fiche technique Pattex Bois Express)",
+       "lien_sechage": "https://datasheets.tdx.henkel.com/PATTEX-Wood-Express-fr_FR.pdf"
+      }
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Cintrer la porte",
+     "image": "notice-10-3.svg",
+     "consignes": [
+      "Découpez deux couches de 5 mm. Protégez les montants et les anneaux avec un sac en plastique ouvert.",
+      "Collez les deux couches l’une sur l’autre et sanglez-les contre les montants : elles y prennent leur arrondi.",
+      "Après 24 heures, ôtez la porte et mettez-la de côté."
+     ],
+     "cables": [],
+     "cotes": [
+      "Porte : 353 mm de haut"
+     ],
+     "pieces": [
+      {
+       "designation": "Porte arrière",
+       "section": "Hauteur 353 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "CINTRABLE-5"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": [
+      {
+       "reference": "COLLE-BOIS",
+       "article": "Colle à bois à séchage rapide, 750 g",
+       "usage": "entre les deux couches",
+       "sechage": "assemblez dans les 10 minutes, serrez 5 minutes environ à 20 °C ; prise complète en 24 h. Pas sous 5 °C (fiche technique Pattex Bois Express)",
+       "lien_sechage": "https://datasheets.tdx.henkel.com/PATTEX-Wood-Express-fr_FR.pdf"
+      }
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Placer les deux anneaux du haut",
+     "image": "notice-10-4.svg",
+     "consignes": [
+      "Calez l’anneau porteur, celui au trou le plus étroit, avec des chutes de bois coupées à la cote.",
+      "Faites de même pour l’anneau du haut. Son trou de 6 mm, dans l’épaisseur, va à l’arrière : c’est la place du verrou.",
+      "Vérifiez que les quatre anneaux sont bien l’un au-dessus de l’autre. La peau les tiendra."
+     ],
+     "cables": [],
+     "cotes": [
+      "Anneau porteur : à 122 mm au-dessus de l’anneau de la porte",
+      "Anneau du haut : à 257 mm au-dessus de l’anneau porteur",
+      "Hauteur : 793 mm du fond au dessus du dernier anneau"
+     ],
+     "pieces": [
+      {
+       "designation": "Anneau porteur",
+       "section": "Ø 460 × 18 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "CONTREPLAQUE-18"
+       ]
+      },
+      {
+       "designation": "Anneau du haut",
+       "section": "Ø 460 × 18 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "CONTREPLAQUE-18"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": []
+    },
+    {
+     "numero": 5,
+     "titre": "Coller la peau",
+     "image": "notice-10-5.svg",
+     "consignes": [
+      "Essayez d’abord les deux couches de 5 mm à sec, la jointure à l’arrière. Les trous du bouton et du voyant vont devant.",
+      "Encollez les anneaux et les montants, enroulez la première couche, puis sanglez. Après la prise, collez la seconde.",
+      "Travaillez à deux et préparez tout : la colle n’attend pas plus de 10 minutes.",
+      "Percez, puis vissez à travers les anneaux, à l’arrière seulement. Devant, la peau est seulement collée.",
+      "Ôtez les cales quand la colle a pris."
+     ],
+     "cables": [],
+     "cotes": [
+      "Peau : 793 mm de haut",
+      "Ouverture de la porte : commence à 15 mm du fond",
+      "Vis du bas : à 7,5 mm du bord de la peau"
+     ],
+     "pieces": [
+      {
+       "designation": "Peau du corps",
+       "section": "Ø 480 mm, épaisseur 10 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "CINTRABLE-5"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-BOIS-3,5x25",
+       "article": "Vis à bois 3,5 × 25, tête fraisée, inox A2",
+       "quantite": 16
+      }
+     ],
+     "fournitures": [
+      {
+       "reference": "COLLE-BOIS",
+       "article": "Colle à bois à séchage rapide, 750 g",
+       "usage": "sur les anneaux, puis entre les deux couches",
+       "sechage": "assemblez dans les 10 minutes, serrez 5 minutes environ à 20 °C ; prise complète en 24 h. Pas sous 5 °C (fiche technique Pattex Bois Express)",
+       "lien_sechage": "https://datasheets.tdx.henkel.com/PATTEX-Wood-Express-fr_FR.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 11,
+   "titre": "Assembler la caisse de l’eau",
+   "partie": "Le meuble",
+   "reprend": [],
+   "sous_etapes": [
+    {
+     "numero": 1,
+     "titre": "Coller et visser la caisse",
+     "image": "notice-11-1.svg",
+     "consignes": [
+      "Mesurez d’abord le robinet de votre bidon : ses cotes sont estimées sur des photos.",
+      "Collez les côtés contre le panneau de devant, celui qui sera face au pied. Glissez le plancher et les deux frontons entre eux.",
+      "Percez, puis vissez par le devant et par les côtés, têtes au ras du bois."
+     ],
+     "cables": [],
+     "cotes": [
+      "Plancher : son dessus à 63 mm du bas",
+      "Côtés : à 252 mm l’un de l’autre",
+      "Fente du robinet : 100 mm entre les deux frontons"
+     ],
+     "pieces": [
+      {
+       "designation": "Caisse de l’eau",
+       "section": "Contreplaqué de 10 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "CONTREPLAQUE-10"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-BOIS-3,5x25",
+       "article": "Vis à bois 3,5 × 25, tête fraisée, inox A2",
+       "quantite": 16
+      }
+     ],
+     "fournitures": [
+      {
+       "reference": "COLLE-BOIS",
+       "article": "Colle à bois à séchage rapide, 750 g",
+       "usage": "sur les bords du plancher, des côtés et des frontons",
+       "sechage": "assemblez dans les 10 minutes, serrez 5 minutes environ à 20 °C ; prise complète en 24 h. Pas sous 5 °C (fiche technique Pattex Bois Express)",
+       "lien_sechage": "https://datasheets.tdx.henkel.com/PATTEX-Wood-Express-fr_FR.pdf"
+      }
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Fixer les cales du bidon",
+     "image": "notice-11-2.svg",
+     "consignes": [
+      "La cale creusée va à droite : elle recevra le capteur. Sa rainure, vers le haut, guidera le fil.",
+      "Collez les cales contre les côtés, sur le plancher, puis vissez par l’extérieur."
+     ],
+     "cables": [],
+     "cotes": [
+      "Cales : 208 mm entre elles, la place du bidon",
+      "Cales : leur bout arrière à 20 mm du dehors du fronton"
+     ],
+     "pieces": [
+      {
+       "designation": "Cale du bidon",
+       "section": "Contreplaqué de 22 mm",
+       "quantite": 2,
+       "du_bloc": false,
+       "references": [
+        "CONTREPLAQUE-22"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-BOIS-3,5x25",
+       "article": "Vis à bois 3,5 × 25, tête fraisée, inox A2",
+       "quantite": 4
+      }
+     ],
+     "fournitures": [
+      {
+       "reference": "COLLE-BOIS",
+       "article": "Colle à bois à séchage rapide, 750 g",
+       "usage": "derrière les cales",
+       "sechage": "assemblez dans les 10 minutes, serrez 5 minutes environ à 20 °C ; prise complète en 24 h. Pas sous 5 °C (fiche technique Pattex Bois Express)",
+       "lien_sechage": "https://datasheets.tdx.henkel.com/PATTEX-Wood-Express-fr_FR.pdf"
+      }
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Coller le couvercle de l’eau",
+     "image": "notice-11-3.svg",
+     "consignes": [
+      "Retournez le dessus. Collez la languette au milieu du bord arrière, debout, puis les deux tasseaux.",
+      "Serrez sans visser : les panneaux sont minces et le dessus reste visible."
+     ],
+     "cables": [],
+     "cotes": [
+      "Languette : au ras du bord arrière ; descend de 158 mm sous le dessus",
+      "Tasseaux : leur face arrière à 11 mm du bord arrière",
+      "Tasseaux : leur milieu à 115 mm de part et d’autre du milieu"
+     ],
+     "pieces": [
+      {
+       "designation": "Couvercle de l’eau",
+       "section": "Épaisseur 10 mm, posé",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "BOULEAU-10",
+        "BOULEAU-12"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": [
+      {
+       "reference": "COLLE-BOIS",
+       "article": "Colle à bois à séchage rapide, 750 g",
+       "usage": "sous la languette et les deux tasseaux",
+       "sechage": "assemblez dans les 10 minutes, serrez 5 minutes environ à 20 °C ; prise complète en 24 h. Pas sous 5 °C (fiche technique Pattex Bois Express)",
+       "lien_sechage": "https://datasheets.tdx.henkel.com/PATTEX-Wood-Express-fr_FR.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 12,
+   "titre": "Poncer, peindre et vernir",
+   "partie": "Le meuble",
+   "reprend": [],
+   "sous_etapes": [
+    {
+     "numero": 1,
+     "titre": "Poncer",
+     "image": "notice-12-1.svg",
+     "consignes": [
+      "Attendez la prise complète de la colle, puis poncez le corps, la porte, la caisse, la trappe et la plinthe.",
+      "Poncez aussi le plateau, le couvercle rond et celui de l’eau, dans le sens du bois. Arrondissez un peu les bords.",
+      "Ôtez toute la poussière."
+     ],
+     "cables": [],
+     "cotes": [],
+     "pieces": [],
+     "visserie": [],
+     "fournitures": [
+      {
+       "reference": "ABRASIF",
+       "article": "Feuilles abrasives, grain 120",
+       "usage": "grain 120, puis sans appuyer entre deux couches",
+       "sechage": "",
+       "lien_sechage": ""
+      }
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Peindre",
+     "image": "notice-12-2.svg",
+     "consignes": [
+      "Peignez en blanc cassé le corps, le pied, le cône, la porte, la caisse, la trappe et la plinthe. Deux couches.",
+      "Ne peignez ni le dessous du pied ni celui de la caisse : la colle du socle tient sur du bois nu.",
+      "Laissez libres les trous, les creux des aimants et la fente de la porte.",
+      "Demandez au vendeur si cette peinture veut une sous-couche sur du bois brut : sa fiche ne le dit pas."
+     ],
+     "cables": [],
+     "cotes": [],
+     "pieces": [],
+     "visserie": [],
+     "fournitures": [
+      {
+       "reference": "PEINTURE",
+       "article": "Peinture intérieure satinée blanc cassé, lessivable, 2 L",
+       "usage": "sur le corps et la caisse de l’eau",
+       "sechage": "le temps de séchage de ce pot n’est pas publié. Pour une autre peinture satinée de la marque Ripolin, O’Pur : sec au toucher en 2 h, seconde couche après 12 h. Lisez le pot",
+       "lien_sechage": "https://peinture-destock.com/peintures-multi-supports/12612-peinture-murs-boiseries-radiateurs-ripolin-opur-satin-blanc-casse-pas-cher.html"
+      }
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Vernir",
+     "image": "notice-12-3.svg",
+     "consignes": [
+      "Vernissez le plateau, le couvercle rond et celui de l’eau, dessus, dessous et sur les bords.",
+      "Laissez nue, sur le plateau, la place du pied et de la caisse : tracez-les d’après les cotes de l’étape suivante.",
+      "Le couvercle rond a un creux dessous, pour le capteur : n’y laissez pas de vernis."
+     ],
+     "cables": [],
+     "cotes": [
+      "Plateau : 900 mm de large",
+      "Plateau : 1370 mm de long",
+      "Trou du câble : à 180 mm derrière le centre du demi-cercle"
+     ],
+     "pieces": [
+      {
+       "designation": "Plateau du socle",
+       "section": "Épaisseur 30 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "BOULEAU-30"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": [
+      {
+       "reference": "VERNIS",
+       "article": "Vernis meuble incolore mat, 0,5 L",
+       "usage": "sur les trois pièces en bois clair",
+       "sechage": "deux couches ; sec au toucher en 2 h, séchage en 12 h (fiche du pot de 750 ml du même fabricant). Lisez le pot",
+       "lien_sechage": "https://www.castorama.fr/vernis-pour-meubles-incolore-mat-750ml/5059340714707_CAFR.prd"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 13,
+   "titre": "Assembler le meuble",
+   "partie": "Le meuble",
+   "reprend": [
+    9,
+    10,
+    11
+   ],
+   "sous_etapes": [
+    {
+     "numero": 1,
+     "titre": "Fixer le corps sur le plateau",
+     "image": "notice-13-1.svg",
+     "consignes": [
+      "À deux, couchez le corps sur une couverture. L’image montre le dessous du plateau.",
+      "Collez le pied à sa place. Le trou du plateau tombe dans le pied, à droite.",
+      "Percez à travers le plateau, puis vissez par-dessous : ces longues vis tiennent tout le corps."
+     ],
+     "cables": [],
+     "cotes": [
+      "Pied : sa face arrière à 570 mm du bord arrière du plateau",
+      "Pied : son côté à 358 mm du bord du plateau",
+      "Vis de devant : à 80 mm l’une de l’autre"
+     ],
+     "pieces": [],
+     "visserie": [
+      {
+       "reference": "VIS-BOIS-4x50",
+       "article": "Vis multi-usage 4 × 50, tête fraisée, inox A2",
+       "quantite": 8
+      }
+     ],
+     "fournitures": [
+      {
+       "reference": "COLLE-BOIS",
+       "article": "Colle à bois à séchage rapide, 750 g",
+       "usage": "sous le pied",
+       "sechage": "assemblez dans les 10 minutes, serrez 5 minutes environ à 20 °C ; prise complète en 24 h. Pas sous 5 °C (fiche technique Pattex Bois Express)",
+       "lien_sechage": "https://datasheets.tdx.henkel.com/PATTEX-Wood-Express-fr_FR.pdf"
+      }
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Fixer la caisse de l’eau",
+     "image": "notice-13-2.svg",
+     "consignes": [
+      "Collez la caisse derrière le pied, sa fente vers l’arrière du socle.",
+      "Percez à travers le plateau, puis vissez par-dessous."
+     ],
+     "cables": [],
+     "cotes": [
+      "Caisse : à 10 mm du pied",
+      "Caisse : sa face arrière à 204 mm du bord arrière",
+      "Caisse : son côté à 314 mm du bord du plateau"
+     ],
+     "pieces": [],
+     "visserie": [
+      {
+       "reference": "VIS-BOIS-4x50",
+       "article": "Vis multi-usage 4 × 50, tête fraisée, inox A2",
+       "quantite": 6
+      }
+     ],
+     "fournitures": [
+      {
+       "reference": "COLLE-BOIS",
+       "article": "Colle à bois à séchage rapide, 750 g",
+       "usage": "sous la caisse",
+       "sechage": "assemblez dans les 10 minutes, serrez 5 minutes environ à 20 °C ; prise complète en 24 h. Pas sous 5 °C (fiche technique Pattex Bois Express)",
+       "lien_sechage": "https://datasheets.tdx.henkel.com/PATTEX-Wood-Express-fr_FR.pdf"
+      }
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Passer le câble 18 V",
+     "image": "notice-13-3.svg",
+     "consignes": [
+      "Entrez la petite fiche par le trou du plateau, puis montez-la dans le pied et par le trou de l’étagère.",
+      "Couchez le câble dans sa rainure, sous le plateau, et tenez-le avec les trois brides. Ne le pincez pas.",
+      "Le reste du câble sort à l’arrière."
+     ],
+     "cables": [
+      "Le câble 18 V entre à l’arrière, au ras du sol, passe sous le plateau et monte dans le pied jusqu’à la carte.",
+      "Laissez sa fiche libre : elle ne se branche pas encore."
+     ],
+     "cotes": [
+      "Rainure : à 55 mm du milieu du plateau",
+      "Première bride : à 30 mm du bord arrière",
+      "Dernière bride : à 60 mm derrière le trou du câble"
+     ],
+     "pieces": [
+      {
+       "designation": "Câble 18 V",
+       "section": "Ø 3,5 mm, rallonge de 2 m",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "RALLONGE"
+       ]
+      },
+      {
+       "designation": "Bride du câble",
+       "section": "40 × 12 × 1 mm, vissée sous le plateau",
+       "quantite": 3,
+       "du_bloc": false,
+       "references": [
+        "BRIDE-CABLE",
+        "VIS-BOIS-3,5x16"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-BOIS-3,5x16",
+       "article": "Vis à bois 3,5 × 16, tête fraisée, inox A2",
+       "quantite": 6
+      }
+     ],
+     "fournitures": []
+    },
+    {
+     "numero": 4,
+     "titre": "Visser les patins",
+     "image": "notice-13-4.svg",
+     "consignes": [
+      "Vissez les treize patins sous le plateau. Aucun ne doit couvrir la rainure du câble.",
+      "À deux, remettez le meuble debout."
+     ],
+     "cables": [],
+     "cotes": [
+      "Patins : leur centre à 35 mm du bord",
+      "Patins de devant : tous les 30° sur le demi-cercle, soit 214,8 mm de l’un à l’autre"
+     ],
+     "pieces": [
+      {
+       "designation": "Patin",
+       "section": "Ø 40 × 10 mm",
+       "quantite": 13,
+       "du_bloc": false,
+       "references": [
+        "PATIN-38x10",
+        "VIS-BOIS-4,5x20"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-BOIS-4,5x20",
+       "article": "Vis à bois 4,5 × 20, tête fraisée, acier",
+       "quantite": 13
+      }
+     ],
+     "fournitures": []
+    }
+   ]
+  },
+  {
+   "numero": 14,
+   "titre": "Loger la carte et la batterie",
+   "partie": "Le meuble",
+   "reprend": [],
+   "sous_etapes": [
+    {
+     "numero": 1,
+     "titre": "Visser la carte",
+     "image": "notice-14-1.svg",
+     "consignes": [
+      "Touchez un objet en métal relié à la terre avant de prendre la carte, et tenez-la par les bords.",
+      "Présentez la carte debout contre la cloison, sa prise USB vers l’arrière. Glissez une entretoise derrière chaque trou.",
+      "Vissez doucement dans la cloison."
+     ],
+     "cables": [
+      "La carte reste débranchée. Tous les câbles du meuble arriveront ici, dans le haut du pied."
+     ],
+     "cotes": [
+      "Carte : à 12 mm de la cloison, sur ses entretoises",
+      "Carte : son bord arrière à 15 mm du bord du pied"
+     ],
+     "pieces": [
+      {
+       "designation": "Carte",
+       "section": "120 × 100 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "CARTE"
+       ]
+      },
+      {
+       "designation": "Entretoises de la carte",
+       "section": "4 × Ø 6 × 12 mm",
+       "quantite": 4,
+       "du_bloc": false,
+       "references": [
+        "ENTRETOISE-6x12"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-M3x18",
+       "article": "Vis CHC M3 × 18, inox A2",
+       "quantite": 4
+      }
+     ],
+     "fournitures": []
+    },
+    {
+     "numero": 2,
+     "titre": "Glisser la batterie",
+     "image": "notice-14-2.svg",
+     "consignes": [
+      "Posez la batterie sur l’étagère, à gauche de la cloison, ses cosses vers le haut et vers vous.",
+      "Laissez les capuchons de ses cosses : deux cosses reliées par un outil en métal font un court-circuit."
+     ],
+     "cables": [
+      "Le câble de la batterie et sa sonde resteront dans ce compartiment. Ne les branchez pas encore."
+     ],
+     "cotes": [
+      "Batterie : 2 mm entre elle et la cloison",
+      "Batterie : son bord arrière à 30 mm du bord du pied"
+     ],
+     "pieces": [
+      {
+       "designation": "Batterie",
+       "section": "151 × 65 × 98 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "BATTERIE"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": []
+    },
+    {
+     "numero": 3,
+     "titre": "Fermer la trappe",
+     "image": "notice-14-3.svg",
+     "consignes": [
+      "Collez les aimants dans leurs creux, sur le pied et sur la trappe. Vérifiez avant : chaque paire doit s’attirer.",
+      "Montez le loquet dans son trou, sa came à l’intérieur.",
+      "Posez la trappe et tournez le loquet d’un quart de tour. Elle se rouvrira pour le branchement."
+     ],
+     "cables": [],
+     "cotes": [
+      "Loquet : à 47 mm du bord droit de la trappe",
+      "Loquet : à 34 mm du bord du haut",
+      "Aimants : leur centre à 6 mm des bords gauche et droit"
+     ],
+     "pieces": [
+      {
+       "designation": "Trappe",
+       "section": "184 × 143 × 8 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "CONTREPLAQUE-8"
+       ]
+      },
+      {
+       "designation": "Aimants de la trappe",
+       "section": "8 × Ø 8 × 3 mm",
+       "quantite": 8,
+       "du_bloc": false,
+       "references": [
+        "AIMANT-8x3"
+       ]
+      },
+      {
+       "designation": "Loquet de la trappe",
+       "section": "Un quart de tour",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "LOQUET-QUART-DE-TOUR"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": [
+      {
+       "reference": "COLLE-EPOXY",
+       "article": "Colle époxy à deux composants, bois et métal, 25 ml environ",
+       "usage": "sur les aimants ; son temps de prise est sur l’emballage",
+       "sechage": "",
+       "lien_sechage": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 15,
+   "titre": "Poser le bloc de dosage dans le corps",
+   "partie": "Le meuble",
+   "reprend": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "sous_etapes": [
+    {
+     "numero": 1,
+     "titre": "Monter le bouton et le voyant",
+     "image": "notice-15-1.svg",
+     "consignes": [
+      "Entrez le bouton par devant et serrez son écrou de l’intérieur, par le haut du corps.",
+      "Poussez le voyant dans son trou, au-dessus."
+     ],
+     "cables": [
+      "Les fils du bouton et du voyant descendent contre l’intérieur de la peau, puis vers l’arrière."
+     ],
+     "cotes": [
+      "Bouton : à 440 mm au-dessus du fond",
+      "Voyant : à 30 mm au-dessus du bouton"
+     ],
+     "pieces": [
+      {
+       "designation": "Bouton",
+       "section": "Ø 16 mm, écrou à l’intérieur",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "BOUTON"
+       ]
+      },
+      {
+       "designation": "Voyant",
+       "section": "Ø 5 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "VOYANT"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": []
+    },
+    {
+     "numero": 2,
+     "titre": "Descendre le bloc",
+     "image": "notice-15-2.svg",
+     "consignes": [
+      "Reprenez le bloc de dosage, tel que vous l’avez monté. Ôtez seulement son bec, d’un quart de tour des trois taquets.",
+      "À deux, descendez le bloc par le haut du corps, le petit moteur du bec vers l’avant. Les câbles suivent.",
+      "Centrez la platine, percez, puis vissez-la sur le fond : devant par le haut, derrière par la porte.",
+      "L’image est dessinée sans la peau, pour voir dedans. Elle montre le bec déjà remis."
+     ],
+     "cables": [
+      "Les six câbles du bloc descendent par le petit trou du fond, derrière la platine, jusqu’à la carte."
+     ],
+     "cotes": [
+      "Platine : au centre : 40 mm tout autour, jusqu’à l’anneau",
+      "Vis de devant : à 172,1 mm l’une de l’autre"
+     ],
+     "pieces": [],
+     "visserie": [
+      {
+       "reference": "VIS-BOIS-3,5x25",
+       "article": "Vis à bois 3,5 × 25, tête fraisée, inox A2",
+       "quantite": 4
+      }
+     ],
+     "fournitures": []
+    },
+    {
+     "numero": 3,
+     "titre": "Remettre le bec",
+     "image": "notice-15-3.svg",
+     "consignes": [
+      "Passez sous le cône, par devant. Tournez le bec vers l’avant et montez sa couronne par le grand trou du fond.",
+      "Une dent entre dans un creux du pignon. Refermez les trois taquets d’un quart de tour.",
+      "L’image est dessinée sans le socle ni le cône, pour voir dessous."
+     ],
+     "cables": [],
+     "cotes": [
+      "Bec : descend à 284 mm sous le fond",
+      "Bec : le milieu de sa sortie à 222 mm du centre"
+     ],
+     "pieces": [],
+     "visserie": [],
+     "fournitures": []
+    }
+   ]
+  },
+  {
+   "numero": 16,
+   "titre": "Accrocher la porte",
+   "partie": "Le meuble",
+   "reprend": [
+    10
+   ],
+   "sous_etapes": [
+    {
+     "numero": 1,
+     "titre": "Équiper la porte",
+     "image": "notice-16-1.svg",
+     "consignes": [
+      "Collez les deux ergots, enfoncés de 10 mm, dans le bas de la porte.",
+      "Collez quatre aimants dans la porte et quatre dans les montants. Vérifiez avant : chaque paire doit s’attirer.",
+      "Montez le loquet dans son trou, sa came à l’intérieur."
+     ],
+     "cables": [],
+     "cotes": [
+      "Loquet : au milieu, à 25 mm du haut",
+      "Ergots : dépassent de 10 mm sous la porte"
+     ],
+     "pieces": [
+      {
+       "designation": "Ergots de la porte",
+       "section": "2 × Ø 5 × 20 mm",
+       "quantite": 2,
+       "du_bloc": false,
+       "references": [
+        "GOUPILLE-5x20"
+       ]
+      },
+      {
+       "designation": "Aimants de la porte",
+       "section": "8 × Ø 10 × 3 mm",
+       "quantite": 8,
+       "du_bloc": false,
+       "references": [
+        "AIMANT-10x3"
+       ]
+      },
+      {
+       "designation": "Loquet de la porte",
+       "section": "Un quart de tour",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "LOQUET-QUART-DE-TOUR"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": [
+      {
+       "reference": "COLLE-EPOXY",
+       "article": "Colle époxy à deux composants, bois et métal, 25 ml environ",
+       "usage": "sur les ergots et les aimants",
+       "sechage": "",
+       "lien_sechage": ""
+      }
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Poser la porte",
+     "image": "notice-16-2.svg",
+     "consignes": [
+      "Penchez la porte vers vous, entrez ses ergots dans les deux trous du bas, puis redressez-la contre les aimants.",
+      "Tournez le loquet d’un quart de tour. La porte doit s’ouvrir et se fermer sans frotter."
+     ],
+     "cables": [],
+     "cotes": [
+      "Porte : 353 mm de haut"
+     ],
+     "pieces": [],
+     "visserie": [],
+     "fournitures": []
+    }
+   ]
+  },
+  {
+   "numero": 17,
+   "titre": "Poser le réservoir et le couvercle",
+   "partie": "Le meuble",
+   "reprend": [],
+   "sous_etapes": [
+    {
+     "numero": 1,
+     "titre": "Poser le joint",
+     "image": "notice-17-1.svg",
+     "consignes": [
+      "Découpez le joint dans la feuille de caoutchouc, d’après la planche 6 des plans.",
+      "Posez-le à plat sur l’anneau porteur, par le haut. Ne le collez pas : il se lave avec le réservoir.",
+      "L’image est dessinée sans la peau, pour voir dedans."
+     ],
+     "cables": [],
+     "cotes": [
+      "Joint : 387,5 mm de diamètre, au milieu de l’anneau porteur",
+      "Joint : son bord à 36,3 mm de celui de l’anneau"
+     ],
+     "pieces": [
+      {
+       "designation": "Joint du réservoir",
+       "section": "Anneau de 3 mm, sur l’anneau porteur",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "FEUILLE-CAOUTCHOUC-3"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": []
+    },
+    {
+     "numero": 2,
+     "titre": "Descendre le réservoir",
+     "image": "notice-17-2.svg",
+     "consignes": [
+      "Lavez la cuve, puis descendez-la par ses deux anses, une de chaque côté, jusqu’à ce qu’elle repose sur le joint.",
+      "Elle ne doit pas toucher le doseur, en dessous. Regardez par la porte arrière.",
+      "Posez son couvercle en inox. N’y versez rien encore.",
+      "L’image est dessinée sans la peau, pour voir dedans."
+     ],
+     "cables": [],
+     "cotes": [
+      "Cuve : son bord à 5 mm sous le dessus du corps",
+      "Sortie : à 2 mm au-dessus de la trémie du doseur, sans la toucher"
+     ],
+     "pieces": [
+      {
+       "designation": "Réservoir",
+       "section": "40 L, Ø 400 mm, sortie Ø 140 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "RESERVOIR"
+       ]
+      },
+      {
+       "designation": "Couvercle du réservoir",
+       "section": "Ø 404 mm, percé au milieu",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "RESERVOIR"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": []
+    },
+    {
+     "numero": 3,
+     "titre": "Équiper le couvercle rond",
+     "image": "notice-17-3.svg",
+     "consignes": [
+      "L’image montre le dessous du couvercle.",
+      "Collez les trois pions dans leurs trous, tête en bas.",
+      "Vissez le capteur de niveau dans son creux, au milieu, sa face sensible vers le bas. Ne serrez pas fort : ce sont de très petites vis."
+     ],
+     "cables": [
+      "Le câble du capteur de niveau descend le long de la peau, par le petit trou de l’anneau porteur, puis vers l’arrière. Laissez du mou pour ôter le couvercle."
+     ],
+     "cotes": [
+      "Pions : chacun à 218 mm du centre du couvercle",
+      "Pions : dépassent de 23 mm sous le couvercle",
+      "Capteur : son milieu au centre, à 245 mm du bord"
+     ],
+     "pieces": [
+      {
+       "designation": "Couvercle",
+       "section": "Ø 490 × 30 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "BOULEAU-30"
+       ]
+      },
+      {
+       "designation": "Pions du couvercle",
+       "section": "3 × Ø 6 mm, tête de 13 mm",
+       "quantite": 3,
+       "du_bloc": false,
+       "references": [
+        "PION-6x30"
+       ]
+      },
+      {
+       "designation": "Capteur de niveau",
+       "section": "25,5 × 17,7 × 4,6 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "NIVEAU-RESERVOIR"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-M2x12",
+       "article": "Vis CHC M2 × 12, inox A2",
+       "quantite": 4
+      }
+     ],
+     "fournitures": [
+      {
+       "reference": "COLLE-EPOXY",
+       "article": "Colle époxy à deux composants, bois et métal, 25 ml environ",
+       "usage": "dans les trous des pions",
+       "sechage": "",
+       "lien_sechage": ""
+      }
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Verrouiller le couvercle",
+     "image": "notice-17-4.svg",
+     "consignes": [
+      "Montez le verrou à l’arrière, dans le trou de l’anneau du haut.",
+      "Posez le couvercle, les têtes des pions dans les trous larges. Tirez le verrou et tournez le couvercle de quelques degrés.",
+      "Lâchez le verrou : le couvercle ne doit plus ni tourner ni se soulever."
+     ],
+     "cables": [],
+     "cotes": [
+      "Couvercle : dépasse de 5 mm tout autour",
+      "Verrou : son axe à 9 mm sous le couvercle"
+     ],
+     "pieces": [
+      {
+       "designation": "Verrou du couvercle",
+       "section": "Doigt à ressort de 6 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "DOIGT-INDEXAGE-6"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": []
+    }
+   ]
+  },
+  {
+   "numero": 18,
+   "titre": "Équiper le compartiment d’eau",
+   "partie": "Le meuble",
+   "reprend": [],
+   "sous_etapes": [
+    {
+     "numero": 1,
+     "titre": "Placer le capteur du bidon",
+     "image": "notice-18-1.svg",
+     "consignes": [
+      "Glissez la mousse, puis le capteur dans le creux de la cale de droite. La mousse le pousse contre le bidon.",
+      "Couchez son fil dans la rainure, vers le haut."
+     ],
+     "cables": [
+      "Le fil du capteur du bidon passe par le petit trou en haut de la caisse, entre dans le pied sous l’étagère, puis monte jusqu’à la carte avec le câble 18 V."
+     ],
+     "cotes": [
+      "Capteur : son milieu à 170 mm du bout avant de la cale",
+      "Capteur : dépasse de 2 mm de la cale, vers le bidon"
+     ],
+     "pieces": [
+      {
+       "designation": "Capteur du bidon",
+       "section": "Ø 29 × 18 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "NIVEAU-EAU"
+       ]
+      },
+      {
+       "designation": "Mousse du capteur",
+       "section": "Ø 29 mm, comprimée à 6 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "MOUSSE-6"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": []
+    }
+   ]
+  },
+  {
+   "numero": 19,
+   "titre": "Mettre en place",
+   "partie": "Le meuble",
+   "reprend": [
+    11
+   ],
+   "sous_etapes": [
+    {
+     "numero": 1,
+     "titre": "Choisir la place et tourner l’arrière",
+     "image": "notice-19-1.svg",
+     "consignes": [
+      "À l’intérieur, au sec, sur un sol plat, à 2 m au plus d’une prise.",
+      "Tournez l’arrière vers un mur, à environ 80 cm : la place pour boire, remplir l’eau et ouvrir la porte et la trappe.",
+      "Laissez le devant et les côtés libres : les animaux y mangent.",
+      "Vérifiez l’aplomb avec le niveau, dans les deux sens."
+     ],
+     "cables": [],
+     "cotes": [
+      "Derrière : 800 mm jusqu’au mur",
+      "Socle : 900 mm de large",
+      "Socle : 1370 mm de long"
+     ],
+     "pieces": [],
+     "visserie": [],
+     "fournitures": []
+    },
+    {
+     "numero": 2,
+     "titre": "Glisser le lest",
+     "image": "notice-19-2.svg",
+     "consignes": [
+      "Le lest se pose ici, en dernier : après, le meuble se déplace mal.",
+      "Glissez les deux plaques sous le plancher de la caisse, par l’arrière, l’une sur l’autre, jusqu’au fond.",
+      "Elles pèsent 5 kg chacune : gardez les doigts dessus, pas dessous."
+     ],
+     "cables": [],
+     "cotes": [
+      "Plaques : leur bord arrière à 144 mm du dehors de la caisse"
+     ],
+     "pieces": [
+      {
+       "designation": "Lest",
+       "section": "5 kg, 240 × 200 × 13,3 mm",
+       "quantite": 2,
+       "du_bloc": false,
+       "references": [
+        "LEST-5KG"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": []
+    },
+    {
+     "numero": 3,
+     "titre": "Poser la plinthe",
+     "image": "notice-19-3.svg",
+     "consignes": [
+      "Posez la plinthe debout devant le lest, entre les côtés de la caisse. Elle n’est pas fixée.",
+      "Posez-la avant le bidon : son robinet l’empêcherait de passer."
+     ],
+     "cables": [],
+     "cotes": [
+      "Plinthe : à 40 mm du dehors de la caisse"
+     ],
+     "pieces": [
+      {
+       "designation": "Plinthe",
+       "section": "Contreplaqué de 10 mm, devant le lest",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "CONTREPLAQUE-10"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": []
+    },
+    {
+     "numero": 4,
+     "titre": "Poser le bidon",
+     "image": "notice-19-4.svg",
+     "consignes": [
+      "Vissez le robinet sur le bidon, fermé, et lavez-les.",
+      "Descendez le bidon vide, couché, entre les deux cales, le robinet à l’arrière, dans la fente.",
+      "Il doit coulisser de 3 cm vers le pied : c’est ainsi que se retire la gamelle d’eau."
+     ],
+     "cables": [],
+     "cotes": [
+      "Bout du robinet : à 40 mm au-dessus du socle : l’eau s’arrêtera là",
+      "Bidon : pendant le service, son dos à 28 mm de la caisse côté pied"
+     ],
+     "pieces": [
+      {
+       "designation": "Bidon d’eau",
+       "section": "10 L, 306 × 228 × 204 mm, couché",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "BIDON"
+       ]
+      },
+      {
+       "designation": "Robinet du bidon",
+       "section": "Bout de 20 mm, livré avec le bidon",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "BIDON"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": []
+    },
+    {
+     "numero": 5,
+     "titre": "Fermer le couvercle de l’eau",
+     "image": "notice-19-5.svg",
+     "consignes": [
+      "Posez le couvercle, sa languette au-dessus du robinet et ses deux tasseaux à l’intérieur.",
+      "Pour l’ôter, soulevez-le de 2 cm, puis tirez-le vers vous."
+     ],
+     "cables": [],
+     "cotes": [
+      "Couvercle : son bord avant à 2 mm de la trappe"
+     ],
+     "pieces": [],
+     "visserie": [],
+     "fournitures": []
+    },
+    {
+     "numero": 6,
+     "titre": "Poser les gamelles",
+     "image": "notice-19-6.svg",
+     "consignes": [
+      "Posez les six gamelles de croquettes au plus près du pied : plus loin, des croquettes tomberaient à côté.",
+      "Poussez le bidon vers le pied, posez la gamelle d’eau, puis ramenez le bidon. Son robinet entre dans la gamelle."
+     ],
+     "cables": [],
+     "cotes": [
+      "Gamelles : leur centre à 271 mm de l’axe du bec",
+      "Gamelles : 237,6 mm d’un centre à l’autre",
+      "Gamelle d’eau : à 5 mm du bord arrière"
+     ],
+     "pieces": [
+      {
+       "designation": "Gamelle",
+       "section": "Ø 210 × 70 mm",
+       "quantite": 6,
+       "du_bloc": false,
+       "references": [
+        "GAMELLE"
+       ]
+      },
+      {
+       "designation": "Gamelle d’eau",
+       "section": "Ø 210 × 70 mm",
+       "quantite": 1,
+       "du_bloc": false,
+       "references": [
+        "GAMELLE"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": []
+    },
+    {
+     "numero": 7,
+     "titre": "Protéger le câble au sol",
+     "image": "notice-19-7.svg",
+     "consignes": [
+      "Coupez le passe-câble à la longueur entre le meuble et le mur, 2 m au plus. Vérifiez qu’il est fendu : sinon la fiche n’y passe pas.",
+      "Couchez le câble dans le passe-câble, à plat, sans boucle : on ne trébuche pas et un animal ne le mord pas.",
+      "Laissez contre le mur la jonction avec le bloc secteur : elle est trop grosse pour le passe-câble. Aucun 230 V n’approche du meuble.",
+      "Ne branchez pas encore le bloc secteur."
+     ],
+     "cables": [
+      "Au sol, le câble 18 V va droit de l’arrière du meuble au mur, sous le passe-câble."
+     ],
+     "cotes": [
+      "Câble : sort à 55 mm à droite du milieu"
+     ],
+     "pieces": [],
+     "visserie": [],
+     "fournitures": [
+      {
+       "reference": "PASSE-CABLE",
+       "article": "Adam Hall 859C 10 M3, 3 m, à recouper",
+       "usage": "du meuble au mur",
+       "sechage": "",
+       "lien_sechage": ""
+      }
+     ]
+    },
+    {
+     "numero": 8,
+     "titre": "Vérifier, et s’arrêter là",
+     "image": "notice-19-8.svg",
+     "consignes": [
+      "Poussez le haut du corps à la main : le meuble ne doit ni basculer ni grincer.",
+      "Ouvrez et refermez la porte, la trappe, le couvercle rond et celui de l’eau.",
+      "Retirez et reposez chaque gamelle.",
+      "Ne branchez rien et ne versez ni croquettes ni eau : le branchement aura sa propre notice."
      ],
      "cables": [],
      "cotes": [],

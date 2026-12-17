@@ -202,7 +202,7 @@ CATALOGUE: dict[str, Fiche] = dict((
          ("Clé", "six pans de 2,5 mm")),
         A2, "ISO 10642 (DIN 7991)", "vis FHC M4x30 inox A2 DIN 7991", INOX, _vis_fraisee(4, 30, 0.7, 8, 2.5), (8, 8, 30))),
     _a_bois(3.5, 16, 1.6, 7, A2, INOX), _a_bois(3.5, 20, 1.6, 7, A2, INOX), _a_bois(3.5, 25, 1.6, 7, A2, INOX),
-    _a_bois(4.5, 20, 2, 9, "Acier", ACIER),
+    _a_bois(4, 50, 1.8, 8, A2, INOX), _a_bois(4.5, 20, 2, 9, "Acier", ACIER),
     _fiche_ecrou(3, 5.5, 2.4), _fiche_ecrou(4, 7, 3.2),
     ("GOUPILLE-5x20", Fiche(
         "Goupille cylindrique 5 × 20", (("Diamètre", "5 mm"), ("Longueur", "20 mm"), ("Pose", "dix millimètres dans la porte")),

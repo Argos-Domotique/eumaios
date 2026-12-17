@@ -25,7 +25,8 @@ Le modèle paramétrique du distributeur, en Python, piloté par FreeCAD. Géné
 | `prix.csv`, `distributeur/prix.py` | La table de prix tenue à la main : quincaillerie, bois, finitions, outils, leurs livraisons. Chaque prix a sa date, son statut (relevé, devis, estimé) et son lien. Ce que `composants.json` chiffre déjà n’y est jamais. |
 | `distributeur/chiffrage.py` | La liste d’achat du distributeur et celle du bloc seul : quantités du modèle, prix relus dans `composants.json`, `prix.csv` et le devis des cartes. Une pièce sans ligne d’achat est refusée ; une ligne sans prix rend le total partiel. |
 | `distributeur/catalogue.py` | Une fiche et un modèle 3D par article de quincaillerie. Un article sans fiche est refusé. |
-| `distributeur/notice.py` | La notice de montage du bloc de dosage : étapes et sous-étapes, cotes lues sur le modèle, câbles, pièces et visserie. Une pièce ou une vis sans étape est refusée. |
+| `distributeur/assemblage.py` | Les vis à bois qui tiennent les panneaux, non dessinées : leur place, leur longueur, leur nombre. La liste d’achat et la notice les lisent ici. |
+| `distributeur/notice.py` | La notice de montage du distributeur, du bloc de dosage à la mise en place : étapes et sous-étapes, cotes lues sur le modèle, câbles, pièces, visserie et temps de séchage (`SECHAGES`, avec leur source). Une pièce ou une vis sans étape est refusée. |
 | `distributeur/notice_image.py` | L’image SVG d’une sous-étape : en orange ce qu’on pose, en gris ce qui est déjà posé. |
 | `distributeur/notice_pdf.py` | La même notice en PDF A4, à imprimer. |
 | `distributeur/livrables.py` | Écrit les vues 3D, `fiche.json`, les plans, `fabrication/` (DXF, STL, ZIP, `fabrication.json`), la liste d’achat (`chiffrage.json`, `pieces-*.csv`) le catalogue (`catalogue.json`, `.glb`) et la notice (`notice.json`, `notice-*.svg`, `notice-de-montage.pdf`) ; refuse si deux pièces se traversent. |
@@ -33,11 +34,13 @@ Le modèle paramétrique du distributeur, en Python, piloté par FreeCAD. Géné
 
 ## Ce qui reste à dessiner
 
-Le bloc de dosage est dessiné, sauf les vis et la colle de son châssis en bois (la notice place les vis), ses câbles et les leviers des microrupteurs. Le corps l’est, sauf les vis du pied, de la trappe et des tasseaux, et les câbles. Le socle et l’eau le sont, sauf les vis et la colle de la caisse, et le câble du capteur d’eau.
+Tout est dessiné, sauf les vis à bois entre les panneaux (`assemblage.py` les place), la colle, les câbles autres que le 18 V et les leviers des microrupteurs.
 
 À savoir pour la suite :
 
 - **Pièces sur les axes** : l’axe du moteur du bec s’arrête 3 mm au-dessus du pignon, et rien n’est dessiné pour les relier. La fixation du palonnier et de l’entraîneur sur leurs axes manque aussi. À choisir avant le banc d’essai.
+- **Collages à éprouver** : le cône fixe et la cloison de la carte ne tiennent qu’à la colle. La colle express laisse 10 minutes pour poser une couche de la peau : c’est court, une colle plus lente serait plus sûre.
+- **Peinture** : le temps de séchage du pot retenu n’est pas publié. La notice donne celui d’un pot voisin et renvoie au pot.
 - **Ergots de la porte** : leurs trous sont dits dans une note de la planche 5, pas dessinés ; ils ne sont pas dans les DXF.
 - **Atelier de découpe** : aucun n’est confirmé pour un particulier, ni les formats qu’accepte Oceanz.
 - **Cuve** : sortie de 140 mm, hauteur de 438 mm, anses et couvercle percé sont à confirmer par le fabricant, avec le prix et une déclaration écrite.

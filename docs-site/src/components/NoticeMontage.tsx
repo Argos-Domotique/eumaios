@@ -17,14 +17,18 @@ type Etape = (typeof notice)['etapes'][number];
 type SousEtape = Etape['sous_etapes'][number];
 
 const BLOC_3D = '/distributeur/bloc-de-dosage.glb';
+const MEUBLE_3D = '/distributeur/distributeur.glb';
 const CATALOGUE_3D = '/distributeur/catalogue.glb';
 const FICHES = '/docs/distributeur/catalogue-de-quincaillerie#fiche-';
 
 const PAGES = notice.etapes.flatMap((etape) => etape.sous_etapes.map((sous) => ({etape, sous})));
 
-// La page d’achat de chaque repère du bloc : la même que dans la liste des pièces.
+// Array.from, pas [...new Set()] : le code envoyé au navigateur le traduit en un tableau d’un seul Set.
+const PARTIES = Array.from(new Set(notice.etapes.map((e) => e.partie)));
+
+// La page d’achat de chaque repère : la même que dans la liste des pièces.
 const ACHATS = new Map(
-  chiffrage.bloc.categories
+  chiffrage.distributeur.categories
     .flatMap((c) => c.lignes)
     .filter((l) => l.lien)
     .map((l) => [l.reference, {lien: l.lien, vendeur: l.vendeur}]),
@@ -49,7 +53,7 @@ function Pieces({pieces}: {pieces: SousEtape['pieces']}): ReactNode {
       <ul className={styles.cartes}>
         {pieces.map((p) => (
           <li key={p.designation} className={styles.carte}>
-            <VuePiece src={BLOC_3D} titre={p.designation} garder={(d) => d.designation === p.designation} />
+            <VuePiece src={p.du_bloc ? BLOC_3D : MEUBLE_3D} titre={p.designation} garder={(d) => d.designation === p.designation} />
             <div className={styles.legende}>
               <NomAchat nom={p.designation} reference={p.references[0]} />{' '}
               <span className={styles.quantite}>× {p.quantite}</span>
@@ -124,6 +128,31 @@ function Textes({titre, textes}: {titre: string; textes: string[]}): ReactNode {
   );
 }
 
+/** La colle, la peinture… et leurs temps de séchage, avec la page où on les a lus. */
+function Fournitures({fournitures}: {fournitures: SousEtape['fournitures']}): ReactNode {
+  if (!fournitures.length) return null;
+  return (
+    <>
+      <h4 className={styles.titreListe}>Fournitures</h4>
+      <ul className={styles.consignes}>
+        {fournitures.map((f) => (
+          <li key={f.reference}>
+            <NomAchat nom={f.article} reference={f.reference} />, {f.usage}
+            {f.sechage && (
+              <div className={styles.section}>
+                Séchage : {f.sechage}.{' '}
+                <a href={f.lien_sechage} target="_blank" rel="noopener noreferrer">
+                  Source
+                </a>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 /** Une sous-étape : son image, ses consignes, ses cotes, ses câbles, ses pièces et sa visserie. */
 function EtapeNotice({etape, sous}: {etape: Etape; sous: SousEtape}): ReactNode {
   const src = useBaseUrl(`/distributeur/${sous.image}`);
@@ -159,7 +188,7 @@ function EtapeNotice({etape, sous}: {etape: Etape; sous: SousEtape}): ReactNode 
       <Textes titre="Câbles" textes={sous.cables} />
       <Pieces pieces={sous.pieces} />
       <Visserie visserie={sous.visserie} />
-      <Textes titre="Colle et finition" textes={sous.fournitures.map((f) => `${f.article}, ${f.usage}`)} />
+      <Fournitures fournitures={sous.fournitures} />
     </section>
   );
 }
@@ -175,6 +204,24 @@ export function Etapes(): ReactNode {
   const aller = (i: number) => setIndice(Math.min(derniere, Math.max(0, i)));
   return (
     <div>
+      <label className={styles.choix}>
+        Aller à l’étape{' '}
+        <select
+          value={etape.numero}
+          onChange={(e) => aller(PAGES.findIndex((p) => p.etape.numero === Number(e.target.value)))}>
+          {PARTIES.map((partie) => (
+            <optgroup key={partie} label={partie}>
+              {notice.etapes
+                .filter((e) => e.partie === partie)
+                .map((e) => (
+                  <option key={e.numero} value={e.numero}>
+                    {e.numero}. {e.titre}
+                  </option>
+                ))}
+            </optgroup>
+          ))}
+        </select>
+      </label>
       <nav className={styles.navigation} aria-label="Étapes de montage">
         <button
           type="button"
@@ -206,7 +253,7 @@ export function TelechargerNotice(): ReactNode {
   return (
     <p>
       <a href={useBaseUrl('/distributeur/notice-de-montage.pdf')} target="_blank" rel="noopener">
-        Notice de montage du bloc de dosage (PDF, A4)
+        Notice de montage du distributeur (PDF, A4)
       </a>{' '}
       : {notice.etapes.length} étapes, {PAGES.length} sous-étapes.
     </p>

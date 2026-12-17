@@ -7,8 +7,8 @@ collée sur quatre anneaux ; leurs vis sont toutes à l’arrière.
 Sans outil : le couvercle se soulève après avoir tiré le verrou arrière et tourné
 de quelques degrés ; la porte et la trappe, après un quart de tour de leur loquet.
 
-Cotes dans parametres.py, composants et cuve dans sources.py. Ne sont pas encore
-dessinés : les vis du pied, de la trappe et des tasseaux, les câbles.
+Cotes dans parametres.py, composants et cuve dans sources.py. Ne sont pas
+dessinés : les vis à bois (assemblage.py) et les câbles.
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ import Part
 
 from distributeur import sources
 from distributeur.piece import (
-    ACIER, BOULEAU, CAOUTCHOUC, CINTRABLE, CIRCUIT, COMPOSANT, INOX, PEINT, Collecte, boite, cylindre,
+    ACIER, BOULEAU, CAOUTCHOUC, CINTRABLE, CIRCUIT, COMPOSANT, INOX, PEINT, Collecte, Fixation, boite, cylindre,
     cylindre_x, cylindre_y, tronc,
 )
 from parametres import Parametres
@@ -124,15 +124,17 @@ def ajouter_capteur_niveau(c: Collecte, p: Parametres, couvercle: Part.Shape) ->
     bas = p.corps_haut + 1
     couvercle = couvercle.cut(boite(-l / 2 - 1, l / 2 + 1, -w / 2 - 1, w / 2 + 1, p.corps_haut, bas + h))
     capteur = boite(-l / 2, l / 2, -w / 2, w / 2, bas, bas + h)
-    vis = []
+    vis, places = [], []
     for x in (-long_ / 2, long_ / 2):
         for y in (-large / 2, large / 2):
             capteur = capteur.cut(cylindre(trou / 2, bas, bas + h, x, y))
             tige = cylindre(1, bas, bas + h + 8, x, y)
             couvercle = couvercle.cut(tige)
             vis.append(tige.fuse(cylindre(1.9, bas - 1, bas, x, y)))
+            places.append(Fixation((x, y, bas), (0.0, 0.0, 1.0), 12.0))
     c.ajouter("Réservoir", "Capteur de niveau", COMPOSANT, f"{l:g} × {w:g} × {h:g} mm", capteur, sources.masse_g(id_))
-    c.ajouter("Réservoir", "Vis du capteur de niveau", ACIER, "4 × M2 × 12 mm", Part.makeCompound(vis))
+    c.ajouter("Réservoir", "Vis du capteur de niveau", ACIER, "4 × M2 × 12 mm", Part.makeCompound(vis),
+              fixations=places)
     return couvercle
 
 
@@ -264,12 +266,14 @@ def ajouter_corps(c: Collecte, p: Parametres) -> None:
         "Anneau du haut": _anneau_du_haut(p, r),
     }
     peau = cylindre(R, fond_haut, p.corps_haut).cut(cylindre(r, fond_haut, p.corps_haut))
-    vis = []
+    vis, places = [], []
     for designation, forme in anneaux.items():
         z = forme.BoundBox.Center.z
         for angle in ANGLES_VIS_PORTE if designation == "Anneau de la porte" else ANGLES_VIS:
             corps = radial(1.75, R - 25, R, angle, z).fuse(radial(3.5, R - 2.5, R - 0.2, angle, z))
             vis.append(corps)
+            x, y = a_l_angle(1, angle)
+            places.append(Fixation((x * (R - 0.2), y * (R - 0.2), z), (-x, -y, 0.0), 25.0))
             peau, anneaux[designation] = peau.cut(corps), anneaux[designation].cut(corps)
     montants = [secteur(dedans, r, a, a + 12, p.porte_bas - JEU, bas_porte)
                 for a in (180 - p.porte_angle - 7, 180 + p.porte_angle - 5)]
@@ -282,7 +286,8 @@ def ajouter_corps(c: Collecte, p: Parametres) -> None:
         c.ajouter(G, designation, PEINT, f"Ø {2 * r:g} × {forme.BoundBox.ZLength:g} mm", forme)
     for forme in montants:
         c.ajouter(G, "Montant de la porte", PEINT, f"Hauteur {forme.BoundBox.ZLength:g} mm", forme)
-    c.ajouter(G, "Vis des anneaux", ACIER, f"{len(vis)} × Ø 3,5 × 25 mm, à l’arrière", Part.makeCompound(vis))
+    c.ajouter(G, "Vis des anneaux", ACIER, f"{len(vis)} × Ø 3,5 × 25 mm, à l’arrière", Part.makeCompound(vis),
+              fixations=places)
 
     haut, bord = p.corps_haut, R + p.couvercle_debord
     couvercle = cylindre(bord, haut, haut + p.couvercle_epaisseur).cut(pions(p))
@@ -330,7 +335,7 @@ def ajouter_carte_et_batterie(c: Collecte, p: Parametres) -> None:
     matrice = FreeCAD.Matrix(0, 0, 1, x, -1, 0, 0, fond - 15, 0, 1, 0, z + 5, 0, 0, 0, 1)
     circuit = boite(0, l, 0, h, 0, e)
     cloison = boite(x_cloison, x_cloison + 6, fond - 15 - l, fond - 15, z, z + 5 + h)
-    entretoises, vis = [], []
+    entretoises, vis, places = [], [], []
     for t in f["trous_de_vis"]:
         circuit = circuit.cut(cylindre(t["diametre_mm"] / 2, 0, e, t["x"], t["y"]))
         yt, zt = fond - 15 - t["x"], z + 5 + t["y"]
@@ -338,6 +343,7 @@ def ajouter_carte_et_batterie(c: Collecte, p: Parametres) -> None:
         entretoises.append(cylindre_x(3, x_cloison + 6, x, yt, zt).cut(tige))
         cloison = cloison.cut(tige)
         vis.append(tige.fuse(cylindre_x(2.75, x + e, x + e + 2, yt, zt)))
+        places.append(Fixation((x + e, yt, zt), (-1.0, 0.0, 0.0), 18.0))
     blocs = [(circuit, "circuit vert")]
     for k in f["connecteurs"]:
         blocs.append((boite(*k["emprise_mm"], e, e + k["hauteur_mm"]), "bornier vert"))
@@ -350,7 +356,7 @@ def ajouter_carte_et_batterie(c: Collecte, p: Parametres) -> None:
     c.ajouter(G, "Entretoises de la carte", COMPOSANT, f"{len(vis)} × Ø 6 × {x - x_cloison - 6:g} mm",
               Part.makeCompound(entretoises))
     c.ajouter(G, "Carte", CIRCUIT, f"{l:g} × {h:g} mm", entiere, MASSE_CARTE_G, poses)
-    c.ajouter(G, "Vis de la carte", ACIER, f"{len(vis)} × M3 × 18 mm", Part.makeCompound(vis))
+    c.ajouter(G, "Vis de la carte", ACIER, f"{len(vis)} × M3 × 18 mm", Part.makeCompound(vis), fixations=places)
 
     # La trappe ferme le compartiment : quatre aimants et un loquet.
     X, haut = p.pied_demi_largeur, p.corps_bas

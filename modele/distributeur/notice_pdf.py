@@ -298,7 +298,7 @@ LEGENDE = (
     (COULEUR, "orange : ce qu’on pose"),
     (VISSERIE, "bleu : la visserie, avec son repère et son nombre"),
     (COTE_TRAIT, "violet : les cotes, numérotées ; leur texte est sous l’image"),
-    (FINIE, "noir : le bloc fini"),
+    (FINIE, "noir : l’ensemble fini"),
 )
 
 
@@ -451,14 +451,15 @@ def _sous_etape(mise: Mise, etape: dict, sous: dict, images: dict[str, str]) -> 
     _liste(mise, "Pièces", [(f"{p['quantite']} ×", f"{p['designation']} ({p['section']})") for p in sous["pieces"]])
     _liste(mise, "Visserie", [(f"{q['quantite']} ×", f"{q['article']} · repère {q['reference']}")
                               for q in sous["visserie"]])
-    _liste(mise, "Colle et finition", [("-", f"{f['article']}, {f['usage']}") for f in sous["fournitures"]])
+    _liste(mise, "Fournitures", [("-", f"{f['article']}, {f['usage']}" + (f". Séchage : {f['sechage']}." if f["sechage"] else ""))
+                                       for f in sous["fournitures"]])
 
 
-def _couverture(page: Page, contenu: dict, sommaire: list[tuple[int, str, int]]) -> None:
+def _couverture(page: Page, contenu: dict, sommaire: list[tuple[int, str, int, str]]) -> None:
     y = HAUT - 14
     page.texte(MARGE, y, contenu["titre"], taille=10, gras=True)
     y -= 9
-    page.texte(MARGE, y, "Notice de montage du distributeur, première partie", taille=5)
+    page.texte(MARGE, y, "Première notice : du bloc de dosage à la mise en place", taille=5)
     y -= 11
     for texte, gras in ((AVERTISSEMENT, True), (REPERES, False)):
         for morceaux in couper([(texte, gras)], UTILE, 3.8):
@@ -477,7 +478,10 @@ def _couverture(page: Page, contenu: dict, sommaire: list[tuple[int, str, int]])
     y -= 5
     page.texte(MARGE, y, "Sommaire", taille=4, gras=True)
     y -= 6.5
-    for numero, titre, n_page in sommaire:
+    for numero, titre, n_page, partie in sommaire:
+        if partie:
+            page.texte(MARGE, y - 1, partie, taille=3.6, gras=True, couleur=rvb(COULEUR))
+            y -= 6.5
         page.texte(MARGE, y, f"{numero}", taille=3.4, gras=True)
         page.texte(MARGE + 8, y, titre, taille=3.4)
         page.texte(LARGEUR_PAGE - MARGE, y, f"page {n_page}", taille=3.4, ancre="droite")
@@ -487,8 +491,11 @@ def _couverture(page: Page, contenu: dict, sommaire: list[tuple[int, str, int]])
 def notice_pdf(contenu: dict, images: dict[str, str]) -> Document:
     """La notice (le dict de notice.notice) et ses images (nom de fichier → SVG)."""
     mise, sommaire = Mise(), []
+    partie = ""
     for etape in contenu["etapes"]:
-        sommaire.append((etape["numero"], etape["titre"], len(mise.pages) + 2))
+        nouvelle = etape["partie"] if etape["partie"] != partie else ""
+        partie = etape["partie"]
+        sommaire.append((etape["numero"], etape["titre"], len(mise.pages) + 2, nouvelle))
         for sous in etape["sous_etapes"]:
             _sous_etape(mise, etape, sous, images)
     couverture = Page(A4_PORTRAIT)

@@ -98,7 +98,7 @@ def _achats(modele: Modele) -> dict[str, bytes]:
 
 def _notice(modele: Modele) -> dict[str, bytes]:
     posees = poser(modele)
-    contenu = notice(modele, chiffrer(modele, table_versionnee(), BLOC), posees)
+    contenu = notice(modele, chiffrer(modele, table_versionnee(), COMPLET), posees)
     images = {nom_image(x): image(x) for x in posees}
     return {
         "notice.json": json_notice(contenu).encode("utf-8"),
