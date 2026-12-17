@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600">
+<title>Étape 2.1 : Coller la butée sur la tablette</title>
+<rect width="1000" height="600" fill="#ffffff"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path class="etape" stroke="#d9480f" stroke-width="1.7" d="M190 353.4 L190 333.2M190 353.4 L612.7 453.3M190 333.2 L387.3 146.7M190 333.2 L612.7 433.1M274.5 346.5 L274.5 326.3M274.5 346.5 L564.9 415.1M274.5 326.3 L284.8 316.9M274.5 326.3 L564.9 395.2M284.8 316.9 L575.2 385.5M288.8 252.6 L289.3 251.5M289.3 251.5 L291.1 250.3 L294.2 250 L297.3 250.3 L299.6 251.5 L300.2 252.6M300.2 252.6 L299.6 253.7 L297.9 254.9 L295 255.2 L291.6 254.9 L289.3 253.7 L288.8 253.2 L288.8 252.6M335.2 328.6 L447.1 222.4M352 332.6 L447.1 242.6M387.3 146.7 L810 246.6M447.1 242.6 L447.1 222.4M447.1 242.6 L654.3 291.6M447.1 222.4 L671.1 275.4M559.2 381.6 L671.1 275.4M564.9 415.1 L564.9 395.2M564.9 415.1 L575.2 405.5M564.9 395.2 L575.2 385.5M575.2 405.5 L575.2 385.5M611.3 236.4 L611.9 235.2M611.9 235.2 L613.9 234.1 L616.7 233.8 L620.1 234.1 L622.1 235.2 L622.7 236.4M612.7 453.3 L612.7 433.1M612.7 453.3 L810 266.6M612.7 433.1 L810 246.6M622.7 236.4 L622.1 237.5 L620.7 238.4 L617.6 238.9 L614.2 238.7 L612.2 237.5 L611.6 236.9 L611.3 236.4M810 266.6 L810 246.6"/>
+</g>
+<defs><marker id="fleche-cote" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#7048e8"/></marker></defs>
+<g class="cotes" font-family="sans-serif">
+<g class="cote" data-numero="1">
+<path d="M533.7 414.6 L539.4 409.1" stroke="#7048e8" stroke-width="1.3" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<path d="M536.5 411.8 L560.5 387.8" stroke="#7048e8" stroke-width="0.6" fill="none"/>
+<circle cx="560.5" cy="387.8" r="10" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="560.5" y="388.3" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#7048e8">1</text>
+</g>
+<g class="cote" data-numero="2">
+<path d="M200.8 323.1 L279.7 341.7" stroke="#7048e8" stroke-width="1.3" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<circle cx="240.2" cy="332.4" r="10" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="240.2" y="332.9" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#7048e8">2</text>
+</g>
+<g class="cote" data-numero="3">
+<path d="M570 410.3 L623.4 423" stroke="#7048e8" stroke-width="1.3" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<circle cx="596.7" cy="416.7" r="10" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="596.7" y="417.2" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#7048e8">3</text>
+</g>
+</g>
+</svg>

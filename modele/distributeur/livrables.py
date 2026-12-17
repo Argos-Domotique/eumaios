@@ -9,6 +9,8 @@ de dosage seul, leur fiche, les plans A3, et les fichiers à envoyer aux fabrica
     chiffrage.json              la liste d’achat que lit la page « Liste des pièces »
     pieces-<portée>.csv         la même, à télécharger : le distributeur, ou le bloc seul
     catalogue.json et .glb      les fiches de la quincaillerie, et leurs modèles 3D
+    notice.json, notice-*.svg   les étapes de montage que lit la page « Monter le distributeur »
+    notice-de-montage.pdf       les mêmes, à imprimer en A4
 """
 
 from __future__ import annotations
@@ -25,6 +27,9 @@ from distributeur.fiche import json_fiche
 from distributeur.fabrication import BOIS, IMPRESSION, Element, elements
 from distributeur.fichiers import dxf, stl
 from distributeur.modele import Modele, bloc_seul, construire
+from distributeur.notice import json_notice, nom_image, notice, poser
+from distributeur.notice_image import image
+from distributeur.notice_pdf import notice_pdf
 from distributeur.planches import PLANCHES, dessiner_planches, planche_de
 from distributeur.prix import table_versionnee
 from parametres import ChienDresse, Parametres
@@ -46,9 +51,9 @@ def ecrire_livrables(dossier: Path, parametres: Parametres, chien: ChienDresse) 
     traversees = modele.traversees()
     if traversees:
         raise PiecesQuiSeTraversent(" ; ".join(f"{a} et {b} ({v:.0f} mm³)" for a, b, v in traversees))
-    contenus = _plans(modele) | _fabrication(modele) | _achats(modele)  # tout calculer avant de toucher au dossier
+    contenus = _plans(modele) | _fabrication(modele) | _achats(modele) | _notice(modele)  # tout calculer avant de toucher au dossier
     (dossier / FABRICATION).mkdir(parents=True, exist_ok=True)
-    for ancien in (*dossier.glob("plan-*"), *(dossier / FABRICATION).iterdir()):
+    for ancien in (*dossier.glob("plan-*"), *dossier.glob("notice-*"), *(dossier / FABRICATION).iterdir()):
         ancien.unlink()  # une pièce retirée ne garde pas son fichier
     vue, bloc, fiche = dossier / NOM_VUE, dossier / NOM_BLOC, dossier / NOM_FICHE
     vue.write_bytes(glb(modele))
@@ -88,6 +93,17 @@ def _achats(modele: Modele) -> dict[str, bytes]:
         "pieces-bloc-de-dosage.csv": csv_chiffrage(bloc).encode("utf-8"),
         "catalogue.json": json_catalogue(complet).encode("utf-8"),
         "catalogue.glb": glb_catalogue(complet),
+    }
+
+
+def _notice(modele: Modele) -> dict[str, bytes]:
+    posees = poser(modele)
+    contenu = notice(modele, chiffrer(modele, table_versionnee(), BLOC), posees)
+    images = {nom_image(x): image(x) for x in posees}
+    return {
+        "notice.json": json_notice(contenu).encode("utf-8"),
+        **{nom: svg.encode("utf-8") for nom, svg in images.items()},
+        "notice-de-montage.pdf": notice_pdf(contenu, images).octets(),
     }
 
 

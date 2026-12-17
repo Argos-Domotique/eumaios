@@ -23,8 +23,8 @@ import Part
 
 from distributeur import sources
 from distributeur.piece import (
-    ACIER, COMPOSANT, PA12, PA12_ORDINAIRE, PEINT, SILICONE, Collecte, Piece, boite, cylindre, cylindre_x, cylindre_y,
-    tronc,
+    ACIER, COMPOSANT, PA12, PA12_ORDINAIRE, PEINT, SILICONE, Collecte, Fixation, Piece, boite, cylindre, cylindre_x,
+    cylindre_y, tronc,
 )
 from parametres import CROQUETTES_KG_PAR_LITRE, Parametres
 
@@ -398,9 +398,9 @@ class _Bloc:
     formes: dict[str, Part.Shape] = field(default_factory=dict)
     details: dict[str, tuple] = field(default_factory=dict)
 
-    def poser(self, sous_groupe, designation, materiau, section, forme, masse_g=None) -> None:
+    def poser(self, sous_groupe, designation, materiau, section, forme, masse_g=None, fixations=()) -> None:
         self.formes[designation] = forme
-        self.details[designation] = (sous_groupe, materiau, section, masse_g)
+        self.details[designation] = (sous_groupe, materiau, section, masse_g, fixations)
 
     def visser(self, sous_groupe, designation, filetage, longueur, places, sens, dans, ecrou=False, noyee=False) -> None:
         """Des vis identiques : `places`, le dessous de chaque tête ; `sens`, vers
@@ -419,12 +419,13 @@ class _Bloc:
                 if noyee:
                     self.formes[nom] = self.formes[nom].cut(tete)
         nom = f"M{d:g}" if d == int(d) else f"Ø {d:g}".replace(".", ",")  # métrique, ou à bois
-        self.poser(sous_groupe, designation, ACIER, f"{len(places)} × {nom} × {longueur:g} mm", Part.makeCompound(corps))
+        self.poser(sous_groupe, designation, ACIER, f"{len(places)} × {nom} × {longueur:g} mm", Part.makeCompound(corps),
+                   fixations=[Fixation(tuple(place), tuple(sens), longueur) for place in places])
 
     def finir(self) -> None:
-        for designation, (sous_groupe, materiau, section, masse_g) in self.details.items():
+        for designation, (sous_groupe, materiau, section, masse_g, fixations) in self.details.items():
             self.collecte.ajouter(GROUPE, designation, materiau, section, self.formes[designation], masse_g,
-                                  sous_groupe=sous_groupe)
+                                  sous_groupe=sous_groupe, fixations=fixations)
 
 
 def _platine(b: _Bloc, p: Parametres) -> None:

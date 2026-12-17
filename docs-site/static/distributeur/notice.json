@@ -1,0 +1,880 @@
+{
+ "titre": "Monter le bloc de dosage",
+ "etapes": [
+  {
+   "numero": 1,
+   "titre": "Voir le bloc fini",
+   "reprend": [],
+   "sous_etapes": [
+    {
+     "numero": 1,
+     "titre": "Ce que vous allez monter",
+     "image": "notice-01-1.svg",
+     "consignes": [
+      "De haut en bas : le doseur, la pesée qui bascule, puis le bec qui tourne.",
+      "Le devant est le côté du petit moteur posé sur la platine. Gauche et droite se lisent toujours vues de devant, même quand l’image montre l’arrière ou le dessous.",
+      "Percez un avant-trou de 2 mm avant chaque vis à bois : le contreplaqué se fend vite près d’un bord."
+     ],
+     "cables": [],
+     "cotes": [
+      "Hauteur du bloc : 644 mm du bout du bec au haut de la trémie",
+      "Largeur : 330 mm, celle de la platine ronde"
+     ],
+     "pieces": [],
+     "visserie": [],
+     "fournitures": []
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "titre": "Assembler les pièces en bois",
+   "reprend": [],
+   "sous_etapes": [
+    {
+     "numero": 1,
+     "titre": "Coller la butée sur la tablette",
+     "image": "notice-02-1.svg",
+     "consignes": [
+      "Repérez le sens de la tablette : la bande la plus large, à côté du trou, va à gauche.",
+      "Collez la butée devant le trou. Elle arrêtera le doseur."
+     ],
+     "cables": [],
+     "cotes": [
+      "Butée : à 4,5 mm du bord avant de la tablette",
+      "Butée : son bout gauche à 31 mm du bord gauche de la tablette",
+      "Butée : son bout droit à 21 mm du bord droit"
+     ],
+     "pieces": [
+      {
+       "designation": "Tablette du doseur",
+       "section": "Contreplaqué de 8 mm",
+       "quantite": 1,
+       "references": [
+        "CONTREPLAQUE-8"
+       ]
+      },
+      {
+       "designation": "Butée du doseur",
+       "section": "Tasseau de 8 × 8 mm",
+       "quantite": 1,
+       "references": [
+        "CONTREPLAQUE-8"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": [
+      {
+       "reference": "COLLE-BOIS",
+       "article": "Colle à bois à séchage rapide, 750 g",
+       "usage": "sous la butée"
+      }
+     ]
+    },
+    {
+     "numero": 2,
+     "titre": "Visser la tablette entre les joues",
+     "image": "notice-02-2.svg",
+     "consignes": [
+      "Placez la joue droite du bon côté : son creux rond, où se logera le moteur, regarde vers l’extérieur.",
+      "Encollez les chants de la tablette, puis serrez-la entre les joues avec les serre-joints.",
+      "Vérifiez l’équerre, percez, puis vissez."
+     ],
+     "cables": [],
+     "cotes": [
+      "Tablette : son dessus à 166 mm du bas des joues",
+      "Tablette : son bord avant à 15 mm du bord avant des joues",
+      "Première vis : à 30 mm du bord avant des joues, au milieu de l’épaisseur de la tablette",
+      "Vis suivantes : tous les 40 mm, quatre par joue"
+     ],
+     "pieces": [
+      {
+       "designation": "Joue gauche",
+       "section": "Contreplaqué de 10 mm",
+       "quantite": 1,
+       "references": [
+        "CONTREPLAQUE-10"
+       ]
+      },
+      {
+       "designation": "Joue droite",
+       "section": "Contreplaqué de 10 mm",
+       "quantite": 1,
+       "references": [
+        "CONTREPLAQUE-10"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-BOIS-3,5x25",
+       "article": "Vis à bois 3,5 × 25, tête fraisée, inox A2",
+       "quantite": 8
+      }
+     ],
+     "fournitures": [
+      {
+       "reference": "COLLE-BOIS",
+       "article": "Colle à bois à séchage rapide, 750 g",
+       "usage": "sur les chants"
+      }
+     ]
+    },
+    {
+     "numero": 3,
+     "titre": "Fixer les joues sur la platine",
+     "image": "notice-02-3.svg",
+     "consignes": [
+      "L’image montre le dessous. Les deux creux ronds de la platine restent dessous, et son petit trou va devant.",
+      "Encollez le pied des joues et posez-les sur l’autre face, aux cotes.",
+      "Vissez par-dessous. Aucune tête ne doit dépasser : la platine se posera à plat dans le meuble."
+     ],
+     "cables": [],
+     "cotes": [
+      "Platine : 330 mm de diamètre",
+      "Joue gauche : sa face intérieure à 88 mm du centre de la platine",
+      "Joue droite : sa face intérieure à 78 mm du centre",
+      "Joues : leur bord avant à 85 mm devant le centre",
+      "Vis de devant : à 20 mm l’une de l’autre, au milieu de chaque pied",
+      "Vis de derrière : à 16 mm l’une de l’autre"
+     ],
+     "pieces": [
+      {
+       "designation": "Platine",
+       "section": "Ø 330 × 15 mm",
+       "quantite": 1,
+       "references": [
+        "CONTREPLAQUE-15"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-BOIS-3,5x25",
+       "article": "Vis à bois 3,5 × 25, tête fraisée, inox A2",
+       "quantite": 8
+      }
+     ],
+     "fournitures": [
+      {
+       "reference": "COLLE-BOIS",
+       "article": "Colle à bois à séchage rapide, 750 g",
+       "usage": "sous les joues"
+      }
+     ]
+    },
+    {
+     "numero": 4,
+     "titre": "Coller le support de la pesée",
+     "image": "notice-02-4.svg",
+     "consignes": [
+      "Collez les deux berceaux et la plaque du moteur debout sur la traverse. Le berceau au bras le plus haut va à gauche.",
+      "Gardez les trois panneaux bien parallèles : le bac tournera entre eux.",
+      "Laissez sécher sous serre-joints. Ces panneaux de 5 mm sont trop minces pour une vis."
+     ],
+     "cables": [],
+     "cotes": [
+      "Berceau gauche : au ras du bout gauche de la traverse ; 127 mm entre les deux berceaux",
+      "Plaque du moteur : au ras du bout droit ; 17,5 mm entre elle et le berceau droit"
+     ],
+     "pieces": [
+      {
+       "designation": "Support de la pesée",
+       "section": "Contreplaqué de 5 et 8 mm",
+       "quantite": 1,
+       "references": [
+        "CONTREPLAQUE-8",
+        "CONTREPLAQUE-5"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": [
+      {
+       "reference": "COLLE-BOIS",
+       "article": "Colle à bois à séchage rapide, 750 g",
+       "usage": "sous les trois panneaux"
+      }
+     ]
+    },
+    {
+     "numero": 5,
+     "titre": "Poncer et peindre",
+     "image": "notice-02-5.svg",
+     "consignes": [
+      "Poncez le châssis, le support de la pesée et les cales, puis ôtez la poussière.",
+      "Peignez-les. Ne bouchez ni les trous ni les encoches des berceaux.",
+      "Respectez le temps de séchage écrit sur le pot avant de continuer."
+     ],
+     "cables": [],
+     "cotes": [],
+     "pieces": [],
+     "visserie": [],
+     "fournitures": [
+      {
+       "reference": "ABRASIF",
+       "article": "Feuilles abrasives, grain 120",
+       "usage": "avant la peinture"
+      },
+      {
+       "reference": "PEINTURE",
+       "article": "Peinture intérieure satinée blanc cassé, lessivable, 2 L",
+       "usage": "sur tout le bois"
+      }
+     ]
+    },
+    {
+     "numero": 6,
+     "titre": "Poser les deux loquets",
+     "image": "notice-02-6.svg",
+     "consignes": [
+      "Percez la tablette à 3,3 mm aux cotes, puis vissez les loquets.",
+      "Ne bloquez pas les vis : chaque loquet doit tourner à la main, sans outil."
+     ],
+     "cables": [],
+     "cotes": [
+      "Vis du loquet arrière : à 23,5 mm du bord arrière de la tablette",
+      "Vis du loquet arrière : à 64 mm de la joue droite",
+      "Vis du loquet gauche : à 6 mm de la joue gauche",
+      "Vis du loquet gauche : à 70 mm du bord avant de la tablette"
+     ],
+     "pieces": [
+      {
+       "designation": "Loquet arrière du doseur",
+       "section": "40 × 8 × 4 mm",
+       "quantite": 1,
+       "references": [
+        "IMPRESSION-LOQUET-ARRIERE-DU-DOSEUR"
+       ]
+      },
+      {
+       "designation": "Loquet gauche du doseur",
+       "section": "30 × 10 × 4 mm",
+       "quantite": 1,
+       "references": [
+        "IMPRESSION-LOQUET-GAUCHE-DU-DOSEUR"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-M4x12",
+       "article": "Vis CHC M4 × 12, inox A2",
+       "quantite": 2
+      }
+     ],
+     "fournitures": []
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "titre": "Préparer la pesée sur l’établi",
+   "reprend": [],
+   "sous_etapes": [
+    {
+     "numero": 1,
+     "titre": "Visser le moteur de bascule",
+     "image": "notice-03-1.svg",
+     "consignes": [
+      "Passez le moteur dans l’ouverture de la plaque, par la droite, son axe vers la gauche.",
+      "Posez les quatre vis par la droite et leurs écrous de l’autre côté."
+     ],
+     "cables": [
+      "Le câble du moteur de bascule part vers l’arrière."
+     ],
+     "cotes": [
+      "Axe du moteur : à 60,8 mm au-dessus de la traverse",
+      "Vis : deux devant, deux derrière, à 49,5 mm d’entraxe",
+      "Moteur : son bout avant à 6 mm du bord avant de la plaque"
+     ],
+     "pieces": [
+      {
+       "designation": "Moteur de bascule",
+       "section": "53,6 × 19,6 × 44,9 mm",
+       "quantite": 1,
+       "references": [
+        "MOTEUR-BASCULE"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-M4x14",
+       "article": "Vis CHC M4 × 14, inox A2",
+       "quantite": 4
+      },
+      {
+       "reference": "ECROU-M4",
+       "article": "Écrou hexagonal M4, inox A2",
+       "quantite": 4
+      }
+     ],
+     "fournitures": []
+    },
+    {
+     "numero": 2,
+     "titre": "Enfiler le palonnier",
+     "image": "notice-03-2.svg",
+     "consignes": [
+      "Enfilez le palonnier sur l’axe du moteur, sa languette debout.",
+      "Ne forcez pas l’axe à la main. L’angle exact se réglera à la première mise sous tension."
+     ],
+     "cables": [],
+     "cotes": [
+      "Palonnier : enfoncé de 4 mm sur l’axe du moteur",
+      "Languette : debout ; son centre à 60,8 mm au-dessus de la traverse"
+     ],
+     "pieces": [
+      {
+       "designation": "Palonnier de bascule",
+       "section": "Languette de 2,8 × 15 mm",
+       "quantite": 1,
+       "references": [
+        "IMPRESSION-PALONNIER-DE-BASCULE"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": []
+    },
+    {
+     "numero": 3,
+     "titre": "Visser le contact de bascule",
+     "image": "notice-03-3.svg",
+     "consignes": [
+      "Plaquez le contact sur la face extérieure du berceau gauche, son levier vers le haut.",
+      "Passez les vis depuis l’intérieur : leurs têtes se noient dans le berceau. Les écrous vont dehors."
+     ],
+     "cables": [
+      "Les fils du contact de bascule partent vers l’arrière, sans passer sous le bac."
+     ],
+     "cotes": [
+      "Contact : son bord avant à 22 mm du bord avant du berceau",
+      "Contact : son dessus à 27,1 mm sous l’axe de bascule",
+      "Vis : en diagonale, à 24,5 mm l’une de l’autre"
+     ],
+     "pieces": [
+      {
+       "designation": "Contact de bascule",
+       "section": "27,8 × 10,3 × 15,9 mm",
+       "quantite": 1,
+       "references": [
+        "FIN-BASCULE"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-M3x18",
+       "article": "Vis CHC M3 × 18, inox A2",
+       "quantite": 2
+      },
+      {
+       "reference": "ECROU-M3",
+       "article": "Écrou hexagonal M3, inox A2",
+       "quantite": 2
+      }
+     ],
+     "fournitures": []
+    },
+    {
+     "numero": 4,
+     "titre": "Visser le capteur de poids sous la traverse",
+     "image": "notice-03-4.svg",
+     "consignes": [
+      "Repérez les deux trous les plus gros du capteur (M5) : ils vont à droite.",
+      "Glissez la cale haute entre le capteur et la traverse, puis vissez par le dessus.",
+      "Ne pliez pas le capteur : il mesure sa propre déformation."
+     ],
+     "cables": [
+      "Les fils fins du capteur partent vers l’arrière, avec du mou : tendus, ils fausseraient le poids."
+     ],
+     "cotes": [
+      "Capteur : son bout gauche à 28,5 mm du bout gauche de la traverse",
+      "Cale haute : au ras du bout droit du capteur ; longue de 25 mm",
+      "Vis : à 15 mm l’une de l’autre"
+     ],
+     "pieces": [
+      {
+       "designation": "Capteur de poids",
+       "section": "80 × 15 × 14,2 mm",
+       "quantite": 1,
+       "references": [
+        "CAPTEUR-POIDS"
+       ]
+      },
+      {
+       "designation": "Cale haute du capteur",
+       "section": "25 × 15 × 3 mm",
+       "quantite": 1,
+       "references": [
+        "CONTREPLAQUE-3"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-M5x20",
+       "article": "Vis CHC M5 × 20, inox A2",
+       "quantite": 2
+      }
+     ],
+     "fournitures": []
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "titre": "Poser la pesée et l’entonnoir",
+   "reprend": [
+    2,
+    3
+   ],
+   "sous_etapes": [
+    {
+     "numero": 1,
+     "titre": "Fixer la pesée sur la platine",
+     "image": "notice-04-1.svg",
+     "consignes": [
+      "Entrez la pesée par la fenêtre de la joue droite, capteur en bas et à l’arrière.",
+      "Glissez la cale basse sous le bout gauche du capteur, puis vissez par-dessous, têtes noyées.",
+      "Rien d’autre que le capteur ne doit toucher le châssis, sinon le poids serait faux."
+     ],
+     "cables": [
+      "Les câbles de la pesée passent par-dessus la platine, vers l’arrière."
+     ],
+     "cotes": [
+      "Vis : à 69,5 mm derrière le centre de la platine",
+      "Vis de droite : à 20 mm à gauche du centre",
+      "Vis de gauche : à 15 mm de l’autre"
+     ],
+     "pieces": [
+      {
+       "designation": "Cale basse du capteur",
+       "section": "25 × 15 × 4 mm",
+       "quantite": 1,
+       "references": [
+        "CONTREPLAQUE-4"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-FRAISEE-M4x30",
+       "article": "Vis FHC à tête fraisée M4 × 30, inox A2",
+       "quantite": 2
+      }
+     ],
+     "fournitures": []
+    },
+    {
+     "numero": 2,
+     "titre": "Poser l’entonnoir",
+     "image": "notice-04-2.svg",
+     "consignes": [
+      "Entrez l’entonnoir par l’arrière, au-dessus du support, puis descendez son col dans le trou.",
+      "Sa paroi la plus haute va devant. Il tient par son poids et se retire pour le laver."
+     ],
+     "cables": [],
+     "cotes": [
+      "Paroi la plus haute : devant ; 85 mm au-dessus de la platine",
+      "Col : 12 mm dans le trou de la platine"
+     ],
+     "pieces": [
+      {
+       "designation": "Entonnoir du bec",
+       "section": "Sortie Ø 68 mm, posé sur la platine",
+       "quantite": 1,
+       "references": [
+        "IMPRESSION-ENTONNOIR-DU-BEC"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": []
+    },
+    {
+     "numero": 3,
+     "titre": "Poser le bac",
+     "image": "notice-04-3.svg",
+     "consignes": [
+      "Entrez le bac par l’arrière, puis descendez-le dans les encoches des berceaux.",
+      "À droite, sa fente coiffe la languette du moteur. À gauche, son doigt appuie sur le contact."
+     ],
+     "cables": [],
+     "cotes": [
+      "Bac : en place, son fond est à 31,8 mm au-dessus de la platine",
+      "Bac : à lever de 18 mm pour l’ôter de ses berceaux"
+     ],
+     "pieces": [
+      {
+       "designation": "Bac de la pesée",
+       "section": "116 × 90 × 95 mm, fond rond",
+       "quantite": 1,
+       "references": [
+        "IMPRESSION-BAC-DE-LA-PESEE"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": []
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "titre": "Monter le doseur",
+   "reprend": [],
+   "sous_etapes": [
+    {
+     "numero": 1,
+     "titre": "Visser le moteur du doseur",
+     "image": "notice-05-1.svg",
+     "consignes": [
+      "Logez le moteur dans le creux de la joue droite, son axe en haut : il n’est pas au milieu du moteur.",
+      "Vissez depuis l’intérieur, entre les joues. Pas de vis plus longue : elle abîmerait les engrenages."
+     ],
+     "cables": [
+      "Le câble du moteur du doseur descend le long de la joue droite, vers l’arrière."
+     ],
+     "cotes": [
+      "Axe du moteur : à 50 mm au-dessus de la tablette",
+      "Vis : les deux du haut à 31 mm l’une de l’autre",
+      "Moteur : dépasse de 67,6 mm à droite de la joue"
+     ],
+     "pieces": [
+      {
+       "designation": "Moteur du doseur",
+       "section": "Ø 36,8 × 72,6 mm",
+       "quantite": 1,
+       "references": [
+        "MOTEUR-DOSEUR"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-M3x8",
+       "article": "Vis CHC M3 × 8, inox A2",
+       "quantite": 4
+      }
+     ],
+     "fournitures": []
+    },
+    {
+     "numero": 2,
+     "titre": "Enfiler l’entraîneur",
+     "image": "notice-05-2.svg",
+     "consignes": [
+      "Enfilez l’entraîneur sur l’axe du moteur, ses six pans vers la gauche."
+     ],
+     "cables": [],
+     "cotes": [
+      "Entraîneur : son bout à 33 mm de la joue droite"
+     ],
+     "pieces": [
+      {
+       "designation": "Entraîneur du doseur",
+       "section": "Six pans de 10,5 mm, sur l’axe du moteur",
+       "quantite": 1,
+       "references": [
+        "IMPRESSION-ENTRAINEUR-DU-DOSEUR"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": []
+    },
+    {
+     "numero": 3,
+     "titre": "Visser le contact « doseur en place »",
+     "image": "notice-05-3.svg",
+     "consignes": [
+      "Plaquez le contact contre l’intérieur de la joue droite, son levier vers la gauche.",
+      "Passez les vis depuis l’intérieur et serrez les écrous dehors, sous le moteur.",
+      "Ce contact coupera les moteurs dès que le doseur est retiré."
+     ],
+     "cables": [
+      "Les fils du contact « doseur en place » longent la joue droite, vers l’arrière."
+     ],
+     "cotes": [
+      "Contact : son bord avant à 41,1 mm du bord avant de la joue",
+      "Contact : son dessous à 1 mm au-dessus de la tablette",
+      "Vis : en diagonale, à 24,5 mm l’une de l’autre"
+     ],
+     "pieces": [
+      {
+       "designation": "Contact « doseur en place »",
+       "section": "27,8 × 10,3 × 15,9 mm",
+       "quantite": 1,
+       "references": [
+        "FIN-BASCULE"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-M3x25",
+       "article": "Vis CHC M3 × 25, inox A2",
+       "quantite": 2
+      },
+      {
+       "reference": "ECROU-M3",
+       "article": "Écrou hexagonal M3, inox A2",
+       "quantite": 2
+      }
+     ],
+     "fournitures": []
+    },
+    {
+     "numero": 4,
+     "titre": "Glisser les palettes dans la roue",
+     "image": "notice-05-4.svg",
+     "consignes": [
+      "Découpez les six palettes dans la feuille de silicone, d’après la planche 10 des plans.",
+      "Pliez chaque palette pour l’entrer dans sa fente : ses encoches la bloquent ensuite."
+     ],
+     "cables": [],
+     "cotes": [
+      "Palettes : dépassent de 39,5 mm du moyeu"
+     ],
+     "pieces": [
+      {
+       "designation": "Roue du doseur",
+       "section": "Ø 50 × 80 mm, 6 fentes",
+       "quantite": 1,
+       "references": [
+        "IMPRESSION-ROUE-DU-DOSEUR"
+       ]
+      },
+      {
+       "designation": "Palettes souples",
+       "section": "6 palettes de 80 × 50 × 2 mm",
+       "quantite": 6,
+       "references": [
+        "PALETTES"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": []
+    },
+    {
+     "numero": 5,
+     "titre": "Fermer le carter",
+     "image": "notice-05-5.svg",
+     "consignes": [
+      "Entrez la roue dans le carter par la gauche, son bout creux vers la droite.",
+      "Posez le couvercle et appuyez jusqu’à ce que ses deux clips s’accrochent.",
+      "Tournez la roue à la main : les palettes frôlent le carter sans coincer."
+     ],
+     "cables": [],
+     "cotes": [
+      "Couvercle : ses clips avancent de 13,5 mm sur le carter"
+     ],
+     "pieces": [
+      {
+       "designation": "Carter du doseur",
+       "section": "Intérieur Ø 130 × 84 mm, avec sa trémie",
+       "quantite": 1,
+       "references": [
+        "IMPRESSION-CARTER-DU-DOSEUR"
+       ]
+      },
+      {
+       "designation": "Couvercle du carter",
+       "section": "Ø 134 mm, deux clips",
+       "quantite": 1,
+       "references": [
+        "IMPRESSION-COUVERCLE-DU-CARTER"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": []
+    },
+    {
+     "numero": 6,
+     "titre": "Glisser le doseur sur son moteur",
+     "image": "notice-05-6.svg",
+     "consignes": [
+      "Ouvrez les deux loquets. Entrez le doseur par l’arrière, décalé vers la gauche, jusqu’à la butée.",
+      "Poussez-le vers la droite : la roue s’emboîte sur les six pans. Tournez-la un peu si elle bute.",
+      "Le contact doit cliquer. Refermez les deux loquets."
+     ],
+     "cables": [],
+     "cotes": [
+      "Doseur : entre 13 mm trop à gauche, puis glisse vers la droite",
+      "Trémie : son bord à 78 mm au-dessus des joues"
+     ],
+     "pieces": [],
+     "visserie": [],
+     "fournitures": []
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "titre": "Monter le bec",
+   "reprend": [],
+   "sous_etapes": [
+    {
+     "numero": 1,
+     "titre": "Visser le moteur du bec",
+     "image": "notice-06-1.svg",
+     "consignes": [
+      "Posez les deux cales devant, de part et d’autre du petit trou de la platine.",
+      "Posez le moteur dessus, son axe vers le bas dans le trou, puis vissez à travers les cales."
+     ],
+     "cables": [
+      "Le câble du moteur du bec contourne la joue droite par l’extérieur, vers l’arrière."
+     ],
+     "cotes": [
+      "Axe du moteur : à 96 mm devant le centre de la platine",
+      "Cales : 12 mm de haut",
+      "Vis : à 49,5 mm d’entraxe, deux par cale"
+     ],
+     "pieces": [
+      {
+       "designation": "Moteur du bec",
+       "section": "53,6 × 19,6 × 44,9 mm",
+       "quantite": 1,
+       "references": [
+        "MOTEUR-BEC"
+       ]
+      },
+      {
+       "designation": "Cales du moteur du bec",
+       "section": "2 cales de 12 mm",
+       "quantite": 2,
+       "references": [
+        "CONTREPLAQUE-12"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-BOIS-3,5x20",
+       "article": "Vis à bois 3,5 × 20, tête fraisée, inox A2",
+       "quantite": 4
+      }
+     ],
+     "fournitures": []
+    },
+    {
+     "numero": 2,
+     "titre": "Poser le pignon",
+     "image": "notice-06-2.svg",
+     "consignes": [
+      "Posez le bloc entre deux tables, la platine au-dessus du vide, pour travailler par-dessous.",
+      "Présentez le pignon dans le creux de devant, en face de l’axe du moteur.",
+      "Sa fixation n’est pas encore dessinée : regardez d’abord les pièces livrées avec le moteur."
+     ],
+     "cables": [],
+     "cotes": [
+      "Pignon : son centre à 96 mm devant celui de la platine",
+      "Axe du moteur : s’arrête 3 mm au-dessus du pignon : la pièce qui les relie reste à choisir"
+     ],
+     "pieces": [
+      {
+       "designation": "Pignon du bec",
+       "section": "48 dents, module 2",
+       "quantite": 1,
+       "references": [
+        "IMPRESSION-PIGNON-DU-BEC"
+       ]
+      }
+     ],
+     "visserie": [],
+     "fournitures": []
+    },
+    {
+     "numero": 3,
+     "titre": "Accrocher le bec",
+     "image": "notice-06-3.svg",
+     "consignes": [
+      "Tournez le bec vers l’avant et montez sa couronne dans le creux du milieu. Une dent de la couronne entre dans un creux du pignon.",
+      "Vissez les trois taquets sous la couronne, sans les bloquer : un quart de tour à la main libère le bec.",
+      "Ne posez plus le bloc sur la platine : le bec dépasse dessous."
+     ],
+     "cables": [],
+     "cotes": [
+      "Taquets : chaque vis à 64 mm du centre de la platine",
+      "Bec : le milieu de sa sortie à 222 mm du centre",
+      "Bec : descend à 296 mm sous la platine"
+     ],
+     "pieces": [
+      {
+       "designation": "Bec",
+       "section": "Tube de 70 mm de diamètre intérieur, couronne de 48 dents",
+       "quantite": 1,
+       "references": [
+        "IMPRESSION-BEC"
+       ]
+      },
+      {
+       "designation": "Taquet du bec",
+       "section": "3 pattes de 29 × 12 × 4 mm",
+       "quantite": 3,
+       "references": [
+        "IMPRESSION-TAQUET-DU-BEC"
+       ]
+      }
+     ],
+     "visserie": [
+      {
+       "reference": "VIS-M4x16",
+       "article": "Vis CHC M4 × 16, inox A2",
+       "quantite": 3
+      }
+     ],
+     "fournitures": []
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "titre": "Ranger les câbles et vérifier",
+   "reprend": [],
+   "sous_etapes": [
+    {
+     "numero": 1,
+     "titre": "Amener les câbles à l’arrière",
+     "image": "notice-07-1.svg",
+     "consignes": [
+      "Réunissez les six câbles derrière la platine, sans les tendre.",
+      "Aucun ne doit toucher le bac, son support, le bec ni les engrenages."
+     ],
+     "cables": [
+      "Dans le meuble, les six câbles descendront à l’arrière, par un trou du fond, jusqu’à la carte dans le pied.",
+      "Ne branchez rien encore : le branchement aura sa propre notice."
+     ],
+     "cotes": [
+      "Trou du meuble pour les câbles : à 20 mm derrière le bord de la platine"
+     ],
+     "pieces": [],
+     "visserie": [],
+     "fournitures": []
+    },
+    {
+     "numero": 2,
+     "titre": "Vérifier à la main",
+     "image": "notice-07-2.svg",
+     "consignes": [
+      "Ouvrez les loquets, glissez le doseur vers la gauche et sortez-le. Le contact clique. Remettez-le.",
+      "Levez le bac et sortez-le, puis l’entonnoir. Remettez-les.",
+      "Un quart de tour des trois taquets : le bec descend. Il se retire ainsi pour poser le bloc dans le meuble.",
+      "Ne tournez pas les moteurs à la main : leurs engrenages s’useraient."
+     ],
+     "cables": [],
+     "cotes": [],
+     "pieces": [],
+     "visserie": [],
+     "fournitures": []
+    }
+   ]
+  }
+ ]
+}

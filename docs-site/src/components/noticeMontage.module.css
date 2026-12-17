@@ -1,5 +1,5 @@
-/* Portée de thyra : une étape à la fois, image sur fond blanc. Le guide de
-   commande s’en sert déjà ; la notice de montage la complétera. */
+/* Portée de thyra : une étape à la fois, image sur fond blanc. La notice
+   de montage et le guide de commande de la carte s’en servent. */
 .etape {
   margin: 1rem 0 2.5rem;
 }
@@ -62,6 +62,7 @@
   display: block;
   width: 100%;
   max-width: 1000px;
+  height: auto;
   margin: 0.5rem 0 1rem;
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: 6px;
@@ -70,4 +71,81 @@
 
 .consignes li {
   margin-bottom: 0.3rem;
+}
+
+.section {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.9em;
+}
+
+/* Les numéros des cotes, du même violet que sur l’image. */
+.cotes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: cote;
+}
+
+.cotes li {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  counter-increment: cote;
+}
+
+.cotes li::before {
+  content: counter(cote);
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1.5px solid #7048e8;
+  border-radius: 50%;
+  background: #fff;
+  color: #7048e8;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.35rem;
+  text-align: center;
+}
+
+/* Sous l’image, une carte par pièce et par article : sa vue 3D, son nom (lien d’achat),
+   sa quantité et son repère. */
+.titreListe {
+  margin: 1.25rem 0 0.5rem;
+}
+
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  max-width: 1000px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cartes > .carte {
+  margin: 0; /* plus fort que l’écart entre les lignes d’une liste */
+  padding: 0.5rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+}
+
+.legende {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.legende code {
+  display: inline-block;
+}
+
+.nom {
+  font-weight: 600;
+}
+
+.quantite {
+  white-space: nowrap;
+  font-weight: 600;
 }

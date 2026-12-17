@@ -31,6 +31,15 @@ IMPRIMES = (PA12, PA12_ORDINAIRE)
 
 
 @dataclass(frozen=True)
+class Fixation:
+    """Où entre une vis : le dessous de sa tête, son sens vers la pointe (modèle, mm)."""
+
+    point: tuple[float, float, float]
+    sens: tuple[float, float, float]
+    longueur: float
+
+
+@dataclass(frozen=True)
 class Piece:
     nom: str  # unique dans le modèle, ex. « Gamelle 2 »
     groupe: str  # ce que la vue 3D affiche ou masque
@@ -44,6 +53,8 @@ class Piece:
     teintes: tuple[tuple[Part.Shape, str], ...] = ()
     # Sa place dans le bloc de dosage montré seul (dosage.SOUS_GROUPES).
     sous_groupe: str = ""
+    # Une pièce faite de vis : la place de chacune, que la notice dessine.
+    fixations: tuple[Fixation, ...] = ()
 
     @property
     def imprimee(self) -> bool:
@@ -108,7 +119,7 @@ class Collecte:
         self.compte: dict[str, int] = {}
 
     def ajouter(self, groupe, designation, materiau, section, forme, masse_g=None, teintes=(),
-                sous_groupe="") -> Piece:
+                sous_groupe="", fixations=()) -> Piece:
         """`forme` est à sa place : le repère de la pièce est posé au coin bas
         de sa boîte englobante."""
         self.compte[designation] = self.compte.get(designation, 0) + 1
@@ -121,7 +132,8 @@ class Collecte:
             return f
 
         piece = Piece(f"{designation} {self.compte[designation]}", groupe, designation, materiau, section,
-                      locale(forme), position, masse_g, tuple((locale(f), t) for f, t in teintes), sous_groupe)
+                      locale(forme), position, masse_g, tuple((locale(f), t) for f, t in teintes), sous_groupe,
+                      tuple(fixations))
         self.par_groupe[groupe].append(piece)
         return piece
 

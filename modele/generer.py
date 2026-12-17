@@ -4,8 +4,8 @@
 
 Écrit dans docs-site/static/distributeur/ les vues 3D (distributeur.glb et
 bloc-de-dosage.glb), les chiffres du site (fiche.json), les plans A3 (plan-*.pdf et
-.svg) et les fichiers à envoyer aux fabricants (fabrication/). Ces fichiers sont
-commités ; la CI relance ce script et échoue s’ils ne correspondent plus au modèle.
+.svg), la notice de montage (notice.json, notice-*.svg et .pdf) et les fichiers à
+envoyer aux fabricants (fabrication/). Ces fichiers sont commités ; la CI relance ce script et échoue s’ils ne correspondent plus au modèle.
 
 freecadcmd importe ce fichier comme un module (pas en __main__) et rend 0 même
 sur une exception : on sort donc explicitement avec un code d’erreur.
