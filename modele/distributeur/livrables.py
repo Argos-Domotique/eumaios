@@ -6,6 +6,9 @@ de dosage seul, leur fiche, les plans A3, et les fichiers à envoyer aux fabrica
     fabrication/<pièce>.dxf     une pièce à découper
     fabrication/<famille>.zip   tous les fichiers d’une famille, en un clic
     fabrication/fabrication.json  la liste que lit la page « Plans »
+    chiffrage.json              la liste d’achat que lit la page « Liste des pièces »
+    pieces-<portée>.csv         la même, à télécharger : le distributeur, ou le bloc seul
+    catalogue.json et .glb      les fiches de la quincaillerie, et leurs modèles 3D
 """
 
 from __future__ import annotations
@@ -15,12 +18,15 @@ import zipfile
 from io import BytesIO
 from pathlib import Path
 
+from distributeur.catalogue import glb_catalogue, json_catalogue
+from distributeur.chiffrage import BLOC, COMPLET, chiffrer, csv_chiffrage, json_chiffrage
 from distributeur.export import glb
 from distributeur.fiche import json_fiche
 from distributeur.fabrication import BOIS, IMPRESSION, Element, elements
 from distributeur.fichiers import dxf, stl
 from distributeur.modele import Modele, bloc_seul, construire
 from distributeur.planches import PLANCHES, dessiner_planches, planche_de
+from distributeur.prix import table_versionnee
 from parametres import ChienDresse, Parametres
 
 NOM_VUE = "distributeur.glb"
@@ -40,7 +46,7 @@ def ecrire_livrables(dossier: Path, parametres: Parametres, chien: ChienDresse) 
     traversees = modele.traversees()
     if traversees:
         raise PiecesQuiSeTraversent(" ; ".join(f"{a} et {b} ({v:.0f} mm³)" for a, b, v in traversees))
-    contenus = _plans(modele) | _fabrication(modele)  # tout calculer avant de toucher au dossier
+    contenus = _plans(modele) | _fabrication(modele) | _achats(modele)  # tout calculer avant de toucher au dossier
     (dossier / FABRICATION).mkdir(parents=True, exist_ok=True)
     for ancien in (*dossier.glob("plan-*"), *(dossier / FABRICATION).iterdir()):
         ancien.unlink()  # une pièce retirée ne garde pas son fichier
@@ -71,6 +77,18 @@ def _fabrication(modele: Modele) -> dict[str, bytes]:
                         "elements": [_ligne(e) for e in les_elements]}, ensure_ascii=False, indent=1) + "\n"
     return {f"{FABRICATION}/{nom}": contenu
             for nom, contenu in (*fichiers.items(), *archives.items(), (NOM_LISTE, liste.encode("utf-8")))}
+
+
+def _achats(modele: Modele) -> dict[str, bytes]:
+    prix = table_versionnee()
+    complet, bloc = (chiffrer(modele, prix, portee) for portee in (COMPLET, BLOC))
+    return {
+        "chiffrage.json": json_chiffrage(complet, bloc).encode("utf-8"),
+        "pieces-distributeur.csv": csv_chiffrage(complet).encode("utf-8"),
+        "pieces-bloc-de-dosage.csv": csv_chiffrage(bloc).encode("utf-8"),
+        "catalogue.json": json_catalogue(complet).encode("utf-8"),
+        "catalogue.glb": glb_catalogue(complet),
+    }
 
 
 def _ligne(e: Element) -> dict:

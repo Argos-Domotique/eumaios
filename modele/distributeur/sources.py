@@ -1,7 +1,8 @@
 """Ce que le modèle relit ailleurs, sans le recopier : les cotes et les masses
 des composants achetés et de la cuve (composants/composants.json), la forme de la carte
 (docs-site/static/electronique/fabrication/fabrication.json), ce qu’elle demande
-à son alimentation (docs-site/static/electronique/carte.json).
+à son alimentation (docs-site/static/electronique/carte.json), le devis relevé chez
+JLCPCB (docs-site/src/components/commanderCartes.json).
 
 Une cote y est une phrase (« Ø 36,8 × 72,6 mm, plus 22 mm d’axe… »). On n’en lit
 que ce dont on a besoin ; une phrase qui ne se lit plus est refusée.
@@ -17,6 +18,7 @@ from pathlib import Path
 DEPOT = Path(__file__).resolve().parents[2]
 COMPOSANTS = DEPOT / "composants" / "composants.json"
 CARTE = DEPOT / "docs-site" / "static" / "electronique" / "fabrication" / "fabrication.json"
+DEVIS_CARTES = DEPOT / "docs-site" / "src" / "components" / "commanderCartes.json"
 DONNEES_CARTE = DEPOT / "docs-site" / "static" / "electronique" / "carte.json"
 NOMBRE = r"(\d+(?:,\d+)?)"
 
@@ -59,6 +61,43 @@ def reservoir() -> dict:
 def socle(id_: str) -> dict:
     """Ce qui se pose sur le socle : gamelle, bidon, rallonge, passe-câble."""
     return next(a for a in _composants()["socle"] if a["id"] == id_)
+
+
+def composants_achetes() -> list[dict]:
+    """Moteurs, capteurs, alimentation et palettes. Ni ce qui est déjà compris dans
+    la carte, ni les pièces imprimées : leur volume vient du modèle."""
+    return [c for c in _composants()["composants"] if c["statut"] != "compris" and "volumeCm3" not in c]
+
+
+def achats_socle() -> list[dict]:
+    return _composants()["socle"]
+
+
+def achats_carte() -> list[dict]:
+    """Ce qui s’achète en plus de la carte, sans les articles du seul repli."""
+    return [c for c in _composants()["achatsCarte"]["composants"] if not c.get("repli")]
+
+
+def livraisons() -> list[dict]:
+    """Une par vendeur : celles de la carte ne recomptent pas celles des composants."""
+    return _composants()["livraisons"] + [l for l in _composants()["achatsCarte"]["livraisons"]
+                                          if not l.get("dejaComptee")]
+
+
+def livraison_gotronic(panier_eur: float) -> float:
+    """Offerte au-delà d’un montant, que donne sa note."""
+    seuil, sinon = lire("dès # € d’achat, sinon # €", next(
+        l for l in livraisons() if l["vendeur"] == "GoTronic")["note"])
+    return 0.0 if panier_eur >= seuil else sinon
+
+
+@cache
+def devis_cartes() -> dict:
+    """Le devis relevé avant paiement : date, nombre de cartes, total TTC port compris."""
+    releve = json.loads(DEVIS_CARTES.read_text("utf-8"))["releve"]
+    total = min(p["total_usd"] for p in releve["paiements"])
+    return {"date": releve["date"], "cartes": releve["cartes"],
+            "total_eur": round(total / releve["euro_en_dollars"], 2)}
 
 
 def cotes_socle(id_: str, motif: str) -> tuple[float, ...]:

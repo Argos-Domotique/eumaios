@@ -418,7 +418,8 @@ class _Bloc:
                 self.formes[nom] = self.formes[nom].cut(tige)
                 if noyee:
                     self.formes[nom] = self.formes[nom].cut(tete)
-        self.poser(sous_groupe, designation, ACIER, f"{len(places)} × M{d:g} × {longueur:g} mm", Part.makeCompound(corps))
+        nom = f"M{d:g}" if d == int(d) else f"Ø {d:g}".replace(".", ",")  # métrique, ou à bois
+        self.poser(sous_groupe, designation, ACIER, f"{len(places)} × {nom} × {longueur:g} mm", Part.makeCompound(corps))
 
     def finir(self) -> None:
         for designation, (sous_groupe, materiau, section, masse_g) in self.details.items():
@@ -564,7 +565,7 @@ def _pesee(b: _Bloc, p: Parametres) -> None:
                     -xb, -1, 8 + long_c / 2, zc, 18, noyee=True)
 
     # Les vis du capteur : M4 sous la platine, M5 sur la traverse.
-    b.visser(S, "Vis basse du capteur", 4, 28, [_v(-long_ / 2 + a, ym, bas - d.platine_epaisseur) for a in (5, 20)], Z,
+    b.visser(S, "Vis basse du capteur", 4, 30, [_v(-long_ / 2 + a, ym, bas - d.platine_epaisseur) for a in (5, 20)], Z,
              ("Platine", "Cale basse du capteur", "Capteur de poids"), noyee=True)
     b.visser(S, "Vis haute du capteur", 5, 20, [_v(long_ / 2 - a, ym, dessus + TRAVERSE) for a in (5, 20)], -Z,
              ("Support de la pesée", "Cale haute du capteur", "Capteur de poids"))
@@ -610,7 +611,7 @@ def _bec(b: _Bloc, p: Parametres) -> None:
     milieu = sum(servo.long_corps) / 2
     cales = [boite(*sorted((milieu + c * 20.3, milieu + c * (l / 2 + 2))), y - e / 2, y + e / 2, bas, pattes) for c in (-1, 1)]
     b.poser(S, "Cales du moteur du bec", PEINT, f"2 cales de {pattes - bas:g} mm", Part.makeCompound(cales))
-    b.visser(S, "Vis du moteur du bec", 3.5, 18, [_v(a, y + c, pattes + PATTES_EPAISSEUR) for a, c in servo.trous], -Z,
+    b.visser(S, "Vis du moteur du bec", 3.5, 20, [_v(a, y + c, pattes + PATTES_EPAISSEUR) for a, c in servo.trous], -Z,
              ("Cales du moteur du bec", "Platine"))
 
 

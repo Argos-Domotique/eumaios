@@ -198,3 +198,5 @@ PAROI_MIN_MM = 1.5
 IMPRESSION_MAX_MM = (300, 300, 590)
 CAPTEUR_POIDS_MAX_G = 1000            # SEN-HX711-01, 1 kg
 LEST_MAX_KG = 15                      # spec plans-distributeur
+# Le distributeur complet, cartes comprises (spec plans-distributeur) : un repère, pas un plafond.
+REPERE_EUR = 1200

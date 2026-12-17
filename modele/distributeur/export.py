@@ -70,7 +70,16 @@ TEINTES = {
 def _materiau(nom: str) -> dict:
     if nom not in MATERIAUX:
         raise KeyError(f"matériau sans rendu dans la vue 3D : {nom!r} ; l’ajouter à export.MATERIAUX")
-    rendu = MATERIAUX[nom]
+    return materiau_gltf(nom, MATERIAUX[nom])
+
+
+def _sommet(v, decimales: int = DECIMALES) -> tuple[float, float, float]:
+    """FreeCAD (mm, z vers le haut) → glTF (m, y vers le haut)."""
+    return (round(v.x / 1000, decimales) + 0.0, round(v.z / 1000, decimales) + 0.0,
+            round(-v.y / 1000, decimales) + 0.0)
+
+
+def materiau_gltf(nom: str, rendu: Rendu) -> dict:
     return {"name": nom, "pbrMetallicRoughness": {
         "baseColorFactor": [*rendu.couleur, 1.0],
         "metallicFactor": rendu.metal,
@@ -78,17 +87,11 @@ def _materiau(nom: str) -> dict:
     }}
 
 
-def _sommet(v) -> tuple[float, float, float]:
-    """FreeCAD (mm, z vers le haut) → glTF (m, y vers le haut)."""
-    return (round(v.x / 1000, DECIMALES) + 0.0, round(v.z / 1000, DECIMALES) + 0.0,
-            round(-v.y / 1000, DECIMALES) + 0.0)
-
-
-def _triangles(forme) -> tuple[array, array]:
+def triangles(forme, tolerance: float = TOLERANCE_MAILLAGE, decimales: int = DECIMALES) -> tuple[array, array]:
     """Positions et normales à plat (un sommet par coin de triangle)."""
-    points, faces = MeshPart.meshFromShape(Shape=forme, LinearDeflection=TOLERANCE_MAILLAGE,
+    points, faces = MeshPart.meshFromShape(Shape=forme, LinearDeflection=tolerance,
                                            AngularDeflection=ANGLE_MAILLAGE, Relative=False).Topology
-    sommets = [_sommet(p) for p in points]
+    sommets = [_sommet(p, decimales) for p in points]
     positions, normales = array("f"), array("f")
     for a, b, c in faces:
         pa, pb, pc = sommets[a], sommets[b], sommets[c]
@@ -111,7 +114,7 @@ def _colorier(piece: Piece) -> tuple[array, array, array]:
     for forme, teinte in piece.teintes:
         if teinte not in TEINTES:
             raise KeyError(f"teinte inconnue : {teinte!r} ; l’ajouter à export.TEINTES")
-        p, n = _triangles(forme)
+        p, n = triangles(forme)
         positions.extend(p)
         normales.extend(n)
         couleurs.extend(TEINTES[teinte] * (len(p) // 3))
@@ -188,7 +191,7 @@ def glb(modele: Modele) -> bytes:
             if piece.teintes:
                 positions, normales, couleurs = _colorier(piece)
             else:
-                (positions, normales), couleurs = _triangles(piece.locale), None
+                (positions, normales), couleurs = triangles(piece.locale), None
             attributs = {"POSITION": tampon.ajouter(positions, avec_bornes=True), "NORMAL": tampon.ajouter(normales)}
             if couleurs is not None:
                 attributs["COLOR_0"] = tampon.ajouter(couleurs)

@@ -22,7 +22,10 @@ Le modèle paramétrique du distributeur, en Python, piloté par FreeCAD. Géné
 | `distributeur/planches.py` | Les 12 planches A3 cotées. Les vues se rangent seules. |
 | `distributeur/dessin.py`, `distributeur/pdf.py` | Les vues en lignes cachées, les cotes, et l’écriture en PDF et en SVG. |
 | `distributeur/fichiers.py` | Les fichiers à envoyer : DXF (R12, un calque par usinage) et STL. |
-| `distributeur/livrables.py` | Écrit les vues 3D, `fiche.json`, les plans et `fabrication/` (DXF, STL, ZIP, `fabrication.json`) ; refuse si deux pièces se traversent. |
+| `prix.csv`, `distributeur/prix.py` | La table de prix tenue à la main : quincaillerie, bois, finitions, outils, leurs livraisons. Chaque prix a sa date, son statut (relevé, devis, estimé) et son lien. Ce que `composants.json` chiffre déjà n’y est jamais. |
+| `distributeur/chiffrage.py` | La liste d’achat du distributeur et celle du bloc seul : quantités du modèle, prix relus dans `composants.json`, `prix.csv` et le devis des cartes. Une pièce sans ligne d’achat est refusée ; une ligne sans prix rend le total partiel. |
+| `distributeur/catalogue.py` | Une fiche et un modèle 3D par article de quincaillerie. Un article sans fiche est refusé. |
+| `distributeur/livrables.py` | Écrit les vues 3D, `fiche.json`, les plans, `fabrication/` (DXF, STL, ZIP, `fabrication.json`), la liste d’achat (`chiffrage.json`, `pieces-*.csv`) et le catalogue (`catalogue.json`, `.glb`) ; refuse si deux pièces se traversent. |
 | `comparer_livrables.py` | Compare les livrables commités à une régénération : octet pour octet, sauf les `.glb` (à 2 mm près) et les `.stl` (taille à 0,1 mm, volume à 0,5 %), que FreeCAD ne triangule pas pareil sous macOS et sous Linux. |
 
 ## Ce qui reste à dessiner
@@ -44,6 +47,8 @@ Le bloc de dosage est dessiné, sauf les vis et la colle de son châssis en bois
 - **Servomoteurs** : la hauteur de leurs pattes est estimée (`AXE_SERVO`, `PATTES_SERVO`), à mesurer sur la pièce.
 - **Grosse vis de repli** : elle n’a pas sa place. Les 7 cm annoncés sur la page : un tube d’environ 110 mm, une goulotte de 70 mm et une trémie de 60 mm, soit 240 mm, contre 167 mm pour le carter actuel et sa trémie.
 - **Palettes** : elles dépassent de 15 mm sous le carter et plient sur la tablette quand on sort le doseur.
+- **Prises de vis** : les vis M3 de la carte et M4 des loquets et des taquets se vissent dans le contreplaqué, sans écrou ni insert. À éprouver, ou à remplacer.
+- **Articles à choisir** : loquets, doigt à ressort, pions, entretoises, brides et lest n’ont pas de vendeur retenu ; leur prix est estimé.
 
 ## Régénérer
 
@@ -55,7 +60,7 @@ freecadcmd modele/generer.py
 
 Sous macOS : `/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd modele/generer.py`.
 
-Les livrables vont dans `docs-site/static/distributeur/` : **commite-les**. Régénère aussi après un changement de `composants/composants.json` ou de la carte. La CI (`.github/workflows/modele.yml`) relance le script et les tests, et échoue si un livrable ne correspond plus.
+Les livrables vont dans `docs-site/static/distributeur/` : **commite-les**. Régénère aussi après un changement de `prix.csv`, de `composants/composants.json`, du devis des cartes (`commanderCartes.json`) ou de la carte. La CI (`.github/workflows/modele.yml`) relance le script et les tests, et échoue si un livrable ne correspond plus.
 
 ## Tests
 

@@ -1,0 +1,4270 @@
+{
+ "repere_eur": 1200,
+ "distributeur": {
+  "total_eur": [
+   1922.3,
+   3019.94
+  ],
+  "date": "2026-12-15",
+  "sans_prix": [
+   "Réservoir et son couvercle, sur mesure"
+  ],
+  "categories": [
+   {
+    "nom": "Moteurs, capteurs et alimentation",
+    "hors_total": false,
+    "montant_eur": [
+     236.86,
+     236.86
+    ],
+    "lignes": [
+     {
+      "reference": "MOTEUR-DOSEUR",
+      "designation": "Tourner la roue du doseur",
+      "article": "Pololu 4756",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       74.0,
+       74.0
+      ],
+      "montant_eur": [
+       74.0,
+       74.0
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-motoreducteur-encodeur-4756-28114.htm",
+      "note": "",
+      "pieces": [
+       "Moteur du doseur"
+      ]
+     },
+     {
+      "reference": "MOTEUR-BEC",
+      "designation": "Tourner le bec pivotant",
+      "article": "DSS-M15S-FB",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       18.5,
+       18.5
+      ],
+      "montant_eur": [
+       18.5,
+       18.5
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-servomoteur-270-dss-m15s-fb-31454.htm",
+      "note": "",
+      "pieces": [
+       "Moteur du bec"
+      ]
+     },
+     {
+      "reference": "MOTEUR-BASCULE",
+      "designation": "Basculer la pesée",
+      "article": "DSS-M15S-FB",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       18.5,
+       18.5
+      ],
+      "montant_eur": [
+       18.5,
+       18.5
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-servomoteur-270-dss-m15s-fb-31454.htm",
+      "note": "",
+      "pieces": [
+       "Moteur de bascule"
+      ]
+     },
+     {
+      "reference": "FIN-BASCULE",
+      "designation": "Confirmer que la pesée est revenue en place",
+      "article": "MS12R",
+      "vendeur": "GoTronic",
+      "besoin": 2,
+      "mesure": "u",
+      "quantite_achat": 2,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       2.8,
+       2.8
+      ],
+      "montant_eur": [
+       5.6,
+       5.6
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-microrupteur-ms12r-71.htm",
+      "note": "",
+      "pieces": [
+       "Contact « doseur en place »",
+       "Contact de bascule"
+      ]
+     },
+     {
+      "reference": "CAPTEUR-POIDS",
+      "designation": "Peser les croquettes",
+      "article": "SEN-HX711-01, 1 kg",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       7.5,
+       7.5
+      ],
+      "montant_eur": [
+       7.5,
+       7.5
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-capteur-de-force-1-kg-ampli-hx711-01-34888.htm",
+      "note": "",
+      "pieces": [
+       "Capteur de poids"
+      ]
+     },
+     {
+      "reference": "NIVEAU-RESERVOIR",
+      "designation": "Mesurer le niveau du réservoir, sous le couvercle",
+      "article": "VL53L4CD (ADA5396)",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       20.9,
+       20.9
+      ],
+      "montant_eur": [
+       20.9,
+       20.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-capteur-de-distance-vl53l4cd-ada5396-35216.htm",
+      "note": "",
+      "pieces": [
+       "Capteur de niveau"
+      ]
+     },
+     {
+      "reference": "NIVEAU-EAU",
+      "designation": "Signaler le bidon d’eau presque vide, de l’extérieur",
+      "article": "SEN0204",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       15.2,
+       15.2
+      ],
+      "montant_eur": [
+       15.2,
+       15.2
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-capteur-de-niveau-gravity-sen0204-25154.htm",
+      "note": "",
+      "pieces": [
+       "Capteur du bidon"
+      ]
+     },
+     {
+      "reference": "BATTERIE",
+      "designation": "Tenir au moins 24 heures sans courant (estimé)",
+      "article": "Power-Sonic PS-1270, plomb 12 V 7 Ah",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       24.9,
+       24.9
+      ],
+      "montant_eur": [
+       24.9,
+       24.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-batterie-ps1270gb-5655.htm",
+      "note": "",
+      "pieces": [
+       "Batterie"
+      ]
+     },
+     {
+      "reference": "BLOC-SECTEUR",
+      "designation": "Alimenter le module et charger la batterie",
+      "article": "Mean Well GST60A18-P1J, 18 V 60 W",
+      "vendeur": "BerryBase",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       19.9,
+       19.9
+      ],
+      "montant_eur": [
+       19.9,
+       19.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.berrybase.de/en/meanwell-gst60a18-p1j-switching-power-supply-18v-dc-3.33a-with-hollow-plug-5.5x2.1mm",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "PALETTES",
+      "designation": "Pousser les croquettes sans les broyer (palettes souples, à découper)",
+      "article": "EPSI02T40, silicone 2 mm, 40 Shore A, coupe de 1 200 × 250 mm",
+      "vendeur": "Persicaner",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       31.86,
+       31.86
+      ],
+      "montant_eur": [
+       31.86,
+       31.86
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://www.persicaner.at/produkt/silikonplatte-2mm-transparent/",
+      "note": "",
+      "pieces": [
+       "Palettes souples"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Carte et branchements",
+    "hors_total": false,
+    "montant_eur": [
+     348.42,
+     348.42
+    ],
+    "lignes": [
+     {
+      "reference": "DEVKIT",
+      "designation": "Le cerveau : l’ESP32-S3, enfiché sur la carte",
+      "article": "ESP32-S3-DevKitC-1-N16R8",
+      "vendeur": "Reichelt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       17.64,
+       17.64
+      ],
+      "montant_eur": [
+       17.64,
+       17.64
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.reichelt.com/fr/fr/shop/produit/carte_de_d_veloppement_esp32-s3-wroom-1-n16r8-444792",
+      "note": "Pas une version « R16V » : une broche dont la carte se sert (GPIO47) y passe de 3,3 à 1,8 V",
+      "pieces": []
+     },
+     {
+      "reference": "PILE-HORLOGE",
+      "designation": "Garder l’heure quand tout est coupé",
+      "article": "Pile CR2032 Varta",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       1.8,
+       1.8
+      ],
+      "montant_eur": [
+       1.8,
+       1.8
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-pile-au-lithium-cr2032-5753.htm",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "CAVALIERS",
+      "designation": "Les petits ponts des réglages JP1 et JP2 (les 20)",
+      "article": "CF17",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       0.8,
+       0.8
+      ],
+      "montant_eur": [
+       0.8,
+       0.8
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-cavaliers-femelles-cf17-4464.htm",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "CABLE-BATTERIE",
+      "designation": "Relier la batterie à la carte, avec un porte-fusible",
+      "article": "Câble de batterie 141010, 1,5 m",
+      "vendeur": "Solarversand",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       14.95,
+       14.95
+      ],
+      "montant_eur": [
+       14.95,
+       14.95
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.solarversand.de/batteriekabel-10a-flachsteckhuelse-4-8-mm-2-5-qmm-laenge-1-5-m/",
+      "note": "Livré avec un fusible de 10 A : remplacez-le par celui de 5 A avant de brancher",
+      "pieces": []
+     },
+     {
+      "reference": "FUSIBLE-BATTERIE",
+      "designation": "Protéger le câble de la batterie",
+      "article": "Fusible plat de 5 A, dans le jeu KFZ 50346",
+      "vendeur": "Reichelt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       1.23,
+       1.23
+      ],
+      "montant_eur": [
+       1.23,
+       1.23
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.reichelt.com/fr/fr/shop/produit/jeu_de_fusibles_plats_pour_voiture_ato_fk2_8_pieces-267517",
+      "note": "Huit fusibles de 3 à 30 A : ne prenez que celui de 5 A",
+      "pieces": []
+     },
+     {
+      "reference": "SONDE-BATTERIE",
+      "designation": "Mesurer la température de la batterie : sans elle, pas de charge",
+      "article": "Sonde NTC 10 kΩ IKE02E1500S, 1,5 m",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       12.85,
+       12.85
+      ],
+      "montant_eur": [
+       12.85,
+       12.85
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-sonde-ntc-10k-1-5m-49689.htm",
+      "note": "Coefficient B de 3435, celui des calculs de la carte : une sonde « B3950 » fausserait les limites de température",
+      "pieces": []
+     },
+     {
+      "reference": "CORDON-SECTEUR",
+      "designation": "Brancher le bloc secteur à la prise murale",
+      "article": "Cordon secteur C13 SK0130-S010, 1 m",
+      "vendeur": "Reichelt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       3.15,
+       3.15
+      ],
+      "montant_eur": [
+       3.15,
+       3.15
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.reichelt.com/fr/fr/shop/produit/cable_secteur_fiche_a_contact_de_protection_de_type_e_f_prise_f-392635",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "VOYANT",
+      "designation": "Le voyant tricolore, à anode commune",
+      "article": "LL509RGBAC, 5 mm",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       0.75,
+       0.75
+      ],
+      "montant_eur": [
+       0.75,
+       0.75
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-led-rgb-5-mm-ll509rgbac-34961.htm",
+      "note": "Les résistances sont déjà sur la carte",
+      "pieces": [
+       "Voyant"
+      ]
+     },
+     {
+      "reference": "BOUTON",
+      "designation": "Le bouton en façade",
+      "article": "BP16039, inox, 16 mm",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       4.6,
+       4.6
+      ],
+      "montant_eur": [
+       4.6,
+       4.6
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-bouton-poussoir-bp16039-29350.htm",
+      "note": "",
+      "pieces": [
+       "Bouton"
+      ]
+     },
+     {
+      "reference": "CORDON-QWIIC",
+      "designation": "Le capteur de niveau du réservoir, sur J18",
+      "article": "Cordon Qwiic de 50 cm",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       3.5,
+       3.5
+      ],
+      "montant_eur": [
+       3.5,
+       3.5
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-cordon-qwiic-stemma-qt-qw-4mm500-31380.htm",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "CORDONS-MALE-FEMELLE",
+      "designation": "Le voyant, et les rallonges (les 40, 20 cm)",
+      "article": "BBJ11",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       3.95,
+       3.95
+      ],
+      "montant_eur": [
+       3.95,
+       3.95
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-nappe-de-40-cables-20-cm-de-connexion-m-f-bbj11-21991.htm",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "CORDONS-MALE-MALE",
+      "designation": "Le bouton (les 10, 15 cm)",
+      "article": "BBJ8",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       1.9,
+       1.9
+      ],
+      "montant_eur": [
+       1.9,
+       1.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-pack-de-10-cables-de-connexion-m-m-bbj8-21929.htm",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "CORDONS-CROCODILE",
+      "designation": "Le contact de fin de bascule, le temps du banc d’essai (les 10, 20 cm)",
+      "article": "Cordons mâle-crocodile",
+      "vendeur": "BerryBase",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       3.9,
+       3.9
+      ],
+      "montant_eur": [
+       3.9,
+       3.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.berrybase.de/10pin-jumper-dupont-kabel-male-krokodilklemme-trennbar-20cm",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "CORDON-USB",
+      "designation": "Programmer l’ESP32-S3 depuis l’ordinateur",
+      "article": "Cordon USB-A vers micro-USB, 1 m",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       3.9,
+       3.9
+      ],
+      "montant_eur": [
+       3.9,
+       3.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-cordon-micro-usb-32141.htm",
+      "note": "Les deux prises de la DevKitC-1 sont en micro-USB",
+      "pieces": []
+     },
+     {
+      "reference": "CARTE",
+      "designation": "La carte électronique, assemblée",
+      "article": "2 cartes, le minimum, port et taxes compris",
+      "vendeur": "JLCPCB",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 2",
+      "prix_eur": [
+       273.5,
+       273.5
+      ],
+      "montant_eur": [
+       273.5,
+       273.5
+      ],
+      "statut": "devis",
+      "date": "2026-12-16",
+      "lien": "https://jlcpcb.com/",
+      "note": "devis lu avant paiement ; la seconde carte sert de rechange",
+      "pieces": [
+       "Carte"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Réservoir, gamelles et eau",
+    "hors_total": false,
+    "montant_eur": [
+     89.18,
+     89.18
+    ],
+    "lignes": [
+     {
+      "reference": "GAMELLE",
+      "designation": "Recevoir les croquettes (six) et l’eau (une)",
+      "article": "Flamingo, gamelle en inox de 1,6 L (5415245012407)",
+      "vendeur": "zooplus",
+      "besoin": 7,
+      "mesure": "u",
+      "quantite_achat": 7,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       6.99,
+       6.99
+      ],
+      "montant_eur": [
+       48.93,
+       48.93
+      ],
+      "statut": "relevé",
+      "date": "2026-12-16",
+      "lien": "https://www.zooplus.fr/shop/chats/ecuelles_distributeurs_nourriture_chat/gamelle/9980003598",
+      "note": "Une autre gamelle convient, jusqu’à 24 cm de diamètre et 7 cm de haut",
+      "pieces": [
+       "Gamelle",
+       "Gamelle d’eau"
+      ]
+     },
+     {
+      "reference": "BIDON",
+      "designation": "Garder 10 L d’eau et remplir la gamelle, robinet compris",
+      "article": "Bidon de 10 L avec robinet DIN 51 (ZB8110111)",
+      "vendeur": "Profichemie",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       9.9,
+       9.9
+      ],
+      "montant_eur": [
+       9.9,
+       9.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-16",
+      "lien": "https://www.profichemie.com/kanister-10Ltr-Kunststoff-mit-Auslaufhahn",
+      "note": "Contient 11 L à ras bord. Les cotes du robinet, la place de l’ouverture et l’épaisseur de la paroi ne sont pas publiées : estimées d’après les photos",
+      "pieces": [
+       "Bidon d’eau",
+       "Robinet du bidon"
+      ]
+     },
+     {
+      "reference": "RALLONGE",
+      "designation": "Amener le 18 V jusqu’à la carte",
+      "article": "HQ Power PSS6EDC2MW, rallonge blanche de 2 m",
+      "vendeur": "Pearl",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       6.95,
+       6.95
+      ],
+      "montant_eur": [
+       6.95,
+       6.95
+      ],
+      "statut": "relevé",
+      "date": "2026-12-16",
+      "lien": "https://www.pearl.fr/article/TG2841/rallonge-dc-male-vers-femelle-2-m-blanc",
+      "note": "Une rallonge de 3 m plus fine (0,43 mm²) ferait trop baisser la tension",
+      "pieces": [
+       "Câble 18 V"
+      ]
+     },
+     {
+      "reference": "PASSE-CABLE",
+      "designation": "Couvrir le câble au sol",
+      "article": "Adam Hall 859C 10 M3, 3 m, à recouper",
+      "vendeur": "Thomann",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       23.4,
+       23.4
+      ],
+      "montant_eur": [
+       23.4,
+       23.4
+      ],
+      "statut": "relevé",
+      "date": "2026-12-16",
+      "lien": "https://www.thomann.fr/adam_hall_859c_10_m3.htm",
+      "note": "Le vendeur ne dit pas si le canal est fendu : à vérifier, sinon la fiche n’y passe pas",
+      "pieces": []
+     },
+     {
+      "reference": "RESERVOIR",
+      "designation": "Réservoir et son couvercle, sur mesure",
+      "article": "ITRMG 50 (38635), inox 304",
+      "vendeur": "Fût INOX",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       null,
+       null
+      ],
+      "montant_eur": [
+       null,
+       null
+      ],
+      "statut": "",
+      "date": "2026-12-16",
+      "lien": "https://fut-inox.fr/categorie-produit/cuves-et-reservoirs-inox/doseur-conditionnement-tremie/tremie-cone-doseur-conditionnement-50-a-600-l/",
+      "note": "sur devis ; fabriquée en 6 à 7 semaines",
+      "pieces": [
+       "Réservoir",
+       "Couvercle du réservoir"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Pièces imprimées",
+    "hors_total": false,
+    "montant_eur": [
+     206.33,
+     658.5
+    ],
+    "lignes": [
+     {
+      "reference": "IMPRESSION-LOQUET-ARRIERE-DU-DOSEUR",
+      "designation": "Loquet arrière du doseur",
+      "article": "PA12 ordinaire",
+      "vendeur": "Sculpteo",
+      "besoin": 1,
+      "mesure": "cm³",
+      "quantite_achat": 1,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       0.47,
+       1.5
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Loquet arrière du doseur"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-LOQUET-GAUCHE-DU-DOSEUR",
+      "designation": "Loquet gauche du doseur",
+      "article": "PA12 ordinaire",
+      "vendeur": "Sculpteo",
+      "besoin": 1,
+      "mesure": "cm³",
+      "quantite_achat": 1,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       0.47,
+       1.5
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Loquet gauche du doseur"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-CARTER-DU-DOSEUR",
+      "designation": "Carter du doseur",
+      "article": "PA12 alimentaire bleu",
+      "vendeur": "Sculpteo",
+      "besoin": 109,
+      "mesure": "cm³",
+      "quantite_achat": 109,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       51.23,
+       163.5
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Carter du doseur"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-COUVERCLE-DU-CARTER",
+      "designation": "Couvercle du carter",
+      "article": "PA12 alimentaire bleu",
+      "vendeur": "Sculpteo",
+      "besoin": 22,
+      "mesure": "cm³",
+      "quantite_achat": 22,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       10.34,
+       33.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Couvercle du carter"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-ROUE-DU-DOSEUR",
+      "designation": "Roue du doseur",
+      "article": "PA12 alimentaire bleu",
+      "vendeur": "Sculpteo",
+      "besoin": 37,
+      "mesure": "cm³",
+      "quantite_achat": 37,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       17.39,
+       55.5
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Roue du doseur"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-ENTRAINEUR-DU-DOSEUR",
+      "designation": "Entraîneur du doseur",
+      "article": "PA12 ordinaire",
+      "vendeur": "Sculpteo",
+      "besoin": 6,
+      "mesure": "cm³",
+      "quantite_achat": 6,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       2.82,
+       9.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Entraîneur du doseur"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-BAC-DE-LA-PESEE",
+      "designation": "Bac de la pesée",
+      "article": "PA12 alimentaire bleu",
+      "vendeur": "Sculpteo",
+      "besoin": 67,
+      "mesure": "cm³",
+      "quantite_achat": 67,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       31.49,
+       100.5
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Bac de la pesée"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-PALONNIER-DE-BASCULE",
+      "designation": "Palonnier de bascule",
+      "article": "PA12 ordinaire",
+      "vendeur": "Sculpteo",
+      "besoin": 2,
+      "mesure": "cm³",
+      "quantite_achat": 2,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       0.94,
+       3.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Palonnier de bascule"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-ENTONNOIR-DU-BEC",
+      "designation": "Entonnoir du bec",
+      "article": "PA12 alimentaire bleu",
+      "vendeur": "Sculpteo",
+      "besoin": 48,
+      "mesure": "cm³",
+      "quantite_achat": 48,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       22.56,
+       72.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Entonnoir du bec"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-BEC",
+      "designation": "Bec",
+      "article": "PA12 alimentaire bleu",
+      "vendeur": "Sculpteo",
+      "besoin": 126,
+      "mesure": "cm³",
+      "quantite_achat": 126,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       59.22,
+       189.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Bec"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-PIGNON-DU-BEC",
+      "designation": "Pignon du bec",
+      "article": "PA12 ordinaire",
+      "vendeur": "Sculpteo",
+      "besoin": 16,
+      "mesure": "cm³",
+      "quantite_achat": 16,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       7.52,
+       24.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Pignon du bec"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-TAQUET-DU-BEC",
+      "designation": "Taquet du bec",
+      "article": "PA12 ordinaire",
+      "vendeur": "Sculpteo",
+      "besoin": 4,
+      "mesure": "cm³",
+      "quantite_achat": 4,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       1.88,
+       6.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Taquet du bec"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Bois et finitions",
+    "hors_total": false,
+    "montant_eur": [
+     750.11,
+     1171.58
+    ],
+    "lignes": [
+     {
+      "reference": "BOULEAU-30",
+      "designation": "Plateau du socle, Couvercle",
+      "article": "Contreplaqué de bouleau de 30 mm",
+      "vendeur": "Atelier de découpe",
+      "besoin": 1.48,
+      "mesure": "m²",
+      "quantite_achat": 1.71,
+      "unite_achat": "m²",
+      "prix_eur": [
+       91.24,
+       120.0
+      ],
+      "montant_eur": [
+       156.02,
+       205.2
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Plateau du socle",
+       "Couvercle"
+      ]
+     },
+     {
+      "reference": "CONTREPLAQUE-12",
+      "designation": "Pied, Fond du corps, Cales du moteur du bec",
+      "article": "Contreplaqué à peindre de 12 mm",
+      "vendeur": "Atelier de découpe",
+      "besoin": 0.59,
+      "mesure": "m²",
+      "quantite_achat": 0.68,
+      "unite_achat": "m²",
+      "prix_eur": [
+       25.0,
+       50.0
+      ],
+      "montant_eur": [
+       17.0,
+       34.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Pied",
+       "Fond du corps",
+       "Cales du moteur du bec"
+      ]
+     },
+     {
+      "reference": "CINTRABLE-5",
+      "designation": "Cône fixe, Porte arrière, Peau du corps",
+      "article": "Contreplaqué cintrable de 5 mm, panneau de 244 × 122 cm",
+      "vendeur": "Green-Bati",
+      "besoin": 2.96,
+      "mesure": "m²",
+      "quantite_achat": 2,
+      "unite_achat": "panneau",
+      "prix_eur": [
+       65.0,
+       65.0
+      ],
+      "montant_eur": [
+       130.0,
+       130.0
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://green-bati.fr/produit/contreplaque-cintrable-5-mm/",
+      "note": "la peau de 10 mm se colle en deux couches",
+      "pieces": [
+       "Cône fixe",
+       "Porte arrière",
+       "Peau du corps"
+      ]
+     },
+     {
+      "reference": "CONTREPLAQUE-15",
+      "designation": "Anneau du bas, Platine",
+      "article": "Contreplaqué à peindre de 15 mm",
+      "vendeur": "Atelier de découpe",
+      "besoin": 0.33,
+      "mesure": "m²",
+      "quantite_achat": 0.38,
+      "unite_achat": "m²",
+      "prix_eur": [
+       32.0,
+       60.0
+      ],
+      "montant_eur": [
+       12.16,
+       22.8
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Anneau du bas",
+       "Platine"
+      ]
+     },
+     {
+      "reference": "CONTREPLAQUE-18",
+      "designation": "Anneau de la porte, Anneau porteur, Anneau du haut",
+      "article": "Contreplaqué à peindre de 18 mm",
+      "vendeur": "Atelier de découpe",
+      "besoin": 0.64,
+      "mesure": "m²",
+      "quantite_achat": 0.74,
+      "unite_achat": "m²",
+      "prix_eur": [
+       38.0,
+       71.0
+      ],
+      "montant_eur": [
+       28.12,
+       52.54
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Anneau de la porte",
+       "Anneau porteur",
+       "Anneau du haut"
+      ]
+     },
+     {
+      "reference": "TASSEAU-50x27",
+      "designation": "Montant de la porte",
+      "article": "Tasseau raboté d’environ 50 × 27 mm, 1 m",
+      "vendeur": "Atelier de découpe",
+      "besoin": 1.0,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "barre de 1 m",
+      "prix_eur": [
+       5.0,
+       9.0
+      ],
+      "montant_eur": [
+       5.0,
+       9.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Montant de la porte"
+      ]
+     },
+     {
+      "reference": "CONTREPLAQUE-10",
+      "designation": "Joue gauche, Joue droite, Tasseau de la trappe, Caisse de l’eau, Plinthe",
+      "article": "Contreplaqué à peindre de 10 mm",
+      "vendeur": "Atelier de découpe",
+      "besoin": 0.52,
+      "mesure": "m²",
+      "quantite_achat": 0.6,
+      "unite_achat": "m²",
+      "prix_eur": [
+       22.0,
+       45.0
+      ],
+      "montant_eur": [
+       13.2,
+       27.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Joue gauche",
+       "Joue droite",
+       "Tasseau de la trappe",
+       "Caisse de l’eau",
+       "Plinthe"
+      ]
+     },
+     {
+      "reference": "CONTREPLAQUE-8",
+      "designation": "Tablette du doseur, Butée du doseur, Support de la pesée, Trappe",
+      "article": "Contreplaqué à peindre de 8 mm",
+      "vendeur": "Atelier de découpe",
+      "besoin": 0.06,
+      "mesure": "m²",
+      "quantite_achat": 0.07,
+      "unite_achat": "m²",
+      "prix_eur": [
+       18.0,
+       40.0
+      ],
+      "montant_eur": [
+       1.26,
+       2.8
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Tablette du doseur",
+       "Butée du doseur",
+       "Support de la pesée",
+       "Trappe"
+      ]
+     },
+     {
+      "reference": "CONTREPLAQUE-4",
+      "designation": "Cale basse du capteur",
+      "article": "Contreplaqué à peindre de 4 mm",
+      "vendeur": "Atelier de découpe",
+      "besoin": 0.01,
+      "mesure": "m²",
+      "quantite_achat": 0.02,
+      "unite_achat": "m²",
+      "prix_eur": [
+       12.0,
+       30.0
+      ],
+      "montant_eur": [
+       0.24,
+       0.6
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Cale basse du capteur"
+      ]
+     },
+     {
+      "reference": "CONTREPLAQUE-3",
+      "designation": "Cale haute du capteur",
+      "article": "Contreplaqué à peindre de 3 mm",
+      "vendeur": "Atelier de découpe",
+      "besoin": 0.01,
+      "mesure": "m²",
+      "quantite_achat": 0.02,
+      "unite_achat": "m²",
+      "prix_eur": [
+       12.0,
+       30.0
+      ],
+      "montant_eur": [
+       0.24,
+       0.6
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Cale haute du capteur"
+      ]
+     },
+     {
+      "reference": "CONTREPLAQUE-5",
+      "designation": "Support de la pesée",
+      "article": "Contreplaqué à peindre de 5 mm",
+      "vendeur": "Atelier de découpe",
+      "besoin": 0.02,
+      "mesure": "m²",
+      "quantite_achat": 0.03,
+      "unite_achat": "m²",
+      "prix_eur": [
+       12.0,
+       30.0
+      ],
+      "montant_eur": [
+       0.36,
+       0.9
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Support de la pesée"
+      ]
+     },
+     {
+      "reference": "CONTREPLAQUE-6",
+      "designation": "Cloison de la carte",
+      "article": "Contreplaqué à peindre de 6 mm",
+      "vendeur": "Atelier de découpe",
+      "besoin": 0.02,
+      "mesure": "m²",
+      "quantite_achat": 0.03,
+      "unite_achat": "m²",
+      "prix_eur": [
+       14.0,
+       35.0
+      ],
+      "montant_eur": [
+       0.42,
+       1.05
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Cloison de la carte"
+      ]
+     },
+     {
+      "reference": "BOULEAU-10",
+      "designation": "Couvercle de l’eau",
+      "article": "Contreplaqué de bouleau de 10 mm",
+      "vendeur": "Atelier de découpe",
+      "besoin": 0.12,
+      "mesure": "m²",
+      "quantite_achat": 0.14,
+      "unite_achat": "m²",
+      "prix_eur": [
+       40.0,
+       55.0
+      ],
+      "montant_eur": [
+       5.6,
+       7.7
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Couvercle de l’eau"
+      ]
+     },
+     {
+      "reference": "BOULEAU-12",
+      "designation": "Couvercle de l’eau",
+      "article": "Contreplaqué de bouleau de 12 mm",
+      "vendeur": "Atelier de découpe",
+      "besoin": 0.01,
+      "mesure": "m²",
+      "quantite_achat": 0.02,
+      "unite_achat": "m²",
+      "prix_eur": [
+       45.0,
+       60.0
+      ],
+      "montant_eur": [
+       0.9,
+       1.2
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Couvercle de l’eau"
+      ]
+     },
+     {
+      "reference": "CONTREPLAQUE-22",
+      "designation": "Cale du bidon",
+      "article": "Contreplaqué à peindre de 22 mm",
+      "vendeur": "Atelier de découpe",
+      "besoin": 0.07,
+      "mesure": "m²",
+      "quantite_achat": 0.09,
+      "unite_achat": "m²",
+      "prix_eur": [
+       45.0,
+       85.0
+      ],
+      "montant_eur": [
+       4.05,
+       7.65
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Cale du bidon"
+      ]
+     },
+     {
+      "reference": "LEST-5KG",
+      "designation": "Lest",
+      "article": "Plaque d’acier de 5 kg, 240 × 200 mm au plus",
+      "vendeur": "À choisir",
+      "besoin": 2,
+      "mesure": "u",
+      "quantite_achat": 2,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       15.0,
+       35.0
+      ],
+      "montant_eur": [
+       30.0,
+       70.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "toute plaque de 5 kg qui tient dans la même place convient",
+      "pieces": [
+       "Lest"
+      ]
+     },
+     {
+      "reference": "FEUILLE-CAOUTCHOUC-3",
+      "designation": "Joint du réservoir",
+      "article": "Feuille de silicone ou de caoutchouc alimentaire de 3 mm, 500 × 500 mm",
+      "vendeur": "À choisir",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       25.0,
+       35.0
+      ],
+      "montant_eur": [
+       25.0,
+       35.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Joint du réservoir"
+      ]
+     },
+     {
+      "reference": "MOUSSE-6",
+      "designation": "Mousse du capteur",
+      "article": "Mousse souple de 6 mm, une chute",
+      "vendeur": "À choisir",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       3.0,
+       6.0
+      ],
+      "montant_eur": [
+       3.0,
+       6.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Mousse du capteur"
+      ]
+     },
+     {
+      "reference": "COLLE-BOIS",
+      "designation": "Coller les panneaux de bois",
+      "article": "Colle à bois à séchage rapide, 750 g",
+      "vendeur": "Brico Dépôt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "flacon",
+      "prix_eur": [
+       11.45,
+       11.45
+      ],
+      "montant_eur": [
+       11.45,
+       11.45
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/p/5410091267520/colle-a-bois-a-sechage-rapide-blanche-750-g",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "PEINTURE",
+      "designation": "Peindre le bois",
+      "article": "Peinture intérieure satinée blanc cassé, lessivable, 2 L",
+      "vendeur": "Brico Dépôt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pot",
+      "prix_eur": [
+       47.9,
+       47.9
+      ],
+      "montant_eur": [
+       47.9,
+       47.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/p/3174269056980/peinture-interieur-satin-2-l-blanc-casse",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "VERNIS",
+      "designation": "Vernir le socle et le couvercle",
+      "article": "Vernis meuble incolore mat, 0,5 L",
+      "vendeur": "Brico Dépôt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pot",
+      "prix_eur": [
+       14.5,
+       14.5
+      ],
+      "montant_eur": [
+       14.5,
+       14.5
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/p/5059340714752/vernis-meuble-incolore-0-5-l-mat",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "ABRASIF",
+      "designation": "Poncer avant la finition",
+      "article": "Feuilles abrasives, grain 120",
+      "vendeur": "Brico Dépôt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       3.69,
+       3.69
+      ],
+      "montant_eur": [
+       3.69,
+       3.69
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/catalogue/lot-de-10-feuilles-de-papier-abrasives-230-x-280-mm-grain-120/prod65745/",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "DECOUPE-BOIS",
+      "designation": "Couper, percer et creuser les panneaux",
+      "article": "Découpe numérique des panneaux, réglages compris",
+      "vendeur": "Atelier de découpe",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "commande",
+      "prix_eur": [
+       240.0,
+       480.0
+      ],
+      "montant_eur": [
+       240.0,
+       480.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "https://www.figurasfondo.fr/services/fraisage-cnc-paris/",
+      "note": "bas : le minimum de commande d’un atelier, 200 € hors taxes",
+      "pieces": []
+     }
+    ]
+   },
+   {
+    "nom": "Quincaillerie",
+    "hors_total": false,
+    "montant_eur": [
+     114.67,
+     158.67
+    ],
+    "lignes": [
+     {
+      "reference": "AIMANT-10x3",
+      "designation": "Aimants de la porte",
+      "article": "Aimant disque néodyme Ø 10 × 3 mm, nickelé",
+      "vendeur": "supermagnete",
+      "besoin": 8,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       5.1,
+       5.1
+      ],
+      "montant_eur": [
+       5.1,
+       5.1
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.supermagnete.fr/aimants-disques-neodyme/disque-magnetique-10mm-3mm_S-10-03-N",
+      "note": "",
+      "pieces": [
+       "Aimants de la porte"
+      ]
+     },
+     {
+      "reference": "AIMANT-8x3",
+      "designation": "Aimants de la trappe",
+      "article": "Aimant disque néodyme Ø 8 × 3 mm, nickelé",
+      "vendeur": "supermagnete",
+      "besoin": 8,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       4.4,
+       4.4
+      ],
+      "montant_eur": [
+       4.4,
+       4.4
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.supermagnete.fr/aimants-disques-neodyme/disque-magnetique-8mm-3mm_S-08-03-N",
+      "note": "",
+      "pieces": [
+       "Aimants de la trappe"
+      ]
+     },
+     {
+      "reference": "BRIDE-CABLE",
+      "designation": "Bride du câble",
+      "article": "Patte d’acier 40 × 12 × 1 mm, deux trous",
+      "vendeur": "À choisir",
+      "besoin": 3,
+      "mesure": "u",
+      "quantite_achat": 3,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       1.0,
+       3.0
+      ],
+      "montant_eur": [
+       3.0,
+       9.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Bride du câble"
+      ]
+     },
+     {
+      "reference": "DOIGT-INDEXAGE-6",
+      "designation": "Verrou du couvercle",
+      "article": "Doigt d’indexage à ressort, pointe de 6 mm",
+      "vendeur": "À choisir",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       10.0,
+       15.0
+      ],
+      "montant_eur": [
+       10.0,
+       15.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Verrou du couvercle"
+      ]
+     },
+     {
+      "reference": "ECROU-M3",
+      "designation": "Vis du contact « doseur en place », Vis du contact de bascule",
+      "article": "Écrou hexagonal M3, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 4,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       1.2,
+       1.2
+      ],
+      "montant_eur": [
+       1.2,
+       1.2
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/ecrou-hexagonale-inox-a2-wax-lubrifie-din-934-din-934-vs0100/36813-2517464-ecrou-hexagonal-hu-m3-inox-a2-wax-lubrifie.html",
+      "note": "",
+      "pieces": [
+       "Vis du contact « doseur en place »",
+       "Vis du contact de bascule"
+      ]
+     },
+     {
+      "reference": "ECROU-M4",
+      "designation": "Vis du moteur de bascule",
+      "article": "Écrou hexagonal M4, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 4,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       0.13,
+       0.13
+      ],
+      "montant_eur": [
+       0.13,
+       0.13
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/ecrou-hexagonale-inox-a2-wax-lubrifie-din-934-din-934-vs0100/36815-2516072-ecrou-hexagonal-hu-m4-inox-a2-wax-lubrifie.html",
+      "note": "",
+      "pieces": [
+       "Vis du moteur de bascule"
+      ]
+     },
+     {
+      "reference": "ENTRETOISE-6x12",
+      "designation": "Entretoises de la carte",
+      "article": "Entretoise lisse en plastique pour vis M3, 12 mm",
+      "vendeur": "À choisir",
+      "besoin": 4,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       2.0,
+       5.0
+      ],
+      "montant_eur": [
+       2.0,
+       5.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Entretoises de la carte"
+      ]
+     },
+     {
+      "reference": "GOUPILLE-5x20",
+      "designation": "Ergots de la porte",
+      "article": "Goupille cylindrique 5 × 20, inox A1",
+      "vendeur": "Vis Express",
+      "besoin": 2,
+      "mesure": "u",
+      "quantite_achat": 2,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       5.1,
+       5.1
+      ],
+      "montant_eur": [
+       10.2,
+       10.2
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/goupille-cylindrique-inox-a1-din-7vs-din7/41194-2536832-goupille-cylindrique-5x20-inox-a1.html",
+      "note": "",
+      "pieces": [
+       "Ergots de la porte"
+      ]
+     },
+     {
+      "reference": "LOQUET-QUART-DE-TOUR",
+      "designation": "Loquet de la porte, Loquet de la trappe",
+      "article": "Loquet quart de tour à came, bouton à tourner sans clé",
+      "vendeur": "À choisir",
+      "besoin": 2,
+      "mesure": "u",
+      "quantite_achat": 2,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       6.0,
+       15.0
+      ],
+      "montant_eur": [
+       12.0,
+       30.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Loquet de la porte",
+       "Loquet de la trappe"
+      ]
+     },
+     {
+      "reference": "PATIN-38x10",
+      "designation": "Patin",
+      "article": "Adam Hall 4906, patin en caoutchouc Ø 38 × 10 mm",
+      "vendeur": "Thomann",
+      "besoin": 13,
+      "mesure": "u",
+      "quantite_achat": 4,
+      "unite_achat": "lot de 4",
+      "prix_eur": [
+       2.39,
+       2.39
+      ],
+      "montant_eur": [
+       9.56,
+       9.56
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.thomann.fr/adam_hall_4906_gummifuss_pack.htm",
+      "note": "dessiné à Ø 40 mm",
+      "pieces": [
+       "Patin"
+      ]
+     },
+     {
+      "reference": "PION-6x30",
+      "designation": "Pions du couvercle",
+      "article": "Axe à épaulement Ø 6 mm, tête de 13 mm",
+      "vendeur": "À choisir",
+      "besoin": 3,
+      "mesure": "u",
+      "quantite_achat": 3,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       2.0,
+       6.0
+      ],
+      "montant_eur": [
+       6.0,
+       18.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Pions du couvercle"
+      ]
+     },
+     {
+      "reference": "VIS-BOIS-3,5x16",
+      "designation": "Bride du câble, fixer les tasseaux et les loquets (estimé)",
+      "article": "Vis à bois 3,5 × 16, tête fraisée, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 22,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 30",
+      "prix_eur": [
+       5.4,
+       5.4
+      ],
+      "montant_eur": [
+       5.4,
+       5.4
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-bois-et-agglomere-vba-inox-a2-tete-fraisee-tf-pozi/34862-2601078-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-pozi-35x16.html",
+      "note": "",
+      "pieces": [
+       "Bride du câble"
+      ]
+     },
+     {
+      "reference": "VIS-BOIS-3,5x20",
+      "designation": "Vis du moteur du bec",
+      "article": "Vis à bois 3,5 × 20, tête fraisée, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 4,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       4.44,
+       4.44
+      ],
+      "montant_eur": [
+       4.44,
+       4.44
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-bois-et-agglomere-vba-inox-a2-tete-fraisee-tf-pozi/34863-2615515-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-pozi-35x20.html",
+      "note": "",
+      "pieces": [
+       "Vis du moteur du bec"
+      ]
+     },
+     {
+      "reference": "VIS-BOIS-3,5x25",
+      "designation": "Vis des anneaux, assembler les panneaux de bois (estimé)",
+      "article": "Vis à bois 3,5 × 25, tête fraisée, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 76,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 200",
+      "prix_eur": [
+       5.76,
+       5.76
+      ],
+      "montant_eur": [
+       5.76,
+       5.76
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-bois-et-agglomere-vba-inox-a2-tete-fraisee-tf-pozi/34866-2602607-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-pozi-35x25.html",
+      "note": "",
+      "pieces": [
+       "Vis des anneaux"
+      ]
+     },
+     {
+      "reference": "VIS-BOIS-4,5x20",
+      "designation": "Patin",
+      "article": "Vis à bois 4,5 × 20, tête fraisée, acier",
+      "vendeur": "Brico Dépôt",
+      "besoin": 13,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 100",
+      "prix_eur": [
+       2.0,
+       2.0
+      ],
+      "montant_eur": [
+       2.0,
+       2.0
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/catalogue/vis-agglo-plates-35-x-25-mm-100-pieces/prod53735/",
+      "note": "épuisée en ligne le jour du relevé",
+      "pieces": [
+       "Patin"
+      ]
+     },
+     {
+      "reference": "VIS-FRAISEE-M4x30",
+      "designation": "Vis basse du capteur",
+      "article": "Vis FHC à tête fraisée M4 × 30, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 2,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       4.44,
+       4.44
+      ],
+      "montant_eur": [
+       4.44,
+       4.44
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-metaux-inox-a2-fhc-tete-fraisee-empreinte-hexagonale-creuse-hexagonal-creux-filetage-total-din-7991/36680-2596760-vis-metaux-inox-a2-fhc-tete-fraisee-empreinte-hexagonale-creuse-cle-de-25-hc25-m4x30-filetage-total.html",
+      "note": "",
+      "pieces": [
+       "Vis basse du capteur"
+      ]
+     },
+     {
+      "reference": "VIS-M2x12",
+      "designation": "Vis du capteur de niveau",
+      "article": "Vis CHC M2 × 12, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 4,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       4.44,
+       4.44
+      ],
+      "montant_eur": [
+       4.44,
+       4.44
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36714-2618599-vis-metaux-inox-a2-chc-btr-cle-de-15-hc15-filetage-total-m2x12.html",
+      "note": "",
+      "pieces": [
+       "Vis du capteur de niveau"
+      ]
+     },
+     {
+      "reference": "VIS-M3x18",
+      "designation": "Vis du contact de bascule, Vis de la carte",
+      "article": "Vis CHC M3 × 18, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 6,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       4.44,
+       4.44
+      ],
+      "montant_eur": [
+       4.44,
+       4.44
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36734-2596394-vis-metaux-inox-a2-chc-btr-cle-de-25-hc25-m3x18-filetage-total.html",
+      "note": "",
+      "pieces": [
+       "Vis du contact de bascule",
+       "Vis de la carte"
+      ]
+     },
+     {
+      "reference": "VIS-M3x25",
+      "designation": "Vis du contact « doseur en place »",
+      "article": "Vis CHC M3 × 25, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 2,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       4.44,
+       4.44
+      ],
+      "montant_eur": [
+       4.44,
+       4.44
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36736-2605759-vis-metaux-inox-a2-chc-btr-cle-de-25-hc25-m3x25-filetee-sur-18.html",
+      "note": "",
+      "pieces": [
+       "Vis du contact « doseur en place »"
+      ]
+     },
+     {
+      "reference": "VIS-M3x8",
+      "designation": "Vis du moteur du doseur",
+      "article": "Vis CHC M3 × 8, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 4,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       4.44,
+       4.44
+      ],
+      "montant_eur": [
+       4.44,
+       4.44
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36728-2610009-vis-metaux-inox-a2-chc-btr-cle-de-25-hc25-m3x8-filetage-total.html",
+      "note": "",
+      "pieces": [
+       "Vis du moteur du doseur"
+      ]
+     },
+     {
+      "reference": "VIS-M4x12",
+      "designation": "Vis du loquet arrière du doseur, Vis du loquet gauche du doseur",
+      "article": "Vis CHC M4 × 12, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 2,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       4.44,
+       4.44
+      ],
+      "montant_eur": [
+       4.44,
+       4.44
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36745-2619255-vis-metaux-inox-a2-chc-btr-cle-de-3-hc3-m4x12-filetage-total.html",
+      "note": "",
+      "pieces": [
+       "Vis du loquet arrière du doseur",
+       "Vis du loquet gauche du doseur"
+      ]
+     },
+     {
+      "reference": "VIS-M4x14",
+      "designation": "Vis du moteur de bascule",
+      "article": "Vis CHC M4 × 14, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 4,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       4.44,
+       4.44
+      ],
+      "montant_eur": [
+       4.44,
+       4.44
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36747-2620241-vis-metaux-inox-a2-chc-btr-cle-de-3-hc3-m4x14-filetage-total.html",
+      "note": "",
+      "pieces": [
+       "Vis du moteur de bascule"
+      ]
+     },
+     {
+      "reference": "VIS-M4x16",
+      "designation": "Vis des taquets",
+      "article": "Vis CHC M4 × 16, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 3,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       1.2,
+       1.2
+      ],
+      "montant_eur": [
+       1.2,
+       1.2
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36748-2505731-vis-metaux-inox-a2-chc-btr-cle-de-3-hc3-m4x16-filetage-total.html",
+      "note": "",
+      "pieces": [
+       "Vis des taquets"
+      ]
+     },
+     {
+      "reference": "VIS-M5x20",
+      "designation": "Vis haute du capteur",
+      "article": "Vis CHC M5 × 20, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 2,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       1.2,
+       1.2
+      ],
+      "montant_eur": [
+       1.2,
+       1.2
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36765-2557057-vis-metaux-inox-a2-chc-btr-cle-de-4-hc4-m5x20-filetage-total.html",
+      "note": "",
+      "pieces": [
+       "Vis haute du capteur"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Livraisons",
+    "hors_total": false,
+    "montant_eur": [
+     176.73,
+     356.73
+    ],
+    "lignes": [
+     {
+      "reference": "LIVRAISON-GOTRONIC",
+      "designation": "GoTronic",
+      "article": "Livraison",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       0.0,
+       0.0
+      ],
+      "montant_eur": [
+       0.0,
+       0.0
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/page/livraison",
+      "note": "offerte dès 180 € d’achat, sinon 7,90 € au plus en France",
+      "pieces": []
+     },
+     {
+      "reference": "LIVRAISON-BERRYBASE",
+      "designation": "BerryBase",
+      "article": "Livraison",
+      "vendeur": "BerryBase",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       9.9,
+       9.9
+      ],
+      "montant_eur": [
+       9.9,
+       9.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.berrybase.de/en/meanwell-gst60a18-p1j-switching-power-supply-18v-dc-3.33a-with-hollow-plug-5.5x2.1mm",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "LIVRAISON-PERSICANER",
+      "designation": "Persicaner",
+      "article": "Livraison",
+      "vendeur": "Persicaner",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       15,
+       30
+      ],
+      "montant_eur": [
+       15,
+       30
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://www.persicaner.at/versandarten/",
+      "note": "sur demande pour la France ; 14,40 € vers l’Allemagne",
+      "pieces": []
+     },
+     {
+      "reference": "LIVRAISON-SCULPTEO",
+      "designation": "Sculpteo",
+      "article": "Livraison",
+      "vendeur": "Sculpteo",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       10,
+       30
+      ],
+      "montant_eur": [
+       10,
+       30
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://www.sculpteo.com/",
+      "note": "tarif non lu ; fourchette d’un guide pour un envoi dans l’Union européenne",
+      "pieces": []
+     },
+     {
+      "reference": "LIVRAISON-REICHELT",
+      "designation": "Reichelt",
+      "article": "Livraison",
+      "vendeur": "Reichelt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       7.9,
+       7.9
+      ],
+      "montant_eur": [
+       7.9,
+       7.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.reichelt.com/fr/fr/shop/service/-12_28",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "LIVRAISON-SOLARVERSAND",
+      "designation": "Solarversand",
+      "article": "Livraison",
+      "vendeur": "Solarversand",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       12.95,
+       12.95
+      ],
+      "montant_eur": [
+       12.95,
+       12.95
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.solarversand.de/versand-und-lieferung/",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "LIVRAISON-VIS-EXPRESS",
+      "designation": "Vis Express",
+      "article": "Colis",
+      "vendeur": "Vis Express",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       5.0,
+       10.0
+      ],
+      "montant_eur": [
+       5.0,
+       10.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/content/1-livraison",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "LIVRAISON-SUPERMAGNETE",
+      "designation": "supermagnete",
+      "article": "Colis depuis l’Allemagne",
+      "vendeur": "supermagnete",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       5.0,
+       10.0
+      ],
+      "montant_eur": [
+       5.0,
+       10.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "LIVRAISON-THOMANN",
+      "designation": "Thomann",
+      "article": "Colis",
+      "vendeur": "Thomann",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       5.0,
+       10.0
+      ],
+      "montant_eur": [
+       5.0,
+       10.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "LIVRAISON-A-CHOISIR",
+      "designation": "À choisir",
+      "article": "Colis des petits articles",
+      "vendeur": "À choisir",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       10.0,
+       20.0
+      ],
+      "montant_eur": [
+       10.0,
+       20.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "LIVRAISON-ATELIER",
+      "designation": "Atelier de découpe",
+      "article": "Transport des panneaux découpés",
+      "vendeur": "Atelier de découpe",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       40.0,
+       100.0
+      ],
+      "montant_eur": [
+       40.0,
+       100.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "LIVRAISON-GREEN-BATI",
+      "designation": "Green-Bati",
+      "article": "Transport des panneaux cintrables",
+      "vendeur": "Green-Bati",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       40.0,
+       90.0
+      ],
+      "montant_eur": [
+       40.0,
+       90.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "LIVRAISON-ZOOPLUS",
+      "designation": "zooplus",
+      "article": "Livraison à domicile, de 39 à 59 € d’achat",
+      "vendeur": "zooplus",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       1.99,
+       1.99
+      ],
+      "montant_eur": [
+       1.99,
+       1.99
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.zooplus.fr/content/shippingcosts",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "LIVRAISON-PEARL",
+      "designation": "Pearl",
+      "article": "Point relais",
+      "vendeur": "Pearl",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       3.99,
+       3.99
+      ],
+      "montant_eur": [
+       3.99,
+       3.99
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.pearl.fr/article/TG2841/rallonge-dc-male-vers-femelle-2-m-blanc",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "LIVRAISON-PROFICHEMIE",
+      "designation": "Profichemie",
+      "article": "Colis depuis l’Allemagne",
+      "vendeur": "Profichemie",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       10.0,
+       20.0
+      ],
+      "montant_eur": [
+       10.0,
+       20.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": []
+     }
+    ]
+   },
+   {
+    "nom": "Outils",
+    "hors_total": true,
+    "montant_eur": [
+     137.89,
+     137.89
+    ],
+    "lignes": [
+     {
+      "reference": "OUTIL-PERCEUSE",
+      "designation": "Percer et visser",
+      "article": "Perceuse-visseuse sans fil 18 V, 2 batteries",
+      "vendeur": "Brico Dépôt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       59.9,
+       59.9
+      ],
+      "montant_eur": [
+       59.9,
+       59.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/p/5059340253565/perceuse-visseuse-sans-fil-18-v-2-batteries-2-ah-li-ion-1-chargeur",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "OUTIL-FORETS",
+      "designation": "Percer les trous de chant",
+      "article": "Coffret de 10 forets de 1 à 10 mm",
+      "vendeur": "Brico Dépôt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "coffret",
+      "prix_eur": [
+       19.9,
+       19.9
+      ],
+      "montant_eur": [
+       19.9,
+       19.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/p/5063022838827/coffret-de-10-forets-metal-hss-m35-cobalt-1-a-10-mm",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "OUTIL-SERRE-JOINTS",
+      "designation": "Tenir les panneaux pendant le collage",
+      "article": "Serre-joints 50 × 150 mm",
+      "vendeur": "Brico Dépôt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 2",
+      "prix_eur": [
+       4.5,
+       4.5
+      ],
+      "montant_eur": [
+       4.5,
+       4.5
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/p/3663602819486/lot-de-2-serre-joints-50-x-150-mm-gr06",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "OUTIL-TOURNEVIS",
+      "designation": "Visser les vis à bois",
+      "article": "Jeu de 8 tournevis",
+      "vendeur": "Brico Dépôt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "jeu",
+      "prix_eur": [
+       9.99,
+       9.99
+      ],
+      "montant_eur": [
+       9.99,
+       9.99
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/p/3663602818823/jeu-de-8-tournevis-plats-et-phillips",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "OUTIL-SIX-PANS",
+      "designation": "Visser les vis à six pans creux",
+      "article": "Jeu de 7 clés six pans",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "jeu",
+      "prix_eur": [
+       4.2,
+       4.2
+      ],
+      "montant_eur": [
+       4.2,
+       4.2
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.gotronic.fr/art-jeu-de-7-cles-8pk022-36432.htm",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "OUTIL-CLES",
+      "designation": "Tenir les écrous",
+      "article": "Jeu de 8 clés mixtes",
+      "vendeur": "Brico Dépôt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "jeu",
+      "prix_eur": [
+       3.9,
+       3.9
+      ],
+      "montant_eur": [
+       3.9,
+       3.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/p/3663602814207/jeu-de-8-cles-mixtes-tete-desaxee-plaquee-chrome",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "OUTIL-METRE",
+      "designation": "Mesurer",
+      "article": "Mètre ruban de 5 m",
+      "vendeur": "Brico Dépôt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       2.7,
+       2.7
+      ],
+      "montant_eur": [
+       2.7,
+       2.7
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/p/3663602816447/metre-ruban-simple-5-m-x-19-mm-ms48",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "OUTIL-NIVEAU",
+      "designation": "Mettre le distributeur d’aplomb",
+      "article": "Niveau de 60 cm",
+      "vendeur": "Brico Dépôt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       12.9,
+       12.9
+      ],
+      "montant_eur": [
+       12.9,
+       12.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/p/3663602815709/niveau-rectangulaire-60-cm-lv3801",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "OUTIL-MULTIMETRE",
+      "designation": "Contrôler les branchements",
+      "article": "Multimètre UNI-T UT131A",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       19.9,
+       19.9
+      ],
+      "montant_eur": [
+       19.9,
+       19.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.gotronic.fr/art-multimetre-digital-ut131a-39561.htm",
+      "note": "",
+      "pieces": []
+     }
+    ]
+   }
+  ]
+ },
+ "bloc": {
+  "total_eur": [
+   792.88,
+   1354.32
+  ],
+  "date": "2026-12-15",
+  "sans_prix": [],
+  "categories": [
+   {
+    "nom": "Moteurs, capteurs et alimentation",
+    "hors_total": false,
+    "montant_eur": [
+     155.96,
+     155.96
+    ],
+    "lignes": [
+     {
+      "reference": "MOTEUR-DOSEUR",
+      "designation": "Tourner la roue du doseur",
+      "article": "Pololu 4756",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       74.0,
+       74.0
+      ],
+      "montant_eur": [
+       74.0,
+       74.0
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-motoreducteur-encodeur-4756-28114.htm",
+      "note": "",
+      "pieces": [
+       "Moteur du doseur"
+      ]
+     },
+     {
+      "reference": "MOTEUR-BEC",
+      "designation": "Tourner le bec pivotant",
+      "article": "DSS-M15S-FB",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       18.5,
+       18.5
+      ],
+      "montant_eur": [
+       18.5,
+       18.5
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-servomoteur-270-dss-m15s-fb-31454.htm",
+      "note": "",
+      "pieces": [
+       "Moteur du bec"
+      ]
+     },
+     {
+      "reference": "MOTEUR-BASCULE",
+      "designation": "Basculer la pesée",
+      "article": "DSS-M15S-FB",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       18.5,
+       18.5
+      ],
+      "montant_eur": [
+       18.5,
+       18.5
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-servomoteur-270-dss-m15s-fb-31454.htm",
+      "note": "",
+      "pieces": [
+       "Moteur de bascule"
+      ]
+     },
+     {
+      "reference": "FIN-BASCULE",
+      "designation": "Confirmer que la pesée est revenue en place",
+      "article": "MS12R",
+      "vendeur": "GoTronic",
+      "besoin": 2,
+      "mesure": "u",
+      "quantite_achat": 2,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       2.8,
+       2.8
+      ],
+      "montant_eur": [
+       5.6,
+       5.6
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-microrupteur-ms12r-71.htm",
+      "note": "",
+      "pieces": [
+       "Contact « doseur en place »",
+       "Contact de bascule"
+      ]
+     },
+     {
+      "reference": "CAPTEUR-POIDS",
+      "designation": "Peser les croquettes",
+      "article": "SEN-HX711-01, 1 kg",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       7.5,
+       7.5
+      ],
+      "montant_eur": [
+       7.5,
+       7.5
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/art-capteur-de-force-1-kg-ampli-hx711-01-34888.htm",
+      "note": "",
+      "pieces": [
+       "Capteur de poids"
+      ]
+     },
+     {
+      "reference": "PALETTES",
+      "designation": "Pousser les croquettes sans les broyer (palettes souples, à découper)",
+      "article": "EPSI02T40, silicone 2 mm, 40 Shore A, coupe de 1 200 × 250 mm",
+      "vendeur": "Persicaner",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       31.86,
+       31.86
+      ],
+      "montant_eur": [
+       31.86,
+       31.86
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://www.persicaner.at/produkt/silikonplatte-2mm-transparent/",
+      "note": "",
+      "pieces": [
+       "Palettes souples"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Pièces imprimées",
+    "hors_total": false,
+    "montant_eur": [
+     206.33,
+     658.5
+    ],
+    "lignes": [
+     {
+      "reference": "IMPRESSION-LOQUET-ARRIERE-DU-DOSEUR",
+      "designation": "Loquet arrière du doseur",
+      "article": "PA12 ordinaire",
+      "vendeur": "Sculpteo",
+      "besoin": 1,
+      "mesure": "cm³",
+      "quantite_achat": 1,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       0.47,
+       1.5
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Loquet arrière du doseur"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-LOQUET-GAUCHE-DU-DOSEUR",
+      "designation": "Loquet gauche du doseur",
+      "article": "PA12 ordinaire",
+      "vendeur": "Sculpteo",
+      "besoin": 1,
+      "mesure": "cm³",
+      "quantite_achat": 1,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       0.47,
+       1.5
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Loquet gauche du doseur"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-CARTER-DU-DOSEUR",
+      "designation": "Carter du doseur",
+      "article": "PA12 alimentaire bleu",
+      "vendeur": "Sculpteo",
+      "besoin": 109,
+      "mesure": "cm³",
+      "quantite_achat": 109,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       51.23,
+       163.5
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Carter du doseur"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-COUVERCLE-DU-CARTER",
+      "designation": "Couvercle du carter",
+      "article": "PA12 alimentaire bleu",
+      "vendeur": "Sculpteo",
+      "besoin": 22,
+      "mesure": "cm³",
+      "quantite_achat": 22,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       10.34,
+       33.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Couvercle du carter"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-ROUE-DU-DOSEUR",
+      "designation": "Roue du doseur",
+      "article": "PA12 alimentaire bleu",
+      "vendeur": "Sculpteo",
+      "besoin": 37,
+      "mesure": "cm³",
+      "quantite_achat": 37,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       17.39,
+       55.5
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Roue du doseur"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-ENTRAINEUR-DU-DOSEUR",
+      "designation": "Entraîneur du doseur",
+      "article": "PA12 ordinaire",
+      "vendeur": "Sculpteo",
+      "besoin": 6,
+      "mesure": "cm³",
+      "quantite_achat": 6,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       2.82,
+       9.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Entraîneur du doseur"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-BAC-DE-LA-PESEE",
+      "designation": "Bac de la pesée",
+      "article": "PA12 alimentaire bleu",
+      "vendeur": "Sculpteo",
+      "besoin": 67,
+      "mesure": "cm³",
+      "quantite_achat": 67,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       31.49,
+       100.5
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Bac de la pesée"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-PALONNIER-DE-BASCULE",
+      "designation": "Palonnier de bascule",
+      "article": "PA12 ordinaire",
+      "vendeur": "Sculpteo",
+      "besoin": 2,
+      "mesure": "cm³",
+      "quantite_achat": 2,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       0.94,
+       3.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Palonnier de bascule"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-ENTONNOIR-DU-BEC",
+      "designation": "Entonnoir du bec",
+      "article": "PA12 alimentaire bleu",
+      "vendeur": "Sculpteo",
+      "besoin": 48,
+      "mesure": "cm³",
+      "quantite_achat": 48,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       22.56,
+       72.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Entonnoir du bec"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-BEC",
+      "designation": "Bec",
+      "article": "PA12 alimentaire bleu",
+      "vendeur": "Sculpteo",
+      "besoin": 126,
+      "mesure": "cm³",
+      "quantite_achat": 126,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       59.22,
+       189.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Bec"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-PIGNON-DU-BEC",
+      "designation": "Pignon du bec",
+      "article": "PA12 ordinaire",
+      "vendeur": "Sculpteo",
+      "besoin": 16,
+      "mesure": "cm³",
+      "quantite_achat": 16,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       7.52,
+       24.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Pignon du bec"
+      ]
+     },
+     {
+      "reference": "IMPRESSION-TAQUET-DU-BEC",
+      "designation": "Taquet du bec",
+      "article": "PA12 ordinaire",
+      "vendeur": "Sculpteo",
+      "besoin": 4,
+      "mesure": "cm³",
+      "quantite_achat": 4,
+      "unite_achat": "cm³",
+      "prix_eur": [
+       0.47,
+       1.5
+      ],
+      "montant_eur": [
+       1.88,
+       6.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
+      "note": "",
+      "pieces": [
+       "Taquet du bec"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Bois et finitions",
+    "hors_total": false,
+    "montant_eur": [
+     312.12,
+     321.39
+    ],
+    "lignes": [
+     {
+      "reference": "CONTREPLAQUE-15",
+      "designation": "Platine",
+      "article": "Contreplaqué à peindre de 15 mm",
+      "vendeur": "Atelier de découpe",
+      "besoin": 0.11,
+      "mesure": "m²",
+      "quantite_achat": 0.13,
+      "unite_achat": "m²",
+      "prix_eur": [
+       32.0,
+       60.0
+      ],
+      "montant_eur": [
+       4.16,
+       7.8
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Platine"
+      ]
+     },
+     {
+      "reference": "CONTREPLAQUE-10",
+      "designation": "Joue gauche, Joue droite",
+      "article": "Contreplaqué à peindre de 10 mm",
+      "vendeur": "Atelier de découpe",
+      "besoin": 0.11,
+      "mesure": "m²",
+      "quantite_achat": 0.13,
+      "unite_achat": "m²",
+      "prix_eur": [
+       22.0,
+       45.0
+      ],
+      "montant_eur": [
+       2.86,
+       5.85
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Joue gauche",
+       "Joue droite"
+      ]
+     },
+     {
+      "reference": "CONTREPLAQUE-8",
+      "designation": "Tablette du doseur, Butée du doseur, Support de la pesée",
+      "article": "Contreplaqué à peindre de 8 mm",
+      "vendeur": "Atelier de découpe",
+      "besoin": 0.03,
+      "mesure": "m²",
+      "quantite_achat": 0.04,
+      "unite_achat": "m²",
+      "prix_eur": [
+       18.0,
+       40.0
+      ],
+      "montant_eur": [
+       0.72,
+       1.6
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Tablette du doseur",
+       "Butée du doseur",
+       "Support de la pesée"
+      ]
+     },
+     {
+      "reference": "CONTREPLAQUE-4",
+      "designation": "Cale basse du capteur",
+      "article": "Contreplaqué à peindre de 4 mm",
+      "vendeur": "Atelier de découpe",
+      "besoin": 0.01,
+      "mesure": "m²",
+      "quantite_achat": 0.02,
+      "unite_achat": "m²",
+      "prix_eur": [
+       12.0,
+       30.0
+      ],
+      "montant_eur": [
+       0.24,
+       0.6
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Cale basse du capteur"
+      ]
+     },
+     {
+      "reference": "CONTREPLAQUE-3",
+      "designation": "Cale haute du capteur",
+      "article": "Contreplaqué à peindre de 3 mm",
+      "vendeur": "Atelier de découpe",
+      "besoin": 0.01,
+      "mesure": "m²",
+      "quantite_achat": 0.02,
+      "unite_achat": "m²",
+      "prix_eur": [
+       12.0,
+       30.0
+      ],
+      "montant_eur": [
+       0.24,
+       0.6
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Cale haute du capteur"
+      ]
+     },
+     {
+      "reference": "CONTREPLAQUE-5",
+      "designation": "Support de la pesée",
+      "article": "Contreplaqué à peindre de 5 mm",
+      "vendeur": "Atelier de découpe",
+      "besoin": 0.02,
+      "mesure": "m²",
+      "quantite_achat": 0.03,
+      "unite_achat": "m²",
+      "prix_eur": [
+       12.0,
+       30.0
+      ],
+      "montant_eur": [
+       0.36,
+       0.9
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Support de la pesée"
+      ]
+     },
+     {
+      "reference": "CONTREPLAQUE-12",
+      "designation": "Cales du moteur du bec",
+      "article": "Contreplaqué à peindre de 12 mm",
+      "vendeur": "Atelier de découpe",
+      "besoin": 0.01,
+      "mesure": "m²",
+      "quantite_achat": 0.02,
+      "unite_achat": "m²",
+      "prix_eur": [
+       25.0,
+       50.0
+      ],
+      "montant_eur": [
+       0.5,
+       1.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": [
+       "Cales du moteur du bec"
+      ]
+     },
+     {
+      "reference": "COLLE-BOIS",
+      "designation": "Coller les panneaux de bois",
+      "article": "Colle à bois à séchage rapide, 750 g",
+      "vendeur": "Brico Dépôt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "flacon",
+      "prix_eur": [
+       11.45,
+       11.45
+      ],
+      "montant_eur": [
+       11.45,
+       11.45
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/p/5410091267520/colle-a-bois-a-sechage-rapide-blanche-750-g",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "PEINTURE",
+      "designation": "Peindre le bois",
+      "article": "Peinture intérieure satinée blanc cassé, lessivable, 2 L",
+      "vendeur": "Brico Dépôt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pot",
+      "prix_eur": [
+       47.9,
+       47.9
+      ],
+      "montant_eur": [
+       47.9,
+       47.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/p/3174269056980/peinture-interieur-satin-2-l-blanc-casse",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "ABRASIF",
+      "designation": "Poncer avant la finition",
+      "article": "Feuilles abrasives, grain 120",
+      "vendeur": "Brico Dépôt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       3.69,
+       3.69
+      ],
+      "montant_eur": [
+       3.69,
+       3.69
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/catalogue/lot-de-10-feuilles-de-papier-abrasives-230-x-280-mm-grain-120/prod65745/",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "DECOUPE-BOIS-BLOC",
+      "designation": "Couper, percer et creuser les panneaux",
+      "article": "Découpe numérique des panneaux du bloc seul",
+      "vendeur": "Atelier de découpe",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "commande",
+      "prix_eur": [
+       240.0,
+       240.0
+      ],
+      "montant_eur": [
+       240.0,
+       240.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "https://www.figurasfondo.fr/services/fraisage-cnc-paris/",
+      "note": "le minimum de commande d’un atelier, 200 € hors taxes",
+      "pieces": []
+     }
+    ]
+   },
+   {
+    "nom": "Quincaillerie",
+    "hors_total": false,
+    "montant_eur": [
+     40.57,
+     40.57
+    ],
+    "lignes": [
+     {
+      "reference": "ECROU-M3",
+      "designation": "Vis du contact « doseur en place », Vis du contact de bascule",
+      "article": "Écrou hexagonal M3, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 4,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       1.2,
+       1.2
+      ],
+      "montant_eur": [
+       1.2,
+       1.2
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/ecrou-hexagonale-inox-a2-wax-lubrifie-din-934-din-934-vs0100/36813-2517464-ecrou-hexagonal-hu-m3-inox-a2-wax-lubrifie.html",
+      "note": "",
+      "pieces": [
+       "Vis du contact « doseur en place »",
+       "Vis du contact de bascule"
+      ]
+     },
+     {
+      "reference": "ECROU-M4",
+      "designation": "Vis du moteur de bascule",
+      "article": "Écrou hexagonal M4, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 4,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       0.13,
+       0.13
+      ],
+      "montant_eur": [
+       0.13,
+       0.13
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/ecrou-hexagonale-inox-a2-wax-lubrifie-din-934-din-934-vs0100/36815-2516072-ecrou-hexagonal-hu-m4-inox-a2-wax-lubrifie.html",
+      "note": "",
+      "pieces": [
+       "Vis du moteur de bascule"
+      ]
+     },
+     {
+      "reference": "VIS-BOIS-3,5x20",
+      "designation": "Vis du moteur du bec",
+      "article": "Vis à bois 3,5 × 20, tête fraisée, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 4,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       4.44,
+       4.44
+      ],
+      "montant_eur": [
+       4.44,
+       4.44
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-bois-et-agglomere-vba-inox-a2-tete-fraisee-tf-pozi/34863-2615515-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-pozi-35x20.html",
+      "note": "",
+      "pieces": [
+       "Vis du moteur du bec"
+      ]
+     },
+     {
+      "reference": "VIS-BOIS-3,5x25",
+      "designation": "Assembler les panneaux de bois (estimé)",
+      "article": "Vis à bois 3,5 × 25, tête fraisée, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 16,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 200",
+      "prix_eur": [
+       5.76,
+       5.76
+      ],
+      "montant_eur": [
+       5.76,
+       5.76
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-bois-et-agglomere-vba-inox-a2-tete-fraisee-tf-pozi/34866-2602607-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-pozi-35x25.html",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "VIS-FRAISEE-M4x30",
+      "designation": "Vis basse du capteur",
+      "article": "Vis FHC à tête fraisée M4 × 30, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 2,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       4.44,
+       4.44
+      ],
+      "montant_eur": [
+       4.44,
+       4.44
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-metaux-inox-a2-fhc-tete-fraisee-empreinte-hexagonale-creuse-hexagonal-creux-filetage-total-din-7991/36680-2596760-vis-metaux-inox-a2-fhc-tete-fraisee-empreinte-hexagonale-creuse-cle-de-25-hc25-m4x30-filetage-total.html",
+      "note": "",
+      "pieces": [
+       "Vis basse du capteur"
+      ]
+     },
+     {
+      "reference": "VIS-M3x18",
+      "designation": "Vis du contact de bascule",
+      "article": "Vis CHC M3 × 18, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 2,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       4.44,
+       4.44
+      ],
+      "montant_eur": [
+       4.44,
+       4.44
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36734-2596394-vis-metaux-inox-a2-chc-btr-cle-de-25-hc25-m3x18-filetage-total.html",
+      "note": "",
+      "pieces": [
+       "Vis du contact de bascule"
+      ]
+     },
+     {
+      "reference": "VIS-M3x25",
+      "designation": "Vis du contact « doseur en place »",
+      "article": "Vis CHC M3 × 25, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 2,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       4.44,
+       4.44
+      ],
+      "montant_eur": [
+       4.44,
+       4.44
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36736-2605759-vis-metaux-inox-a2-chc-btr-cle-de-25-hc25-m3x25-filetee-sur-18.html",
+      "note": "",
+      "pieces": [
+       "Vis du contact « doseur en place »"
+      ]
+     },
+     {
+      "reference": "VIS-M3x8",
+      "designation": "Vis du moteur du doseur",
+      "article": "Vis CHC M3 × 8, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 4,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       4.44,
+       4.44
+      ],
+      "montant_eur": [
+       4.44,
+       4.44
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36728-2610009-vis-metaux-inox-a2-chc-btr-cle-de-25-hc25-m3x8-filetage-total.html",
+      "note": "",
+      "pieces": [
+       "Vis du moteur du doseur"
+      ]
+     },
+     {
+      "reference": "VIS-M4x12",
+      "designation": "Vis du loquet arrière du doseur, Vis du loquet gauche du doseur",
+      "article": "Vis CHC M4 × 12, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 2,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       4.44,
+       4.44
+      ],
+      "montant_eur": [
+       4.44,
+       4.44
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36745-2619255-vis-metaux-inox-a2-chc-btr-cle-de-3-hc3-m4x12-filetage-total.html",
+      "note": "",
+      "pieces": [
+       "Vis du loquet arrière du doseur",
+       "Vis du loquet gauche du doseur"
+      ]
+     },
+     {
+      "reference": "VIS-M4x14",
+      "designation": "Vis du moteur de bascule",
+      "article": "Vis CHC M4 × 14, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 4,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       4.44,
+       4.44
+      ],
+      "montant_eur": [
+       4.44,
+       4.44
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36747-2620241-vis-metaux-inox-a2-chc-btr-cle-de-3-hc3-m4x14-filetage-total.html",
+      "note": "",
+      "pieces": [
+       "Vis du moteur de bascule"
+      ]
+     },
+     {
+      "reference": "VIS-M4x16",
+      "designation": "Vis des taquets",
+      "article": "Vis CHC M4 × 16, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 3,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       1.2,
+       1.2
+      ],
+      "montant_eur": [
+       1.2,
+       1.2
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36748-2505731-vis-metaux-inox-a2-chc-btr-cle-de-3-hc3-m4x16-filetage-total.html",
+      "note": "",
+      "pieces": [
+       "Vis des taquets"
+      ]
+     },
+     {
+      "reference": "VIS-M5x20",
+      "designation": "Vis haute du capteur",
+      "article": "Vis CHC M5 × 20, inox A2",
+      "vendeur": "Vis Express",
+      "besoin": 2,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 10",
+      "prix_eur": [
+       1.2,
+       1.2
+      ],
+      "montant_eur": [
+       1.2,
+       1.2
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36765-2557057-vis-metaux-inox-a2-chc-btr-cle-de-4-hc4-m5x20-filetage-total.html",
+      "note": "",
+      "pieces": [
+       "Vis haute du capteur"
+      ]
+     }
+    ]
+   },
+   {
+    "nom": "Livraisons",
+    "hors_total": false,
+    "montant_eur": [
+     77.9,
+     177.9
+    ],
+    "lignes": [
+     {
+      "reference": "LIVRAISON-GOTRONIC",
+      "designation": "GoTronic",
+      "article": "Livraison",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       7.9,
+       7.9
+      ],
+      "montant_eur": [
+       7.9,
+       7.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-15",
+      "lien": "https://www.gotronic.fr/page/livraison",
+      "note": "offerte dès 180 € d’achat, sinon 7,90 € au plus en France",
+      "pieces": []
+     },
+     {
+      "reference": "LIVRAISON-PERSICANER",
+      "designation": "Persicaner",
+      "article": "Livraison",
+      "vendeur": "Persicaner",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       15,
+       30
+      ],
+      "montant_eur": [
+       15,
+       30
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://www.persicaner.at/versandarten/",
+      "note": "sur demande pour la France ; 14,40 € vers l’Allemagne",
+      "pieces": []
+     },
+     {
+      "reference": "LIVRAISON-SCULPTEO",
+      "designation": "Sculpteo",
+      "article": "Livraison",
+      "vendeur": "Sculpteo",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       10,
+       30
+      ],
+      "montant_eur": [
+       10,
+       30
+      ],
+      "statut": "estimé",
+      "date": "2026-12-15",
+      "lien": "https://www.sculpteo.com/",
+      "note": "tarif non lu ; fourchette d’un guide pour un envoi dans l’Union européenne",
+      "pieces": []
+     },
+     {
+      "reference": "LIVRAISON-VIS-EXPRESS",
+      "designation": "Vis Express",
+      "article": "Colis",
+      "vendeur": "Vis Express",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       5.0,
+       10.0
+      ],
+      "montant_eur": [
+       5.0,
+       10.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "https://www.vis-express.fr/content/1-livraison",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "LIVRAISON-ATELIER",
+      "designation": "Atelier de découpe",
+      "article": "Transport des panneaux découpés",
+      "vendeur": "Atelier de découpe",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       40.0,
+       100.0
+      ],
+      "montant_eur": [
+       40.0,
+       100.0
+      ],
+      "statut": "estimé",
+      "date": "2026-12-17",
+      "lien": "",
+      "note": "",
+      "pieces": []
+     }
+    ]
+   },
+   {
+    "nom": "Outils",
+    "hors_total": true,
+    "montant_eur": [
+     137.89,
+     137.89
+    ],
+    "lignes": [
+     {
+      "reference": "OUTIL-PERCEUSE",
+      "designation": "Percer et visser",
+      "article": "Perceuse-visseuse sans fil 18 V, 2 batteries",
+      "vendeur": "Brico Dépôt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       59.9,
+       59.9
+      ],
+      "montant_eur": [
+       59.9,
+       59.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/p/5059340253565/perceuse-visseuse-sans-fil-18-v-2-batteries-2-ah-li-ion-1-chargeur",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "OUTIL-FORETS",
+      "designation": "Percer les trous de chant",
+      "article": "Coffret de 10 forets de 1 à 10 mm",
+      "vendeur": "Brico Dépôt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "coffret",
+      "prix_eur": [
+       19.9,
+       19.9
+      ],
+      "montant_eur": [
+       19.9,
+       19.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/p/5063022838827/coffret-de-10-forets-metal-hss-m35-cobalt-1-a-10-mm",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "OUTIL-SERRE-JOINTS",
+      "designation": "Tenir les panneaux pendant le collage",
+      "article": "Serre-joints 50 × 150 mm",
+      "vendeur": "Brico Dépôt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "lot de 2",
+      "prix_eur": [
+       4.5,
+       4.5
+      ],
+      "montant_eur": [
+       4.5,
+       4.5
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/p/3663602819486/lot-de-2-serre-joints-50-x-150-mm-gr06",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "OUTIL-TOURNEVIS",
+      "designation": "Visser les vis à bois",
+      "article": "Jeu de 8 tournevis",
+      "vendeur": "Brico Dépôt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "jeu",
+      "prix_eur": [
+       9.99,
+       9.99
+      ],
+      "montant_eur": [
+       9.99,
+       9.99
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/p/3663602818823/jeu-de-8-tournevis-plats-et-phillips",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "OUTIL-SIX-PANS",
+      "designation": "Visser les vis à six pans creux",
+      "article": "Jeu de 7 clés six pans",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "jeu",
+      "prix_eur": [
+       4.2,
+       4.2
+      ],
+      "montant_eur": [
+       4.2,
+       4.2
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.gotronic.fr/art-jeu-de-7-cles-8pk022-36432.htm",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "OUTIL-CLES",
+      "designation": "Tenir les écrous",
+      "article": "Jeu de 8 clés mixtes",
+      "vendeur": "Brico Dépôt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "jeu",
+      "prix_eur": [
+       3.9,
+       3.9
+      ],
+      "montant_eur": [
+       3.9,
+       3.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/p/3663602814207/jeu-de-8-cles-mixtes-tete-desaxee-plaquee-chrome",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "OUTIL-METRE",
+      "designation": "Mesurer",
+      "article": "Mètre ruban de 5 m",
+      "vendeur": "Brico Dépôt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       2.7,
+       2.7
+      ],
+      "montant_eur": [
+       2.7,
+       2.7
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/p/3663602816447/metre-ruban-simple-5-m-x-19-mm-ms48",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "OUTIL-NIVEAU",
+      "designation": "Mettre le distributeur d’aplomb",
+      "article": "Niveau de 60 cm",
+      "vendeur": "Brico Dépôt",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       12.9,
+       12.9
+      ],
+      "montant_eur": [
+       12.9,
+       12.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.bricodepot.fr/p/3663602815709/niveau-rectangulaire-60-cm-lv3801",
+      "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "OUTIL-MULTIMETRE",
+      "designation": "Contrôler les branchements",
+      "article": "Multimètre UNI-T UT131A",
+      "vendeur": "GoTronic",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
+      "prix_eur": [
+       19.9,
+       19.9
+      ],
+      "montant_eur": [
+       19.9,
+       19.9
+      ],
+      "statut": "relevé",
+      "date": "2026-12-17",
+      "lien": "https://www.gotronic.fr/art-multimetre-digital-ut131a-39561.htm",
+      "note": "",
+      "pieces": []
+     }
+    ]
+   }
+  ]
+ }
+}

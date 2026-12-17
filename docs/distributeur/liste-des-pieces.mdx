@@ -3,12 +3,61 @@ sidebar_position: 4
 title: Liste des pièces chiffrée
 ---
 
+import ListePieces, {TotauxPieces} from '@site/src/components/ListePieces';
+
 # Liste des pièces chiffrée
 
-Tout ce qu’il faut commander pour construire le distributeur, avec le prix et le vendeur de chaque article.
+Tout ce qu’il faut commander pour construire le distributeur, avec le prix, sa date et le vendeur de chaque article.
 
-:::info[À venir]
+:::warning[Ne commandez rien encore]
 
-La liste arrivera avec les plans. Ne commandez rien avant.
+Le distributeur n’a été ni construit ni essayé. Les pièces peuvent changer après le banc d’essai.
 
 :::
+
+## Combien ça coûte
+
+<TotauxPieces />
+
+- **Le distributeur complet** comprend les cartes électroniques. Le prix de la cuve en inox manque : elle se fait sur devis. À titre de repère, les cuves à entonnoir au prix publié coûtent [370 à 399 €](./choix-du-doseur.mdx), hors livraison et hors découpe.
+- **Le bloc de dosage seul** réunit le doseur, la pesée et le bec. Pour le faire tourner, il faut en plus la carte, son alimentation et ses cordons, comptés dans le distributeur complet.
+- **Les outils** sont à part, hors des totaux.
+
+### Pourquoi le repère est dépassé
+
+Le repère de 1 200 € était une première idée du budget, pas un plafond. Quatre postes l’emportent :
+
+- **La découpe du bois.** Un atelier demande un minimum par commande, même pour peu de pièces.
+- **L’impression 3D.** Le plastique doit convenir aux aliments, et se paie au volume. Sans devis, notre estimation va du simple au triple.
+- **Les cartes électroniques.** Le fabricant en assemble deux au moins.
+- **Les livraisons.** Les articles viennent de nombreux vendeurs.
+
+Pour payer moins, on peut couper soi-même les panneaux droits, ou demander plusieurs devis pour le bois et l’impression. Ces devis fixeront les prix encore estimés.
+
+## Le distributeur complet
+
+<ListePieces liste="distributeur" />
+
+[Télécharger cette liste (CSV)](pathname:///distributeur/pieces-distributeur.csv)
+
+## Le bloc de dosage seul
+
+À commander d’abord : il se monte et s’essaie avant le reste. Ces pièces sont déjà dans la liste complète ; ne les achetez pas deux fois.
+
+<ListePieces liste="bloc" />
+
+[Télécharger cette liste (CSV)](pathname:///distributeur/pieces-bloc-de-dosage.csv)
+
+<details>
+<summary>Lire les prix et les quantités</summary>
+
+- **Relevé** : lu sur le site du vendeur, à la date indiquée. Il a pu changer depuis.
+- **Devis** : calculé par le fabricant pour nos fichiers, avant paiement.
+- **Estimé** : aucun prix public trouvé. C’est notre ordre de grandeur, souvent une fourchette.
+- **Sans prix** : la ligne est surlignée et le total dit « partiel ». Elle n’est jamais comptée à zéro.
+- **Les vis** s’achètent par lots entiers. Le repère d’une ligne mène à sa fiche du [catalogue de quincaillerie](./catalogue-de-quincaillerie.mdx).
+- **Le bois** est compté à la surface, avec 15 % de chutes. La [page des plans](./plans.mdx) donne chaque panneau.
+- **Les vis du bois**, la colle et la peinture ne sont pas dessinées : leurs quantités sont estimées.
+- **Les cordons** listés seront trop courts par endroits : il faudra les rallonger, ou en choisir d’autres au montage.
+
+</details>

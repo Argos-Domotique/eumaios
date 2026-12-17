@@ -1,0 +1,41 @@
+/* Le tableau défile dans la colonne de texte au lieu de passer sous la table
+   des matières (custom.css met les tableaux en display: table). */
+.defilement {
+  overflow-x: auto;
+}
+
+/* Plus spécifique que « .markdown table tr » du thème, qui l’effacerait. */
+.defilement tr.sansPrix {
+  background: var(--ifm-color-danger-contrast-background);
+}
+
+.nombre {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.total {
+  font-weight: bold;
+}
+
+.note {
+  font-size: 0.85em;
+  color: var(--ifm-color-content-secondary);
+}
+
+td .note.nombre {
+  text-align: left;
+}
+
+/* Les deux totaux se comparent d’un coup d’œil : rien à faire défiler sur téléphone. */
+@media (max-width: 600px) {
+  .totaux {
+    font-size: 0.85rem;
+  }
+
+  .totaux th,
+  .totaux td {
+    padding: 0.4rem;
+    white-space: normal;
+  }
+}
