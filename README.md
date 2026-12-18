@@ -8,15 +8,15 @@ Le nom vient du grec *Εὔμαιος* : Eumée est le serviteur fidèle d’Uly
 
 <!-- sync:avancement-feuille-de-route -->
 <p align="center">
-  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="docs/img/avancement-feuille-de-route.svg" alt="Feuille de route : 20 % (2 versions livrées sur 10, 8 restantes)" width="760" /></a>
+  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="docs/img/avancement-feuille-de-route.svg" alt="Feuille de route : 30 % (3 versions livrées sur 10, 7 restantes)" width="760" /></a>
 </p>
 <p align="center">
   <b>Ouvrable maintenant</b><br />
-  Plans du distributeur <i>(Prochaine)</i>
+  Découper les pièces soi-même <i>(Prochaine)</i>
 </p>
 <p align="center">
   <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/ouvrables-1-1b6b3a?style=for-the-badge" alt="1 versions ouvrables" /></a>
-  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/bloqu%C3%A9es-7-1e3a5f?style=for-the-badge" alt="7 versions bloquées" /></a>
+  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/bloqu%C3%A9es-6-1e3a5f?style=for-the-badge" alt="6 versions bloquées" /></a>
   <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/feuille_de_route-%E2%86%92-0f2338?style=for-the-badge" alt="Toute la feuille de route" /></a>
 </p>
 <!-- /sync:avancement-feuille-de-route -->
