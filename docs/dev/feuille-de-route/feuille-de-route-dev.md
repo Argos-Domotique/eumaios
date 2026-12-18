@@ -6,34 +6,35 @@ Eumaios, le distributeur de croquettes automatique d’ArgOS. Il ne nourrit aucu
 
 - **choix-doseur** — Choisir le doseur et les composants ([#1](https://github.com/Argos-Domotique/eumaios/issues/1), [spec](../../specs/choix-doseur.md)) : une page du site compare les doseurs et retient une roue à palettes souples, avec une grosse vis en repli, pour des croquettes jusqu’à 20 mm. Moteurs, capteurs, batterie et matières y sont choisis et chiffrés, de 478 à 971 €, avec ce que la carte et les plans doivent savoir. Choisi sur dossier : `banc-essai` doit encore le prouver. Sans Release.
 - **carte-electronique** — Carte électronique ([#8](https://github.com/Argos-Domotique/eumaios/issues/8), [spec](../../specs/carte-electronique.md)) : deux pages du site montrent le schéma de la carte, ses connecteurs, les fichiers à envoyer à JLCPCB, la commande pas à pas en images, ce qui s’achète en plus et les contrôles à faire avant de brancher la batterie. Tout s’y branche sans souder ni sertir, replis compris, et retirer le doseur coupe les moteurs. Devis du 16 décembre 2026 : 273,50 € pour deux cartes livrées. Ni commandée ni essayée : `banc-essai` doit encore la prouver. Sans Release.
+- **plans-distributeur** — Plans du distributeur ([#18](https://github.com/Argos-Domotique/eumaios/issues/18), [spec](../../specs/plans-distributeur.md)) : le site montre le distributeur avant sa construction, un îlot posé au sol avec six gamelles autour du bec et l’eau dans son propre compartiment. On y trouve la vue 3D, les plans cotés, les fichiers à découper et à imprimer, la liste des pièces chiffrée, le catalogue de quincaillerie et une première notice de montage, sur le site ou en PDF. Le prix de la cuve en inox manque encore et celui du bois est estimé. Ni construit ni essayé : `banc-essai` doit encore le prouver. Sans Release.
 
-## Prochaine : Plans du distributeur
+## Prochaine : Découper les pièces soi-même
 
 **État.** Ouvrable.
 
-**Nom.** `plans-distributeur`
+**Nom.** `decoupe-maison`
 
 **Type.** documentation
 
 **N° prévu.** Aucun (pas de Release).
 
-**Objectif.** Le propriétaire voit son distributeur avant de le construire : la vue 3D, les plans cotés, la liste des pièces chiffrée, le catalogue de quincaillerie et une première notice de montage, une image par étape, sont publiés dans la même forme que thyra. Le réservoir de 40 L, les 6 gamelles, la carte, la batterie et le bloc d’eau y ont leur place.
+**Objectif.** Le propriétaire fabrique lui-même toutes les pièces à découper du distributeur, à partir de panneaux et de feuilles du commerce : quoi acheter, comment placer les pièces sur chaque panneau, puis comment tracer, couper, creuser et percer, une image par étape. La notice part de ces matières brutes, et non plus de pièces déjà découpées. Le coût de la structure est affiné : panneaux entiers et chutes, quincaillerie et outils, comparés au prix d’un atelier.
 
 **Bloquée par.**
 
-- **choix-doseur** — le doseur, la pesée et le bec à dessiner ne sont pas encore choisis.
-- **carte-electronique** — la taille de la carte et la place de ses connecteurs ne sont pas encore fixées.
+- **plans-distributeur** — les pièces à découper et leurs cotes ne sont pas encore publiées.
 
-**À trancher au grilling.** La place des 6 gamelles autour du bec, et leur hauteur pour des chats ou de grands chiens.
+**À trancher au grilling.** Les outils déjà disponibles et ceux à acheter ou à louer ; les pièces trop difficiles à couper à la maison, comme les anneaux et les creux de faible profondeur.
 
 **Hors périmètre.**
 
-- La notice définitive → `guide-montage`.
-- L’eau raccordée au robinet → Plus tard.
+- Les pièces imprimées en 3D, déjà prévues à la maison.
+- La cuve en inox, qui reste sur devis.
+- Les corrections demandées par l’essai → `guide-montage`.
 
 ## Ensuite : Banc d’essai
 
-**État.** Bloquée : il reste **plans-distributeur** (1 sur 2).
+**État.** Bloquée : il reste **decoupe-maison** (1 sur 3).
 
 **Nom.** `banc-essai`
 
@@ -47,6 +48,7 @@ Eumaios, le distributeur de croquettes automatique d’ArgOS. Il ne nourrit aucu
 
 - **carte-electronique** — l’essai se fait avec la vraie carte.
 - **plans-distributeur** — les pièces à essayer ne sont pas encore dessinées.
+- **decoupe-maison** — le bois du bloc à essayer se coupe avec ce guide.
 
 **À trancher au grilling.** La précision acceptable et le nombre de portions à réussir d’affilée.
 

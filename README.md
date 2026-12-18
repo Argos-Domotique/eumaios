@@ -8,11 +8,11 @@ Le nom vient du grec *Εὔμαιος* : Eumée est le serviteur fidèle d’Uly
 
 <!-- sync:avancement-feuille-de-route -->
 <p align="center">
-  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="docs/img/avancement-feuille-de-route.svg" alt="Feuille de route : 22 % (2 versions livrées sur 9, 7 restantes)" width="760" /></a>
+  <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="docs/img/avancement-feuille-de-route.svg" alt="Feuille de route : 30 % (3 versions livrées sur 10, 7 restantes)" width="760" /></a>
 </p>
 <p align="center">
   <b>Ouvrable maintenant</b><br />
-  Plans du distributeur <i>(Prochaine)</i>
+  Découper les pièces soi-même <i>(Prochaine)</i>
 </p>
 <p align="center">
   <a href="docs/dev/feuille-de-route/feuille-de-route-dev.md"><img src="https://img.shields.io/badge/ouvrables-1-1b6b3a?style=for-the-badge" alt="1 versions ouvrables" /></a>
@@ -23,7 +23,7 @@ Le nom vient du grec *Εὔμαιος* : Eumée est le serviteur fidèle d’Uly
 
 ## Où en est le projet
 
-Rien n’est encore construit ni essayé. Le doseur et les composants sont choisis sur dossier : une roue à palettes souples, expliquée et chiffrée sur la page [Choix du doseur et des composants](https://argos-domotique.github.io/eumaios/docs/distributeur/choix-du-doseur). La carte électronique est dessinée : son [schéma](https://argos-domotique.github.io/eumaios/docs/distributeur/schema-electronique), ses fichiers, son devis et sa [commande pas à pas](https://argos-domotique.github.io/eumaios/docs/distributeur/cartes-electroniques) sont publiés, mais ne la commandez pas avant le banc d’essai. La prochaine version dessine les plans du distributeur.
+Rien n’est encore construit ni essayé. Le doseur et les composants sont choisis sur dossier : une roue à palettes souples, expliquée et chiffrée sur la page [Choix du doseur et des composants](https://argos-domotique.github.io/eumaios/docs/distributeur/choix-du-doseur). La carte électronique est dessinée : son [schéma](https://argos-domotique.github.io/eumaios/docs/distributeur/schema-electronique), ses fichiers, son devis et sa [commande pas à pas](https://argos-domotique.github.io/eumaios/docs/distributeur/cartes-electroniques) sont publiés, mais ne la commandez pas avant le banc d’essai. Le distributeur entier est dessiné : la [vue 3D](https://argos-domotique.github.io/eumaios/docs/distributeur/vue-3d) montre ses pièces, sa place et un calcul de stabilité. Les [plans](https://argos-domotique.github.io/eumaios/docs/distributeur/plans), la [liste des pièces chiffrée](https://argos-domotique.github.io/eumaios/docs/distributeur/liste-des-pieces) et la [notice de montage](https://argos-domotique.github.io/eumaios/docs/distributeur/monter-le-distributeur) sont publiés.
 
 ## Le distributeur en bref
 
@@ -36,7 +36,7 @@ Rien n’est encore construit ni essayé. Le doseur et les composants sont chois
 | Doseur | Une roue à palettes souples, à éprouver au banc d’essai |
 | Portions | Pesées, réglées en grammes pour chaque gamelle |
 | Repas | 2 par jour par défaut, réglables de 1 à 6 |
-| Eau | Un bloc séparé, bidon de 10 L rempli à la main |
+| Eau | Dans le même meuble, à part des croquettes : bidon de 10 L rempli à la main |
 | Énergie | Prise de courant et batterie de secours |
 | Électronique | Une carte à commander assemblée chez JLCPCB |
 | Réglages | Depuis un téléphone, sur le Wi-Fi de la maison, sans internet |

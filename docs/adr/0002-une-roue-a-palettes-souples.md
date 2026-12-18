@@ -6,6 +6,8 @@ On retient une roue à palettes souples : une palette plie quand une croquette s
 
 La grosse vis réversible, avec une lèvre souple à l’entrée, reste le repli, sur la même fixation et le même moteur si possible.
 
+> **Précisé le 18 décembre 2026 (`plans-distributeur`)** : le moteur peut rester, pas la fixation. La vis demanderait un nouveau carter, un châssis à sa mesure et environ 7 cm de hauteur en plus. Détail : page « Vue 3D ».
+
 Le prix à payer : les palettes sont une pièce d’usure, en silicone alimentaire (une plaque à environ 32 € permet d’en découper plusieurs jeux), et une roue lâche les croquettes par paquets. Elle doit donc ralentir et s’arrêter un peu avant le poids voulu.
 
 Aucune source ne prouve l’un ou l’autre avec des croquettes de 20 mm. Décidé sur dossier au grilling du 15 décembre 2026 ; à éprouver au `banc-essai`. Sources : `docs/dev/recherches/doseurs-et-croquettes.md`.

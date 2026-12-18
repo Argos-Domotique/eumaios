@@ -3,12 +3,75 @@ sidebar_position: 4
 title: Liste des pièces chiffrée
 ---
 
+import {CoutImpression, CoutSecondeDecoupe, LongueurDuBec, PoidsImprime} from '@site/src/components/ChiffresDuModele';
+import ListePieces, {TotauxPieces} from '@site/src/components/ListePieces';
+
 # Liste des pièces chiffrée
 
-Tout ce qu’il faut commander pour construire le distributeur, avec le prix et le vendeur de chaque article.
+Tout ce qu’il faut commander pour construire le distributeur, avec le prix, sa date et le vendeur de chaque article.
 
-:::info[À venir]
+:::warning[Ne commandez rien encore]
 
-La liste arrivera avec les plans. Ne commandez rien avant.
+Le distributeur n’a été ni construit ni essayé. Les pièces peuvent changer après le banc d’essai.
 
 :::
+
+## Combien ça coûte
+
+<TotauxPieces />
+
+- **Le distributeur complet** comprend les cartes électroniques. Le prix de la cuve en inox manque : elle se fait sur devis. À titre de repère, les cuves à entonnoir au prix publié coûtent [370 à 399 €](./choix-du-doseur.mdx), hors livraison et hors découpe.
+- **Le bloc de dosage seul** réunit le doseur, la pesée et le bec. Pour le faire tourner, il faut en plus la carte, son alimentation et ses cordons, comptés dans le distributeur complet.
+- **Pas encore comptés**, car à choisir au banc d’essai : la pièce qui relie le moteur du bec à son pignon, les fixations du palonnier et de l’entraîneur sur leurs axes, et les rallonges des [cordons trop courts](./vue-3d.mdx#devant).
+- **Les outils** sont à part, hors des totaux. Parmi eux, l’imprimante 3D, une Sovol SV08 de 423 à 599 €.
+
+### Pourquoi le repère est dépassé
+
+Le repère de 1 200 € était une première idée du budget, pas un plafond. Trois postes l’emportent :
+
+- **La découpe du bois.** Un atelier demande un minimum par commande, même pour peu de pièces.
+- **Les cartes électroniques.** Le fabricant en assemble deux au moins.
+- **Les livraisons.** Les articles viennent de nombreux vendeurs.
+
+Pour payer moins, on peut couper soi-même les panneaux droits.
+
+## Les pièces imprimées
+
+Elles s’impriment **à la maison**, sur une imprimante dont le plateau mesure au moins 350 × 350 mm : le bec fait <LongueurDuBec /> de long. Nous retenons la Sovol SV08, 350 × 350 × 345 mm. Elle est ouverte, ce qui suffit pour le PETG.
+
+Toutes les pièces sortent d’**une seule bobine** de PETG approuvé contact alimentaire : elles pèsent environ <PoidsImprime />. La liste compte le filament, le courant de l’imprimante et la livraison du filament, soit <CoutImpression />. Sculpteo demandait 1 524,05 € TTC pour les mêmes fichiers, le 18 décembre 2026. Rien n’a été commandé ni payé.
+
+**Avant d’imprimer**, il faut la déclaration de conformité du filament : la demande est prête sur la page [Choix du doseur](./choix-du-doseur.mdx#la-demande-à-envoyer-à-fillamentum). Une pièce imprimée garde de fines stries entre ses couches : elle se lave souvent et se réimprime dès qu’elle s’use.
+
+**Le bois reste estimé.** Aucun atelier trouvé ne chiffre en ligne la découpe de nos fichiers. Les ateliers répondent sous 24 à 48 heures à une demande envoyée par formulaire ou par courriel, avec le fichier [decoupe-bois.zip](pathname:///distributeur/fabrication/decoupe-bois.zip). Cette demande reste à faire.
+
+## Le distributeur complet
+
+<ListePieces liste="distributeur" />
+
+[Télécharger cette liste (CSV)](pathname:///distributeur/pieces-distributeur.csv)
+
+## Le bloc de dosage seul
+
+À commander d’abord : il se monte et s’essaie avant le reste. Ces pièces sont déjà dans la liste complète ; ne les achetez pas deux fois.
+
+**Commander en deux fois coûte plus cher.** Le total du distributeur complet suppose une seule commande. Le bloc à part demande une deuxième découpe et un deuxième transport à l’atelier, soit <CoutSecondeDecoupe /> (estimé), et d’autres livraisons chez les vendeurs communs aux deux listes. C’est le prix pour essayer avant d’acheter le reste.
+
+<ListePieces liste="bloc" />
+
+[Télécharger cette liste (CSV)](pathname:///distributeur/pieces-bloc-de-dosage.csv)
+
+<details>
+<summary>Lire les prix et les quantités</summary>
+
+- **Relevé** : lu sur le site du vendeur, à la date indiquée. Il a pu changer depuis.
+- **Devis** : calculé par le fabricant pour nos fichiers, avant paiement.
+- **Le filament** est compté au poids des pièces, en bobines entières, avec 15 % pour les supports. Le temps d’impression, donc le courant, est estimé à 12 cm³ par heure et 200 W.
+- **Estimé** : aucun prix public trouvé. C’est notre ordre de grandeur, souvent une fourchette.
+- **Sans prix** : la ligne est surlignée et le total dit « partiel ». Elle n’est jamais comptée à zéro.
+- **Les vis** s’achètent par lots entiers. Le repère d’une ligne mène à sa fiche du [catalogue de quincaillerie](./catalogue-de-quincaillerie.mdx).
+- **Le bois** est compté à la surface, avec 15 % de chutes. La [page des plans](./plans.mdx) donne chaque panneau.
+- **Les vis du bois** sont comptées une par une dans la [notice de montage](./monter-le-distributeur.mdx). Les quantités de colle, de peinture et de vernis sont estimées.
+- **Les cordons** listés seront trop courts par endroits : il faudra les rallonger, ou en choisir d’autres au montage.
+
+</details>

@@ -45,6 +45,7 @@ roles:
     paths:
       - composants/
       - electronique/
+      - modele/
   agent-adapter:
     paths:
       - AGENTS.md

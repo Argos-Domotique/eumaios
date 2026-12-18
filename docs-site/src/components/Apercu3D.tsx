@@ -1,0 +1,107 @@
+import {useEffect, useRef, useState, type ReactNode} from 'react';
+import BrowserOnly from '@docusaurus/BrowserOnly';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+import Fenetre from './Fenetre';
+import {cadrer, chargerGlbUneFois as charger, copierNoeud, nouveauSoleil, ouvrirScene, type Donnees} from './scene3D';
+import styles from './apercu3D.module.css';
+
+type Props = {
+  /** Chemin du .glb sous static/, ex. « /distributeur/distributeur.glb ». */
+  src: string;
+  titre: string;
+  /** Le nœud à montrer, choisi sur ses extras : le premier qui convient. */
+  garder: (donnees: Donnees) => boolean;
+  onFermer: () => void;
+  /** La fiche, à côté de la vue. */
+  children?: ReactNode;
+};
+
+// Porté de thyra.
+
+/** La vue tournante d’un seul exemplaire. Elle tourne seule jusqu’au premier geste ;
+ *  ensuite on la tourne (glisser), la zoome (molette) et la déplace (clic droit)
+ *  comme la vue 3D. */
+function Vue({url, garder}: {url: string; garder: Props['garder']}): ReactNode {
+  const canevas = useRef<HTMLCanvasElement>(null);
+  const [etat, setEtat] = useState<string | null>('Chargement de la vue 3D…');
+
+  useEffect(() => {
+    const element = canevas.current;
+    if (!element) return undefined;
+    let abandon = false;
+    let nettoyer = () => {};
+
+    (async () => {
+      const vue = await ouvrirScene(element);
+      if (abandon) {
+        vue.nettoyer();
+        return;
+      }
+      const {THREE, renderer, scene, controles, ajuster} = vue;
+      scene.add(nouveauSoleil(THREE));
+      nettoyer = () => {
+        renderer.setAnimationLoop(null);
+        vue.nettoyer();
+      };
+      try {
+        const gltf = await charger(url);
+        if (abandon) return;
+        const copie = copierNoeud(gltf, garder);
+        if (!copie) {
+          setEtat('Rien à montrer dans la vue 3D.');
+          return;
+        }
+        scene.add(copie);
+        cadrer(vue, copie, [0.55, 0.4, 0.75], 1.4);
+        controles.autoRotate = true;
+        controles.autoRotateSpeed = 3;
+        renderer.setAnimationLoop(() => controles.update());
+        controles.addEventListener('start', () => {
+          controles.autoRotate = false;
+          renderer.setAnimationLoop(null);
+        });
+        setEtat(null);
+        ajuster();
+      } catch {
+        if (!abandon) setEtat('La vue 3D n’a pas pu être chargée.');
+      }
+    })();
+
+    return () => {
+      abandon = true;
+      nettoyer();
+    };
+    // garder est choisi à l’ouverture : la fenêtre se remonte pour un autre choix.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [url]);
+
+  return (
+    <div className={styles.cadre}>
+      <canvas ref={canevas} className={styles.canevas} />
+      {etat && <div className={styles.etat}>{etat}</div>}
+    </div>
+  );
+}
+
+/**
+ * Une fenêtre qui montre en 3D une partie d’un .glb : le premier nœud que
+ * `garder` choisit sur ses extras (une pièce du distributeur, un article
+ * du catalogue), seul et en grand, avec sa fiche à côté. Échap, la croix ou un
+ * clic hors de la fenêtre la ferment.
+ */
+export default function Apercu3D({src, titre, garder, onFermer, children}: Props): ReactNode {
+  const url = useBaseUrl(src);
+  return (
+    <BrowserOnly>
+      {() => (
+        <Fenetre titre={titre} onFermer={onFermer} className={styles.fenetre}>
+          <div className={styles.contenu}>
+            <Vue url={url} garder={garder} />
+            {children}
+          </div>
+        </Fenetre>
+      )}
+    </BrowserOnly>
+  );
+}

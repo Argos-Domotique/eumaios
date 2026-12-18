@@ -49,6 +49,41 @@ export type Matiere = {
   aConfirmer: string;
 };
 
+/** Une cuve comparée pour le réservoir ; `prixEur: null` : sur devis. */
+export type Reservoir = {
+  reference: string;
+  vendeur: string;
+  lien: string;
+  date: string;
+  prixEur: number | null;
+  prixNote: string;
+  cotes: string;
+  fond: string;
+  sortie: string;
+  declare: string;
+  declaration?: string;
+  avis: string;
+  role: 'retenu' | 'repli' | 'ecarte';
+};
+
+/** Ce qui se pose sur le socle ; `masse: null` : non trouvée. */
+export type ArticleSocle = {
+  id: string;
+  fonction: string;
+  quantite: number;
+  reference: string;
+  vendeur: string;
+  lien: string;
+  date: string;
+  prixEur: number;
+  cotes: string;
+  masse: string | null;
+  declare: string;
+  note: string;
+};
+
+export const socle = donnees.socle as ArticleSocle[];
+export const reservoirs = donnees.reservoirs as Reservoir[];
 export const composants = donnees.composants as Composant[];
 export const livraisons = donnees.livraisons as Livraison[];
 export const matieres = donnees.matieres as Matiere[];

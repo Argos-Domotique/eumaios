@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600">
+<title>Étape 6.1 : Visser le moteur du bec</title>
+<rect width="1000" height="600" fill="#ffffff"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path class="posee" stroke="#8a9099" stroke-width="0.8" d="M224.9 417.3 L244.5 427.4 L266.4 437.5 L289.9 446.9 L314.9 455.8 L341.8 464 L369.9 471.6 L399.5 478.3 L430.3 484.1 L462 489.3 L494.7 493.3 L528.2 496.3 L562.1 498.2 L596.6 498.8 L630.7 498.5 L664.9 497.3 L698.8 494.8 L732 491.2 L764.7 486.6 L775.1 484.8M224.9 377.1 L244.5 387.1 L266.4 397.2 L289.9 406.6 L314.9 415.5 L341.8 423.7 L369.9 431.4 L399.5 438.1 L430.3 443.9 L462 449.1 L494.7 453 L528.2 455.8 L562.1 457.9 L596.6 458.5 L630.7 458.2 L664.9 457 L698.8 454.2 L732 450.9 L764.7 446.3 L775.1 444.4M224.9 267.9 L248.1 273.6M248.1 273.6 L248.1 35M248.1 273.6 L302.7 221.7M302.7 221.7 L302.7 35M347 92.7 L347 36.8M347 92.7 L349.7 95.4 L352.2 98.2 L374.4 120.4 L376.9 122.6 L379.3 125 L381.8 127.1M347 36.8 L348.9 35M347 36.8 L682.6 116.2M353.1 35.9 L354.1 35M353.1 35.9 L680.5 113.4M381.8 127.1 L405.3 148.2 L427.5 166.2 L448.6 180.8 L469 193.1 L489.2 202.2 L508.7 208.9 L528.2 212.9 L547.8 214.7 L567.9 213.8 L588.6 210.8 L610 205 L632.9 196.7 L657 185.7 L682.6 172M381.8 127.1 L485.2 224.2M385.8 35 L688.1 106.4M384.8 35 L384.8 43.2M451.6 349.9 L455 352 L459.9 354.2 L466.3 355.4 L473.6 356 L477.3 355.7M457.7 219.6 L457.7 215.3M460.8 201.3 L458.7 207.4 L457.7 215.3M461.4 354.5 L464.5 353.9M567.3 287.6 L585.3 289.2 L603.6 289.8 L622.2 289.2 L640.5 287.6 L657.9 284.9 L674.1 281.5 L689 277 L701.2 272.4M567.3 282.2 L585.3 284 L603.6 284.6 L622.2 284 L640.5 282.2 L657.9 279.7 L674.1 276 L689 271.5 L701.2 267.2M567.3 266.6 L582.8 268.4 L599 269.3 L615.5 269.3 L631.7 267.8 L646.9 265.7 L661.3 262.3 L674.4 258 L685.7 253.5 L695.1 248.3 L701.2 244.3M680.5 113.4 L699.7 95.4M682.6 172 L682.6 116.2M682.6 116.2 L701.2 98.8M699.7 95.4 L701.2 95.7M701.2 380.7 L701.2 35M701.2 380.7 L728.4 387.1M701.2 184.5 L699.7 183.9 L698.5 183 L697.3 182.4 L694.8 180.5 L693.3 179.9 L690.9 178.1 L689.3 177.2 L688.1 176.3 L686.9 175.1 L685.4 174.1 L684.1 173.2 L682.6 172M728.4 387.1 L728.4 35M728.4 387.1 L775.1 343"/>
+<path class="etape" stroke="#d9480f" stroke-width="1.7" d="M408 344.7 L408 312.7M408 344.7 L431.2 350.2M408 312.7 L413.5 307.5M408 312.7 L431.2 318.2M413.5 313.9 L413.5 307.2M413.5 313.9 L559.7 348.4M413.5 307.2 L432.4 289.2M413.5 307.2 L559.7 341.6M419.3 302.3 L419.9 303.5 L422.7 305 L426.6 305 L430 304.4 L430.6 304.1 L431.2 303.5M419.9 303.5 L419.9 301.1M431.2 350.2 L431.2 318.2M431.2 350.2 L435.8 345.9M431.2 303.5 L431.8 302.3M431.8 302.3 L431.2 301.1 L428.4 299.5 L424.5 299.2 L421.1 300.2 L420.5 300.5 L419.9 301.1M432.4 345.3 L432.4 243.4M432.4 345.3 L540.7 370.9M432.4 243.4 L459.3 218.1M432.4 243.4 L540.7 269M459.3 218.1 L567.3 243.7M464.5 355.1 L464.5 352.9M540.7 370.9 L540.7 269M540.7 370.9 L542 369.4M540.7 337.1 L567.3 312.1M540.7 269 L567.3 243.7M542 376.4 L542 344.4M542 376.4 L565.1 381.9M542 344.4 L565.1 349.9M554.5 334.3 L554.8 335.2 L555.4 335.9 L558.1 337.1 L561.8 337.1 L565.1 336.5 L566.4 335.5M559.7 348.4 L559.7 341.6M559.7 348.4 L586.5 323M559.7 341.6 L586.5 316.3M565.1 381.9 L565.1 349.9M565.1 381.9 L592 356.6M565.1 349.9 L592 324.6M566.4 342.3 L566.4 335.5M567 334.3 L566.4 332.8 L564.5 331.9 L561.5 331.3 L560.3 331.3 L556.9 331.9 L554.8 333.1 L554.5 333.7 L554.5 334.3M567.3 312.1 L567.3 243.7M567.3 312.1 L586.5 316.3M568.2 321.2 L568.5 322.4 L569.1 323 L571.9 324 L575.5 324.3 L578.9 323.3 L579.8 322.7M579.8 329.4 L579.8 322.7M580.7 321.2 L580.1 320 L578.3 319.1 L575.2 318.5 L574 318.5 L570.3 319.1 L568.5 320.3 L568.2 320.9 L568.2 321.2M586.5 323 L586.5 316.3M586.5 323 L592 324.6M592 356.6 L592 324.6"/>
+</g>
+<g class="visserie" stroke="#1864ab" fill="none" stroke-linecap="round">
+<path class="axe" d="M425.6 272.3 L425.6 302.3" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M425.6 272.3 L425.6 285.3" stroke-width="2"/>
+<circle cx="425.6" cy="272.3" r="4" fill="#1864ab"/>
+<path class="axe" d="M439.2 259.4 L439.2 289.4" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M439.2 259.4 L439.2 272.4" stroke-width="2"/>
+<circle cx="439.2" cy="259.4" r="4" fill="#1864ab"/>
+<path class="axe" d="M560.7 304.2 L560.7 334.2" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M560.7 304.2 L560.7 317.2" stroke-width="2"/>
+<circle cx="560.7" cy="304.2" r="4" fill="#1864ab"/>
+<path class="axe" d="M574.3 291.3 L574.3 321.3" stroke-width="0.7" stroke-dasharray="2 2"/>
+<path d="M574.3 291.3 L574.3 304.3" stroke-width="2"/>
+<circle cx="574.3" cy="291.3" r="4" fill="#1864ab"/>
+</g>
+<defs><marker id="fleche-cote" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#7048e8"/></marker></defs>
+<g class="cotes" font-family="sans-serif">
+<g class="cote" data-numero="1">
+<path d="M604.2 220.6 L473.2 344.5" stroke="#7048e8" stroke-width="1.3" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<circle cx="538.7" cy="282.5" r="10" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="538.7" y="283" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#7048e8">1</text>
+</g>
+<g class="cote" data-numero="2">
+<path d="M565.2 382 L565.2 349.7" stroke="#7048e8" stroke-width="1.3" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<circle cx="565.2" cy="365.9" r="10" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="565.2" y="366.4" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#7048e8">2</text>
+</g>
+<g class="cote" data-numero="3">
+<path d="M425.6 302.3 L560.7 334.2" stroke="#7048e8" stroke-width="1.3" fill="none" marker-start="url(#fleche-cote)" marker-end="url(#fleche-cote)"/>
+<circle cx="493.1" cy="318.2" r="10" fill="#ffffff" stroke="#7048e8" stroke-width="1.3"/>
+<text x="493.1" y="318.7" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#7048e8">3</text>
+</g>
+</g>
+<g class="reperes" font-family="sans-serif" font-size="13" font-weight="600" fill="#1864ab" dominant-baseline="middle">
+<path class="renvoi" d="M184 265.8 L425.6 272.3M184 265.8 L439.2 259.4" stroke="#1864ab" stroke-width="0.5" stroke-opacity="0.6" fill="none"/>
+<text x="180" y="265.8" text-anchor="end">2 × VIS-BOIS-3,5x20</text>
+<path class="renvoi" d="M816 297.8 L560.7 304.2M816 297.8 L574.3 291.3" stroke="#1864ab" stroke-width="0.5" stroke-opacity="0.6" fill="none"/>
+<text x="820" y="297.8" text-anchor="start">2 × VIS-BOIS-3,5x20</text>
+</g>
+</svg>

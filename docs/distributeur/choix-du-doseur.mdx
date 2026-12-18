@@ -4,7 +4,8 @@ title: Choix du doseur et des composants
 ---
 
 import TableauComposants from '@site/src/components/TableauComposants';
-import {TableauImpression, TableauMatieres, tarifBas, tarifHaut} from '@site/src/components/TableauMatieres';
+import {TableauImpression, TableauMatieres} from '@site/src/components/TableauMatieres';
+import TableauReservoirs from '@site/src/components/TableauReservoirs';
 import {ListeFiches, TableauCarte, TableauEcarts, TableauPlans} from '@site/src/components/TableauTechnique';
 
 # Choix du doseur et des composants
@@ -79,7 +80,7 @@ Ce qu’elle coûte : ses palettes s’usent. Une plaque de silicone alimentaire
 
 ### Pourquoi garder la vis en repli
 
-Un bricoleur a réglé ses blocages en la faisant aller et venir et en ajoutant une lèvre souple. Elle est prévue sur la même fixation et avec le même moteur, si possible, pour ne pas tout redessiner.
+Un bricoleur a réglé ses blocages en la faisant aller et venir et en ajoutant une lèvre souple. Elle garderait le même moteur, la même pesée et le même bec. Mais elle **n’a pas sa place** dans le meuble dessiné : il faudrait un autre carter et environ 7 cm de hauteur en plus ([ce qui changerait](./vue-3d.mdx#si-un-composant-est-remplacé)).
 
 ## Vos croquettes conviennent-elles ?
 
@@ -203,7 +204,7 @@ Ce que ces valeurs imposent, pour une puce ESP32-S3 dont les entrées n’accept
 
 Ce que les plans doivent respecter en plus des cotes :
 
-- **Les gamelles en arc de cercle devant le module**, dos au mur : 6 positions pour le bec, espacées de 36° au plus, pour tenir dans un demi-tour.
+- **Les six gamelles autour du bec**, devant et sur les côtés : une tous les 52°, soit 260° en tout. Le servomoteur en permet 270.
 - **Moins de 1 kg sur le capteur de poids** : le bac, les croquettes et le choc de leur chute, ensemble. Au-delà, il faut le CZL635 de 5 kg, moins précis.
 - **La place des connecteurs, des câbles et du démontage.** Le bloc secteur reste dehors.
 
@@ -247,15 +248,15 @@ Les règles européennes citées ici visent les aliments **pour humains**. Nous 
 
 <TableauMatieres />
 
-**Le point à éclaircir avant de commander.** Sculpteo et Oceanz ont essayé leur PA12 pour un contact court, **sans stockage long ensuite**. Cela convient au bac de la pesée et au bec, que les croquettes traversent. Dans la roue et son carter, elles peuvent attendre plusieurs jours entre deux remplissages : le fabricant doit dire si c’est couvert.
+**Le point à éclaircir avant d’imprimer.** Les pièces s’impriment à la maison, en PETG, fil après fil. La déclaration du filament ne couvre pas la pièce imprimée : entre les couches restent de fines stries, où la graisse des croquettes peut s’accrocher. Cela gêne peu dans le bac de la pesée et le bec, que les croquettes traversent. Dans la roue et son carter, elles peuvent attendre plusieurs jours entre deux remplissages. Il faudra laver ces pièces souvent, et les réimprimer dès qu’elles s’usent.
 
 ### Le silicone des palettes
 
 Nous retenons la plaque de **2 mm, 40 Shore A** (souple) de Persicaner, en Autriche : 106,21 € TTC le m², soit **environ 32 €** pour une coupe de 1 200 × 250 mm. Avec des palettes de 80 × 50 mm, on en tire jusqu’à 72, soit 12 jeux de 6 : de quoi remplacer cette pièce d’usure. L’épaisseur et la dureté restent à choisir au banc d’essai.
 
-### Le réservoir : ce qu’il doit respecter
+### Le réservoir
 
-Le modèle sera choisi avec les plans. Il devra :
+Nous retenons **une cuve en inox à entonnoir**, la trémie ITRMG 50 de Fût INOX, à faire adapter. **Sa garantie écrite reste à obtenir.** Un réservoir doit :
 
 - être **vendu pour le contact alimentaire**, couvercle compris ;
 - avoir une **déclaration de conformité** aux règlements 1935/2004 et, pour un plastique, 10/2011 ;
@@ -263,54 +264,63 @@ Le modèle sera choisi avec les plans. Il devra :
 - garder cette garantie si on le **perce ou le découpe** : sinon, n’ajouter que des pièces elles-mêmes déclarées ;
 - se **vider et se laver** entièrement.
 
-Un bac « pour croquettes » ou « alimentaire » sans déclaration ne remplit pas cette exigence.
+Il doit aussi **finir en entonnoir** : une pente de plus de 58° et une sortie de 140 à 180 mm, pour que les croquettes descendent seules.
+
+<TableauReservoirs />
+
+**Pourquoi pas du plastique ?** Aucune cuve trouvée n’a à la fois l’entonnoir et la garantie écrite. Le seul fût avec une vraie déclaration a un fond plat, et le découper la ferait tomber.
+
+**Pourquoi celle-ci ?** Elle a déjà la pente et le diamètre voulus, et son fabricant accepte une autre sortie. Il reste à obtenir de lui :
+
+- **un prix** : il n’en publie pas. Une cuve de 40 L à fond plat, du même vendeur et du même diamètre, coûte déjà 683 € TTC. Cela pèserait lourd sur le repère de 1 200 € pour tout le distributeur ;
+- **une sortie de 140 mm**, bord lisse, sans raccord, au lieu d’environ 50 mm ;
+- **une hauteur de 438 mm**, pour 40 L au lieu de 50. Plus haute, le sac se verserait au-dessus de 1,30 m ;
+- **deux anses** sous le bord, et son **couvercle posé**, percé de 30 mm au milieu pour le capteur de niveau ;
+- **une déclaration écrite** pour l’inox au contact des aliments : sa page dit seulement « alimentaire ». En France, l’inox suit l’[arrêté du 13 janvier 1976](https://www.economie.gouv.fr/dgccrf/acier-et-acier-inoxydable-hors-emballage-fiche-ndeg5).
+
+**Si le fabricant refuse**, la cuve de Polsinelli la remplace, recoupée en haut et en bas par un métallier. Elle est plus étroite : le sac se verserait environ 3 cm plus haut, vers 1,33 m (calculé). L’anneau qui la porte serait à redessiner.
+
+Rien n’a été demandé ni commandé.
 
 ### Le prix des pièces imprimées
 
-:::note[Une estimation, pas un devis]
+:::note[Une estimation, avant les plans]
 
-Les pièces ne sont pas dessinées. Nous avons compté des **formes simples de la même taille**, pleines, sans leurs ouvertures ni leurs fixations. Le vrai prix viendra de Sculpteo, une fois les plans faits.
+Avant les plans, nous avons compté des **formes simples de la même taille**, pleines, sans leurs ouvertures ni leurs fixations. Les pièces sont dessinées depuis : leur volume est comparé à cette estimation sur la page [Vue 3D](./vue-3d.mdx#les-pièces-à-imprimer), et la [liste des pièces](./liste-des-pieces.mdx) chiffre les pièces dessinées.
 
 :::
 
 <TableauImpression />
 
-**Le calcul** : volume de matière × prix au cm³, de {tarifBas} à {tarifHaut} TTC.
+**Le calcul** : volume de matière × 1,27 g/cm³ × prix du filament, de [29,65 € le kilo](https://filament2print.com/fr/pet-petg-cpe/1171-petg-premium.html) pour le PETG Premium de Fillamentum à [environ 34 € le kilo](https://befr.rs-online.com/web/p/3d-printing-materials/0635150) pour celui de Nanovia, relevés le 18 décembre 2026. Le courant de l’imprimante et la livraison du filament sont comptés dans la liste des pièces ; l’imprimante, une Sovol SV08, est un outil à part.
 
-- **{tarifBas}** : [47 € pour une pièce de 100 cm³](https://imprimakers.com/fr/commander-impression-3d-en-ligne/) en PA12 **ordinaire**, chez un service espagnol. L’alimentaire poli coûtera sans doute plus.
-- **{tarifHaut}** : le haut de la fourchette d’un [guide français](https://www.gsun3d-france.com/post/combien-co%C3%BBte-quel-est-le-prix-d-une-impression-3d-en-ligne-d%C3%A9cryptage-complet-pour-particuliers) pour ce procédé. Un [comparatif de novembre 2026](https://3dprintpick.com/sls-3d-printing-service) donne un ordre de grandeur voisin pour un PA12 alimentaire : 36,41 $ pour 22,5 cm³, soit 1,62 $ par cm³, hors livraison.
+**Pourquoi pas un service d’impression ?** Sculpteo a chiffré les pièces dessinées le 18 décembre 2026 : 1 524,05 € TTC, en PA12 alimentaire lissé. Imprimées à la maison, elles coûtent environ 40 € de filament, de courant et de port. L’imprimante elle-même coûte moins que ce devis, et reste pour les pièces de rechange.
 
-Sculpteo ne publie pas de prix au cm³ que nous ayons pu lire. Ces pièces pèsent le plus lourd dans l’écart au budget : les alléger sera un objectif des plans.
+### La demande à envoyer à Fillamentum
 
-### La demande à envoyer à Sculpteo
+À envoyer **avant d’imprimer**, au fabricant du filament. Le bouton en haut à droite du cadre copie le texte. Rien n’a été envoyé.
 
-À envoyer **avant toute commande**, à l’adresse de leur fiche technique : contact@sculpteo.com. Le bouton en haut à droite du cadre copie le texte. Rien n’a été envoyé.
-
-```text title="Objet : PA12 alimentaire bleu – déclaration de conformité et prix"
+```text title="Objet : PETG Premium – déclaration de conformité pour le contact alimentaire"
 Bonjour,
 
 Je prépare un distributeur de croquettes pour chiens et chats, à usage
-domestique. Quatre pièces toucheraient les croquettes. Je pense les faire
-imprimer dans votre PA12 alimentaire bleu (Food Grade PA12 Blue), poli.
+domestique. Six pièces toucheraient les croquettes. Je pense les imprimer
+moi-même, par dépôt de fil, dans votre PETG Premium.
 
 L'usage prévu :
 - croquettes sèches et grasses, à température ambiante ;
-- contact de quelques minutes pour le bac de pesée et le bec ;
+- contact de quelques minutes pour le bac de pesée, l'entonnoir et le bec ;
 - contact de plusieurs jours pour la roue et son carter, où les croquettes
   attendent entre deux repas ;
 - lavage à l'eau tiède et au liquide vaisselle, au moins une fois par mois.
 
-Avant de commander, pourriez-vous :
+Avant d'imprimer, pourriez-vous :
 1. m'envoyer la déclaration de conformité en cours de validité (règlements
-   CE 1935/2004, UE 10/2011 et CE 2023/2006) ;
-2. me dire si elle couvre la pièce finie et polie, ou seulement la poudre ;
-3. me confirmer qu'elle couvre un contact de plusieurs jours avec un aliment
-   sec et gras : votre fiche cite l'essai OM3, sans stockage long ensuite ;
-4. me dire si le polissage à la vapeur est conseillé pour cet usage, et s'il
-   est couvert par la même déclaration ;
-5. me donner un ordre de prix TTC, livraison en France comprise, pour quatre
-   pièces d'environ 64, 109, 113 et 159 cm³ de matière, une de chaque ?
-   La plus grande tient dans 140 x 140 x 260 mm. Les fichiers suivront.
+   CE 1935/2004 et UE 10/2011), et me dire quelles couleurs elle couvre ;
+2. me confirmer qu'elle couvre un contact de plusieurs jours avec un aliment
+   sec et gras ;
+3. me dire les conditions d'impression qu'elle suppose : température, buse,
+   et ce qui ne doit pas toucher le filament ?
 
 Merci d'avance.
 ```

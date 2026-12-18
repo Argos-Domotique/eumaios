@@ -1,0 +1,253 @@
+{
+  "source": "modele/parametres.py",
+  "avertissement": "Distributeur ni construit ni essayé. Poids et stabilité : des estimations.",
+  "encombrement_mm": {
+    "largeur": 900,
+    "longueur": 1370,
+    "hauteur": 1323
+  },
+  "remplissage_mm": {
+    "hauteur": 1293,
+    "repere": 1300
+  },
+  "poids_kg": {
+    "vide": 65,
+    "croquettes": 14,
+    "eau": 10,
+    "plein": 89
+  },
+  "volumes_l": {
+    "reservoir": 40.2,
+    "bidon": 11.1
+  },
+  "reservoir": {
+    "diametre_mm": 400,
+    "hauteur_mm": 438,
+    "sortie_mm": 140,
+    "pente_deg": 60
+  },
+  "cable": {
+    "bloc_m": 1.5,
+    "rallonge_m": 2.0,
+    "dans_le_meuble_m": 1.24,
+    "portee_m": 2.26,
+    "prise_m": 2.0,
+    "puissance_w": 47.1,
+    "courant_a": 2.77,
+    "courant_max_a": 3.0,
+    "tension_bloc_v": 17.46,
+    "chute_v": 0.48,
+    "tension_carte_v": 16.98,
+    "entree_min_v": 16.73
+  },
+  "stabilite": {
+    "chien": {
+      "masse_kg": 40,
+      "hauteur_pattes_mm": 1100,
+      "recul_centre_mm": 300,
+      "elan": 1.5,
+      "poussee_n": 161
+    },
+    "marge_masses": 1.2,
+    "lest_kg": 10,
+    "lest_necessaire_kg": 0.0,
+    "cas": [
+      {
+        "reservoir_plein": true,
+        "bidon_plein": true,
+        "masse_kg": 88,
+        "poussee_max_sans_lest_n": 290,
+        "poussee_max_n": 327,
+        "chien_max_kg": 81
+      },
+      {
+        "reservoir_plein": true,
+        "bidon_plein": false,
+        "masse_kg": 78,
+        "poussee_max_sans_lest_n": 253,
+        "poussee_max_n": 290,
+        "chien_max_kg": 72
+      },
+      {
+        "reservoir_plein": false,
+        "bidon_plein": true,
+        "masse_kg": 74,
+        "poussee_max_sans_lest_n": 238,
+        "poussee_max_n": 275,
+        "chien_max_kg": 69
+      },
+      {
+        "reservoir_plein": false,
+        "bidon_plein": false,
+        "masse_kg": 64,
+        "poussee_max_sans_lest_n": 201,
+        "poussee_max_n": 238,
+        "chien_max_kg": 59
+      }
+    ]
+  },
+  "bloc_de_dosage": {
+    "masse_kg": 2.0,
+    "poche_g": 53,
+    "pesee_g": {
+      "pieces": 204,
+      "croquettes": 250,
+      "choc": 175,
+      "total": 628,
+      "limite": 1000
+    },
+    "impression": {
+      "pieces": [
+        {
+          "designation": "Loquet arrière du doseur",
+          "alimentaire": false,
+          "cotes_mm": [
+            40,
+            8,
+            4
+          ],
+          "volume_cm3": 1,
+          "estimation": null
+        },
+        {
+          "designation": "Loquet gauche du doseur",
+          "alimentaire": false,
+          "cotes_mm": [
+            30,
+            10,
+            4
+          ],
+          "volume_cm3": 1,
+          "estimation": null
+        },
+        {
+          "designation": "Carter du doseur",
+          "alimentaire": true,
+          "cotes_mm": [
+            147,
+            147,
+            167
+          ],
+          "volume_cm3": 109,
+          "estimation": "carter-roue"
+        },
+        {
+          "designation": "Couvercle du carter",
+          "alimentaire": true,
+          "cotes_mm": [
+            14,
+            140,
+            115
+          ],
+          "volume_cm3": 22,
+          "estimation": "carter-roue"
+        },
+        {
+          "designation": "Roue du doseur",
+          "alimentaire": true,
+          "cotes_mm": [
+            96,
+            57,
+            62
+          ],
+          "volume_cm3": 37,
+          "estimation": "roue"
+        },
+        {
+          "designation": "Entraîneur du doseur",
+          "alimentaire": false,
+          "cotes_mm": [
+            33,
+            18,
+            18
+          ],
+          "volume_cm3": 6,
+          "estimation": null
+        },
+        {
+          "designation": "Bac de la pesée",
+          "alimentaire": true,
+          "cotes_mm": [
+            148,
+            90,
+            95
+          ],
+          "volume_cm3": 67,
+          "estimation": "bac-pesee"
+        },
+        {
+          "designation": "Palonnier de bascule",
+          "alimentaire": false,
+          "cotes_mm": [
+            10,
+            20,
+            20
+          ],
+          "volume_cm3": 2,
+          "estimation": null
+        },
+        {
+          "designation": "Entonnoir du bec",
+          "alimentaire": true,
+          "cotes_mm": [
+            123,
+            114,
+            97
+          ],
+          "volume_cm3": 48,
+          "estimation": null
+        },
+        {
+          "designation": "Bec",
+          "alimentaire": true,
+          "cotes_mm": [
+            100,
+            324,
+            248
+          ],
+          "volume_cm3": 125,
+          "estimation": "bec"
+        },
+        {
+          "designation": "Pignon du bec",
+          "alimentaire": false,
+          "cotes_mm": [
+            100,
+            100,
+            6
+          ],
+          "volume_cm3": 16,
+          "estimation": null
+        },
+        {
+          "designation": "Taquet du bec",
+          "alimentaire": false,
+          "cotes_mm": [
+            136,
+            100,
+            4
+          ],
+          "volume_cm3": 4,
+          "estimation": null
+        }
+      ],
+      "estimations_cm3": {
+        "roue": 64,
+        "carter-roue": 159,
+        "bac-pesee": 109,
+        "bec": 113
+      },
+      "dessine_des_estimees_cm3": 360,
+      "total_cm3": 438,
+      "total_estime_cm3": 445,
+      "prix_eur": [
+        17,
+        19
+      ],
+      "prix_estime_eur": [
+        17,
+        19
+      ]
+    }
+  }
+}

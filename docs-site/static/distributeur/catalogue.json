@@ -1,0 +1,749 @@
+[
+ {
+  "reference": "AIMANT-10x3",
+  "designation": "Aimant disque Ø 10 × 3 mm",
+  "cotes": [
+   {
+    "cote": "Diamètre",
+    "valeur": "10 mm"
+   },
+   {
+    "cote": "Épaisseur",
+    "valeur": "3 mm"
+   },
+   {
+    "cote": "Pose",
+    "valeur": "collé dans son logement, par paires qui s’attirent"
+   }
+  ],
+  "matiere": "Néodyme (NdFeB), nickelé",
+  "norme": "Aucune : article du commerce",
+  "recherche": "aimant néodyme disque 10x3 mm",
+  "besoin": 8,
+  "article": "Aimant disque néodyme Ø 10 × 3 mm, nickelé",
+  "conditionnement": "lot de 10",
+  "vendeur": "supermagnete",
+  "lien": "https://www.supermagnete.fr/aimants-disques-neodyme/disque-magnetique-10mm-3mm_S-10-03-N",
+  "pieces": "Aimants de la porte"
+ },
+ {
+  "reference": "AIMANT-8x3",
+  "designation": "Aimant disque Ø 8 × 3 mm",
+  "cotes": [
+   {
+    "cote": "Diamètre",
+    "valeur": "8 mm"
+   },
+   {
+    "cote": "Épaisseur",
+    "valeur": "3 mm"
+   },
+   {
+    "cote": "Pose",
+    "valeur": "collé dans son logement, par paires qui s’attirent"
+   }
+  ],
+  "matiere": "Néodyme (NdFeB), nickelé",
+  "norme": "Aucune : article du commerce",
+  "recherche": "aimant néodyme disque 8x3 mm",
+  "besoin": 8,
+  "article": "Aimant disque néodyme Ø 8 × 3 mm, nickelé",
+  "conditionnement": "lot de 10",
+  "vendeur": "supermagnete",
+  "lien": "https://www.supermagnete.fr/aimants-disques-neodyme/disque-magnetique-8mm-3mm_S-08-03-N",
+  "pieces": "Aimants de la trappe"
+ },
+ {
+  "reference": "BRIDE-CABLE",
+  "designation": "Patte d’acier 40 × 12 × 1",
+  "cotes": [
+   {
+    "cote": "Taille",
+    "valeur": "40 × 12 × 1 mm"
+   },
+   {
+    "cote": "Trous",
+    "valeur": "2, Ø 4 mm (non dessinés sur les plans)"
+   },
+   {
+    "cote": "Câble",
+    "valeur": "3,5 mm, dans sa rainure"
+   }
+  ],
+  "matiere": "Acier",
+  "norme": "Aucune : article du commerce",
+  "recherche": "patte d’assemblage plate 40x12 mm",
+  "besoin": 3,
+  "article": "Patte d’acier 40 × 12 × 1 mm, deux trous",
+  "conditionnement": "pièce",
+  "vendeur": "À choisir",
+  "lien": "",
+  "pieces": "Bride du câble"
+ },
+ {
+  "reference": "DOIGT-INDEXAGE-6",
+  "designation": "Doigt d’indexage à ressort, pointe de 6 mm",
+  "cotes": [
+   {
+    "cote": "Pointe",
+    "valeur": "Ø 6 mm"
+   },
+   {
+    "cote": "Course",
+    "valeur": "6 mm au moins"
+   },
+   {
+    "cote": "Corps",
+    "valeur": "12 mm environ, selon le modèle"
+   },
+   {
+    "cote": "Bouton",
+    "valeur": "à tirer"
+   }
+  ],
+  "matiere": "Acier",
+  "norme": "Aucune : article du commerce",
+  "recherche": "doigt d’indexage à ressort 6 mm bouton",
+  "besoin": 1,
+  "article": "Doigt d’indexage à ressort, pointe de 6 mm",
+  "conditionnement": "pièce",
+  "vendeur": "À choisir",
+  "lien": "",
+  "pieces": "Verrou du couvercle"
+ },
+ {
+  "reference": "ECROU-M3",
+  "designation": "Écrou hexagonal M3",
+  "cotes": [
+   {
+    "cote": "Filetage",
+    "valeur": "M3"
+   },
+   {
+    "cote": "Surplat",
+    "valeur": "5,5 mm"
+   },
+   {
+    "cote": "Hauteur",
+    "valeur": "2,4 mm"
+   }
+  ],
+  "matiere": "Acier inoxydable A2 (304)",
+  "norme": "DIN 934 (proche de l’ISO 4032)",
+  "recherche": "écrou hexagonal M3 inox A2 DIN 934",
+  "besoin": 4,
+  "article": "Écrou hexagonal M3, inox A2",
+  "conditionnement": "lot de 10",
+  "vendeur": "Vis Express",
+  "lien": "https://www.vis-express.fr/ecrou-hexagonale-inox-a2-wax-lubrifie-din-934-din-934-vs0100/36813-2517464-ecrou-hexagonal-hu-m3-inox-a2-wax-lubrifie.html",
+  "pieces": "Vis du contact « doseur en place », Vis du contact de bascule"
+ },
+ {
+  "reference": "ECROU-M4",
+  "designation": "Écrou hexagonal M4",
+  "cotes": [
+   {
+    "cote": "Filetage",
+    "valeur": "M4"
+   },
+   {
+    "cote": "Surplat",
+    "valeur": "7 mm"
+   },
+   {
+    "cote": "Hauteur",
+    "valeur": "3,2 mm"
+   }
+  ],
+  "matiere": "Acier inoxydable A2 (304)",
+  "norme": "DIN 934 (proche de l’ISO 4032)",
+  "recherche": "écrou hexagonal M4 inox A2 DIN 934",
+  "besoin": 4,
+  "article": "Écrou hexagonal M4, inox A2",
+  "conditionnement": "lot de 10",
+  "vendeur": "Vis Express",
+  "lien": "https://www.vis-express.fr/ecrou-hexagonale-inox-a2-wax-lubrifie-din-934-din-934-vs0100/36815-2516072-ecrou-hexagonal-hu-m4-inox-a2-wax-lubrifie.html",
+  "pieces": "Vis du moteur de bascule"
+ },
+ {
+  "reference": "ENTRETOISE-6x12",
+  "designation": "Entretoise lisse Ø 6 × 12, pour vis M3",
+  "cotes": [
+   {
+    "cote": "Diamètre",
+    "valeur": "6 mm"
+   },
+   {
+    "cote": "Trou",
+    "valeur": "3,2 mm, sans filet"
+   },
+   {
+    "cote": "Longueur",
+    "valeur": "12 mm"
+   }
+  ],
+  "matiere": "Plastique (nylon)",
+  "norme": "Aucune : article du commerce",
+  "recherche": "entretoise lisse nylon M3 12 mm",
+  "besoin": 4,
+  "article": "Entretoise lisse en plastique pour vis M3, 12 mm",
+  "conditionnement": "lot de 10",
+  "vendeur": "À choisir",
+  "lien": "",
+  "pieces": "Entretoises de la carte"
+ },
+ {
+  "reference": "GOUPILLE-5x20",
+  "designation": "Goupille cylindrique 5 × 20",
+  "cotes": [
+   {
+    "cote": "Diamètre",
+    "valeur": "5 mm"
+   },
+   {
+    "cote": "Longueur",
+    "valeur": "20 mm"
+   },
+   {
+    "cote": "Pose",
+    "valeur": "dix millimètres dans la porte"
+   }
+  ],
+  "matiere": "Acier inoxydable A1 (303)",
+  "norme": "ISO 2338 (DIN 7)",
+  "recherche": "goupille cylindrique 5x20 inox DIN 7",
+  "besoin": 2,
+  "article": "Goupille cylindrique 5 × 20, inox A1",
+  "conditionnement": "pièce",
+  "vendeur": "Vis Express",
+  "lien": "https://www.vis-express.fr/goupille-cylindrique-inox-a1-din-7vs-din7/41194-2536832-goupille-cylindrique-5x20-inox-a1.html",
+  "pieces": "Ergots de la porte"
+ },
+ {
+  "reference": "LOQUET-QUART-DE-TOUR",
+  "designation": "Loquet quart de tour à came",
+  "cotes": [
+   {
+    "cote": "Perçage",
+    "valeur": "environ 8 mm"
+   },
+   {
+    "cote": "Panneau",
+    "valeur": "8 mm pour la trappe, 10 mm pour la porte"
+   },
+   {
+    "cote": "Came",
+    "valeur": "38 × 16 mm, à recouper au besoin"
+   },
+   {
+    "cote": "Ouverture",
+    "valeur": "un bouton à tourner, sans clé"
+   }
+  ],
+  "matiere": "Acier ou zinc",
+  "norme": "Aucune : article du commerce",
+  "recherche": "loquet quart de tour à came bouton papillon sans clé",
+  "besoin": 2,
+  "article": "Loquet quart de tour à came, bouton à tourner sans clé",
+  "conditionnement": "pièce",
+  "vendeur": "À choisir",
+  "lien": "",
+  "pieces": "Loquet de la porte, Loquet de la trappe"
+ },
+ {
+  "reference": "PATIN-38x10",
+  "designation": "Patin en caoutchouc Ø 38 × 10",
+  "cotes": [
+   {
+    "cote": "Diamètre",
+    "valeur": "38 mm ; 40 mm sur les plans"
+   },
+   {
+    "cote": "Hauteur",
+    "valeur": "10 mm"
+   },
+   {
+    "cote": "Trou",
+    "valeur": "6,5 mm, rondelle en métal à l’intérieur"
+   }
+  ],
+  "matiere": "Caoutchouc et acier",
+  "norme": "Aucune : article du commerce",
+  "recherche": "patin caoutchouc à visser 38x10 mm",
+  "besoin": 13,
+  "article": "Adam Hall 4906, patin en caoutchouc Ø 38 × 10 mm",
+  "conditionnement": "lot de 4",
+  "vendeur": "Thomann",
+  "lien": "https://www.thomann.fr/adam_hall_4906_gummifuss_pack.htm",
+  "pieces": "Patin"
+ },
+ {
+  "reference": "PION-6x30",
+  "designation": "Axe à épaulement Ø 6, tête de 13 mm",
+  "cotes": [
+   {
+    "cote": "Diamètre",
+    "valeur": "6 mm"
+   },
+   {
+    "cote": "Longueur",
+    "valeur": "30 mm sous la tête"
+   },
+   {
+    "cote": "Tête",
+    "valeur": "Ø 13 mm, hauteur 4 mm"
+   },
+   {
+    "cote": "Pose",
+    "valeur": "collé ou vissé de 15 mm dans le couvercle"
+   }
+  ],
+  "matiere": "Acier",
+  "norme": "Aucune à ces cotes ; l’ISO 2341 (axe à tête) s’en approche",
+  "recherche": "axe à tête plate 6x30 mm",
+  "besoin": 3,
+  "article": "Axe à épaulement Ø 6 mm, tête de 13 mm",
+  "conditionnement": "pièce",
+  "vendeur": "À choisir",
+  "lien": "",
+  "pieces": "Pions du couvercle"
+ },
+ {
+  "reference": "VIS-BOIS-3,5x16",
+  "designation": "Vis à bois à tête fraisée 3,5 × 16",
+  "cotes": [
+   {
+    "cote": "Diamètre",
+    "valeur": "3,5 mm"
+   },
+   {
+    "cote": "Longueur",
+    "valeur": "16 mm, tête comprise"
+   },
+   {
+    "cote": "Tête",
+    "valeur": "fraisée, Ø 7 mm"
+   },
+   {
+    "cote": "Empreinte",
+    "valeur": "en croix ou en étoile, selon le vendeur"
+   }
+  ],
+  "matiere": "Acier inoxydable A2 (304)",
+  "norme": "Aucune : vis à bois et aggloméré du commerce",
+  "recherche": "vis bois aggloméré tête fraisée 3,5x16",
+  "besoin": 6,
+  "article": "Vis à bois 3,5 × 16, tête fraisée, inox A2",
+  "conditionnement": "lot de 30",
+  "vendeur": "Vis Express",
+  "lien": "https://www.vis-express.fr/vis-bois-et-agglomere-vba-inox-a2-tete-fraisee-tf-pozi/34862-2601078-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-pozi-35x16.html",
+  "pieces": "Bride du câble"
+ },
+ {
+  "reference": "VIS-BOIS-3,5x20",
+  "designation": "Vis à bois à tête fraisée 3,5 × 20",
+  "cotes": [
+   {
+    "cote": "Diamètre",
+    "valeur": "3,5 mm"
+   },
+   {
+    "cote": "Longueur",
+    "valeur": "20 mm, tête comprise"
+   },
+   {
+    "cote": "Tête",
+    "valeur": "fraisée, Ø 7 mm"
+   },
+   {
+    "cote": "Empreinte",
+    "valeur": "en croix ou en étoile, selon le vendeur"
+   }
+  ],
+  "matiere": "Acier inoxydable A2 (304)",
+  "norme": "Aucune : vis à bois et aggloméré du commerce",
+  "recherche": "vis bois aggloméré tête fraisée 3,5x20",
+  "besoin": 6,
+  "article": "Vis à bois 3,5 × 20, tête fraisée, inox A2",
+  "conditionnement": "lot de 10",
+  "vendeur": "Vis Express",
+  "lien": "https://www.vis-express.fr/vis-bois-et-agglomere-vba-inox-a2-tete-fraisee-tf-pozi/34863-2615515-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-pozi-35x20.html",
+  "pieces": "Vis du moteur du bec, assembler les panneaux de bois"
+ },
+ {
+  "reference": "VIS-BOIS-3,5x25",
+  "designation": "Vis à bois à tête fraisée 3,5 × 25",
+  "cotes": [
+   {
+    "cote": "Diamètre",
+    "valeur": "3,5 mm"
+   },
+   {
+    "cote": "Longueur",
+    "valeur": "25 mm, tête comprise"
+   },
+   {
+    "cote": "Tête",
+    "valeur": "fraisée, Ø 7 mm"
+   },
+   {
+    "cote": "Empreinte",
+    "valeur": "en croix ou en étoile, selon le vendeur"
+   }
+  ],
+  "matiere": "Acier inoxydable A2 (304)",
+  "norme": "Aucune : vis à bois et aggloméré du commerce",
+  "recherche": "vis bois aggloméré tête fraisée 3,5x25",
+  "besoin": 92,
+  "article": "Vis à bois 3,5 × 25, tête fraisée, inox A2",
+  "conditionnement": "lot de 200",
+  "vendeur": "Vis Express",
+  "lien": "https://www.vis-express.fr/vis-bois-et-agglomere-vba-inox-a2-tete-fraisee-tf-pozi/34866-2602607-vba-vis-bois-agglo-inox-a2-tete-fraisee-tf-pozi-35x25.html",
+  "pieces": "Vis des anneaux, assembler les panneaux de bois"
+ },
+ {
+  "reference": "VIS-BOIS-4,5x20",
+  "designation": "Vis à bois à tête fraisée 4,5 × 20",
+  "cotes": [
+   {
+    "cote": "Diamètre",
+    "valeur": "4,5 mm"
+   },
+   {
+    "cote": "Longueur",
+    "valeur": "20 mm, tête comprise"
+   },
+   {
+    "cote": "Tête",
+    "valeur": "fraisée, Ø 9 mm"
+   },
+   {
+    "cote": "Empreinte",
+    "valeur": "en croix ou en étoile, selon le vendeur"
+   }
+  ],
+  "matiere": "Acier",
+  "norme": "Aucune : vis à bois et aggloméré du commerce",
+  "recherche": "vis bois aggloméré tête fraisée 4,5x20",
+  "besoin": 13,
+  "article": "Vis à bois 4,5 × 20, tête fraisée, acier",
+  "conditionnement": "lot de 100",
+  "vendeur": "Brico Dépôt",
+  "lien": "https://www.bricodepot.fr/catalogue/vis-agglo-plates-35-x-25-mm-100-pieces/prod53735/",
+  "pieces": "Patin"
+ },
+ {
+  "reference": "VIS-BOIS-4x50",
+  "designation": "Vis à bois à tête fraisée 4 × 50",
+  "cotes": [
+   {
+    "cote": "Diamètre",
+    "valeur": "4 mm"
+   },
+   {
+    "cote": "Longueur",
+    "valeur": "50 mm, tête comprise"
+   },
+   {
+    "cote": "Tête",
+    "valeur": "fraisée, Ø 8 mm"
+   },
+   {
+    "cote": "Empreinte",
+    "valeur": "en croix ou en étoile, selon le vendeur"
+   }
+  ],
+  "matiere": "Acier inoxydable A2 (304)",
+  "norme": "Aucune : vis à bois et aggloméré du commerce",
+  "recherche": "vis bois aggloméré tête fraisée 4x50",
+  "besoin": 14,
+  "article": "Vis multi-usage 4 × 50, tête fraisée, inox A2",
+  "conditionnement": "sachet de 20",
+  "vendeur": "Brico Dépôt",
+  "lien": "https://www.bricodepot.fr/p/5063022017673/sachet-de-20-vis-multi-usage-tete-fraisee-posidriv-4-x-50-mm-acier-inoydable-a2",
+  "pieces": "Assembler les panneaux de bois"
+ },
+ {
+  "reference": "VIS-FRAISEE-M4x30",
+  "designation": "Vis à tête fraisée six pans creux M4 × 30",
+  "cotes": [
+   {
+    "cote": "Diamètre",
+    "valeur": "M4, pas de 0,7 mm"
+   },
+   {
+    "cote": "Longueur",
+    "valeur": "30 mm, tête comprise"
+   },
+   {
+    "cote": "Tête",
+    "valeur": "fraisée à 90°, Ø 8 mm"
+   },
+   {
+    "cote": "Clé",
+    "valeur": "six pans de 2,5 mm"
+   }
+  ],
+  "matiere": "Acier inoxydable A2 (304)",
+  "norme": "ISO 10642 (DIN 7991)",
+  "recherche": "vis FHC M4x30 inox A2 DIN 7991",
+  "besoin": 2,
+  "article": "Vis FHC à tête fraisée M4 × 30, inox A2",
+  "conditionnement": "lot de 10",
+  "vendeur": "Vis Express",
+  "lien": "https://www.vis-express.fr/vis-metaux-inox-a2-fhc-tete-fraisee-empreinte-hexagonale-creuse-hexagonal-creux-filetage-total-din-7991/36680-2596760-vis-metaux-inox-a2-fhc-tete-fraisee-empreinte-hexagonale-creuse-cle-de-25-hc25-m4x30-filetage-total.html",
+  "pieces": "Vis basse du capteur"
+ },
+ {
+  "reference": "VIS-M2x12",
+  "designation": "Vis à tête cylindrique six pans creux M2 × 12",
+  "cotes": [
+   {
+    "cote": "Diamètre",
+    "valeur": "M2, pas de 0,4 mm"
+   },
+   {
+    "cote": "Longueur",
+    "valeur": "12 mm, sans la tête"
+   },
+   {
+    "cote": "Tête",
+    "valeur": "Ø 3,8 mm, hauteur 2 mm"
+   },
+   {
+    "cote": "Clé",
+    "valeur": "six pans de 1,5 mm"
+   }
+  ],
+  "matiere": "Acier inoxydable A2 (304)",
+  "norme": "ISO 4762 (DIN 912)",
+  "recherche": "vis CHC M2x12 inox A2 ISO 4762",
+  "besoin": 4,
+  "article": "Vis CHC M2 × 12, inox A2",
+  "conditionnement": "lot de 10",
+  "vendeur": "Vis Express",
+  "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36714-2618599-vis-metaux-inox-a2-chc-btr-cle-de-15-hc15-filetage-total-m2x12.html",
+  "pieces": "Vis du capteur de niveau"
+ },
+ {
+  "reference": "VIS-M3x18",
+  "designation": "Vis à tête cylindrique six pans creux M3 × 18",
+  "cotes": [
+   {
+    "cote": "Diamètre",
+    "valeur": "M3, pas de 0,5 mm"
+   },
+   {
+    "cote": "Longueur",
+    "valeur": "18 mm, sans la tête"
+   },
+   {
+    "cote": "Tête",
+    "valeur": "Ø 5,5 mm, hauteur 3 mm"
+   },
+   {
+    "cote": "Clé",
+    "valeur": "six pans de 2,5 mm"
+   },
+   {
+    "cote": "Contact de bascule",
+    "valeur": "tête noyée de 3 mm dans le support"
+   }
+  ],
+  "matiere": "Acier inoxydable A2 (304)",
+  "norme": "ISO 4762 (DIN 912)",
+  "recherche": "vis CHC M3x18 inox A2 ISO 4762",
+  "besoin": 6,
+  "article": "Vis CHC M3 × 18, inox A2",
+  "conditionnement": "lot de 10",
+  "vendeur": "Vis Express",
+  "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36734-2596394-vis-metaux-inox-a2-chc-btr-cle-de-25-hc25-m3x18-filetage-total.html",
+  "pieces": "Vis du contact de bascule, Vis de la carte"
+ },
+ {
+  "reference": "VIS-M3x25",
+  "designation": "Vis à tête cylindrique six pans creux M3 × 25",
+  "cotes": [
+   {
+    "cote": "Diamètre",
+    "valeur": "M3, pas de 0,5 mm"
+   },
+   {
+    "cote": "Longueur",
+    "valeur": "25 mm, sans la tête"
+   },
+   {
+    "cote": "Tête",
+    "valeur": "Ø 5,5 mm, hauteur 3 mm"
+   },
+   {
+    "cote": "Clé",
+    "valeur": "six pans de 2,5 mm"
+   }
+  ],
+  "matiere": "Acier inoxydable A2 (304)",
+  "norme": "ISO 4762 (DIN 912)",
+  "recherche": "vis CHC M3x25 inox A2 ISO 4762",
+  "besoin": 2,
+  "article": "Vis CHC M3 × 25, inox A2",
+  "conditionnement": "lot de 10",
+  "vendeur": "Vis Express",
+  "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36736-2605759-vis-metaux-inox-a2-chc-btr-cle-de-25-hc25-m3x25-filetee-sur-18.html",
+  "pieces": "Vis du contact « doseur en place »"
+ },
+ {
+  "reference": "VIS-M3x8",
+  "designation": "Vis à tête cylindrique six pans creux M3 × 8",
+  "cotes": [
+   {
+    "cote": "Diamètre",
+    "valeur": "M3, pas de 0,5 mm"
+   },
+   {
+    "cote": "Longueur",
+    "valeur": "8 mm, sans la tête"
+   },
+   {
+    "cote": "Tête",
+    "valeur": "Ø 5,5 mm, hauteur 3 mm"
+   },
+   {
+    "cote": "Clé",
+    "valeur": "six pans de 2,5 mm"
+   }
+  ],
+  "matiere": "Acier inoxydable A2 (304)",
+  "norme": "ISO 4762 (DIN 912)",
+  "recherche": "vis CHC M3x8 inox A2 ISO 4762",
+  "besoin": 4,
+  "article": "Vis CHC M3 × 8, inox A2",
+  "conditionnement": "lot de 10",
+  "vendeur": "Vis Express",
+  "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36728-2610009-vis-metaux-inox-a2-chc-btr-cle-de-25-hc25-m3x8-filetage-total.html",
+  "pieces": "Vis du moteur du doseur"
+ },
+ {
+  "reference": "VIS-M4x12",
+  "designation": "Vis à tête cylindrique six pans creux M4 × 12",
+  "cotes": [
+   {
+    "cote": "Diamètre",
+    "valeur": "M4, pas de 0,7 mm"
+   },
+   {
+    "cote": "Longueur",
+    "valeur": "12 mm, sans la tête"
+   },
+   {
+    "cote": "Tête",
+    "valeur": "Ø 7 mm, hauteur 4 mm"
+   },
+   {
+    "cote": "Clé",
+    "valeur": "six pans de 3 mm"
+   }
+  ],
+  "matiere": "Acier inoxydable A2 (304)",
+  "norme": "ISO 4762 (DIN 912)",
+  "recherche": "vis CHC M4x12 inox A2 ISO 4762",
+  "besoin": 2,
+  "article": "Vis CHC M4 × 12, inox A2",
+  "conditionnement": "lot de 10",
+  "vendeur": "Vis Express",
+  "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36745-2619255-vis-metaux-inox-a2-chc-btr-cle-de-3-hc3-m4x12-filetage-total.html",
+  "pieces": "Vis du loquet arrière du doseur, Vis du loquet gauche du doseur"
+ },
+ {
+  "reference": "VIS-M4x14",
+  "designation": "Vis à tête cylindrique six pans creux M4 × 14",
+  "cotes": [
+   {
+    "cote": "Diamètre",
+    "valeur": "M4, pas de 0,7 mm"
+   },
+   {
+    "cote": "Longueur",
+    "valeur": "14 mm, sans la tête"
+   },
+   {
+    "cote": "Tête",
+    "valeur": "Ø 7 mm, hauteur 4 mm"
+   },
+   {
+    "cote": "Clé",
+    "valeur": "six pans de 3 mm"
+   }
+  ],
+  "matiere": "Acier inoxydable A2 (304)",
+  "norme": "ISO 4762 (DIN 912)",
+  "recherche": "vis CHC M4x14 inox A2 ISO 4762",
+  "besoin": 4,
+  "article": "Vis CHC M4 × 14, inox A2",
+  "conditionnement": "lot de 10",
+  "vendeur": "Vis Express",
+  "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36747-2620241-vis-metaux-inox-a2-chc-btr-cle-de-3-hc3-m4x14-filetage-total.html",
+  "pieces": "Vis du moteur de bascule"
+ },
+ {
+  "reference": "VIS-M4x16",
+  "designation": "Vis à tête cylindrique six pans creux M4 × 16",
+  "cotes": [
+   {
+    "cote": "Diamètre",
+    "valeur": "M4, pas de 0,7 mm"
+   },
+   {
+    "cote": "Longueur",
+    "valeur": "16 mm, sans la tête"
+   },
+   {
+    "cote": "Tête",
+    "valeur": "Ø 7 mm, hauteur 4 mm"
+   },
+   {
+    "cote": "Clé",
+    "valeur": "six pans de 3 mm"
+   }
+  ],
+  "matiere": "Acier inoxydable A2 (304)",
+  "norme": "ISO 4762 (DIN 912)",
+  "recherche": "vis CHC M4x16 inox A2 ISO 4762",
+  "besoin": 3,
+  "article": "Vis CHC M4 × 16, inox A2",
+  "conditionnement": "lot de 10",
+  "vendeur": "Vis Express",
+  "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36748-2505731-vis-metaux-inox-a2-chc-btr-cle-de-3-hc3-m4x16-filetage-total.html",
+  "pieces": "Vis des taquets"
+ },
+ {
+  "reference": "VIS-M5x20",
+  "designation": "Vis à tête cylindrique six pans creux M5 × 20",
+  "cotes": [
+   {
+    "cote": "Diamètre",
+    "valeur": "M5, pas de 0,8 mm"
+   },
+   {
+    "cote": "Longueur",
+    "valeur": "20 mm, sans la tête"
+   },
+   {
+    "cote": "Tête",
+    "valeur": "Ø 8,5 mm, hauteur 5 mm"
+   },
+   {
+    "cote": "Clé",
+    "valeur": "six pans de 4 mm"
+   }
+  ],
+  "matiere": "Acier inoxydable A2 (304)",
+  "norme": "ISO 4762 (DIN 912)",
+  "recherche": "vis CHC M5x20 inox A2 ISO 4762",
+  "besoin": 2,
+  "article": "Vis CHC M5 × 20, inox A2",
+  "conditionnement": "lot de 10",
+  "vendeur": "Vis Express",
+  "lien": "https://www.vis-express.fr/vis-metaux-chc-btr-filetage-total-inox-a2-din-912-iso-4762/36765-2557057-vis-metaux-inox-a2-chc-btr-cle-de-4-hc4-m5x20-filetage-total.html",
+  "pieces": "Vis haute du capteur"
+ }
+]

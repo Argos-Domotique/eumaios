@@ -3,12 +3,191 @@ sidebar_position: 2
 title: Vue 3D
 ---
 
+import {LongueurDuBec} from '@site/src/components/ChiffresDuModele';
+import Vue3D from '@site/src/components/Vue3D';
+import TableauSocle from '@site/src/components/TableauSocle';
+import {
+  CableDessine,
+  ChargePesee,
+  HypothesesStabilite,
+  ReservoirDessine,
+  ResultatStabilite,
+  TableauEncombrement,
+  TableauPiecesImprimees,
+  TableauStabilite,
+} from '@site/src/components/FicheDistributeur';
+
 # Vue 3D
 
-Le distributeur en trois dimensions, que l’on tourne à la souris ou au doigt.
+Le distributeur à l’échelle : un îlot posé au sol, six gamelles devant et sur les côtés, l’eau à l’arrière.
 
-:::info[À venir]
+:::warning[Un dessin, pas un appareil]
 
-La vue 3D arrivera avec les plans du distributeur.
+Le distributeur n’a été ni construit ni essayé. Les cotes peuvent changer.
 
 :::
+
+- **Glisser** pour tourner, **molette** ou **deux doigts** pour zoomer, **clic droit** ou **deux doigts** pour déplacer.
+- **Les cases** masquent un groupe : le corps pour voir le réservoir et le doseur.
+
+<Vue3D src="/distributeur/distributeur.glb" description="Vue 3D du distributeur" />
+
+## Ce que montre le modèle
+
+| Groupe | En bref |
+| --- | --- |
+| **Socle** | Un plateau en bois clair sur des patins. Il porte tout le reste. Le lest est caché à l’arrière, sous le bidon d’eau. |
+| **Gamelles** | Six places identiques, pour des gamelles de 24 cm de diamètre au plus. |
+| **Corps** | Le pied, le corps rond et ses anneaux, la porte arrière, le couvercle, le bouton et le voyant, et le cône fixe qui cache le bec sauf le bout. |
+| **Réservoir** | Une cuve en inox de 40 L, finie en entonnoir, avec son couvercle et le capteur de niveau. |
+| **Bloc de dosage** | De haut en bas : la roue et son moteur, la pesée qui bascule, le bec qui tourne. |
+| **Carte et batterie** | Dans le haut du pied, au-dessus de l’eau, derrière une trappe. Le câble 18 V y monte. |
+| **Bloc d’eau** | Un bidon de 10 L couché dans sa caisse, son robinet, son capteur, et la gamelle d’eau derrière. |
+
+Le bloc secteur n’est pas dessiné : il reste près de la prise, hors du meuble.
+
+## Le corps et le réservoir
+
+<ReservoirDessine />
+
+La cuve pend par son entonnoir dans un anneau du corps. [Pourquoi cette cuve](./choix-du-doseur.mdx#le-réservoir), et ce que son fabricant doit encore confirmer.
+
+### Remplir
+
+1. À l’arrière, tirez le bouton du verrou.
+2. Tournez le couvercle en bois de quelques degrés, puis soulevez-le. Le capteur de niveau y reste fixé : débranchez son câble pour poser le couvercle plus loin.
+3. Ôtez le couvercle en inox, par son trou, et versez.
+
+Un animal ne l’ouvre pas d’un coup de museau : il faut tirer le verrou **et** tourner en même temps.
+
+### Laver le réservoir
+
+Servez jusqu’à ce qu’il soit **vide** : rien ne ferme sa sortie. Puis ôtez les deux couvercles et soulevez la cuve par ses deux anses. Elle pèse environ 6 kg (estimé).
+
+### Ouvrir l’arrière
+
+- **La porte** : un quart de tour du loquet, puis penchez-la vers vous et soulevez-la. Des aimants la tiennent quand on la referme. Derrière : le doseur, la pesée et le bec.
+- **La trappe**, plus bas : un quart de tour aussi. Derrière : la batterie, la carte et sa prise USB. La batterie de remplacement y tient aussi.
+
+### Devant
+
+Le bouton et le voyant, à environ 95 cm du sol. **Aucune vis visible** : la peau du corps est seulement collée. Les vis du pied et de la caisse de l’eau sont au ras du bois, sous la peinture.
+
+:::note[Câbles à rallonger]
+
+La carte est dans le pied, loin du bouton et du couvercle. Les cordons déjà listés, de 15 à 50 cm, seront trop courts : il faudra environ 70 cm jusqu’au bouton, 1,20 m jusqu’au capteur de niveau et 80 cm jusqu’au capteur du bidon (estimé). La [liste des pièces](./liste-des-pieces.mdx) ne compte encore que ces cordons courts.
+
+:::
+
+## Les gamelles, l’eau et le câble
+
+<TableauSocle />
+
+Les six gamelles de croquettes se retirent chacune sans toucher aux autres. **Reposez-les au plus près du pied** : plus loin, une partie des croquettes tomberait à côté.
+
+### L’eau
+
+Le robinet du bidon trempe dans la gamelle. Quand l’eau couvre son bout, l’air n’entre plus dans le bidon et l’eau s’arrête : environ 4 cm d’eau, sans moteur ni flotteur. Pour cela, le bidon doit être bien fermé.
+
+- **Remplir** : fermez le robinet, ôtez le couvercle de l’eau, puis sortez le bidon par le haut. Le reste du meuble reste fermé.
+- **Laver la gamelle d’eau** : fermez le robinet, poussez le bidon de 3 cm vers le pied, puis tirez la gamelle vers vous.
+- **Bidon presque vide** : un capteur plaqué contre sa paroi prévient quand il reste environ un quart de l’eau. Son remplaçant tient au même endroit.
+
+**Si le bidon fuit**, l’eau ressort à l’arrière, au ras du plancher de sa caisse, puis coule au sol. La carte, la batterie et le réservoir sont plus haut que le bidon.
+
+:::note[À éprouver au banc d’essai]
+
+L’arrêt de l’eau n’a pas été essayé. Les cotes du robinet et la place de l’ouverture du bidon sont estimées sur les photos du vendeur : à mesurer avant de couper le bois.
+
+:::
+
+### Le câble 18 V
+
+Il entre au ras du sol, à l’arrière, passe sous le socle et monte dans le pied. Le bloc secteur reste près de la prise : **aucun 230 V n’entre dans le meuble**.
+
+<CableDessine />
+
+Le passe-câble couvre le câble au sol. La jonction avec la rallonge est trop grosse pour y entrer : laissez-la contre le mur.
+
+### Le lest
+
+Deux plaques d’acier de 5 kg, posées en dernier. Ôtez la gamelle d’eau et la petite plinthe, puis glissez-les sous le bidon depuis l’arrière.
+
+## Le bloc de dosage seul
+
+Le doseur, la pesée et le bec tiennent sur une platine ronde. Ce bloc se monte et s’essaiera seul, puis se pose dans le corps, par le haut. Le bec s’ajoute ensuite, par-dessous.
+
+<Vue3D src="/distributeur/bloc-de-dosage.glb" description="Vue 3D du bloc de dosage seul" />
+
+Masquez « Châssis » pour mieux voir le reste.
+
+1. **La roue** pousse les croquettes du réservoir vers le bac.
+2. **Le bac** les pèse, puis bascule vers l’avant.
+3. **L’entonnoir**, fixe, les guide dans le bec.
+4. **Le bec** tourne vers la gamelle. Le cône du meuble le cache, sauf le bout.
+
+<ChargePesee />
+
+### Le sortir pour le laver
+
+Sans outil, **réservoir vide** : rien ne retient les croquettes quand le doseur est retiré.
+
+1. Ouvrez la porte arrière et tournez les deux loquets du doseur.
+2. Poussez le doseur de 13 mm vers votre droite, puis tirez-le vers vous. Les moteurs s’arrêtent : le contact « doseur en place » s’est ouvert.
+3. Soulevez le bac de la pesée d’environ 2 cm et tirez-le. Faites de même avec l’entonnoir, en le levant d’environ 5 cm.
+4. Pour le bec, retirez une gamelle et placez-le au-dessus du vide. Tournez ses trois taquets, puis descendez-le.
+
+Les moteurs et le capteur de poids restent en place.
+
+### Si un composant est remplacé
+
+Les remplaçants des moteurs et des capteurs du bloc ont leur place.
+
+| Remplaçant | Ce qui change |
+| --- | --- |
+| Moteur du doseur 37Y3530-131 | Rien : mêmes trous. Son axe, plus court, entre moins loin dans l’entraîneur. |
+| Moteur pas à pas 17HM15-0904S | D’autres vis et un pignon percé pour son axe de 5 mm. Son capteur KY003HMS va sous la platine, et un aimant sur le bec. |
+| Servomoteur SER0030 | Les perçages de sa plaque et la pièce qui entraîne le bac. |
+| Capteur de poids CZL635 de 5 kg | Les perçages et les deux cales : il est plus court. |
+| Convertisseur Grove HX711 | Rien : il se pose à l’arrière de la platine. |
+
+**La grosse vis de repli, elle, n’a pas sa place**, alors que [la décision](https://github.com/Argos-Domotique/eumaios/blob/main/docs/adr/0002-une-roue-a-palettes-souples.md) l’espérait sur la même fixation. Avec la roue, les croquettes entrent et sortent à la même verticale. Une vis doit les pousser de côté, d’au moins un pas, soit 6 cm : sinon elles tomberaient tout droit. Il faudrait :
+
+- un nouveau carter, plus long, et un châssis à sa mesure ;
+- une goulotte pour ramener les croquettes au-dessus du bac ;
+- environ 7 cm de hauteur en plus (estimé). Le sac se verserait vers 1,36 m, au-dessus de notre limite de 1,30 m.
+
+Le moteur, la pesée et le bec ne changeraient pas.
+
+### Les pièces à imprimer
+
+<TableauPiecesImprimees />
+
+La roue, le carter et le bac sont plus légers que dans l’estimation ; le bec est plus lourd. Il faut aussi d’autres pièces : le total ne baisse presque pas. Ces prix sont des **estimations**, au prix du filament : les pièces s’impriment à la maison, et la [liste des pièces](./liste-des-pieces.mdx) les compte en bobines. Les parois font 1,5 mm au moins. Chaque pièce tient sur le plateau de la Sovol SV08, 350 × 350 × 345 mm : le bec, la plus longue, mesure <LongueurDuBec />.
+
+## La place qu’il prend
+
+<TableauEncombrement />
+
+Laissez environ 80 cm entre l’arrière et un mur, pour qu’un animal puisse boire.
+
+## Tient-il debout ?
+
+Le cas étudié : un grand chien dressé, les pattes avant contre le corps.
+
+<ResultatStabilite />
+
+La poussée que l’îlot supporte, sans lest puis avec, et le chien le plus lourd qu’il supporte avec le lest :
+
+<TableauStabilite />
+
+**Un chien plus lourd peut renverser l’îlot.** C’est un premier calcul, sur des poids estimés.
+
+<details>
+<summary>Ce que le calcul suppose</summary>
+
+<HypothesesStabilite />
+
+Nous n’avons trouvé aucune mesure publiée de la poussée d’un chien dressé : ces valeurs sont les nôtres. Le calcul ne dit pas si l’îlot glisse, ni ce qui se passe si le chien saute dessus ou si plusieurs chiens poussent ensemble.
+
+</details>

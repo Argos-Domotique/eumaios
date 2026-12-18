@@ -3,12 +3,92 @@ sidebar_position: 3
 title: Plans
 ---
 
+import {EpaisseurDuLest, LongueurDuBec} from '@site/src/components/ChiffresDuModele';
+import ApercusPlans from '@site/src/components/ApercusPlans';
+import {TableauFabrication, ToutTelecharger} from '@site/src/components/FichiersFabrication';
+
 # Plans
 
-Les plans cotés de chaque pièce à fabriquer.
+Les plans A3 de l’îlot et de chaque pièce à fabriquer, cotes en millimètres, puis les fichiers à envoyer aux fabricants.
 
-:::info[À venir]
+:::warning[Ne commandez rien encore]
 
-Les plans seront tirés du même modèle que la vue 3D.
+Rien n’a été construit ni essayé. Les cotes peuvent changer après le banc d’essai.
 
 :::
+
+- **Cliquer sur un plan** l’agrandit, jusqu’à trois fois la largeur de l’écran.
+- **Ouvrir le PDF** pour l’imprimer en A3 paysage, à l’échelle.
+
+| Planche | Ce qu’elle montre |
+| --- | --- |
+| 1/12 Ensemble | L’îlot de face, de droite et de dessus, et la place qu’il prend. |
+| 2/12 Socle | Le plateau et la rainure du câble, le lest, les brides. |
+| 3/12 Pied et compartiment de la carte | Les panneaux du pied, la cloison de la carte et la trappe. |
+| 4/12 Fond, anneaux et couvercle | Les disques et les anneaux du corps rond, et le couvercle. |
+| 5/12 Peau, porte et cône, déroulés à plat | Les pièces courbes, telles qu’on les coupe avant de les cintrer. |
+| 6/12 Réservoir | La cuve en inox, son couvercle et son joint. |
+| 7/12 Bloc d’eau | La caisse du bidon, son couvercle et ses cales. |
+| 8/12 Châssis du bloc de dosage | La platine ronde et la tablette du doseur. |
+| 9/12 Joues et cales du bloc de dosage | Les deux joues, les cales du capteur et du moteur. |
+| 10/12 Support de la pesée et palettes | Les panneaux qui portent le bac, et les palettes souples de la roue. |
+| 11/12 Doseur : pièces imprimées | Le carter, la roue, l’entraîneur et les loquets. |
+| 12/12 Pesée et bec : pièces imprimées | Le bac, l’entonnoir, le bec, son pignon et ses taquets. |
+
+<ApercusPlans />
+
+## Les fichiers de fabrication
+
+Les plans et les fichiers sortent du même modèle que la [vue 3D](./vue-3d.mdx) : ils ont les mêmes cotes.
+
+### À imprimer en 3D
+
+Des fichiers STL, en millimètres, à ouvrir dans le logiciel de découpe de l’imprimante. Toutes les pièces s’impriment dans le même PETG approuvé contact alimentaire, sur un plateau de 350 × 350 mm au moins, comme celui de la Sovol SV08 : le bec mesure <LongueurDuBec />.
+
+<ToutTelecharger famille="impression" />
+
+<TableauFabrication famille="impression" />
+
+### À découper dans du bois
+
+Des fichiers DXF, en millimètres, à l’échelle 1. La troisième cote est l’épaisseur du panneau. Chaque calque dit quoi faire :
+
+| Calque | Usinage |
+| --- | --- |
+| `DECOUPE` | Couper ou percer de part en part. |
+| `POCHE_DESSUS_…MM` | Creuser depuis la face dessinée, à la profondeur du nom : `POCHE_DESSUS_5MM`, 5 mm. |
+| `POCHE_DESSOUS_…MM` | Retourner la pièce, puis creuser : `POCHE_DESSOUS_3-5MM`, 3,5 mm. Le tiret tient lieu de virgule. |
+
+<ToutTelecharger famille="bois" />
+
+<details>
+<summary>Les pièces de bois, une par une</summary>
+
+<TableauFabrication famille="bois" />
+
+</details>
+
+À savoir avant d’envoyer ces fichiers :
+
+- **Les trous dans l’épaisseur du bois** (« Chant » sur les plans) n’y sont pas : ils se percent après la découpe.
+- **La peau, la porte et le cône** sont dessinés à plat. Ils demandent du contreplaqué cintrable.
+- **Les deux montants de la porte** se taillent dans un tasseau : leur fichier donne la section.
+
+### Les autres matières
+
+L’acier, le caoutchouc et le silicone se coupent d’après les plans, ou avec ces fichiers DXF.
+
+<TableauFabrication famille="autre" />
+
+La cuve en inox et son couvercle se commandent sur devis : la planche 6 accompagne la demande.
+
+<details>
+<summary>Ce que les plans ne disent pas encore</summary>
+
+- **Les vis et la colle** entre les panneaux de bois ne sont pas sur les plans : la page [Monter le distributeur](./monter-le-distributeur.mdx) donne leur nombre et leur place.
+- **Le robinet du bidon** : ses cotes sont estimées sur des photos. Mesurez-le avant de couper la caisse de l’eau.
+- **Qui découpera le bois** : nous n’avons pas encore confirmé d’atelier pour un particulier. Le DXF est le format courant ; demandez aussi l’épaisseur exacte de ses panneaux.
+- **Les réglages d’impression** (remplissage, orientation, supports) ne sont pas encore choisis : ils se règlent au premier essai.
+- **Le lest** de <EpaisseurDuLest /> n’est pas une épaisseur vendue partout : toute plaque de 5 kg qui tient dans la même place convient.
+
+</details>

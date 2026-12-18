@@ -260,28 +260,28 @@
       "contactAlimentaire": true,
       "fonction": "Porter les palettes (moyeu de la roue)",
       "critique": true,
-      "reference": "PA12 alimentaire bleu, imprimé et poli",
-      "vendeur": "Sculpteo",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "matiere": "pa12-sculpteo",
+      "reference": "PETG Premium Fillamentum, imprimé à la maison",
+      "vendeur": "filament2print",
+      "lien": "https://filament2print.com/fr/pet-petg-cpe/1171-petg-premium.html",
+      "matiere": "petg-fillamentum",
       "forme": "Tube de 50 mm de diamètre et 80 mm de long, paroi de 3 mm, et 6 porte-palettes de 10 × 80 × 6 mm",
-      "prixEur": 30.08,
-      "prixMaxEur": 96.0,
+      "prixEur": 2.41,
+      "prixMaxEur": 2.77,
       "statut": "estime",
-      "date": "2026-12-15",
+      "date": "2026-12-18",
       "volumeCm3": 64,
       "remplacants": [
         {
-          "reference": "PA12 Food Grade Blue",
-          "vendeur": "Oceanz",
-          "lien": "https://www.oceanz.eu/en/3d-printing/materials/Oceanz-PA12-food-grade-blue/",
-          "matiere": "pa12-oceanz",
-          "prixEur": 30.08,
-          "prixMaxEur": 96.0,
+          "reference": "PET-G Nanovia",
+          "vendeur": "RS",
+          "lien": "https://befr.rs-online.com/web/p/3d-printing-materials/0635150",
+          "matiere": "petg-nanovia",
+          "prixEur": 2.41,
+          "prixMaxEur": 2.77,
           "statut": "estime",
-          "date": "2026-12-15",
+          "date": "2026-12-18",
           "volumeCm3": 64,
-          "note": "déclaration fournie avec chaque commande"
+          "note": "granulés certifiés contact alimentaire, fabriqué en France"
         }
       ]
     },
@@ -291,28 +291,28 @@
       "contactAlimentaire": true,
       "fonction": "Guider les croquettes autour de la roue (carter)",
       "critique": true,
-      "reference": "PA12 alimentaire bleu, imprimé et poli",
-      "vendeur": "Sculpteo",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "matiere": "pa12-sculpteo",
+      "reference": "PETG Premium Fillamentum, imprimé à la maison",
+      "vendeur": "filament2print",
+      "lien": "https://filament2print.com/fr/pet-petg-cpe/1171-petg-premium.html",
+      "matiere": "petg-fillamentum",
       "forme": "Tube de 130 mm de diamètre intérieur et 84 mm de long, fermé par 2 disques de 135 mm, paroi de 2,5 mm",
-      "prixEur": 74.73,
-      "prixMaxEur": 238.5,
+      "prixEur": 5.99,
+      "prixMaxEur": 6.88,
       "statut": "estime",
-      "date": "2026-12-15",
+      "date": "2026-12-18",
       "volumeCm3": 159,
       "remplacants": [
         {
-          "reference": "PA12 Food Grade Blue",
-          "vendeur": "Oceanz",
-          "lien": "https://www.oceanz.eu/en/3d-printing/materials/Oceanz-PA12-food-grade-blue/",
-          "matiere": "pa12-oceanz",
-          "prixEur": 74.73,
-          "prixMaxEur": 238.5,
+          "reference": "PET-G Nanovia",
+          "vendeur": "RS",
+          "lien": "https://befr.rs-online.com/web/p/3d-printing-materials/0635150",
+          "matiere": "petg-nanovia",
+          "prixEur": 5.99,
+          "prixMaxEur": 6.88,
           "statut": "estime",
-          "date": "2026-12-15",
+          "date": "2026-12-18",
           "volumeCm3": 159,
-          "note": "déclaration fournie avec chaque commande"
+          "note": "granulés certifiés contact alimentaire, fabriqué en France"
         }
       ]
     },
@@ -322,28 +322,28 @@
       "contactAlimentaire": true,
       "fonction": "Contenir la portion (bac de la pesée)",
       "critique": true,
-      "reference": "PA12 alimentaire bleu, imprimé et poli",
-      "vendeur": "Sculpteo",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "matiere": "pa12-sculpteo",
+      "reference": "PETG Premium Fillamentum, imprimé à la maison",
+      "vendeur": "filament2print",
+      "lien": "https://filament2print.com/fr/pet-petg-cpe/1171-petg-premium.html",
+      "matiere": "petg-fillamentum",
       "forme": "Boîte ouverte de 120 × 100 × 100 mm, paroi de 2 mm, soit 1,1 L",
-      "prixEur": 51.23,
-      "prixMaxEur": 163.5,
+      "prixEur": 4.11,
+      "prixMaxEur": 4.72,
       "statut": "estime",
-      "date": "2026-12-15",
+      "date": "2026-12-18",
       "volumeCm3": 109,
       "remplacants": [
         {
-          "reference": "PA12 Food Grade Blue",
-          "vendeur": "Oceanz",
-          "lien": "https://www.oceanz.eu/en/3d-printing/materials/Oceanz-PA12-food-grade-blue/",
-          "matiere": "pa12-oceanz",
-          "prixEur": 51.23,
-          "prixMaxEur": 163.5,
+          "reference": "PET-G Nanovia",
+          "vendeur": "RS",
+          "lien": "https://befr.rs-online.com/web/p/3d-printing-materials/0635150",
+          "matiere": "petg-nanovia",
+          "prixEur": 4.11,
+          "prixMaxEur": 4.72,
           "statut": "estime",
-          "date": "2026-12-15",
+          "date": "2026-12-18",
           "volumeCm3": 109,
-          "note": "déclaration fournie avec chaque commande"
+          "note": "granulés certifiés contact alimentaire, fabriqué en France"
         }
       ]
     },
@@ -353,28 +353,28 @@
       "contactAlimentaire": true,
       "fonction": "Verser dans la gamelle (bec pivotant)",
       "critique": true,
-      "reference": "PA12 alimentaire bleu, imprimé et poli",
-      "vendeur": "Sculpteo",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "matiere": "pa12-sculpteo",
+      "reference": "PETG Premium Fillamentum, imprimé à la maison",
+      "vendeur": "filament2print",
+      "lien": "https://filament2print.com/fr/pet-petg-cpe/1171-petg-premium.html",
+      "matiere": "petg-fillamentum",
       "forme": "Tube de 70 mm de diamètre intérieur et 250 mm de long, paroi de 2 mm",
-      "prixEur": 53.11,
-      "prixMaxEur": 169.5,
+      "prixEur": 4.26,
+      "prixMaxEur": 4.89,
       "statut": "estime",
-      "date": "2026-12-15",
+      "date": "2026-12-18",
       "volumeCm3": 113,
       "remplacants": [
         {
-          "reference": "PA12 Food Grade Blue",
-          "vendeur": "Oceanz",
-          "lien": "https://www.oceanz.eu/en/3d-printing/materials/Oceanz-PA12-food-grade-blue/",
-          "matiere": "pa12-oceanz",
-          "prixEur": 53.11,
-          "prixMaxEur": 169.5,
+          "reference": "PET-G Nanovia",
+          "vendeur": "RS",
+          "lien": "https://befr.rs-online.com/web/p/3d-printing-materials/0635150",
+          "matiere": "petg-nanovia",
+          "prixEur": 4.26,
+          "prixMaxEur": 4.89,
           "statut": "estime",
-          "date": "2026-12-15",
+          "date": "2026-12-18",
           "volumeCm3": 113,
-          "note": "déclaration fournie avec chaque commande"
+          "note": "granulés certifiés contact alimentaire, fabriqué en France"
         }
       ]
     },
@@ -1472,20 +1472,6 @@
   ],
   "matieres": [
     {
-      "id": "pa12-sculpteo",
-      "nom": "PA12 alimentaire bleu de Sculpteo",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "declare": "Règlements 1935/2004, 10/2011 et 2023/2006, tous types d’aliments ; contact chaud et court (essai OM3), sans stockage long ensuite ; pièces polies, paroi de 1,5 mm au moins ; déclaration de conformité annuelle sur demande",
-      "aConfirmer": "La déclaration elle-même ; des croquettes sèches et grasses qui restent plusieurs jours dans la roue ; la tenue aux lavages"
-    },
-    {
-      "id": "pa12-oceanz",
-      "nom": "PA12 Food Grade Blue d’Oceanz (repli)",
-      "lien": "https://www.oceanz.eu/en/3d-printing/materials/Oceanz-PA12-food-grade-blue/",
-      "declare": "Les mêmes règlements, tous types d’aliments ; contact chaud et court (essai OM3), sans stockage long ensuite ; déclaration de conformité avec chaque commande",
-      "aConfirmer": "Le contact de plusieurs jours, qu’Oceanz demande de discuter avant de commander ; le prix"
-    },
-    {
       "id": "silicone-persicaner",
       "nom": "Silicone translucide de Persicaner",
       "lien": "https://www.persicaner.at/wp-content/uploads/2024/11/epsi_40_2024.pdf",
@@ -1498,11 +1484,187 @@
       "lien": "https://www.merefsa.com/fr/produits/elastomere-de-silicone_kgr/plaques-et-feuilles-en-silicone-compact_pid18/articles/plaque-silicone-translucide-alimentaire-60-sh-5-300-mm-x-300-mm-x-2-mm-0.2-epaisseur-no-talc_id-PPLSST60300020N.html",
       "declare": "« Alimentaire », dans le nom de l’article ; page non ouverte, aucun règlement lu",
       "aConfirmer": "Les règlements couverts, la déclaration, le prix TTC et la livraison"
+    },
+    {
+      "id": "petg-fillamentum",
+      "nom": "PETG Premium de Fillamentum",
+      "lien": "https://filament2print.com/fr/pet-petg-cpe/1171-petg-premium.html",
+      "declare": "Approuvé pour le contact alimentaire direct dans l’Union européenne et aux États-Unis, sauf les couleurs Essential et Vertigo Grey ; la sécurité de la pièce imprimée s’évalue à part, pour chaque usage",
+      "aConfirmer": "La déclaration de conformité du lot acheté ; des croquettes sèches et grasses qui restent plusieurs jours dans les stries entre les couches ; la tenue aux lavages"
+    },
+    {
+      "id": "petg-nanovia",
+      "nom": "PET-G de Nanovia (repli)",
+      "lien": "https://docs.rs-online.com/4df3/A700000014178144.pdf",
+      "declare": "Fabriqué à partir de granulés certifiés contact alimentaire, règlement 10/2011",
+      "aConfirmer": "La déclaration de conformité du filament lui-même, pas seulement des granulés ; les mêmes points que le PETG de Fillamentum"
+    }
+  ],
+  "reservoirs": [
+    {
+      "reference": "ITRMG 50 (38635), inox 304",
+      "vendeur": "Fût INOX",
+      "lien": "https://fut-inox.fr/categorie-produit/cuves-et-reservoirs-inox/doseur-conditionnement-tremie/tremie-cone-doseur-conditionnement-50-a-600-l/",
+      "date": "2026-12-16",
+      "prixEur": null,
+      "prixNote": "sur devis ; fabriquée en 6 à 7 semaines",
+      "cotes": "environ 50 L, Ø 400 mm, inox de 1,5 mm",
+      "fond": "entonnoir à 60°",
+      "sortie": "raccord de 2 pouces (environ 50 mm) ; « autre type de raccord sur demande »",
+      "declare": "« INOX 304 […] alimentaire » ; aucun règlement ni déclaration cités",
+      "avis": "Bonne forme et bon diamètre. À faire adapter : sortie de 140 mm et 40 L",
+      "role": "retenu",
+      "diametreMm": 400,
+      "epaisseurMm": 1.5,
+      "penteDeg": 60
+    },
+    {
+      "reference": "ABP0356, inox 304, 50 L",
+      "vendeur": "Polsinelli",
+      "lien": "https://www.polsinelli.it/en/conical-trunk-beer-fermenter-60%C2%B0-50-l-P2631.htm",
+      "date": "2026-12-16",
+      "prixEur": 370,
+      "prixNote": "plus 73 € de port annoncés ; TVA non précisée",
+      "cotes": "50 L, Ø 370 mm, 736 mm de haut sans ses pieds",
+      "fond": "entonnoir à 60°",
+      "sortie": "vanne de 1 pouce (environ 25 mm)",
+      "declare": "« complying with all food safety regulations » ; aucun règlement ni déclaration cités",
+      "avis": "En stock. Il faudrait couper le cône et environ 15 cm du haut, chez un métallier",
+      "role": "repli"
+    },
+    {
+      "reference": "02000052, inox 304, 50 L",
+      "vendeur": "AgriStore",
+      "lien": "https://www.agristorecosenza.it/en/stainless-steel-conical-fermentation-tank-50-to-500-l",
+      "date": "2026-12-16",
+      "prixEur": 399,
+      "prixNote": "TTC, sur commande",
+      "cotes": "50 L, inox de 1 mm ; diamètre et hauteur non donnés",
+      "fond": "entonnoir à 60°",
+      "sortie": "non donnée",
+      "declare": "« 18/10 stainless steel (AISI 304) » ; aucun règlement ni déclaration cités",
+      "avis": "Trop peu de cotes pour la dessiner",
+      "role": "ecarte"
+    },
+    {
+      "reference": "IBO 40 L (37046), inox 304",
+      "vendeur": "Fût INOX",
+      "lien": "https://fut-inox.fr/contact-tarifs/tarifs-cuves-et-futs-inox-alimentaire/tarif-toutes-les-cuves/",
+      "date": "2026-12-16",
+      "prixEur": 682.8,
+      "prixNote": "TTC (569 € hors taxes), hors livraison",
+      "cotes": "40 L, Ø 400 × 365 mm",
+      "fond": "plat",
+      "sortie": "vanne sur le côté",
+      "declare": "aucun règlement ni déclaration cités",
+      "avis": "Un fond plat ne se vide pas seul",
+      "role": "ecarte"
+    },
+    {
+      "reference": "Fût à couvercle de 60 L (22499), PEHD",
+      "vendeur": "Plasteo",
+      "lien": "https://www.plasteelaste.de/fr/fut-a-couvercle-plastique-60-litres-alimentaire-empilable",
+      "date": "2026-12-16",
+      "prixEur": 27.4,
+      "prixNote": "TTC, hors livraison",
+      "cotes": "60 L, environ 400 × 585 mm",
+      "fond": "plat",
+      "sortie": "aucune",
+      "declare": "déclaration du fabricant du 20 juillet 2023 : 1935/2004 et 10/2011, aliments solides, un an au plus, 40 °C au plus ; les aliments gras ne sont pas cités",
+      "avis": "La seule vraie déclaration trouvée. Mais le fond est plat, et elle ne vaut que pour un usage prévu : pas pour un fût découpé",
+      "role": "ecarte",
+      "declaration": "https://www.plasteelaste.de/media/pdf/a0/2c/56/KE-STERK-Konformitatserklarung-2023K66zpA1zLVxqi.pdf"
+    },
+    {
+      "reference": "TC05/L (56.273.01.01), polyéthylène, 50 L",
+      "vendeur": "CGK Group",
+      "lien": "https://cgk-group.com/fr-fr/chemicals/solutions/stockage-de-produits-dangereux/cuves-de-stockage-de-traitement-et-de-melange/cuves-coniques/cuves-coniques-pour-liquides/cuves-de-traitement-rondes-et-ouvertes/cuve-ronde-ouverte-a-fond-co-18",
+      "date": "2026-12-16",
+      "prixEur": null,
+      "prixNote": "sur devis",
+      "cotes": "50 L, 320 × 320 × 1 115 mm",
+      "fond": "entonnoir, pente non donnée",
+      "sortie": "1 à 3 pouces (25 à 76 mm)",
+      "declare": "« Certifiées FDA » : une règle américaine ; aucun règlement européen cité",
+      "avis": "Trop haute, sortie trop petite",
+      "role": "ecarte"
+    },
+    {
+      "reference": "871608, polyéthylène, 50 L",
+      "vendeur": "Optimum DS",
+      "lien": "https://www.optimum-ds.fr/cuve-conique-qualite-alimentaire-art_fr_43309.html",
+      "date": "2026-12-16",
+      "prixEur": 33.36,
+      "prixNote": "TTC, à partir de ; port sur devis",
+      "cotes": "50 L, 550 × 350 mm",
+      "fond": "non décrit ; la fiche parle d’un « seau »",
+      "sortie": "aucune indiquée",
+      "declare": "« qualité alimentaire » ; aucun règlement ni déclaration cités",
+      "avis": "Un seau : ni entonnoir ni sortie",
+      "role": "ecarte"
+    }
+  ],
+  "socle": [
+    {
+      "id": "gamelle",
+      "fonction": "Recevoir les croquettes (six) et l’eau (une)",
+      "quantite": 7,
+      "reference": "Flamingo, gamelle en inox de 1,6 L (5415245012407)",
+      "vendeur": "zooplus",
+      "lien": "https://www.zooplus.fr/shop/chats/ecuelles_distributeurs_nourriture_chat/gamelle/9980003598",
+      "date": "2026-12-16",
+      "prixEur": 6.99,
+      "cotes": "Ø 21 × 7 cm",
+      "masse": "130 g",
+      "declare": "« acier inoxydable », pour des croquettes, de la pâtée ou de l’eau ; aucun règlement cité",
+      "note": "Une autre gamelle convient, jusqu’à 24 cm de diamètre et 7 cm de haut"
+    },
+    {
+      "id": "bidon",
+      "fonction": "Garder 10 L d’eau et remplir la gamelle, robinet compris",
+      "quantite": 1,
+      "reference": "Bidon de 10 L avec robinet DIN 51 (ZB8110111)",
+      "vendeur": "Profichemie",
+      "lien": "https://www.profichemie.com/kanister-10Ltr-Kunststoff-mit-Auslaufhahn",
+      "date": "2026-12-16",
+      "prixEur": 9.9,
+      "cotes": "22,8 × 20,4 × 30,6 cm ; robinet : sortie de 20 mm",
+      "masse": "435 g",
+      "declare": "« lebensmittelecht » (apte au contact alimentaire), polyéthylène sans BPA ; aucun règlement cité",
+      "note": "Contient 11 L à ras bord. Les cotes du robinet, la place de l’ouverture et l’épaisseur de la paroi ne sont pas publiées : estimées d’après les photos"
+    },
+    {
+      "id": "rallonge",
+      "fonction": "Amener le 18 V jusqu’à la carte",
+      "quantite": 1,
+      "reference": "HQ Power PSS6EDC2MW, rallonge blanche de 2 m",
+      "vendeur": "Pearl",
+      "lien": "https://www.pearl.fr/article/TG2841/rallonge-dc-male-vers-femelle-2-m-blanc",
+      "date": "2026-12-16",
+      "prixEur": 6.95,
+      "cotes": "2 m ; câble de 3,5 mm ; fiches de 5,5 × 2,1 mm ; conducteurs de 21 × 0,19 mm",
+      "masse": null,
+      "declare": "24 V et 3 A au plus",
+      "note": "Une rallonge de 3 m plus fine (0,43 mm²) ferait trop baisser la tension"
+    },
+    {
+      "id": "passe-cable",
+      "fonction": "Couvrir le câble au sol",
+      "quantite": 1,
+      "reference": "Adam Hall 859C 10 M3, 3 m, à recouper",
+      "vendeur": "Thomann",
+      "lien": "https://www.thomann.fr/adam_hall_859c_10_m3.htm",
+      "date": "2026-12-16",
+      "prixEur": 23.4,
+      "cotes": "3000 × 66 × 12 mm ; câble de 8 mm au plus",
+      "masse": "2,3 kg",
+      "declare": "PVC souple et antidérapant",
+      "note": "Le vendeur ne dit pas si le canal est fendu : à vérifier, sinon la fiche n’y passe pas"
     }
   ],
   "impression": {
-    "tarifMinEurCm3": 0.47,
-    "tarifMaxEurCm3": 1.5
+    "tarifMinEurCm3": 0.0377,
+    "tarifMaxEurCm3": 0.0433
   },
   "livraisons": [
     {
@@ -1530,25 +1692,25 @@
       "note": "sur demande pour la France ; 14,40 € vers l’Allemagne"
     },
     {
-      "vendeur": "Sculpteo",
-      "lien": "https://www.sculpteo.com/",
-      "prixEur": 10,
-      "prixMaxEur": 30,
+      "vendeur": "filament2print",
+      "lien": "https://filament2print.com/en/content/18-shipping",
+      "prixEur": 6,
+      "prixMaxEur": 12,
       "statut": "estime",
-      "date": "2026-12-15",
-      "note": "tarif non lu ; fourchette d’un guide pour un envoi dans l’Union européenne"
+      "date": "2026-12-18",
+      "note": "le tarif ne s’affiche qu’au panier, avec l’adresse"
     }
   ],
   "repereEur": 350,
-  "totalEur": 478.11,
-  "totalMaxEur": 971.46,
+  "totalEur": 281.73,
+  "totalMaxEur": 305.22,
   "nonCompte": [
-    "Le réservoir, dont le modèle sera choisi avec les plans : 21 à 57 € pour les bacs de 40 L relevés, hors livraison",
+    "Le réservoir : sa cuve en inox est sur devis. Les cuves à entonnoir dont le prix est publié coûtent 370 à 399 €, hors livraison et hors découpe",
     "Le cordon secteur du bloc (prise IEC C13), vendu à part : compté avec les achats en plus de la carte, page « Cartes électroniques »",
-    "Le polissage à la vapeur des pièces imprimées : si Sculpteo l’exige pour sa déclaration de conformité, le total augmentera",
+    "L’imprimante 3D, une Sovol SV08 de 423 à 599 € : un outil, compté à part sur la page « Liste des pièces »",
     "La carte électronique, avec le circuit de charge et les commandes des moteurs",
     "Les câbles et le fusible de la batterie, comptés au même endroit, et la visserie",
-    "Le coffret, les gamelles et le bidon d’eau"
+    "Le meuble, et ce qui se pose sur le socle : gamelles, bidon d’eau, rallonge et passe-câble (page « Vue 3D »)"
   ],
   "achatsCarte": {
     "composants": [
@@ -2020,7 +2182,7 @@
     "nonCompte": [
       "La carte électronique elle-même",
       "Les articles utiles au repli seulement, et leur livraison",
-      "Le contact « doseur en place » : il sera choisi avec les plans. Au banc d’essai, un cavalier sur JP2 le remplace",
+      "Le contact « doseur en place » : un second microrupteur MS12R, compté dans la liste des pièces chiffrée. Au banc d’essai, un cavalier sur JP2 le remplace",
       "Les câbles à la longueur définitive et les supports du voyant et des capteurs : ils dépendent des plans"
     ]
   }

@@ -99,14 +99,6 @@ test('dans la liste publiée, les pièces sans lesquelles aucun repas ne sort so
   }
 });
 
-test('la demande à Sculpteo cite les volumes des pièces imprimées', () => {
-  const page = readFileSync(new URL('../docs/distributeur/choix-du-doseur.mdx', import.meta.url), 'utf8');
-  const cites = page.match(/pièces d'environ ([\d, et]+) cm³/)?.[1].match(/\d+/g)?.map(Number);
-  const volumes = publiee.composants.filter((c) => c.volumeCm3).map((c) => c.volumeCm3);
-  const tries = (liste) => [...(liste ?? [])].sort((a, b) => a - b);
-  assert.deepEqual(tries(cites), tries(volumes));
-});
-
 test('une liste complète est acceptée, centimes compris', () => {
   // 10,10 + 20,20 ne fait pas exactement 30,30 en virgule flottante.
   assert.deepEqual(erreurs(donnees([composant(), composant({id: 'b', prixEur: 20.2})], 30.3)), []);
@@ -269,6 +261,34 @@ test('un remplaçant doit dire ce qu’il change pour la carte et pour les plans
   refuse(donnees([composant({remplacants: [remplacant({ecarts: undefined})]})], 10.1), /R-2.*carte/);
 });
 
+// --- Les cuves comparées pour le réservoir ---
+
+const cuve = (champs = {}) => ({
+  reference: 'C-1', vendeur: 'Vendeur', lien: 'https://exemple.fr/c-1', date: '2026-12-16', prixEur: 100,
+  prixNote: 'TTC', cotes: '40 L', fond: 'entonnoir', sortie: '140 mm', declare: 'rien', avis: 'bien',
+  role: 'retenu', diametreMm: 400, epaisseurMm: 1.5, penteDeg: 60, ...champs,
+});
+const avecCuves = (...reservoirs) => donnees([composant()], 10.1, {reservoirs});
+
+test('plusieurs cuves publiées, plastique et inox, dont une seule est retenue', () => {
+  const matiere = (motif) => publiee.reservoirs.filter((r) => motif.test(r.reference)).length;
+  assert.ok(matiere(/inox/) >= 2 && matiere(/PEHD|polyéthylène/) >= 2);
+  assert.equal(publiee.reservoirs.filter((r) => r.role === 'retenu').length, 1);
+});
+
+test('une cuve sur devis a un prix null, jamais 0 ni absent', () => {
+  assert.deepEqual(erreurs(avecCuves(cuve({prixEur: null}))), []);
+  for (const prixEur of [0, undefined]) refuse(avecCuves(cuve({prixEur})), /C-1.*prixEur/);
+});
+
+test('une cuve sans source, date, déclaration ou cote relue par le modèle est refusée', () => {
+  for (const champ of ['lien', 'date', 'declare', 'avis', 'cotes', 'diametreMm', 'penteDeg']) {
+    refuse(avecCuves(cuve({[champ]: undefined})), new RegExp(`C-1.*${champ}`));
+  }
+  refuse(avecCuves(cuve(), cuve()), /une seule/);
+  refuse(avecCuves(cuve({role: 'ecarte'})), /une seule/);
+});
+
 // --- Ce qui s’achète en plus de la carte électronique (achatsCarte) ---
 
 const achat = (champs = {}) =>
@@ -353,4 +373,16 @@ test('la DevKitC-1 choisie porte chaque broche là où la carte l’attend', () 
 
 test('le fusible acheté est celui que la carte attend', () => {
   assert.match(achete('fusible-batterie').reference, new RegExp(`\\b${carte.fusible_A} A\\b`));
+});
+
+test('ce qui se pose sur le socle est un article du commerce, daté, avec ses cotes', () => {
+  assert.deepEqual(publiee.socle.map((a) => a.id), ['gamelle', 'bidon', 'rallonge', 'passe-cable']);
+  const pose = (champs = {}) => ({...publiee.socle[0], ...champs});
+  const avec = (...socle) => donnees([composant()], 10.1, {socle});
+  assert.deepEqual(erreurs(avec(pose())), []);
+  assert.deepEqual(erreurs(avec(pose({masse: null}))), []);
+  for (const champ of ['id', 'fonction', 'reference', 'vendeur', 'lien', 'date', 'prixEur', 'quantite', 'cotes', 'masse', 'declare']) {
+    refuse(avec(pose({[champ]: undefined})), new RegExp(`socle.*${champ}`));
+  }
+  refuse(avec(pose(), pose()), /id présent deux fois/);
 });
