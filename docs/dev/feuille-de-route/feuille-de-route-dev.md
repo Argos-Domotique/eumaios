@@ -29,11 +29,36 @@ Eumaios, le distributeur de croquettes automatique d’ArgOS. Il ne nourrit aucu
 **Hors périmètre.**
 
 - La notice définitive → `guide-montage`.
+- Découper les pièces soi-même → `decoupe-maison`.
 - L’eau raccordée au robinet → Plus tard.
+
+## Ensuite : Découper les pièces soi-même
+
+**État.** Bloquée : il reste **plans-distributeur**.
+
+**Nom.** `decoupe-maison`
+
+**Type.** documentation
+
+**N° prévu.** Aucun (pas de Release).
+
+**Objectif.** Le propriétaire fabrique lui-même toutes les pièces à découper du distributeur, à partir de panneaux et de feuilles du commerce : quoi acheter, comment placer les pièces sur chaque panneau, puis comment tracer, couper, creuser et percer, une image par étape. La notice part de ces matières brutes, et non plus de pièces déjà découpées. Le coût de la structure est affiné : panneaux entiers et chutes, quincaillerie et outils, comparés au prix d’un atelier.
+
+**Bloquée par.**
+
+- **plans-distributeur** — les pièces à découper et leurs cotes ne sont pas encore publiées.
+
+**À trancher au grilling.** Les outils déjà disponibles et ceux à acheter ou à louer ; les pièces trop difficiles à couper à la maison, comme les anneaux et les creux de faible profondeur.
+
+**Hors périmètre.**
+
+- Les pièces imprimées en 3D, déjà prévues à la maison.
+- La cuve en inox, qui reste sur devis.
+- Les corrections demandées par l’essai → `guide-montage`.
 
 ## Ensuite : Banc d’essai
 
-**État.** Bloquée : il reste **plans-distributeur** (1 sur 2).
+**État.** Bloquée : il reste **plans-distributeur** et **decoupe-maison** (2 sur 3).
 
 **Nom.** `banc-essai`
 
@@ -47,6 +72,7 @@ Eumaios, le distributeur de croquettes automatique d’ArgOS. Il ne nourrit aucu
 
 - **carte-electronique** — l’essai se fait avec la vraie carte.
 - **plans-distributeur** — les pièces à essayer ne sont pas encore dessinées.
+- **decoupe-maison** — le bois du bloc à essayer se coupe avec ce guide.
 
 **À trancher au grilling.** La précision acceptable et le nombre de portions à réussir d’affilée.
 
