@@ -1,6 +1,7 @@
-import {useEffect, useRef, useState, type ReactNode} from 'react';
+import {useState, type ReactNode} from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import fabrication from '@site/static/distributeur/fabrication/fabrication.json';
+import Fenetre from './Fenetre';
 import styles from './apercusPlans.module.css';
 
 // Les aperçus sont écrits par modele/generer.py (modele/distributeur/planches.py) à
@@ -13,44 +14,30 @@ const ZOOMS = [1, 2, 3];
 type Plan = {titre: string; apercu: string; pdf: string};
 
 function Agrandi({plan, onFermer}: {plan: Plan; onFermer: () => void}): ReactNode {
-  const fenetre = useRef<HTMLDialogElement>(null);
   const [zoom, setZoom] = useState(1);
-  useEffect(() => {
-    const dialogue = fenetre.current;
-    if (dialogue && !dialogue.open) dialogue.showModal();
-  }, []);
+  const outils = (
+    <>
+      {ZOOMS.map((z) => (
+        <button
+          key={z}
+          type="button"
+          className={styles.bouton}
+          aria-pressed={zoom === z}
+          onClick={() => setZoom(z)}>
+          {`× ${z}`}
+        </button>
+      ))}
+      <a className={styles.bouton} href={plan.pdf} target="_blank" rel="noopener">
+        PDF
+      </a>
+    </>
+  );
   return (
-    <dialog
-      ref={fenetre}
-      className={styles.fenetre}
-      aria-label={plan.titre}
-      onClose={onFermer}
-      onClick={(e) => e.target === e.currentTarget && onFermer()}>
-      <header className={styles.entete}>
-        <h3 className={styles.titre}>{plan.titre}</h3>
-        <div className={styles.outils}>
-          {ZOOMS.map((z) => (
-            <button
-              key={z}
-              type="button"
-              className={styles.bouton}
-              aria-pressed={zoom === z}
-              onClick={() => setZoom(z)}>
-              {`× ${z}`}
-            </button>
-          ))}
-          <a className={styles.bouton} href={plan.pdf} target="_blank" rel="noopener">
-            PDF
-          </a>
-          <button type="button" className={styles.fermer} aria-label="Fermer" onClick={onFermer}>
-            ×
-          </button>
-        </div>
-      </header>
+    <Fenetre titre={plan.titre} onFermer={onFermer} className={styles.fenetre} outils={outils}>
       <div className={styles.defilement}>
         <img src={plan.apercu} alt={plan.titre} style={{width: `${zoom * 100}%`}} className={styles.agrandi} />
       </div>
-    </dialog>
+    </Fenetre>
   );
 }
 

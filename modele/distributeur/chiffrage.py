@@ -23,14 +23,13 @@ import io
 import json
 import math
 import re
-import unicodedata
 from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from functools import cached_property
 
 from distributeur import assemblage, dosage, sources
-from distributeur.fabrication import BOIS, CUVE, Element, elements
+from distributeur.fabrication import BOIS, CUVE, Element, elements, slug
 from distributeur.modele import Modele
 from distributeur.piece import BOULEAU, CINTRABLE, Piece
 from distributeur.prix import DEVIS, ESTIME, RELEVE, Article
@@ -193,8 +192,7 @@ class Chiffrage:
 
 
 def _cle(texte: str) -> str:
-    ascii_ = unicodedata.normalize("NFD", texte.replace("’", "-")).encode("ascii", "ignore").decode()
-    return re.sub(r"[^A-Z0-9]+", "-", ascii_.upper()).strip("-")
+    return slug(texte).upper()
 
 
 def _au_centieme(x: float) -> float:

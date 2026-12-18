@@ -243,11 +243,11 @@ def ajouter_corps(c: Collecte, p: Parametres) -> None:
     fond_haut, dedans = p.corps_bas + p.fond_epaisseur, p.anneau_interieur
     cables = passage_cables(p)
     c.ajouter(G, "Pied", PEINT, f"Contreplaqué de {p.pied_paroi:g} mm", _pied(p).cut(cables))
-    jupe = tronc(p.jupe_rayon_bas, R, p.jupe_bas, p.corps_bas).cut(
-        tronc(p.jupe_rayon_bas - p.jupe_epaisseur, R - p.jupe_epaisseur, p.jupe_bas, p.corps_bas))
+    cone = tronc(p.cone_rayon_bas, R, p.cone_bas, p.corps_bas).cut(
+        tronc(p.cone_rayon_bas - p.cone_epaisseur, R - p.cone_epaisseur, p.cone_bas, p.corps_bas))
     x = p.pied_demi_largeur + JEU
-    jupe = jupe.cut(boite(-x, x, p.pied_avant - JEU, p.pied_arriere + JEU, p.jupe_bas - 1, p.corps_bas + 1))
-    c.ajouter(G, "Cône fixe", CINTRABLE, f"Épaisseur {p.jupe_epaisseur:g} mm", jupe)
+    cone = cone.cut(boite(-x, x, p.pied_avant - JEU, p.pied_arriere + JEU, p.cone_bas - 1, p.corps_bas + 1))
+    c.ajouter(G, "Cône fixe", CINTRABLE, f"Épaisseur {p.cone_epaisseur:g} mm", cone)
     c.ajouter(G, "Fond du corps", PEINT, f"Ø {2 * R:g} × {p.fond_epaisseur:g} mm",
               cylindre(R, p.corps_bas, fond_haut).cut(cylindre(p.fond_passage, p.corps_bas, fond_haut)).cut(cables))
 

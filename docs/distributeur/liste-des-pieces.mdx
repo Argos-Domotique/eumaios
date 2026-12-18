@@ -3,7 +3,7 @@ sidebar_position: 4
 title: Liste des pièces chiffrée
 ---
 
-import {CoutImpression, LongueurDuBec, PoidsImprime} from '@site/src/components/ChiffresDuModele';
+import {CoutImpression, CoutSecondeDecoupe, LongueurDuBec, PoidsImprime} from '@site/src/components/ChiffresDuModele';
 import ListePieces, {TotauxPieces} from '@site/src/components/ListePieces';
 
 # Liste des pièces chiffrée
@@ -54,6 +54,8 @@ Toutes les pièces sortent d’**une seule bobine** de PETG approuvé contact al
 ## Le bloc de dosage seul
 
 À commander d’abord : il se monte et s’essaie avant le reste. Ces pièces sont déjà dans la liste complète ; ne les achetez pas deux fois.
+
+**Commander en deux fois coûte plus cher.** Le total du distributeur complet suppose une seule commande. Le bloc à part demande une deuxième découpe et un deuxième transport à l’atelier, soit <CoutSecondeDecoupe /> (estimé), et d’autres livraisons chez les vendeurs communs aux deux listes. C’est le prix pour essayer avant d’acheter le reste.
 
 <ListePieces liste="bloc" />
 

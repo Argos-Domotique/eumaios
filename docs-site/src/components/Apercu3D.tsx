@@ -2,6 +2,7 @@ import {useEffect, useRef, useState, type ReactNode} from 'react';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
+import Fenetre from './Fenetre';
 import {cadrer, chargerGlbUneFois as charger, copierNoeud, nouveauSoleil, ouvrirScene, type Donnees} from './scene3D';
 import styles from './apercu3D.module.css';
 
@@ -83,40 +84,24 @@ function Vue({url, garder}: {url: string; garder: Props['garder']}): ReactNode {
   );
 }
 
-function Fenetre({url, titre, garder, onFermer, children}: Omit<Props, 'src'> & {url: string}): ReactNode {
-  const fenetre = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const dialogue = fenetre.current;
-    if (dialogue && !dialogue.open) dialogue.showModal();
-  }, []);
-  return (
-    <dialog
-      ref={fenetre}
-      className={styles.fenetre}
-      aria-label={titre}
-      onClose={onFermer}
-      onClick={(e) => e.target === e.currentTarget && onFermer()}>
-      <header className={styles.entete}>
-        <h3 className={styles.titre}>{titre}</h3>
-        <button type="button" className={styles.fermer} aria-label="Fermer" onClick={onFermer}>
-          ×
-        </button>
-      </header>
-      <div className={styles.contenu}>
-        <Vue url={url} garder={garder} />
-        {children}
-      </div>
-    </dialog>
-  );
-}
-
 /**
  * Une fenêtre qui montre en 3D une partie d’un .glb : le premier nœud que
  * `garder` choisit sur ses extras (une pièce du distributeur, un article
  * du catalogue), seul et en grand, avec sa fiche à côté. Échap, la croix ou un
  * clic hors de la fenêtre la ferment.
  */
-export default function Apercu3D({src, ...reste}: Props): ReactNode {
+export default function Apercu3D({src, titre, garder, onFermer, children}: Props): ReactNode {
   const url = useBaseUrl(src);
-  return <BrowserOnly>{() => <Fenetre url={url} {...reste} />}</BrowserOnly>;
+  return (
+    <BrowserOnly>
+      {() => (
+        <Fenetre titre={titre} onFermer={onFermer} className={styles.fenetre}>
+          <div className={styles.contenu}>
+            <Vue url={url} garder={garder} />
+            {children}
+          </div>
+        </Fenetre>
+      )}
+    </BrowserOnly>
+  );
 }

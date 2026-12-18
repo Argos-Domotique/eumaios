@@ -1,5 +1,5 @@
 """Les chiffres que le site affiche, tous tirés du modèle : encombrement, poids,
-hauteur de versement, câble 18 V, stabilité, charge de la pesée et pièces imprimées."""
+hauteur où verser le sac, câble 18 V, stabilité, charge de la pesée et pièces imprimées."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from distributeur.impression import fiche_impression
 from distributeur.modele import Modele
 from distributeur.stabilite import calculer, poussee, volumes_l
 from parametres import (
-    CAPTEUR_POIDS_MAX_G, CROQUETTES_KG_PAR_LITRE, DISTANCE_PRISE_M, HAUTEUR_DE_VERSEMENT_MAX, MARGE_MASSES, ChienDresse,
+    CAPTEUR_POIDS_MAX_G, CROQUETTES_KG_PAR_LITRE, DISTANCE_PRISE_M, HAUTEUR_DE_REMPLISSAGE_MAX, MARGE_MASSES, ChienDresse,
 )
 
 
@@ -26,7 +26,7 @@ def fiche(modele: Modele, chien: ChienDresse) -> dict:
         "avertissement": "Distributeur ni construit ni essayé. Poids et stabilité : des estimations.",
         "encombrement_mm": {"largeur": round(b.XLength), "longueur": round(b.YLength), "hauteur": round(b.ZLength)},
         # On verse par le haut du réservoir, couvercle retiré.
-        "versement_mm": {"hauteur": round(p.corps_haut), "repere": HAUTEUR_DE_VERSEMENT_MAX},
+        "remplissage_mm": {"hauteur": round(p.corps_haut), "repere": HAUTEUR_DE_REMPLISSAGE_MAX},
         "poids_kg": {
             "vide": round(modele.masse_kg),
             "croquettes": round(croquettes),

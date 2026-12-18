@@ -74,7 +74,7 @@ class Element:
     @property
     def fichier(self) -> str:
         """Vide : la planche seule suffit (la cuve, sur devis)."""
-        return f"{_slug(self.nom)}.{EXTENSIONS[self.famille]}" if self.famille in EXTENSIONS else ""
+        return f"{slug(self.nom)}.{EXTENSIONS[self.famille]}" if self.famille in EXTENSIONS else ""
 
     @property
     def cotes(self) -> tuple[float, float, float]:
@@ -94,7 +94,8 @@ class DebitFaux(ValueError):
     """Les panneaux d’une pièce ne la reconstituent pas."""
 
 
-def _slug(nom: str) -> str:
+def slug(nom: str) -> str:
+    """« Caisse de l’eau, devant » → « caisse-de-l-eau-devant »."""
     ascii_ = unicodedata.normalize("NFD", nom.replace("’", "-")).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", ascii_.lower()).strip("-")
 
@@ -175,8 +176,8 @@ def _debiter(piece: Piece, p: Parametres) -> list[tuple[str, Part.Shape, Profil]
 
 def enroulement(p: Parametres, designation: str) -> Enroulement:
     if designation == "Cône fixe":
-        e = p.jupe_epaisseur
-        return Enroulement(p.jupe_rayon_bas - e / 2, p.corps_rayon - e / 2, p.jupe_bas, p.corps_bas, e)
+        e = p.cone_epaisseur
+        return Enroulement(p.cone_rayon_bas - e / 2, p.corps_rayon - e / 2, p.cone_bas, p.corps_bas, e)
     r = p.corps_rayon - p.corps_peau / 2
     bas, haut = ((p.porte_bas, p.porte_haut) if designation == "Porte arrière"
                  else (p.corps_bas + p.fond_epaisseur, p.corps_haut))

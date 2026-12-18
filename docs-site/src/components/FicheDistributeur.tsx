@@ -1,19 +1,18 @@
 import type {ReactNode} from 'react';
 
 import {composants, fourchette} from './donneesComposants';
+import {nombreFixe as nombre} from './formats';
 import fiche from '@site/static/distributeur/fiche.json';
 
-const {encombrement_mm: cotes, versement_mm: versement, poids_kg: poids, volumes_l: volumes, stabilite, bloc_de_dosage: bloc} = fiche;
+const {encombrement_mm: cotes, remplissage_mm: remplissage, poids_kg: poids, volumes_l: volumes, stabilite, bloc_de_dosage: bloc} = fiche;
 
-const nombre = (valeur: number, decimales = 0) =>
-  valeur.toLocaleString('fr-FR', {minimumFractionDigits: decimales, maximumFractionDigits: decimales});
 const metres = (mm: number) => `${nombre(mm / 1000, 2)} m`;
 const plein = (oui: boolean) => (oui ? 'plein' : 'vide');
 
 /** La place que prend le distributeur et son poids, lus dans le modèle. */
 export function TableauEncombrement(): ReactNode {
   // Entre les hauteurs telles qu’elles s’affichent, au centimètre.
-  const ecart = Math.round(versement.repere / 10) - Math.round(versement.hauteur / 10);
+  const ecart = Math.round(remplissage.repere / 10) - Math.round(remplissage.hauteur / 10);
   return (
     <table>
       <tbody>
@@ -32,8 +31,8 @@ export function TableauEncombrement(): ReactNode {
         <tr>
           <th scope="row">Hauteur où verser le sac</th>
           <td>
-            {metres(versement.hauteur)}, soit {Math.abs(ecart)} cm {ecart >= 0 ? 'sous' : 'au-dessus de'} la limite
-            de {metres(versement.repere)} que nous nous fixons
+            {metres(remplissage.hauteur)}, soit {Math.abs(ecart)} cm {ecart >= 0 ? 'sous' : 'au-dessus de'} la limite
+            de {metres(remplissage.repere)} que nous nous fixons
           </td>
         </tr>
         <tr>

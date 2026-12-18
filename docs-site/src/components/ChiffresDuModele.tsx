@@ -42,6 +42,16 @@ export function CoutImpression(): ReactNode {
   return <>{fourchette(bas, haut)}</>;
 }
 
+/** Ce que l’atelier facture pour le bloc de dosage commandé à part : découpe et transport. */
+export function CoutSecondeDecoupe(): ReactNode {
+  const duBloc = chiffrage.bloc.categories.flatMap((c) => c.lignes);
+  const postes = ['DECOUPE-BOIS-BLOC', 'LIVRAISON-ATELIER'].map((reference) =>
+    exiger(duBloc.find((l) => l.reference === reference), reference),
+  );
+  const [bas, haut] = [0, 1].map((i) => postes.reduce((total, l) => total + (l.montant_eur[i] ?? 0), 0));
+  return <>{fourchette(bas, haut)}</>;
+}
+
 /** L’épaisseur d’une plaque de lest. */
 export function EpaisseurDuLest(): ReactNode {
   const lest = exiger(fabrication.elements.find((e) => e.nom === 'Lest'), 'le lest');

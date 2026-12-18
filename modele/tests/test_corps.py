@@ -5,11 +5,11 @@ import math
 import FreeCAD
 import pytest
 
-from distributeur import corps, sources
+from distributeur import assemblage, corps, sources
 from distributeur.modele import construire
-from distributeur.piece import boite, cylindre
+from distributeur.piece import PEINT, boite, cylindre
 from distributeur.stabilite import volumes_l
-from parametres import HAUTEUR_DE_VERSEMENT_MAX, PARAMETRES
+from parametres import HAUTEUR_DE_REMPLISSAGE_MAX, PARAMETRES
 
 P = PARAMETRES
 COUVERCLES = ("Couvercle", "Pions du couvercle", "Verrou du couvercle", "Couvercle du réservoir", "Capteur de niveau",
@@ -87,7 +87,7 @@ def test_les_croquettes_ne_touchent_jamais_le_bois(modele):
 
 
 def test_le_sac_se_verse_sous_1_30_m():
-    assert P.reservoir_haut < P.corps_haut <= HAUTEUR_DE_VERSEMENT_MAX
+    assert P.reservoir_haut < P.corps_haut <= HAUTEUR_DE_REMPLISSAGE_MAX
 
 
 # --- Le couvercle ---------------------------------------------------------------
@@ -152,6 +152,21 @@ def test_aucune_vis_n_est_visible_devant(modele):
         points, _ = piece.forme.tessellate(0.5)
         dehors = [q for q in points if math.hypot(q.x, q.y) > P.corps_rayon - 1]
         assert all(q.y > 0 for q in dehors), piece.nom
+
+
+def test_aucune_vis_a_bois_n_est_visible_devant(modele):
+    """Vue de devant, une tête tournée vers l’avant est derrière une pièce, ou sous la peinture."""
+    visibles = []
+    for joint in assemblage.joints(P):
+        for f in joint.places:
+            if f.sens[1] <= 0:  # la tête ne regarde pas l’avant
+                continue
+            x, y, z = f.point
+            devant = boite(x - 4, x + 4, -1000, y - 0.5, z - 4, z + 4)
+            panneau = modele.piece(f"{joint.pieces[0].split(',')[0]} 1")
+            if panneau.materiau != PEINT and not _touche(modele, devant, ()):
+                visibles.append((joint.pieces, f.point))
+    assert visibles == []
 
 
 def test_le_voyant_et_le_bouton_sont_en_facade(modele):

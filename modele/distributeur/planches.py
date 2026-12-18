@@ -473,7 +473,7 @@ def _ensemble(c: Contexte) -> Planche:
         r.cote((r.u0, r.v0), (r.u0, r.v1), -12 if direction != PLAN else -6, mm(round(r.v1 - r.v0)))
         if direction == FACE:
             dessus = p.patin_hauteur + p.socle_epaisseur
-            r.chaine([0, dessus, p.jupe_bas, p.corps_bas, p.facade_hauteur, p.corps_haut, r.v1], r.u0, -5, verticale=True)
+            r.chaine([0, dessus, p.cone_bas, p.corps_bas, p.facade_hauteur, p.corps_haut, r.v1], r.u0, -5, verticale=True)
         r.titre(f"Vue {VUES[direction]}", f"1:{mm(n)}" + (" ; l’avant est à gauche" if direction == COTE else
                                                       " ; l’avant est en bas" if direction == PLAN else ""), ecart=15)
     planche.notes(planche.bandeau(), [
@@ -569,3 +569,8 @@ def dessiner_planches(modele: Modele) -> dict[str, Planche]:
 def planche_de(piece: str) -> str:
     """La clé de la planche où est une pièce."""
     return next(cle for cle, (_, pieces) in PLANCHES.items() if piece in pieces)
+
+
+def numero_planche(piece: str) -> str:
+    """Le numéro de cette planche, tel que les pages et la notice le citent."""
+    return planche_de(piece).split("-")[0]

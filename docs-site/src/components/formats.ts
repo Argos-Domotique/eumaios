@@ -2,6 +2,10 @@
 
 export const nombre = (x: number, chiffres = 2) => x.toLocaleString('fr-FR', {maximumFractionDigits: chiffres});
 
+/** Toujours autant de décimales : 1,3 → 1,30. */
+export const nombreFixe = (x: number, decimales = 0) =>
+  x.toLocaleString('fr-FR', {minimumFractionDigits: decimales, maximumFractionDigits: decimales});
+
 export const euros = (valeur: number) =>
   `${valeur.toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}\u00a0€`;
 

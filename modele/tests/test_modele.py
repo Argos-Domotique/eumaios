@@ -12,7 +12,7 @@ from distributeur.modele import construire
 from distributeur.piece import cylindre
 from distributeur.socle import angles_gamelles, cotes_gamelle, distance_gamelle
 from distributeur.stabilite import volumes_l
-from parametres import HAUTEUR_DE_VERSEMENT_MAX, PARAMETRES
+from parametres import HAUTEUR_DE_REMPLISSAGE_MAX, PARAMETRES
 
 
 @pytest.fixture(scope="module")
@@ -77,7 +77,7 @@ def test_la_sortie_et_la_pente_du_reservoir_suivent_la_recherche():
 
 
 def test_le_sac_se_verse_sous_1_30_m(modele):
-    assert modele.piece("Réservoir 1").forme.BoundBox.ZMax <= PARAMETRES.corps_haut <= HAUTEUR_DE_VERSEMENT_MAX
+    assert modele.piece("Réservoir 1").forme.BoundBox.ZMax <= PARAMETRES.corps_haut <= HAUTEUR_DE_REMPLISSAGE_MAX
 
 
 def test_la_carte_et_les_composants_ont_les_cotes_de_leurs_sources(modele):

@@ -2,7 +2,7 @@
 
     python3 modele/comparer_livrables.py <dossier commité> <dossier régénéré>
 
-Les plans (PDF, SVG), les DXF et les JSON se comparent octet pour octet. Les .glb non : OCC ne découpe
+Les DXF, les JSON et les CSV se comparent octet pour octet. Les .glb non : OCC ne découpe
 pas une même forme en triangles de la même façon sous macOS (où l’on génère) et
 sous Linux (la CI), même à version de FreeCAD égale. Un .glb se compare donc par
 ce qu’il dit du modèle : les nœuds et les données de chaque pièce, le nom et
@@ -14,12 +14,19 @@ entre pièces, qui ne dépendent que de la tessellation, sont ignorés.
 Un .stl, triangulé lui aussi, se compare par sa boîte englobante et son volume ; un
 .zip, par les fichiers qu’il contient.
 
+Un plan ou une image de notice (.svg, .pdf) garde ses textes, ses styles et l’ordre de ses
+éléments à l’identique. Seuls ses tracés ont une tolérance : les lignes cachées d’OCC
+ajoutent ou retirent quelques points d’une courbe d’un système à l’autre. Deux tracés
+sont les mêmes si chacun passe partout à TOLERANCE_TRACE de l’autre.
+
 Porté de thyra. Pur Python, sans FreeCAD : sort 1 et liste les écarts s’il y en a.
 """
 
 from __future__ import annotations
 
 import json
+import math
+import re
 import struct
 import sys
 import zipfile
@@ -32,6 +39,18 @@ TOLERANCE_POSITION_M = 0.002
 # Les STL suivent une flèche de 0,05 mm (distributeur.fichiers.FLECHE_STL).
 TOLERANCE_STL_MM = 0.1
 TOLERANCE_STL_VOLUME = 0.005
+# Dans l’unité du dessin : pixel d’une image de notice, point (0,35 mm de papier) d’un plan.
+# Mesuré entre macOS et Linux, le 18 décembre 2026 : 0,2 au plus.
+TOLERANCE_TRACE = 0.3
+PAS_TRACE = 2.0  # un trait est contrôlé au moins tous les PAS_TRACE, pas seulement à ses bouts
+
+_N = r"-?\d+(?:\.\d+)?"
+# Une suite de lignes brisées, telle que l’écrivent distributeur.pdf et distributeur.notice_image.
+_TRACES = {
+    ".svg": re.compile(rf'(?<= points="){_N},{_N}(?: {_N},{_N})*(?=")'
+                       rf'|(?<= d=")(?:M{_N} {_N}(?: L{_N} {_N})*)+(?=")'),
+    ".pdf": re.compile(rf"(?<![\d.-]){_N} {_N} m(?: {_N} {_N} [ml])*(?= |$)", re.MULTILINE),
+}
 
 
 def _lire(octets: bytes) -> tuple[dict, bytes]:
@@ -149,10 +168,75 @@ def comparer_zip(commite: bytes, regenere: bytes) -> list[str]:
         return [e for nom in a.namelist() for e in comparer_fichier(nom, a.read(nom), b.read(nom))]
 
 
+def _segments(trace: str) -> list[tuple[float, ...]]:
+    """Les segments d’une suite de lignes brisées, écrite en SVG ou en PDF."""
+    if trace.endswith((" m", " l")):
+        lignes = re.split(rf"(?={_N} {_N} m)(?<![\d.-])", trace)
+    else:
+        lignes = trace.split("M")
+    segments = []
+    for ligne in lignes:
+        nombres = [float(n) for n in re.findall(_N, ligne)]
+        points = list(zip(nombres[::2], nombres[1::2]))
+        segments += [(*a, *b) for a, b in zip(points, points[1:])]
+    return segments
+
+
+def _distance(x: float, y: float, segment: tuple[float, ...]) -> float:
+    ax, ay, bx, by = segment
+    dx, dy = bx - ax, by - ay
+    carre = dx * dx + dy * dy
+    t = max(0.0, min(1.0, ((x - ax) * dx + (y - ay) * dy) / carre)) if carre else 0.0
+    return math.hypot(x - ax - t * dx, y - ay - t * dy)
+
+
+def _ecart_trace(a: list[tuple[float, ...]], b: list[tuple[float, ...]]) -> float:
+    """La plus grande distance d’un point de `a` à `b`."""
+    if not a or not b:
+        return math.inf if a else 0.0
+    pire, communs = 0.0, set(b)
+    for ax, ay, bx, by in a:
+        if (ax, ay, bx, by) in communs:
+            continue
+        pas = max(1, math.ceil(math.hypot(bx - ax, by - ay) / PAS_TRACE))
+        for i in range(pas + 1):
+            x, y = ax + (bx - ax) * i / pas, ay + (by - ay) * i / pas
+            pire = max(pire, min(_distance(x, y, s) for s in b))
+    return pire
+
+
+def _sans_decalages(octets: bytes) -> str:
+    """Un PDF sans la longueur de ses flux ni leur place, qui suivent le nombre de points."""
+    return re.sub(r"\nxref\n.*", "", re.sub(r"/Length \d+", "/Length", octets.decode("latin-1")), flags=re.DOTALL)
+
+
+def comparer_dessin(commite: bytes, regenere: bytes, suffixe: str) -> list[str]:
+    """Les écarts entre deux dessins (.svg ou .pdf) écrits par le modèle."""
+    motif = _TRACES[suffixe]
+    a, b = ((_sans_decalages(o) if suffixe == ".pdf" else o.decode("utf-8")) for o in (commite, regenere))
+    if motif.sub("tracé", a) != motif.sub("tracé", b):
+        return ["contenu différent"]
+    pire = 0.0
+    for x, y in zip(motif.findall(a), motif.findall(b)):
+        if x != y:
+            x, y = _segments(x), _segments(y)
+            pire = max(pire, _ecart_trace(x, y), _ecart_trace(y, x))
+    return [f"tracé décalé de {pire:.2f}"] if pire > TOLERANCE_TRACE else []
+
+
+def comparer_svg(commite: bytes, regenere: bytes) -> list[str]:
+    return comparer_dessin(commite, regenere, ".svg")
+
+
+def comparer_pdf(commite: bytes, regenere: bytes) -> list[str]:
+    return comparer_dessin(commite, regenere, ".pdf")
+
+
 def comparer_fichier(nom: str, a: bytes, b: bytes) -> list[str]:
     if a == b:
         return []
-    comparer = {".glb": comparer_glb, ".stl": comparer_stl, ".zip": comparer_zip}.get(Path(nom).suffix)
+    comparer = {".glb": comparer_glb, ".stl": comparer_stl, ".zip": comparer_zip,
+                ".svg": comparer_svg, ".pdf": comparer_pdf}.get(Path(nom).suffix)
     return [f"{nom} : {e}" for e in (comparer(a, b) if comparer else ["contenu différent"])]
 
 

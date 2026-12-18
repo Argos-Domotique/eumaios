@@ -6,7 +6,7 @@ Le modèle paramétrique du distributeur, en Python, piloté par FreeCAD. Géné
 | --- | --- |
 | `parametres.py` | **Le seul fichier de paramètres** : les cotes de l’îlot, le lest, les choix de construction, et les hypothèses du calcul de stabilité. |
 | `generer.py` | Script `freecadcmd` : régénère les livrables. |
-| `distributeur/sources.py` | Relit les cotes et les masses des composants dans `composants/composants.json`, et la forme de la carte dans `docs-site/static/electronique/fabrication/fabrication.json`. Une phrase qui ne donne plus sa cote est refusée. |
+| `distributeur/sources.py` | Relit les cotes et les masses des composants dans `composants/composants.json`, la forme de la carte dans `docs-site/static/electronique/fabrication/fabrication.json`, son seuil de tension dans `docs-site/static/electronique/carte.json` et le devis des cartes dans `commanderCartes.json`. Une phrase qui ne donne plus sa cote est refusée. |
 | `distributeur/dosage.py` | Le bloc de dosage en détail : pièces, vis, positions du bec et du bac, charge du capteur, places des remplaçants. |
 | `distributeur/corps.py` | Le corps, le réservoir, la carte et la batterie : anneaux, porte, trappe, couvercle et son verrou, façade. La cuve est relue dans `composants.json` (`reservoirs`). |
 | `distributeur/socle.py` | Le socle, le lest, les gamelles, le bloc d’eau et le câble 18 V. Gamelle, bidon et rallonge sont relus dans `composants.json` (`socle`). |
@@ -27,10 +27,11 @@ Le modèle paramétrique du distributeur, en Python, piloté par FreeCAD. Géné
 | `distributeur/catalogue.py` | Une fiche et un modèle 3D par article de quincaillerie. Un article sans fiche est refusé. |
 | `distributeur/assemblage.py` | Les vis à bois qui tiennent les panneaux, non dessinées : leur place, leur longueur, leur nombre. La liste d’achat et la notice les lisent ici. |
 | `distributeur/notice.py` | La notice de montage du distributeur, du bloc de dosage à la mise en place : étapes et sous-étapes, cotes lues sur le modèle, câbles, pièces, visserie et temps de séchage (`SECHAGES`, avec leur source). Une pièce ou une vis sans étape est refusée. |
+| `distributeur/mesures.py` | Les cotes de pose de la notice, lues sur le modèle : une fonction par sous-étape. |
 | `distributeur/notice_image.py` | L’image SVG d’une sous-étape : en orange ce qu’on pose, en gris ce qui est déjà posé. |
 | `distributeur/notice_pdf.py` | La même notice en PDF A4, à imprimer. |
 | `distributeur/livrables.py` | Écrit les vues 3D, `fiche.json`, les plans, `fabrication/` (DXF, STL, ZIP, `fabrication.json`), la liste d’achat (`chiffrage.json`, `pieces-*.csv`) le catalogue (`catalogue.json`, `.glb`) et la notice (`notice.json`, `notice-*.svg`, `notice-de-montage.pdf`) ; refuse si deux pièces se traversent. |
-| `comparer_livrables.py` | Compare les livrables commités à une régénération : octet pour octet, sauf les `.glb` (à 2 mm près) et les `.stl` (taille à 0,1 mm, volume à 0,5 %), que FreeCAD ne triangule pas pareil sous macOS et sous Linux. |
+| `comparer_livrables.py` | Compare les livrables commités à une régénération : octet pour octet, sauf ce que FreeCAD ne calcule pas pareil sous macOS et sous Linux : les `.glb` (à 2 mm près), les `.stl` (taille à 0,1 mm, volume à 0,5 %) et les tracés des `.svg` et des `.pdf` (à 0,3 pixel ou point près, textes identiques). |
 
 ## Ce qui reste à dessiner
 

@@ -7,6 +7,7 @@ import pytest
 
 from comparer_livrables import (TOLERANCE_POSITION_M, comparer_dossiers, comparer_fichier, comparer_glb,
                                 mesurer_stl)
+from distributeur.pdf import Document, Page
 
 
 def _glb(document: dict, binaire: bytes) -> bytes:
@@ -152,6 +153,49 @@ def test_un_zip_se_compare_par_ses_fichiers():
     assert comparer_fichier("a.zip", reference, _zip({"b.stl": _stl(40, tranches=3)})) == []
     assert comparer_fichier("a.zip", reference, _zip({"b.stl": _stl(42)}))[0].startswith("a.zip : b.stl : taille")
     assert comparer_fichier("a.zip", reference, _zip({"c.stl": _stl(40)})) == ["a.zip : pas les mêmes fichiers dedans"]
+
+
+def _svg(*lignes: str, titre: str = "Bec") -> bytes:
+    return f'<svg><title>{titre}</title><path class="etape" d="{"".join(lignes)}"/></svg>'.encode()
+
+
+def _pdf(points, texte: str = "Bec") -> bytes:
+    page = Page()
+    page.trait(points)
+    page.texte(10, 10, texte)
+    document = Document()
+    document.pages.append(page)
+    return document.octets()
+
+
+def test_une_courbe_aux_points_differents_est_le_meme_trace():
+    """Ce que les lignes cachées d’OCC changent entre macOS et Linux."""
+    courbe = _svg("M0 0 L10 0.1 L20 0", "M30 0 L30 9")
+    assert comparer_fichier("a.svg", courbe, _svg("M30 0 L30 9", "M0 0 L20 0")) == []
+    assert comparer_fichier("a.pdf", _pdf([(0, 0), (10, 0.05), (20, 0)]), _pdf([(0, 0), (20, 0)])) == []
+
+
+@pytest.mark.parametrize("autre", [
+    _svg("M0 0 L20 0"),  # un trait manque
+    _svg("M0 0 L20 0", "M30 0 L30 9", "M0 9 L9 9"),  # un trait en trop
+    _svg("M0 0 L20 0", "M31 0 L31 9"),  # un trait décalé
+    _svg("M0 0 L9 0M11 0 L20 0", "M30 0 L30 9"),  # un trou au milieu d’un trait
+])
+def test_un_trait_qui_change_est_un_ecart(autre):
+    reference = _svg("M0 0 L20 0", "M30 0 L30 9")
+    for a, b in ((reference, autre), (autre, reference)):
+        assert "tracé décalé" in comparer_fichier("a.svg", a, b)[0]
+
+
+def test_un_trait_de_pdf_qui_bouge_est_un_ecart():
+    assert "tracé décalé" in comparer_fichier("a.pdf", _pdf([(0, 0), (20, 0)]), _pdf([(0, 0), (20, 1)]))[0]
+
+
+def test_un_texte_de_dessin_different_est_un_ecart():
+    assert comparer_fichier("a.svg", _svg("M0 0 L9 0"), _svg("M0 0 L9 0", titre="Pignon")) == [
+        "a.svg : contenu différent"]
+    points = [(0, 0), (9, 0)]
+    assert comparer_fichier("a.pdf", _pdf(points, "350 mm"), _pdf(points, "351 mm")) == ["a.pdf : contenu différent"]
 
 
 def test_les_sous_dossiers_sont_compares(tmp_path):

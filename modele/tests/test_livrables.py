@@ -65,7 +65,7 @@ def test_la_fiche_dit_ce_que_mesure_le_modele(modele):
     assert f["encombrement_mm"] == {"largeur": round(b.XLength), "longueur": round(b.YLength),
                                     "hauteur": round(b.ZLength)}
     assert f["poids_kg"]["vide"] == round(sum(p.masse_kg for p in modele.pieces))
-    assert f["versement_mm"]["repere"] == 1300
+    assert f["remplissage_mm"]["repere"] == 1300
 
 
 def test_la_page_lit_la_fiche_et_dit_que_rien_n_est_construit():

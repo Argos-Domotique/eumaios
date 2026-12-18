@@ -19,7 +19,8 @@ import FreeCAD
 from distributeur.dessin import Grille, Polyligne, axes, epurer, formes, projeter
 
 if TYPE_CHECKING:
-    from distributeur.notice import Cote, Posee
+    from distributeur.mesures import Cote
+    from distributeur.notice import Posee
 
 LARGEUR, HAUTEUR, MARGE = 1000, 600, 20  # px
 COLONNE = 190  # px : la colonne des repères, de chaque côté

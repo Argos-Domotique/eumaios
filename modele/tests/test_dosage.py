@@ -108,10 +108,10 @@ def test_le_pignon_et_la_couronne_s_engrenent():
 
 def test_seul_le_bout_du_bec_depasse_du_cone_fixe(modele):
     b = _piece(modele, "Bec").forme
-    cache = b.common(boite(-400, 400, -400, 400, P.jupe_bas, 600))
-    assert sortie_bec(P)[1] > P.jupe_bas - 75
+    cache = b.common(boite(-400, 400, -400, 400, P.cone_bas, 600))
+    assert sortie_bec(P)[1] > P.cone_bas - 75
     assert cache.Volume / b.Volume > 0.7
-    cone = cylindre(P.jupe_rayon_bas - P.jupe_epaisseur, P.jupe_bas, 600)
+    cone = cylindre(P.cone_rayon_bas - P.cone_epaisseur, P.cone_bas, 600)
     assert cache.cut(cone).Volume < 1
 
 
