@@ -2,7 +2,7 @@ import {useEffect, useRef, useState, type ReactNode} from 'react';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-import {cadrer, chargerGlbUneFois as charger, copierNoeud, ouvrirScene, type Donnees} from './scene3D';
+import {cadrer, chargerGlbUneFois as charger, copierNoeud, nouveauSoleil, ouvrirScene, type Donnees} from './scene3D';
 import styles from './apercu3D.module.css';
 
 type Props = {
@@ -38,9 +38,7 @@ function Vue({url, garder}: {url: string; garder: Props['garder']}): ReactNode {
         return;
       }
       const {THREE, renderer, scene, controles, ajuster} = vue;
-      const soleil = new THREE.DirectionalLight(0xfff4e0, 1.6);
-      soleil.position.set(1, 2, 1.5);
-      scene.add(soleil);
+      scene.add(nouveauSoleil(THREE));
       nettoyer = () => {
         renderer.setAnimationLoop(null);
         vue.nettoyer();

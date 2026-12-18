@@ -6,12 +6,14 @@ from __future__ import annotations
 import json
 
 from distributeur import sources
-from distributeur.alimentation import DISTANCE_PRISE_M, alimentation
+from distributeur.alimentation import alimentation
 from distributeur.dosage import GROUPE, charge_pesee, poche_g
 from distributeur.impression import fiche_impression
 from distributeur.modele import Modele
 from distributeur.stabilite import calculer, poussee, volumes_l
-from parametres import CAPTEUR_POIDS_MAX_G, CROQUETTES_KG_PAR_LITRE, HAUTEUR_DE_VERSEMENT_MAX, MARGE_MASSES, ChienDresse
+from parametres import (
+    CAPTEUR_POIDS_MAX_G, CROQUETTES_KG_PAR_LITRE, DISTANCE_PRISE_M, HAUTEUR_DE_VERSEMENT_MAX, MARGE_MASSES, ChienDresse,
+)
 
 
 def fiche(modele: Modele, chien: ChienDresse) -> dict:

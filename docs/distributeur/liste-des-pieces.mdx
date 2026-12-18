@@ -3,6 +3,7 @@ sidebar_position: 4
 title: Liste des pièces chiffrée
 ---
 
+import {CoutImpression, LongueurDuBec, PoidsImprime} from '@site/src/components/ChiffresDuModele';
 import ListePieces, {TotauxPieces} from '@site/src/components/ListePieces';
 
 # Liste des pièces chiffrée
@@ -21,6 +22,7 @@ Le distributeur n’a été ni construit ni essayé. Les pièces peuvent changer
 
 - **Le distributeur complet** comprend les cartes électroniques. Le prix de la cuve en inox manque : elle se fait sur devis. À titre de repère, les cuves à entonnoir au prix publié coûtent [370 à 399 €](./choix-du-doseur.mdx), hors livraison et hors découpe.
 - **Le bloc de dosage seul** réunit le doseur, la pesée et le bec. Pour le faire tourner, il faut en plus la carte, son alimentation et ses cordons, comptés dans le distributeur complet.
+- **Pas encore comptés**, car à choisir au banc d’essai : la pièce qui relie le moteur du bec à son pignon, les fixations du palonnier et de l’entraîneur sur leurs axes, et les rallonges des [cordons trop courts](./vue-3d.mdx#devant).
 - **Les outils** sont à part, hors des totaux. Parmi eux, l’imprimante 3D, une Sovol SV08 de 423 à 599 €.
 
 ### Pourquoi le repère est dépassé
@@ -35,9 +37,9 @@ Pour payer moins, on peut couper soi-même les panneaux droits.
 
 ## Les pièces imprimées
 
-Elles s’impriment **à la maison**, sur une imprimante dont le plateau mesure au moins 350 × 350 mm : le bec fait 324 mm de long. Nous retenons la Sovol SV08, 350 × 350 × 345 mm. Elle est ouverte, ce qui suffit pour le PETG.
+Elles s’impriment **à la maison**, sur une imprimante dont le plateau mesure au moins 350 × 350 mm : le bec fait <LongueurDuBec /> de long. Nous retenons la Sovol SV08, 350 × 350 × 345 mm. Elle est ouverte, ce qui suffit pour le PETG.
 
-Toutes les pièces sortent d’**une seule bobine** de PETG approuvé contact alimentaire : elles pèsent environ 560 g. La liste compte le filament, le courant de l’imprimante et la livraison du filament, soit une quarantaine d’euros. Sculpteo demandait 1 524,05 € TTC pour les mêmes fichiers, le 18 décembre 2026. Rien n’a été commandé ni payé.
+Toutes les pièces sortent d’**une seule bobine** de PETG approuvé contact alimentaire : elles pèsent environ <PoidsImprime />. La liste compte le filament, le courant de l’imprimante et la livraison du filament, soit <CoutImpression />. Sculpteo demandait 1 524,05 € TTC pour les mêmes fichiers, le 18 décembre 2026. Rien n’a été commandé ni payé.
 
 **Avant d’imprimer**, il faut la déclaration de conformité du filament : la demande est prête sur la page [Choix du doseur](./choix-du-doseur.mdx#la-demande-à-envoyer-à-fillamentum). Une pièce imprimée garde de fines stries entre ses couches : elle se lave souvent et se réimprime dès qu’elle s’use.
 

@@ -19,7 +19,6 @@ from parametres import Parametres
 
 CUIVRE_OHM_MM2_M = 0.0185  # vers 35 °C
 JONCTION_OHM = 0.05        # la fiche et la prise ajoutées
-DISTANCE_PRISE_M = 2.0     # spec plans-distributeur
 
 
 @dataclass(frozen=True)

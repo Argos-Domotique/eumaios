@@ -38,17 +38,17 @@ from parametres import IMPRESSION_CM3_PAR_HEURE, IMPRESSION_KW, REPERE_EUR
 
 COMPLET, BLOC = "distributeur", "bloc"
 
-COMPOSANTS_ = "Moteurs, capteurs et alimentation"
+CAT_COMPOSANTS = "Moteurs, capteurs et alimentation"
 CARTE = "Carte et branchements"
 SOCLE = "Réservoir, gamelles et eau"
 IMPRESSION = "Pièces imprimées"
-BOIS_ = "Bois et finitions"
+CAT_BOIS = "Bois et finitions"
 QUINCAILLERIE = "Quincaillerie"
 LIVRAISONS = "Livraisons"
 OUTILLAGE = "Outils"
-CATEGORIES = (COMPOSANTS_, CARTE, SOCLE, IMPRESSION, BOIS_, QUINCAILLERIE, LIVRAISONS, OUTILLAGE)
+CATEGORIES = (CAT_COMPOSANTS, CARTE, SOCLE, IMPRESSION, CAT_BOIS, QUINCAILLERIE, LIVRAISONS, OUTILLAGE)
 
-CHUTES = 0.15  # bois acheté en plus, pour les chutes
+MARGE_ACHAT = 0.15  # acheté en plus : les chutes du bois, les supports d’impression et leur courant
 SANS_PRIX = "sans prix"
 STATUTS = {"verifie": RELEVE, "estime": ESTIME}
 
@@ -221,7 +221,7 @@ class _Besoin:
                 liste.append(valeur)
 
 
-class _Devis:
+class _ListeAchat:
     def __init__(self, modele: Modele, prix: dict[str, Article], portee: str):
         self.prix, self.complet = prix, portee == COMPLET
         self.pieces = list(modele.pieces) if self.complet else modele.groupe(dosage.GROUPE)
@@ -248,7 +248,7 @@ class _Devis:
             if nom in COMPOSANTS:
                 par_id.setdefault(COMPOSANTS[nom], []).append(nom)
         lignes = []
-        for categorie, liste in ((COMPOSANTS_, sources.composants_achetes()), (CARTE, sources.achats_carte()),
+        for categorie, liste in ((CAT_COMPOSANTS, sources.composants_achetes()), (CARTE, sources.achats_carte()),
                                  (SOCLE, sources.achats_socle())):
             for c in liste:
                 noms = par_id.pop(c["id"], [])
@@ -298,7 +298,7 @@ class _Devis:
             achat = math.ceil(besoin / a.conditionnement)
         else:
             besoin = _au_centieme(besoin)
-            achat = besoin * (1 + CHUTES) / a.conditionnement
+            achat = besoin * (1 + MARGE_ACHAT) / a.conditionnement
             achat = _au_centieme(achat) if a.unite_achat == a.mesure else math.ceil(achat)
         return Ligne(categorie, reference, designation, a.article, a.vendeur, besoin, a.mesure, achat, a.unite_achat,
                      a.prix, a.prix_max, a.statut, a.date, a.lien, a.note, pieces)
@@ -334,7 +334,7 @@ class _Devis:
         lignes = []
         for reference, b in besoins.items():
             usages = ", ".join(b.usages)
-            lignes.append(self._au_prix(QUINCAILLERIE if reference in visserie else BOIS_, reference,
+            lignes.append(self._au_prix(QUINCAILLERIE if reference in visserie else CAT_BOIS, reference,
                                         usages[:1].upper() + usages[1:], b.quantite, tuple(b.pieces)))
         return sorted(lignes, key=lambda l: (CATEGORIES.index(l.categorie), l.categorie == QUINCAILLERIE and l.reference))
 
@@ -361,7 +361,7 @@ class _Devis:
 
 
 def chiffrer(modele: Modele, prix: dict[str, Article], portee: str = COMPLET) -> Chiffrage:
-    d = _Devis(modele, prix, portee)
+    d = _ListeAchat(modele, prix, portee)
     achats = d.composants() + d.carte() + d.cuve() + d.imprimees() + d.a_la_main()
     oubliees = [n for n in d.noms if n not in {p for l in achats for p in l.pieces}]
     if oubliees:

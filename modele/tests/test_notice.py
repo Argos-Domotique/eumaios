@@ -13,7 +13,7 @@ import Part
 import pytest
 
 from distributeur import assemblage, dosage
-from distributeur.chiffrage import BOIS_, COMPLET, COMPOSANTS, MATIERES, QUINCAILLERIE, chiffrer
+from distributeur.chiffrage import CAT_BOIS, COMPLET, COMPOSANTS, MATIERES, QUINCAILLERIE, chiffrer
 from distributeur.fabrication import elements
 from distributeur.modele import construire
 from distributeur.notice import ETAPES, SECHAGES, PieceOubliee, VisOubliee, emplacements, nom_image, notice, poser
@@ -112,7 +112,7 @@ def test_toute_la_quincaillerie_achetee_sert(chiffrage, contenu):
 def test_la_colle_la_peinture_et_l_abrasif_servent(chiffrage, contenu):
     fournitures = {f["reference"] for s in _sous_etapes(contenu) for f in s["fournitures"]}
     assert fournitures == {l.reference for l in chiffrage.lignes
-                           if l.categorie == BOIS_ and not l.pieces and not l.reference.startswith("DECOUPE")} | {"PASSE-CABLE"}
+                           if l.categorie == CAT_BOIS and not l.pieces and not l.reference.startswith("DECOUPE")} | {"PASSE-CABLE"}
 
 
 def test_chaque_finition_a_son_etape_et_son_temps_de_sechage_source(contenu):

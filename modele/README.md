@@ -4,7 +4,7 @@ Le modèle paramétrique du distributeur, en Python, piloté par FreeCAD. Géné
 
 | Fichier | Rôle |
 | --- | --- |
-| `parametres.py` | **Le seul fichier de paramètres** : les cotes de l’îlot, le lest, et les hypothèses du calcul de stabilité. |
+| `parametres.py` | **Le seul fichier de paramètres** : les cotes de l’îlot, le lest, les choix de construction, et les hypothèses du calcul de stabilité. |
 | `generer.py` | Script `freecadcmd` : régénère les livrables. |
 | `distributeur/sources.py` | Relit les cotes et les masses des composants dans `composants/composants.json`, et la forme de la carte dans `docs-site/static/electronique/fabrication/fabrication.json`. Une phrase qui ne donne plus sa cote est refusée. |
 | `distributeur/dosage.py` | Le bloc de dosage en détail : pièces, vis, positions du bec et du bac, charge du capteur, places des remplaçants. |
@@ -42,7 +42,7 @@ Tout est dessiné, sauf les vis à bois entre les panneaux (`assemblage.py` les 
 - **Collages à éprouver** : le cône fixe et la cloison de la carte ne tiennent qu’à la colle. La colle express laisse 10 minutes pour poser une couche de la peau : c’est court, une colle plus lente serait plus sûre.
 - **Peinture** : le temps de séchage du pot retenu n’est pas publié. La notice donne celui d’un pot voisin et renvoie au pot.
 - **Ergots de la porte** : leurs trous sont dits dans une note de la planche 5, pas dessinés ; ils ne sont pas dans les DXF.
-- **Atelier de découpe** : aucun n’est confirmé pour un particulier, et aucun ne chiffre en ligne : le bois reste estimé. Les formats qu’accepte Oceanz ne sont pas confirmés non plus.
+- **Atelier de découpe** : aucun n’est confirmé pour un particulier, et aucun ne chiffre en ligne : le bois reste estimé.
 - **Pièces imprimées** : chaque pièce tient sur le plateau de la Sovol SV08, 350 × 350 × 345 mm (`IMPRESSION_MAX_MM`). Le temps et le courant d’impression sont estimés (`IMPRESSION_CM3_PAR_HEURE`, `IMPRESSION_KW`).
 - **Cuve** : sortie de 140 mm, hauteur de 438 mm, anses et couvercle percé sont à confirmer par le fabricant, avec le prix et une déclaration écrite.
 - **Façade** : la longueur du bouton et du voyant dans le corps est estimée.

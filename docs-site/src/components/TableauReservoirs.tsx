@@ -1,7 +1,7 @@
 import type {ReactNode} from 'react';
 
 import {reservoirs} from './donneesComposants';
-import {euros} from './formats';
+import {euros, jour} from './formats';
 
 const ROLES = {retenu: 'retenue', repli: 'repli', ecarte: 'écartée'};
 
@@ -30,7 +30,7 @@ export default function TableauReservoirs(): ReactNode {
               </td>
               <td>
                 {r.prixEur === null ? '' : `${euros(r.prixEur)}, `}
-                {r.prixNote} (le {new Date(`${r.date}T00:00:00Z`).toLocaleDateString('fr-FR', {timeZone: 'UTC'})})
+                {r.prixNote} (le {jour(r.date)})
               </td>
               <td>
                 {r.cotes} ; fond : {r.fond} ; sortie : {r.sortie}

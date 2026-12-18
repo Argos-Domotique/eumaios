@@ -2,7 +2,7 @@ import {useEffect, useRef, useState, type ReactNode} from 'react';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-import {cadrer, chargerGlb, ouvrirScene} from './scene3D';
+import {cadrer, chargerGlb, nouveauSoleil, ouvrirScene} from './scene3D';
 import styles from './vue3D.module.css';
 
 /** `src` : un glTF binaire sous static/, ex. « /distributeur/distributeur.glb ». */
@@ -40,7 +40,7 @@ function Visionneuse({url, description}: {url: string; description: string}): Re
       }
       nettoyer = vue.nettoyer;
       const {THREE, scene, dessiner, ajuster} = vue;
-      const soleil = new THREE.DirectionalLight(0xfff4e0, 1.6);
+      const soleil = nouveauSoleil(THREE);
       scene.add(soleil, soleil.target);
       rendre.current = dessiner;
       try {

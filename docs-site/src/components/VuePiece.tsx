@@ -12,7 +12,7 @@ import BrowserOnly from '@docusaurus/BrowserOnly';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import type {Texture, WebGLRenderer} from 'three';
 
-import {chargerGlbUneFois, copierNoeud, type Donnees} from './scene3D';
+import {chargerGlbUneFois, copierNoeud, lumiereDouce, nouveauSoleil, nouvelleScene, type Donnees} from './scene3D';
 import styles from './vuePiece.module.css';
 
 type RenduPartage = {
@@ -25,13 +25,6 @@ type RenduPartage = {
 const vues = new Set<() => void>();
 let rendu: Promise<RenduPartage> | null = null;
 
-function eclairage(THREE: typeof import('three'), renderer: WebGLRenderer, RoomEnvironment: new () => import('three').Scene): Texture {
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const texture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  pmrem.dispose();
-  return texture;
-}
-
 /** Le rendu three.js unique de la page, créé à la première vue. */
 function renduPartage(): Promise<RenduPartage> {
   rendu ??= (async () => {
@@ -40,10 +33,10 @@ function renduPartage(): Promise<RenduPartage> {
     const canevas = document.createElement('canvas');
     const renderer = new THREE.WebGLRenderer({canvas: canevas, antialias: true});
     renderer.setPixelRatio(1);
-    const partage: RenduPartage = {THREE, renderer, environnement: eclairage(THREE, renderer, RoomEnvironment)};
+    const partage: RenduPartage = {THREE, renderer, environnement: lumiereDouce(THREE, renderer, RoomEnvironment)};
     canevas.addEventListener('webglcontextlost', (e) => e.preventDefault());
     canevas.addEventListener('webglcontextrestored', () => {
-      partage.environnement = eclairage(THREE, renderer, RoomEnvironment);
+      partage.environnement = lumiereDouce(THREE, renderer, RoomEnvironment);
       vues.forEach((dessiner) => dessiner());
     });
     return partage;
@@ -85,14 +78,8 @@ function Vue({url, garder, titre}: Omit<Props, 'src'> & {url: string}): ReactNod
           return;
         }
 
-        const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0xe4edf4);
-        scene.environmentIntensity = 0.6;
-        scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f70, 1.2));
-        const soleil = new THREE.DirectionalLight(0xfff4e0, 1.6);
-        soleil.position.set(1, 2, 1.5);
-        scene.add(soleil);
-        scene.add(copie);
+        const scene = nouvelleScene(THREE);
+        scene.add(nouveauSoleil(THREE), copie);
 
         // Recul calé sur la sphère qui l’entoure : la pièce reste entière dans
         // la vue quel que soit le sens où on la tourne.

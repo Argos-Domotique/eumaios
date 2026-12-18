@@ -25,7 +25,7 @@ Nourrir des chiens et des chats demande une présence à chaque repas. Eumaios g
 - **Blocage** : le doseur recule, réessaie 3 fois, s’arrête, allume un voyant et le signale sur la page. **Repas manqué** : servi s’il a moins de 2 heures de retard, sinon sauté. Jamais de double portion.
 - **Wi-Fi de la maison** : le module rejoint un réseau existant et n’en crée jamais. Le nom et le mot de passe du réseau se donnent par USB, depuis une page du site, comme l’installation du programme de thyra. Les repas continuent sans Wi-Fi.
 - **Page de réglages sans code par défaut** ; un code facultatif limite les changements. Un bouton sur l’appareil sert un repas à la main.
-- **Pièces** : ~~le doseur imprimé en 3D par un service ; le reste du commerce~~, remplacé par `choix-doseur` (ci-dessous) : le bac de la pesée et le bec sont imprimés aussi. Toujours par un service, dans une matière adaptée au contact alimentaire. Le propriétaire n’a pas à imprimer lui-même.
+- **Pièces** : ~~le doseur imprimé en 3D par un service ; le reste du commerce~~, remplacé par `choix-doseur` (ci-dessous) : le bac de la pesée et le bec sont imprimés aussi, dans une matière adaptée au contact alimentaire. ~~Toujours par un service. Le propriétaire n’a pas à imprimer lui-même~~ : imprimées à la maison depuis `plans-distributeur`, le devis du service étant trop cher (ci-dessous).
 - **Électronique** : un ESP32-S3, sur une **carte commandée assemblée chez JLCPCB, prévue dès le départ**. Le banc d’essai se fait donc avec la vraie carte. Pour éviter d’en recommander une si l’essai change un moteur ou un capteur : tout sur connecteurs, des sorties de réserve et de la marge de puissance. ~~Modules du commerce câblés à la main d’abord~~ : écarté par le propriétaire.
 - **Même structure que [thyra](https://github.com/Argos-Domotique/thyra) pour tout** : le site, le montage, la commande des cartes JLCPCB et le rangement du dépôt (ci-dessous).
 
@@ -40,7 +40,7 @@ Spec : [`docs/specs/choix-doseur.md`](specs/choix-doseur.md). Sources : `docs/de
 - ~~**Gamelles en arc de cercle devant le module**, dos au mur~~, remplacé par l’îlot de `plans-distributeur` (ci-dessous). Le bec reste mû par un servomoteur.
 - **Bloc secteur hors du module**, 18 V et 60 W (calcul sur la page « Choix du doseur et des composants ») : jamais de 230 V à l’intérieur. **Batterie au plomb 12 V 7 Ah** rechargée par la carte, pour au moins 24 heures. ~~Piles à changer~~ : écartées, la recharge doit être automatique.
 - **Matières au contact des croquettes** : ~~PA12 alimentaire de Sculpteo (repli Oceanz)~~ PETG Premium de Fillamentum (repli Nanovia), imprimé à la maison sur une Sovol SV08, pour la roue, son carter, le bac de la pesée et le bec, depuis `plans-distributeur` : le devis de Sculpteo (1 524,05 € TTC, 18 décembre 2026) était trop cher. Silicone de Persicaner pour les palettes. Aucune impression ni commande avant d’avoir reçu leurs déclarations.
-- **Budget** : un repère de 350 € pour le doseur, la pesée, le bec, les moteurs, les capteurs et la batterie. Ce n’est pas le coût du distributeur entier. Le total estimé le dépasse : 478 à 971 €, surtout à cause des pièces imprimées.
+- **Budget** : un repère de 350 € pour le doseur, la pesée, le bec, les moteurs, les capteurs et la batterie. Ce n’est pas le coût du distributeur entier. ~~Le total estimé le dépasse : 478 à 971 €, surtout à cause des pièces imprimées~~ : avec les pièces imprimées à la maison, il tient dessous, 282 à 305 € (`composants.json`, 18 décembre 2026).
 
 ## Décidé le 15 décembre 2026 (grilling de `carte-electronique`)
 
@@ -115,7 +115,6 @@ Ces 10 animaux ensemble boivent environ 6 à 8 L par jour : le bidon de 10 L se 
 - **La preuve du doseur** : aucune source ne montre une roue à palettes souples avec des croquettes de 20 mm (`banc-essai`).
 - **Des croquettes de tailles différentes**, du chat au grand chien, dans un même doseur (`banc-essai`).
 - **Le contact de plusieurs jours avec le PETG imprimé** : la déclaration d’un filament ne couvre pas la pièce imprimée, dont les stries entre couches retiennent la graisse. À demander à Fillamentum avant d’imprimer ; la demande est prête sur la page « Choix du doseur et des composants ».
-- **Le prix des pièces imprimées** : à réduire au dessin, puis à confirmer par un devis (`plans-distributeur`).
 - **La stabilité de l’îlot sans fixation** : calculée sur des poids estimés, à refaire quand les pièces seront dessinées (`plans-distributeur`), puis à éprouver. Glissement non étudié.
 - **Le réservoir** : le prix de la cuve en inox, son adaptation et sa déclaration écrite sont à demander au fabricant (`plans-distributeur`).
 - **La preuve de la carte** : jamais commandée ni essayée, comme celles de thyra (`banc-essai`).

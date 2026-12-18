@@ -3,6 +3,7 @@ sidebar_position: 3
 title: Plans
 ---
 
+import {EpaisseurDuLest, LongueurDuBec} from '@site/src/components/ChiffresDuModele';
 import ApercusPlans from '@site/src/components/ApercusPlans';
 import {TableauFabrication, ToutTelecharger} from '@site/src/components/FichiersFabrication';
 
@@ -42,7 +43,7 @@ Les plans et les fichiers sortent du même modèle que la [vue 3D](./vue-3d.mdx)
 
 ### À imprimer en 3D
 
-Des fichiers STL, en millimètres, à ouvrir dans le logiciel de découpe de l’imprimante. Toutes les pièces s’impriment dans le même PETG approuvé contact alimentaire, sur un plateau de 350 × 350 mm au moins, comme celui de la Sovol SV08 : le bec mesure 324 mm.
+Des fichiers STL, en millimètres, à ouvrir dans le logiciel de découpe de l’imprimante. Toutes les pièces s’impriment dans le même PETG approuvé contact alimentaire, sur un plateau de 350 × 350 mm au moins, comme celui de la Sovol SV08 : le bec mesure <LongueurDuBec />.
 
 <ToutTelecharger famille="impression" />
 
@@ -88,6 +89,6 @@ La cuve en inox et son couvercle se commandent sur devis : la planche 6 accompag
 - **Le robinet du bidon** : ses cotes sont estimées sur des photos. Mesurez-le avant de couper la caisse de l’eau.
 - **Qui découpera le bois** : nous n’avons pas encore confirmé d’atelier pour un particulier. Le DXF est le format courant ; demandez aussi l’épaisseur exacte de ses panneaux.
 - **Les réglages d’impression** (remplissage, orientation, supports) ne sont pas encore choisis : ils se règlent au premier essai.
-- **Le lest** de 13,3 mm n’est pas une épaisseur vendue partout : toute plaque de 5 kg qui tient dans la même place convient.
+- **Le lest** de <EpaisseurDuLest /> n’est pas une épaisseur vendue partout : toute plaque de 5 kg qui tient dans la même place convient.
 
 </details>

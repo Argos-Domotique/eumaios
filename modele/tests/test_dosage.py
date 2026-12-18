@@ -268,7 +268,7 @@ def test_chaque_remplacant_a_sa_place(modele):
 # --- L’impression ---------------------------------------------------------------------
 
 
-def test_chaque_piece_imprimee_respecte_la_paroi_et_la_taille_du_fabricant(modele):
+def test_chaque_piece_imprimee_respecte_la_paroi_et_la_taille_de_l_imprimante(modele):
     imprimees = [p for p in modele.pieces if p.imprimee]
     assert {"Roue du doseur", "Carter du doseur", "Bac de la pesée", "Bec"} <= {p.designation for p in imprimees}
     for piece in imprimees:

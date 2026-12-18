@@ -119,6 +119,8 @@ L’eau « dans un bloc séparé » venait du premier grilling, avant toute vers
 
 ## Further Notes
 
+**Décidé le 18 décembre 2026, après le devis.** Sculpteo demandait 1 524,05 € pour les douze pièces imprimées : le propriétaire les imprime à la maison, en PETG approuvé contact alimentaire, sur une Sovol SV08. Plus haut, « la machine du fabricant » désigne donc cette imprimante ; le bois découpé et la cuve attendent encore leur devis. L’ordre de la notice a changé aussi : le pied, le corps et la caisse de l’eau se montent et se peignent avant d’être posés sur le socle.
+
 La forme a été choisie sur des esquisses 3D à l’échelle, non conservées dans le dépôt. Leurs cotes sont estimées.
 
 Les études se contredisent sur les gamelles surélevées et la torsion de l’estomac des grands chiens ; une [revue vétérinaire](https://knowledge.rcvs.org.uk/document-library/are-dogs-that-are-fed-from-a-raised-bowl-at-an-increased-risk) juge le sol plus prudent pour les chiens à risque.

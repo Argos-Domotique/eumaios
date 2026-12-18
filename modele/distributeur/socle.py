@@ -26,7 +26,7 @@ from distributeur.piece import (
     ACIER, BOULEAU, CAOUTCHOUC, COMPOSANT, DENSITES_G_CM3, INOX, PEINT, PLASTIQUE, Collecte, Fixation, boite, cylindre,
     cylindre_x, cylindre_y,
 )
-from parametres import Parametres
+from parametres import LARGEUR_LEST, PLAQUES_LEST, PROFONDEUR_LEST, TASSEAU, Parametres
 
 EAU = "Bloc d’eau"
 # Robinet du bidon (mm), estimé : rayon du bouchon, du corps, du bout ; du
@@ -34,9 +34,7 @@ EAU = "Bloc d’eau"
 BOUCHON, CORPS_ROBINET, BOUT = 30, 13, 10
 ROBINET_SAILLIE, ROBINET_DESCENTE = 17, 55
 ARRONDI_BIDON = 45
-LARGEUR_LEST, PROFONDEUR_LEST, PLAQUES_LEST = 240, 200, 2
 MOUSSE = 6  # derrière le capteur, comprimée
-TASSEAU = 12  # sous le couvercle
 
 
 def _v(x, y, z=0.0) -> FreeCAD.Vector:
@@ -304,6 +302,7 @@ def longueur_cable_m(p: Parametres) -> float:
 
 def ajouter_cable(c: Collecte, p: Parametres) -> None:
     d, = sources.cotes_socle("rallonge", "câble de # mm")
+    longueur, = sources.cotes_socle("rallonge", "^# m ;")
     points, r = points_cable(p), d / 2
     morceaux = []
     for a, b in zip(points, points[1:]):
@@ -311,7 +310,7 @@ def ajouter_cable(c: Collecte, p: Parametres) -> None:
         morceaux.append(Part.makeSphere(r, b))
     fiche = Part.makeCylinder(p.cable_fiche / 2, 20, points[-1] - _v(0, 20), _v(0, 1))
     cable = morceaux[0].fuse(morceaux[1:-1]).fuse(fiche)
-    c.ajouter("Carte et batterie", "Câble 18 V", COMPOSANT, f"Ø {d:g} mm, rallonge de 2 m", cable)
+    c.ajouter("Carte et batterie", "Câble 18 V", COMPOSANT, f"Ø {d:g} mm, rallonge de {longueur:g} m", cable)
     z = p.patin_hauteur
     for y in (p.socle_arriere - 30, (p.socle_arriere + p.cable_y) / 2, p.cable_y + 60):
         c.ajouter("Socle", "Bride du câble", ACIER, "40 × 12 × 1 mm, vissée sous le plateau",

@@ -22,8 +22,8 @@ from distributeur.corps import dessus_socle
 from distributeur.decoupe import Enroulement, Profil, derouler, profil
 from distributeur.modele import Modele
 from distributeur.piece import BOULEAU, CINTRABLE, PEINT, Piece, boite
-from distributeur.socle import TASSEAU, axe_robinet
-from parametres import Parametres
+from distributeur.socle import axe_robinet
+from parametres import TASSEAU, Parametres
 
 IMPRESSION, BOIS, AUTRE, SUR_MESURE = "impression", "bois", "autre", "sur-mesure"
 EXTENSIONS = {IMPRESSION: "stl", BOIS: "dxf", AUTRE: "dxf"}

@@ -28,7 +28,7 @@ from distributeur.fabrication import EN_PLUSIEURS
 from distributeur.modele import Modele
 from distributeur.piece import Fixation, Piece
 from distributeur.socle import axe_robinet, distance_gamelle
-from parametres import Parametres
+from parametres import PLACE_POUR_BOIRE, Parametres
 
 Point = tuple[float, float, float]
 Vecteur = tuple[float, float, float]
@@ -37,7 +37,6 @@ Vecteur = tuple[float, float, float]
 DEVANT, DERRIERE, DESSOUS = (1, -2, 1.2), (1, 2, 1.2), (1, -2, -1.4)
 GAUCHE, DROITE = (-1.6, -1.6, 1.2), (1.7, -1.6, 0.8)
 DESSUS, BAS_ARRIERE, GAUCHE_ARRIERE = (1, -1.5, 2.6), (1, 2, -1.4), (-1.6, 2, 1.2)
-PLACE_POUR_BOIRE = 800  # mm, de l’arrière au mur (spec plans-distributeur)
 CHASSIS, PESEE, DOSEUR = "châssis", "pesée", "doseur"
 MEUBLE, CORPS, PORTE, EAU = "meuble", "corps", "porte", "caisse de l’eau"
 COUVERCLE, COUVERCLE_EAU = "couvercle", "couvercle de l’eau"

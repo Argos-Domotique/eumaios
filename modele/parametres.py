@@ -23,7 +23,7 @@ class Dosage:
     """Le bloc de dosage. Les hauteurs s’empilent depuis le fond du corps : une
     cote qui grandit pousse le réservoir, donc la hauteur où verser le sac."""
 
-    paroi: float = 1.5                # la plus fine que le fabricant accepte
+    paroi: float = 1.5                # pas moins que PAROI_MIN_MM
     jeu_impression: float = 0.5       # entre deux pièces imprimées qui glissent
 
     # Platine : elle porte tout le bloc et loge les deux engrenages
@@ -201,5 +201,14 @@ IMPRESSION_CM3_PAR_HEURE = 12
 IMPRESSION_KW = 0.2
 CAPTEUR_POIDS_MAX_G = 1000            # SEN-HX711-01, 1 kg
 LEST_MAX_KG = 15                      # spec plans-distributeur
+DISTANCE_PRISE_M = 2.0                # du meuble à la prise, au plus (spec plans-distributeur)
+PLACE_POUR_BOIRE = 800                # mm, de l’arrière au mur (spec plans-distributeur)
+G = 9.81                              # m/s²
 # Le distributeur complet, cartes comprises (spec plans-distributeur) : un repère, pas un plafond.
 REPERE_EUR = 1200
+
+# Choix de construction (mm)
+LARGEUR_LEST, PROFONDEUR_LEST, PLAQUES_LEST = 240, 200, 2
+TASSEAU = 12                          # sous le couvercle de l’eau
+RAYON_PIONS = 218                     # de l’axe aux pions du couvercle
+BERCEAU_X, TRAVERSE = 63.5, 8         # support de la pesée : de l’axe à un berceau ; épaisseur de la traverse

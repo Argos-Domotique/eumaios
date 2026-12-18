@@ -6,13 +6,13 @@ import FreeCAD
 import pytest
 
 from distributeur import socle, sources
-from distributeur.alimentation import DISTANCE_PRISE_M, alimentation, courant
+from distributeur.alimentation import alimentation, courant
 from distributeur.corps import a_l_angle, dessus_socle
 from distributeur.dosage import bec
 from distributeur.modele import construire
 from distributeur.piece import boite, cylindre
 from distributeur.stabilite import volumes_l
-from parametres import LEST_MAX_KG, PARAMETRES
+from parametres import DISTANCE_PRISE_M, LEST_MAX_KG, PARAMETRES
 
 P = PARAMETRES
 BIDON = ("Bidon d’eau", "Robinet du bidon")

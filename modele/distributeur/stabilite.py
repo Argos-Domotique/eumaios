@@ -19,9 +19,7 @@ from dataclasses import dataclass
 from distributeur.corps import interieur_reservoir
 from distributeur.modele import Modele
 from distributeur.socle import interieur_bidon, lieu_lest, points_patins
-from parametres import CROQUETTES_KG_PAR_LITRE, MARGE_MASSES, ChienDresse
-
-G = 9.81
+from parametres import CROQUETTES_KG_PAR_LITRE, MARGE_MASSES, G, ChienDresse
 
 
 @dataclass(frozen=True)

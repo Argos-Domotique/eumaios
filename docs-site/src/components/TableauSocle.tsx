@@ -1,7 +1,7 @@
 import type {ReactNode} from 'react';
 
 import {socle} from './donneesComposants';
-import {euros} from './formats';
+import {euros, jour} from './formats';
 
 /** Gamelles, bidon, rallonge et passe-câble : prix, date, cotes, ce que le vendeur déclare. */
 export default function TableauSocle(): ReactNode {
@@ -30,7 +30,7 @@ export default function TableauSocle(): ReactNode {
               <td>
                 {euros(a.prixEur)}
                 {a.quantite > 1 && ' pièce'} (le{' '}
-                {new Date(`${a.date}T00:00:00Z`).toLocaleDateString('fr-FR', {timeZone: 'UTC'})})
+                {jour(a.date)})
               </td>
               <td>
                 {a.cotes} ; {a.masse ?? 'masse non trouvée'}

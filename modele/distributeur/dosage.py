@@ -24,12 +24,11 @@ import Part
 from distributeur import sources
 from distributeur.piece import (
     ACIER, COMPOSANT, PEINT, PETG, PETG_ORDINAIRE, SILICONE, Collecte, Fixation, Piece, boite, cylindre, cylindre_x,
-    cylindre_y, tronc,
+    tronc,
 )
-from parametres import CROQUETTES_KG_PAR_LITRE, Parametres
+from parametres import BERCEAU_X, CROQUETTES_KG_PAR_LITRE, TRAVERSE, G, Parametres
 
 GROUPE = "Bloc de dosage"
-BERCEAU_X, TRAVERSE = 63.5, 8  # support de la pesée : de l’axe à un berceau ; épaisseur de la traverse
 SOUS_GROUPES = ("Doseur", "Pesée", "Bec", "Châssis")
 
 # Ce que le propriétaire sort pour le laver, sans outil.
@@ -44,7 +43,6 @@ ESTIMEES = {
     "Roue du doseur": "roue", "Carter du doseur": "carter-roue", "Couvercle du carter": "carter-roue",
     "Bac de la pesée": "bac-pesee", "Bec": "bec",
 }
-G = 9.81
 X, Z = FreeCAD.Vector(1, 0, 0), FreeCAD.Vector(0, 0, 1)
 ORIGINE = FreeCAD.Vector(0, 0, 0)
 

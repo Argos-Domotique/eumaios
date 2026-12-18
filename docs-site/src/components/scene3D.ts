@@ -5,7 +5,7 @@
  * d’un .glb et le cadrage d’un objet. three.js n’est importé qu’à l’appel :
  * le rendu côté serveur de Docusaurus n’en voit rien.
  */
-import type {Object3D, PerspectiveCamera, Scene, Texture, WebGLRenderer} from 'three';
+import type {DirectionalLight, Object3D, PerspectiveCamera, Scene, Texture, WebGLRenderer} from 'three';
 import type {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import type {GLTF} from 'three/examples/jsm/loaders/GLTFLoader.js';
 
@@ -23,6 +23,32 @@ export type Scene3D = {
   nettoyer: () => void;
 };
 
+type Three = typeof import('three');
+
+/** La lumière d’environnement douce, commune à toutes les vues. */
+export function lumiereDouce(THREE: Three, renderer: WebGLRenderer, RoomEnvironment: new () => Scene): Texture {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const texture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  pmrem.dispose();
+  return texture;
+}
+
+/** Une scène vide au fond clair, éclairée par le ciel et le sol. */
+export function nouvelleScene(THREE: Three): Scene {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xe4edf4);
+  scene.environmentIntensity = 0.6;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f70, 1.2));
+  return scene;
+}
+
+/** Le soleil des vues, en haut à droite ; à ajouter à la scène. */
+export function nouveauSoleil(THREE: Three): DirectionalLight {
+  const soleil = new THREE.DirectionalLight(0xfff4e0, 1.6);
+  soleil.position.set(1, 2, 1.5);
+  return soleil;
+}
+
 /** Une scène sur le canevas : fond clair, lumière d’environnement douce (une
  *  pièce neutre floutée éclaire chaque face et donne un reflet aux métaux :
  *  sans elle, l’acier sort noir) et ciel/sol, caméra et contrôles. */
@@ -33,16 +59,11 @@ export async function ouvrirScene(element: HTMLCanvasElement): Promise<Scene3D> 
 
   const renderer = new THREE.WebGLRenderer({canvas: element, antialias: true});
   renderer.setPixelRatio(window.devicePixelRatio);
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xe4edf4);
+  const scene = nouvelleScene(THREE);
   const camera = new THREE.PerspectiveCamera(40, 1, 0.005, 200);
 
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const environnement: Texture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  pmrem.dispose();
+  const environnement = lumiereDouce(THREE, renderer, RoomEnvironment);
   scene.environment = environnement;
-  scene.environmentIntensity = 0.6;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7f70, 1.2));
 
   const controles = new OrbitControls(camera, element);
   const dessiner = () => renderer.render(scene, camera);

@@ -23,7 +23,7 @@ from distributeur.piece import (
     ACIER, BOULEAU, CAOUTCHOUC, CINTRABLE, CIRCUIT, COMPOSANT, INOX, PEINT, Collecte, Fixation, boite, cylindre,
     cylindre_x, cylindre_y, tronc,
 )
-from parametres import Parametres
+from parametres import RAYON_PIONS, Parametres
 
 JEU = 2.0  # mm, entre deux pièces dont l’une bouge ou se retire
 MASSE_CARTE_G = 150  # estimée : carte assemblée et ESP32-S3 enfiché
@@ -35,7 +35,6 @@ ANGLES_PIONS = (60, 180, 300)
 ANGLES_VIS = (120, 160, 200, 240)
 ANGLES_VIS_PORTE = (112, 128, 232, 248)  # de part et d’autre de la porte, jamais dedans
 COURSE_COUVERCLE = 8  # degrés, entre couvercle posé et couvercle fermé
-RAYON_PIONS = 218
 LOQUET_TRAPPE_X = 45  # à côté de la carte
 
 

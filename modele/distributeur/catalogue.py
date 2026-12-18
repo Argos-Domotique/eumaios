@@ -18,7 +18,7 @@ import Part
 
 from distributeur.chiffrage import QUINCAILLERIE, Chiffrage, Ligne
 from distributeur.export import MATERIAUX, Rendu, Tampon, materiau_gltf, triangles
-from distributeur.piece import ACIER, CAOUTCHOUC, INOX, boite, cylindre, cylindre_y
+from distributeur.piece import ACIER, CAOUTCHOUC, INOX, boite, cylindre
 
 TOLERANCE = 0.1  # mm : de petits articles, vus de près
 DECIMALES = 5  # m : au centième de millimètre
