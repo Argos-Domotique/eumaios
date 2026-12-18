@@ -3,7 +3,7 @@ sidebar_position: 4
 title: Liste des pièces chiffrée
 ---
 
-import ListePieces, {TotauxPieces} from '@site/src/components/ListePieces';
+import ListePieces, {DevisFabricants, TotauxPieces} from '@site/src/components/ListePieces';
 
 # Liste des pièces chiffrée
 
@@ -28,11 +28,21 @@ Le distributeur n’a été ni construit ni essayé. Les pièces peuvent changer
 Le repère de 1 200 € était une première idée du budget, pas un plafond. Quatre postes l’emportent :
 
 - **La découpe du bois.** Un atelier demande un minimum par commande, même pour peu de pièces.
-- **L’impression 3D.** Le plastique doit convenir aux aliments, et se paie au volume. Sans devis, notre estimation va du simple au triple.
+- **L’impression 3D.** C’est le premier poste, d’après le [devis de Sculpteo](#les-devis-des-fabricants). Le plastique au contact des croquettes est lissé pour rester conforme, et ce lissage double presque son prix. Le bec et le carter du doseur coûtent à eux deux plus de la moitié de l’impression.
 - **Les cartes électroniques.** Le fabricant en assemble deux au moins.
 - **Les livraisons.** Les articles viennent de nombreux vendeurs.
 
-Pour payer moins, on peut couper soi-même les panneaux droits, ou demander plusieurs devis pour le bois et l’impression. Ces devis fixeront les prix encore estimés.
+Pour payer moins, on peut couper soi-même les panneaux droits, demander un devis à Oceanz, l’autre fabricant de PA12 alimentaire, ou alléger le bec et le carter. Le bois attend encore son devis.
+
+## Les devis des fabricants
+
+Les fichiers ont été déposés chez le fabricant, et le prix lu juste avant de payer. Rien n’a été commandé ni payé. Chaque devis remplace l’estimation dans les listes ci-dessous.
+
+<DevisFabricants />
+
+Sculpteo a d’abord refusé de lisser le bec : 251 mm de haut, pour 250 mm au plus. Il a été raccourci de 3 mm dans le modèle, puis déposé à nouveau.
+
+**Le bois reste estimé.** Aucun atelier trouvé ne chiffre en ligne la découpe de nos fichiers. Les ateliers répondent sous 24 à 48 heures à une demande envoyée par formulaire ou par courriel, avec le fichier [decoupe-bois.zip](pathname:///distributeur/fabrication/decoupe-bois.zip). Cette demande reste à faire.
 
 ## Le distributeur complet
 

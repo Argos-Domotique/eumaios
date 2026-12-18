@@ -33,7 +33,7 @@ class Dosage:
 
     # Bec : un col debout qui tourne sur l’axe, puis un tube en pente
     bec_col: float = 36               # rayon intérieur
-    bec_coude: float = 478            # hauteur où le tube quitte l’axe
+    bec_coude: float = 481            # hauteur où le tube quitte l’axe ; le bec se polit (250 mm)
     bec_portee: float = 222           # de l’axe au centre de la sortie
     bec_pente: float = 45
     denture_module: float = 2
@@ -196,6 +196,9 @@ MARGE_MASSES = 1.2
 # d’Oceanz, le repli (300 × 300 × 600).
 PAROI_MIN_MM = 1.5
 IMPRESSION_MAX_MM = (300, 300, 590)
+# Une pièce au contact des croquettes est polie : Sculpteo refuse de lisser plus grand
+# (son configurateur, le 18 décembre 2026).
+LISSAGE_MAX_MM = (200, 250, 450)
 CAPTEUR_POIDS_MAX_G = 1000            # SEN-HX711-01, 1 kg
 LEST_MAX_KG = 15                      # spec plans-distributeur
 # Le distributeur complet, cartes comprises (spec plans-distributeur) : un repère, pas un plafond.

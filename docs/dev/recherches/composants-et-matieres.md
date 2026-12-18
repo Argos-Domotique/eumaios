@@ -137,7 +137,7 @@ Prix, liens et remplaçants : `achatsCarte`, dans `composants/composants.json`. 
 ## Reste à chercher
 
 1. Les déclarations de conformité de Sculpteo et de Persicaner, et la durée de contact qu’elles couvrent.
-2. Un devis de Sculpteo, une fois les pièces dessinées.
+2. ~~Un devis de Sculpteo, une fois les pièces dessinées.~~ Lu le 18 décembre 2026 dans `modele/devis.json` (#27) : 1 524,05 € TTC pour les douze pièces, le PA12 alimentaire lissé, livraison offerte [L]. Reste celui d’Oceanz.
 3. Le port de Persicaner vers la France et sa quantité minimale.
 4. Le prix du bac à croquettes et des articles marqués [X].
 

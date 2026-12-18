@@ -185,13 +185,16 @@ def test_la_carte_est_au_prix_du_devis(complet, bloc):
     assert not [l for l in bloc.lignes if l.reference == "CARTE"]
 
 
-def test_l_impression_suit_les_volumes_dessines(modele, complet):
-    lignes = [l for l in complet.lignes if l.categorie == IMPRESSION]
+def test_une_piece_imprimee_sans_devis_s_estime_au_volume_dessine(modele):
+    sans_devis = chiffrer(modele, table_versionnee(), COMPLET, devis={})
+    lignes = [l for l in sans_devis.lignes if l.categorie == IMPRESSION]
     assert {d for l in lignes for d in l.pieces} == {p.designation for p in modele.pieces if p.imprimee}
+    assert all(l.statut == ESTIME for l in lignes)
     bas, haut = sources.tarif_impression()
     cm3 = sum(l.besoin for l in lignes)
     assert cm3 == sum(round(p.locale.Volume / 1000) for p in modele.pieces if p.imprimee)
-    assert complet.sous_totaux[IMPRESSION] == pytest.approx((cm3 * bas, cm3 * haut), abs=0.2)
+    assert sans_devis.sous_totaux[IMPRESSION] == pytest.approx((cm3 * bas, cm3 * haut), abs=0.2)
+    assert _ligne(sans_devis, "LIVRAISON-SCULPTEO").statut == ESTIME
 
 
 def test_la_livraison_offerte_depend_du_panier(complet, bloc):
@@ -215,7 +218,8 @@ def test_les_pages_disent_ce_qu_elles_doivent():
     page = (DEPOT / "docs/distributeur/liste-des-pieces.mdx").read_text("utf-8")
     assert not re.search(r"À venir", page)
     assert re.search(r"ni construit ni essayé", page)
-    for attendu in ("<ListePieces", "<TotauxPieces", "pieces-distributeur.csv", "pieces-bloc-de-dosage.csv"):
+    for attendu in ("<ListePieces", "<TotauxPieces", "<DevisFabricants", "pieces-distributeur.csv",
+                    "pieces-bloc-de-dosage.csv"):
         assert attendu in page
     catalogue = (DEPOT / "docs/distributeur/catalogue-de-quincaillerie.mdx").read_text("utf-8")
     assert "<CatalogueQuincaillerie" in catalogue and "À venir" not in catalogue

@@ -203,9 +203,9 @@
           "cotes_mm": [
             100,
             324,
-            251
+            248
           ],
-          "volume_cm3": 126,
+          "volume_cm3": 125,
           "estimation": "bec"
         },
         {
@@ -237,12 +237,12 @@
         "bac-pesee": 109,
         "bec": 113
       },
-      "dessine_des_estimees_cm3": 361,
-      "total_cm3": 439,
+      "dessine_des_estimees_cm3": 360,
+      "total_cm3": 438,
       "total_estime_cm3": 445,
       "prix_eur": [
         206,
-        658
+        657
       ],
       "prix_estime_eur": [
         209,

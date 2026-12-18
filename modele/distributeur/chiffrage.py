@@ -6,6 +6,8 @@ D’où vient chaque ligne :
 - **composants.json** : moteurs, capteurs, alimentation, socle, achats en plus de la
   carte, livraisons. Relus (sources.py), jamais recopiés dans prix.csv.
 - **le devis des cartes**, relevé chez JLCPCB (sources.devis_cartes).
+- **devis.json** : les devis des fabricants (devis.py). Une pièce imprimée chiffrée y
+  prend le prix du devis ; ses frais et sa livraison font une ligne de Livraisons.
 - **prix.csv** : quincaillerie, bois, finitions, outils (prix.py).
 - **le modèle** : il donne les quantités. Une pièce achetée est rangée dans COMPOSANTS
   ou ARTICLES, une pièce de bois dans _bois ; une pièce imprimée se compte au cm³.
@@ -29,6 +31,7 @@ from dataclasses import dataclass, field
 from functools import cached_property
 
 from distributeur import assemblage, dosage, sources
+from distributeur.devis import Devis, devis_versionnes
 from distributeur.fabrication import BOIS, CUVE, Element, elements
 from distributeur.modele import Modele
 from distributeur.piece import BOULEAU, CINTRABLE, Piece
@@ -220,8 +223,8 @@ class _Besoin:
 
 
 class _Devis:
-    def __init__(self, modele: Modele, prix: dict[str, Article], portee: str):
-        self.prix, self.complet = prix, portee == COMPLET
+    def __init__(self, modele: Modele, prix: dict[str, Article], portee: str, devis: dict[str, Devis]):
+        self.prix, self.complet, self.devis = prix, portee == COMPLET, devis
         self.pieces = list(modele.pieces) if self.complet else modele.groupe(dosage.GROUPE)
         self.noms = list(dict.fromkeys(p.designation for p in self.pieces))
         self.modele = modele
@@ -275,15 +278,40 @@ class _Devis:
                       c["prixNote"], CUVE)]
 
     def imprimees(self) -> list[Ligne]:
+        """Au prix du devis ; une pièce qu’il ne chiffre pas reste estimée au cm³."""
         bas, haut = sources.tarif_impression()
         vendeur = sources.composant("roue")  # le même fabricant pour toutes
+        devis = self.devis.get("impression")
         volumes: dict[str, tuple[str, float]] = {}
         for p in self.pieces:
             if p.imprimee:
                 volumes[p.designation] = p.materiau, round(p.locale.Volume / 1000)
-        return [Ligne(IMPRESSION, f"IMPRESSION-{_cle(nom)}", nom, materiau, vendeur["vendeur"], cm3, "cm³", cm3, "cm³",
-                      bas, haut, ESTIME, vendeur["date"], vendeur["lien"], "", (nom,))
-                for nom, (materiau, cm3) in volumes.items()]
+        lignes = []
+        for nom, (materiau, cm3) in volumes.items():
+            if devis and nom in devis.pieces:
+                c = devis.pieces[nom]
+                lignes.append(Ligne(IMPRESSION, f"IMPRESSION-{_cle(nom)}", nom, c.matiere, devis.fabricant,
+                                    c.quantite, "u", c.quantite, "pièce", round(c.prix_unitaire, 2),
+                                    round(c.prix_unitaire, 2), DEVIS, devis.date, devis.lien, devis.note, (nom,)))
+            else:
+                lignes.append(Ligne(IMPRESSION, f"IMPRESSION-{_cle(nom)}", nom, materiau, vendeur["vendeur"], cm3,
+                                    "cm³", cm3, "cm³", bas, haut, ESTIME, vendeur["date"], vendeur["lien"], "", (nom,)))
+        return lignes
+
+    def devis_utiles(self, achats: list[Ligne]) -> list[Devis]:
+        """Les devis dont la liste achète au moins une pièce."""
+        return [d for d in self.devis.values()
+                if any(l.statut == DEVIS and l.vendeur == d.fabricant and set(l.pieces) & set(d.pieces) for l in achats)]
+
+    def frais_des_devis(self, achats: list[Ligne]) -> list[Ligne]:
+        """Les frais et la livraison d’un devis : ils remplacent la livraison estimée du même vendeur."""
+        lignes = []
+        for d in self.devis_utiles(achats):
+            frais = round(sum(f.prix_eur for f in d.frais), 2)
+            lignes.append(Ligne(LIVRAISONS, f"LIVRAISON-{_cle(d.fabricant)}", d.fabricant,
+                                ", ".join(f.nom for f in d.frais), d.fabricant, 1, "u", 1, "envoi", frais, frais,
+                                DEVIS, d.date, d.lien, d.note))
+        return lignes
 
     # --- Au prix de prix.csv ---
 
@@ -340,6 +368,8 @@ class _Devis:
         vendeurs = Counter()
         for l in achats:
             vendeurs[l.vendeur] += l.montant or 0
+        for d in self.devis_utiles(achats):  # sa livraison est dans ses frais
+            del vendeurs[d.fabricant]
         lignes = []
         for c in sources.livraisons():
             if c["vendeur"] not in vendeurs:
@@ -358,13 +388,14 @@ class _Devis:
         return [self._au_prix(OUTILLAGE, reference, usage[:1].upper() + usage[1:], 1) for reference, usage in OUTILS.items()]
 
 
-def chiffrer(modele: Modele, prix: dict[str, Article], portee: str = COMPLET) -> Chiffrage:
-    d = _Devis(modele, prix, portee)
+def chiffrer(modele: Modele, prix: dict[str, Article], portee: str = COMPLET,
+             devis: dict[str, Devis] | None = None) -> Chiffrage:
+    d = _Devis(modele, prix, portee, devis_versionnes() if devis is None else devis)
     achats = d.composants() + d.carte() + d.cuve() + d.imprimees() + d.a_la_main()
     oubliees = [n for n in d.noms if n not in {p for l in achats for p in l.pieces}]
     if oubliees:
         raise PieceSansAchat(f"sans ligne d’achat : {', '.join(oubliees)} (chiffrage.COMPOSANTS ou ARTICLES)")
-    lignes = achats + d.livraisons(achats) + d.outils()
+    lignes = achats + d.livraisons(achats) + d.frais_des_devis(achats) + d.outils()
     return Chiffrage(portee, tuple(sorted(lignes, key=lambda l: CATEGORIES.index(l.categorie))))
 
 
@@ -416,7 +447,14 @@ def _donnees(c: Chiffrage) -> dict:
     }
 
 
-def json_chiffrage(complet: Chiffrage, bloc: Chiffrage) -> str:
+def _devis_publies(devis: dict[str, Devis]) -> list[dict]:
+    return [{"poste": d.poste, "fabricant": d.fabricant, "date": d.date, "lien": d.lien, "total_eur": d.total,
+             "pieces": len(d.pieces), "frais": [{"nom": f.nom, "prix_eur": f.prix_eur} for f in d.frais],
+             "ne_couvre_pas": list(d.ne_couvre_pas)} for d in devis.values()]
+
+
+def json_chiffrage(complet: Chiffrage, bloc: Chiffrage, devis: dict[str, Devis] | None = None) -> str:
     """Ce que lit la page « Liste des pièces chiffrée »."""
-    return json.dumps({"repere_eur": REPERE_EUR, "distributeur": _donnees(complet), "bloc": _donnees(bloc)},
+    return json.dumps({"repere_eur": REPERE_EUR, "distributeur": _donnees(complet), "bloc": _donnees(bloc),
+                       "devis": _devis_publies(devis_versionnes() if devis is None else devis)},
                       ensure_ascii=False, indent=1) + "\n"

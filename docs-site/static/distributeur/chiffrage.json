@@ -2,8 +2,8 @@
  "repere_eur": 1200,
  "distributeur": {
   "total_eur": [
-   1931.39,
-   3036.03
+   3239.11,
+   3871.58
   ],
   "date": "2026-12-15",
   "sans_prix": [
@@ -770,31 +770,31 @@
     "nom": "Pièces imprimées",
     "hors_total": false,
     "montant_eur": [
-     206.33,
-     658.5
+     1500.05,
+     1500.05
     ],
     "lignes": [
      {
       "reference": "IMPRESSION-LOQUET-ARRIERE-DU-DOSEUR",
       "designation": "Loquet arrière du doseur",
-      "article": "PA12 ordinaire",
+      "article": "PA12 blanc, brut",
       "vendeur": "Sculpteo",
       "besoin": 1,
-      "mesure": "cm³",
+      "mesure": "u",
       "quantite_achat": 1,
-      "unite_achat": "cm³",
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       6.6,
+       6.6
       ],
       "montant_eur": [
-       0.47,
-       1.5
+       6.6,
+       6.6
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Loquet arrière du doseur"
       ]
@@ -802,24 +802,24 @@
      {
       "reference": "IMPRESSION-LOQUET-GAUCHE-DU-DOSEUR",
       "designation": "Loquet gauche du doseur",
-      "article": "PA12 ordinaire",
+      "article": "PA12 blanc, brut",
       "vendeur": "Sculpteo",
       "besoin": 1,
-      "mesure": "cm³",
+      "mesure": "u",
       "quantite_achat": 1,
-      "unite_achat": "cm³",
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       6.6,
+       6.6
       ],
       "montant_eur": [
-       0.47,
-       1.5
+       6.6,
+       6.6
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Loquet gauche du doseur"
       ]
@@ -827,24 +827,24 @@
      {
       "reference": "IMPRESSION-CARTER-DU-DOSEUR",
       "designation": "Carter du doseur",
-      "article": "PA12 alimentaire bleu",
+      "article": "PA12 alimentaire bleu, lissage chimique",
       "vendeur": "Sculpteo",
-      "besoin": 109,
-      "mesure": "cm³",
-      "quantite_achat": 109,
-      "unite_achat": "cm³",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       409.8,
+       409.8
       ],
       "montant_eur": [
-       51.23,
-       163.5
+       409.8,
+       409.8
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Carter du doseur"
       ]
@@ -852,24 +852,24 @@
      {
       "reference": "IMPRESSION-COUVERCLE-DU-CARTER",
       "designation": "Couvercle du carter",
-      "article": "PA12 alimentaire bleu",
+      "article": "PA12 alimentaire bleu, lissage chimique",
       "vendeur": "Sculpteo",
-      "besoin": 22,
-      "mesure": "cm³",
-      "quantite_achat": 22,
-      "unite_achat": "cm³",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       48.85,
+       48.85
       ],
       "montant_eur": [
-       10.34,
-       33.0
+       48.85,
+       48.85
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Couvercle du carter"
       ]
@@ -877,24 +877,24 @@
      {
       "reference": "IMPRESSION-ROUE-DU-DOSEUR",
       "designation": "Roue du doseur",
-      "article": "PA12 alimentaire bleu",
+      "article": "PA12 alimentaire bleu, lissage chimique",
       "vendeur": "Sculpteo",
-      "besoin": 37,
-      "mesure": "cm³",
-      "quantite_achat": 37,
-      "unite_achat": "cm³",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       78.91,
+       78.91
       ],
       "montant_eur": [
-       17.39,
-       55.5
+       78.91,
+       78.91
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Roue du doseur"
       ]
@@ -902,24 +902,24 @@
      {
       "reference": "IMPRESSION-ENTRAINEUR-DU-DOSEUR",
       "designation": "Entraîneur du doseur",
-      "article": "PA12 ordinaire",
+      "article": "PA12 blanc, brut",
       "vendeur": "Sculpteo",
-      "besoin": 6,
-      "mesure": "cm³",
-      "quantite_achat": 6,
-      "unite_achat": "cm³",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       6.6,
+       6.6
       ],
       "montant_eur": [
-       2.82,
-       9.0
+       6.6,
+       6.6
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Entraîneur du doseur"
       ]
@@ -927,24 +927,24 @@
      {
       "reference": "IMPRESSION-BAC-DE-LA-PESEE",
       "designation": "Bac de la pesée",
-      "article": "PA12 alimentaire bleu",
+      "article": "PA12 alimentaire bleu, lissage chimique",
       "vendeur": "Sculpteo",
-      "besoin": 67,
-      "mesure": "cm³",
-      "quantite_achat": 67,
-      "unite_achat": "cm³",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       194.41,
+       194.41
       ],
       "montant_eur": [
-       31.49,
-       100.5
+       194.41,
+       194.41
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Bac de la pesée"
       ]
@@ -952,24 +952,24 @@
      {
       "reference": "IMPRESSION-PALONNIER-DE-BASCULE",
       "designation": "Palonnier de bascule",
-      "article": "PA12 ordinaire",
+      "article": "PA12 blanc, brut",
       "vendeur": "Sculpteo",
-      "besoin": 2,
-      "mesure": "cm³",
-      "quantite_achat": 2,
-      "unite_achat": "cm³",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       6.6,
+       6.6
       ],
       "montant_eur": [
-       0.94,
-       3.0
+       6.6,
+       6.6
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Palonnier de bascule"
       ]
@@ -977,24 +977,24 @@
      {
       "reference": "IMPRESSION-ENTONNOIR-DU-BEC",
       "designation": "Entonnoir du bec",
-      "article": "PA12 alimentaire bleu",
+      "article": "PA12 alimentaire bleu, lissage chimique",
       "vendeur": "Sculpteo",
-      "besoin": 48,
-      "mesure": "cm³",
-      "quantite_achat": 48,
-      "unite_achat": "cm³",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       172.16,
+       172.16
       ],
       "montant_eur": [
-       22.56,
-       72.0
+       172.16,
+       172.16
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Entonnoir du bec"
       ]
@@ -1002,24 +1002,24 @@
      {
       "reference": "IMPRESSION-BEC",
       "designation": "Bec",
-      "article": "PA12 alimentaire bleu",
+      "article": "PA12 alimentaire bleu, lissage chimique",
       "vendeur": "Sculpteo",
-      "besoin": 126,
-      "mesure": "cm³",
-      "quantite_achat": 126,
-      "unite_achat": "cm³",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       531.8,
+       531.8
       ],
       "montant_eur": [
-       59.22,
-       189.0
+       531.8,
+       531.8
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Bec"
       ]
@@ -1027,24 +1027,24 @@
      {
       "reference": "IMPRESSION-PIGNON-DU-BEC",
       "designation": "Pignon du bec",
-      "article": "PA12 ordinaire",
+      "article": "PA12 blanc, brut",
       "vendeur": "Sculpteo",
-      "besoin": 16,
-      "mesure": "cm³",
-      "quantite_achat": 16,
-      "unite_achat": "cm³",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       17.92,
+       17.92
       ],
       "montant_eur": [
-       7.52,
-       24.0
+       17.92,
+       17.92
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Pignon du bec"
       ]
@@ -1052,24 +1052,24 @@
      {
       "reference": "IMPRESSION-TAQUET-DU-BEC",
       "designation": "Taquet du bec",
-      "article": "PA12 ordinaire",
+      "article": "PA12 blanc, brut",
       "vendeur": "Sculpteo",
-      "besoin": 4,
-      "mesure": "cm³",
-      "quantite_achat": 4,
-      "unite_achat": "cm³",
+      "besoin": 3,
+      "mesure": "u",
+      "quantite_achat": 3,
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       6.6,
+       6.6
       ],
       "montant_eur": [
-       1.88,
-       6.0
+       19.8,
+       19.8
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Taquet du bec"
       ]
@@ -2330,8 +2330,8 @@
     "nom": "Livraisons",
     "hors_total": false,
     "montant_eur": [
-     176.73,
-     356.73
+     190.73,
+     350.73
     ],
     "lignes": [
      {
@@ -2401,29 +2401,6 @@
       "date": "2026-12-15",
       "lien": "https://www.persicaner.at/versandarten/",
       "note": "sur demande pour la France ; 14,40 € vers l’Allemagne",
-      "pieces": []
-     },
-     {
-      "reference": "LIVRAISON-SCULPTEO",
-      "designation": "Sculpteo",
-      "article": "Livraison",
-      "vendeur": "Sculpteo",
-      "besoin": 1,
-      "mesure": "u",
-      "quantite_achat": 1,
-      "unite_achat": "envoi",
-      "prix_eur": [
-       10,
-       30
-      ],
-      "montant_eur": [
-       10,
-       30
-      ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://www.sculpteo.com/",
-      "note": "tarif non lu ; fourchette d’un guide pour un envoi dans l’Union européenne",
       "pieces": []
      },
      {
@@ -2678,6 +2655,29 @@
       "lien": "",
       "note": "",
       "pieces": []
+     },
+     {
+      "reference": "LIVRAISON-SCULPTEO",
+      "designation": "Sculpteo",
+      "article": "Frais de gestion de commande, Livraison offerte",
+      "vendeur": "Sculpteo",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       24.0,
+       24.0
+      ],
+      "montant_eur": [
+       24.0,
+       24.0
+      ],
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
+      "pieces": []
      }
     ]
    },
@@ -2925,8 +2925,8 @@
  },
  "bloc": {
   "total_eur": [
-   792.88,
-   1354.32
+   2100.6,
+   2189.87
   ],
   "date": "2026-12-15",
   "sans_prix": [],
@@ -3096,31 +3096,31 @@
     "nom": "Pièces imprimées",
     "hors_total": false,
     "montant_eur": [
-     206.33,
-     658.5
+     1500.05,
+     1500.05
     ],
     "lignes": [
      {
       "reference": "IMPRESSION-LOQUET-ARRIERE-DU-DOSEUR",
       "designation": "Loquet arrière du doseur",
-      "article": "PA12 ordinaire",
+      "article": "PA12 blanc, brut",
       "vendeur": "Sculpteo",
       "besoin": 1,
-      "mesure": "cm³",
+      "mesure": "u",
       "quantite_achat": 1,
-      "unite_achat": "cm³",
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       6.6,
+       6.6
       ],
       "montant_eur": [
-       0.47,
-       1.5
+       6.6,
+       6.6
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Loquet arrière du doseur"
       ]
@@ -3128,24 +3128,24 @@
      {
       "reference": "IMPRESSION-LOQUET-GAUCHE-DU-DOSEUR",
       "designation": "Loquet gauche du doseur",
-      "article": "PA12 ordinaire",
+      "article": "PA12 blanc, brut",
       "vendeur": "Sculpteo",
       "besoin": 1,
-      "mesure": "cm³",
+      "mesure": "u",
       "quantite_achat": 1,
-      "unite_achat": "cm³",
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       6.6,
+       6.6
       ],
       "montant_eur": [
-       0.47,
-       1.5
+       6.6,
+       6.6
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Loquet gauche du doseur"
       ]
@@ -3153,24 +3153,24 @@
      {
       "reference": "IMPRESSION-CARTER-DU-DOSEUR",
       "designation": "Carter du doseur",
-      "article": "PA12 alimentaire bleu",
+      "article": "PA12 alimentaire bleu, lissage chimique",
       "vendeur": "Sculpteo",
-      "besoin": 109,
-      "mesure": "cm³",
-      "quantite_achat": 109,
-      "unite_achat": "cm³",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       409.8,
+       409.8
       ],
       "montant_eur": [
-       51.23,
-       163.5
+       409.8,
+       409.8
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Carter du doseur"
       ]
@@ -3178,24 +3178,24 @@
      {
       "reference": "IMPRESSION-COUVERCLE-DU-CARTER",
       "designation": "Couvercle du carter",
-      "article": "PA12 alimentaire bleu",
+      "article": "PA12 alimentaire bleu, lissage chimique",
       "vendeur": "Sculpteo",
-      "besoin": 22,
-      "mesure": "cm³",
-      "quantite_achat": 22,
-      "unite_achat": "cm³",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       48.85,
+       48.85
       ],
       "montant_eur": [
-       10.34,
-       33.0
+       48.85,
+       48.85
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Couvercle du carter"
       ]
@@ -3203,24 +3203,24 @@
      {
       "reference": "IMPRESSION-ROUE-DU-DOSEUR",
       "designation": "Roue du doseur",
-      "article": "PA12 alimentaire bleu",
+      "article": "PA12 alimentaire bleu, lissage chimique",
       "vendeur": "Sculpteo",
-      "besoin": 37,
-      "mesure": "cm³",
-      "quantite_achat": 37,
-      "unite_achat": "cm³",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       78.91,
+       78.91
       ],
       "montant_eur": [
-       17.39,
-       55.5
+       78.91,
+       78.91
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Roue du doseur"
       ]
@@ -3228,24 +3228,24 @@
      {
       "reference": "IMPRESSION-ENTRAINEUR-DU-DOSEUR",
       "designation": "Entraîneur du doseur",
-      "article": "PA12 ordinaire",
+      "article": "PA12 blanc, brut",
       "vendeur": "Sculpteo",
-      "besoin": 6,
-      "mesure": "cm³",
-      "quantite_achat": 6,
-      "unite_achat": "cm³",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       6.6,
+       6.6
       ],
       "montant_eur": [
-       2.82,
-       9.0
+       6.6,
+       6.6
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Entraîneur du doseur"
       ]
@@ -3253,24 +3253,24 @@
      {
       "reference": "IMPRESSION-BAC-DE-LA-PESEE",
       "designation": "Bac de la pesée",
-      "article": "PA12 alimentaire bleu",
+      "article": "PA12 alimentaire bleu, lissage chimique",
       "vendeur": "Sculpteo",
-      "besoin": 67,
-      "mesure": "cm³",
-      "quantite_achat": 67,
-      "unite_achat": "cm³",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       194.41,
+       194.41
       ],
       "montant_eur": [
-       31.49,
-       100.5
+       194.41,
+       194.41
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Bac de la pesée"
       ]
@@ -3278,24 +3278,24 @@
      {
       "reference": "IMPRESSION-PALONNIER-DE-BASCULE",
       "designation": "Palonnier de bascule",
-      "article": "PA12 ordinaire",
+      "article": "PA12 blanc, brut",
       "vendeur": "Sculpteo",
-      "besoin": 2,
-      "mesure": "cm³",
-      "quantite_achat": 2,
-      "unite_achat": "cm³",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       6.6,
+       6.6
       ],
       "montant_eur": [
-       0.94,
-       3.0
+       6.6,
+       6.6
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Palonnier de bascule"
       ]
@@ -3303,24 +3303,24 @@
      {
       "reference": "IMPRESSION-ENTONNOIR-DU-BEC",
       "designation": "Entonnoir du bec",
-      "article": "PA12 alimentaire bleu",
+      "article": "PA12 alimentaire bleu, lissage chimique",
       "vendeur": "Sculpteo",
-      "besoin": 48,
-      "mesure": "cm³",
-      "quantite_achat": 48,
-      "unite_achat": "cm³",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       172.16,
+       172.16
       ],
       "montant_eur": [
-       22.56,
-       72.0
+       172.16,
+       172.16
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Entonnoir du bec"
       ]
@@ -3328,24 +3328,24 @@
      {
       "reference": "IMPRESSION-BEC",
       "designation": "Bec",
-      "article": "PA12 alimentaire bleu",
+      "article": "PA12 alimentaire bleu, lissage chimique",
       "vendeur": "Sculpteo",
-      "besoin": 126,
-      "mesure": "cm³",
-      "quantite_achat": 126,
-      "unite_achat": "cm³",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       531.8,
+       531.8
       ],
       "montant_eur": [
-       59.22,
-       189.0
+       531.8,
+       531.8
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Bec"
       ]
@@ -3353,24 +3353,24 @@
      {
       "reference": "IMPRESSION-PIGNON-DU-BEC",
       "designation": "Pignon du bec",
-      "article": "PA12 ordinaire",
+      "article": "PA12 blanc, brut",
       "vendeur": "Sculpteo",
-      "besoin": 16,
-      "mesure": "cm³",
-      "quantite_achat": 16,
-      "unite_achat": "cm³",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       17.92,
+       17.92
       ],
       "montant_eur": [
-       7.52,
-       24.0
+       17.92,
+       17.92
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Pignon du bec"
       ]
@@ -3378,24 +3378,24 @@
      {
       "reference": "IMPRESSION-TAQUET-DU-BEC",
       "designation": "Taquet du bec",
-      "article": "PA12 ordinaire",
+      "article": "PA12 blanc, brut",
       "vendeur": "Sculpteo",
-      "besoin": 4,
-      "mesure": "cm³",
-      "quantite_achat": 4,
-      "unite_achat": "cm³",
+      "besoin": 3,
+      "mesure": "u",
+      "quantite_achat": 3,
+      "unite_achat": "pièce",
       "prix_eur": [
-       0.47,
-       1.5
+       6.6,
+       6.6
       ],
       "montant_eur": [
-       1.88,
-       6.0
+       19.8,
+       19.8
       ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://info.sculpteo.com/hubfs/Material%20documentation/SLS/Food%20grade%20PA12%20(blue)/TDS%20PA12%20Blue%20Food%20grade_V2.pdf",
-      "note": "",
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": [
        "Taquet du bec"
       ]
@@ -3996,8 +3996,8 @@
     "nom": "Livraisons",
     "hors_total": false,
     "montant_eur": [
-     77.9,
-     177.9
+     91.9,
+     171.9
     ],
     "lignes": [
      {
@@ -4047,29 +4047,6 @@
       "pieces": []
      },
      {
-      "reference": "LIVRAISON-SCULPTEO",
-      "designation": "Sculpteo",
-      "article": "Livraison",
-      "vendeur": "Sculpteo",
-      "besoin": 1,
-      "mesure": "u",
-      "quantite_achat": 1,
-      "unite_achat": "envoi",
-      "prix_eur": [
-       10,
-       30
-      ],
-      "montant_eur": [
-       10,
-       30
-      ],
-      "statut": "estimé",
-      "date": "2026-12-15",
-      "lien": "https://www.sculpteo.com/",
-      "note": "tarif non lu ; fourchette d’un guide pour un envoi dans l’Union européenne",
-      "pieces": []
-     },
-     {
       "reference": "LIVRAISON-VIS-EXPRESS",
       "designation": "Vis Express",
       "article": "Colis",
@@ -4113,6 +4090,29 @@
       "date": "2026-12-17",
       "lien": "",
       "note": "",
+      "pieces": []
+     },
+     {
+      "reference": "LIVRAISON-SCULPTEO",
+      "designation": "Sculpteo",
+      "article": "Frais de gestion de commande, Livraison offerte",
+      "vendeur": "Sculpteo",
+      "besoin": 1,
+      "mesure": "u",
+      "quantite_achat": 1,
+      "unite_achat": "envoi",
+      "prix_eur": [
+       24.0,
+       24.0
+      ],
+      "montant_eur": [
+       24.0,
+       24.0
+      ],
+      "statut": "devis",
+      "date": "2026-12-18",
+      "lien": "https://www.sculpteo.com/fr/upload/",
+      "note": "panier de 1 270,05 € HT, soit 1 524,05 € TTC, lu avant validation ; prix HT × 1,2, au centime près",
       "pieces": []
      }
     ]
@@ -4358,5 +4358,32 @@
     ]
    }
   ]
- }
+ },
+ "devis": [
+  {
+   "poste": "impression",
+   "fabricant": "Sculpteo",
+   "date": "2026-12-18",
+   "lien": "https://www.sculpteo.com/fr/upload/",
+   "total_eur": 1524.05,
+   "pieces": 12,
+   "frais": [
+    {
+     "nom": "Frais de gestion de commande",
+     "prix_eur": 24.0
+    },
+    {
+     "nom": "Livraison offerte",
+     "prix_eur": 0.0
+    }
+   ],
+   "ne_couvre_pas": [
+    "La déclaration de conformité alimentaire du PA12 bleu : Sculpteo la remet sur demande, une fois par an. À demander par écrit avant de commander, avec la durée de contact qu’elle couvre.",
+    "La livraison est lue offerte au panier, avant de donner une adresse ; la TVA dépend aussi de l’adresse. Les deux se confirment à la commande.",
+    "Le délai : en mode standard, les pièces partent au plus tôt le 14 janvier 2027.",
+    "Les vis, les écrous et les axes qui tiennent ces pièces : ils sont dans la quincaillerie.",
+    "Le prix du 18 décembre 2026 n’est pas garanti : rien n’a été commandé ni payé."
+   ]
+  }
+ ]
 }

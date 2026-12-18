@@ -29,6 +29,16 @@ type Ligne = {
 };
 type Categorie = {nom: string; hors_total: boolean; montant_eur: [number, number]; lignes: Ligne[]};
 type Liste = {total_eur: [number, number]; date: string; sans_prix: string[]; categories: Categorie[]};
+type Devis = {
+  poste: string;
+  fabricant: string;
+  date: string;
+  lien: string;
+  total_eur: number;
+  pieces: number;
+  frais: {nom: string; prix_eur: number}[];
+  ne_couvre_pas: string[];
+};
 
 const LISTES = {
   distributeur: chiffrage.distributeur as unknown as Liste,
@@ -99,6 +109,34 @@ export function TotauxPieces(): ReactNode {
         </tfoot>
       </table>
     </div>
+  );
+}
+
+const POSTES: Record<string, string> = {impression: 'Les pièces imprimées', bois: 'Le bois découpé'};
+
+/** Chaque devis de fabricant (modele/devis.json) : son montant, sa date et ce qu’il ne couvre pas. */
+export function DevisFabricants(): ReactNode {
+  return (
+    <>
+      {(chiffrage.devis as Devis[]).map((d) => (
+        <section key={d.poste}>
+          <p>
+            <strong>{POSTES[d.poste] ?? d.poste}</strong> :{' '}
+            <a href={d.lien} target="_blank" rel="noopener noreferrer">
+              {d.fabricant}
+            </a>
+            , {d.pieces} fichiers, {euros(d.total_eur)} TTC le {jour(d.date)}, dont{' '}
+            {d.frais.map((f) => (f.prix_eur ? `${f.nom.toLowerCase()} ${euros(f.prix_eur)}` : f.nom.toLowerCase())).join(', ')}.
+          </p>
+          <p>Ce devis ne couvre pas :</p>
+          <ul>
+            {d.ne_couvre_pas.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </>
   );
 }
 

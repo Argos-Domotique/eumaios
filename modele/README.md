@@ -23,7 +23,8 @@ Le modèle paramétrique du distributeur, en Python, piloté par FreeCAD. Géné
 | `distributeur/dessin.py`, `distributeur/pdf.py` | Les vues en lignes cachées, les cotes, et l’écriture en PDF et en SVG. |
 | `distributeur/fichiers.py` | Les fichiers à envoyer : DXF (R12, un calque par usinage) et STL. |
 | `prix.csv`, `distributeur/prix.py` | La table de prix tenue à la main : quincaillerie, bois, finitions, outils, leurs livraisons. Chaque prix a sa date, son statut (relevé, devis, estimé) et son lien. Ce que `composants.json` chiffre déjà n’y est jamais. |
-| `distributeur/chiffrage.py` | La liste d’achat du distributeur et celle du bloc seul : quantités du modèle, prix relus dans `composants.json`, `prix.csv` et le devis des cartes. Une pièce sans ligne d’achat est refusée ; une ligne sans prix rend le total partiel. |
+| `devis.json`, `distributeur/devis.py` | Les devis des fabricants, tenus à la main : fichiers déposés sans commander, montant TTC de chaque pièce, frais et livraison, date, et ce que le devis ne couvre pas. Le volume de chaque pièce est celui que le fabricant a mesuré : une pièce redessinée fait échouer `test_devis.py`, il faut la chiffrer à nouveau. |
+| `distributeur/chiffrage.py` | La liste d’achat du distributeur et celle du bloc seul : quantités du modèle, prix relus dans `composants.json`, `prix.csv`, le devis des cartes et `devis.json`. Une pièce sans ligne d’achat est refusée ; une ligne sans prix rend le total partiel. |
 | `distributeur/catalogue.py` | Une fiche et un modèle 3D par article de quincaillerie. Un article sans fiche est refusé. |
 | `distributeur/assemblage.py` | Les vis à bois qui tiennent les panneaux, non dessinées : leur place, leur longueur, leur nombre. La liste d’achat et la notice les lisent ici. |
 | `distributeur/notice.py` | La notice de montage du distributeur, du bloc de dosage à la mise en place : étapes et sous-étapes, cotes lues sur le modèle, câbles, pièces, visserie et temps de séchage (`SECHAGES`, avec leur source). Une pièce ou une vis sans étape est refusée. |
@@ -42,7 +43,8 @@ Tout est dessiné, sauf les vis à bois entre les panneaux (`assemblage.py` les 
 - **Collages à éprouver** : le cône fixe et la cloison de la carte ne tiennent qu’à la colle. La colle express laisse 10 minutes pour poser une couche de la peau : c’est court, une colle plus lente serait plus sûre.
 - **Peinture** : le temps de séchage du pot retenu n’est pas publié. La notice donne celui d’un pot voisin et renvoie au pot.
 - **Ergots de la porte** : leurs trous sont dits dans une note de la planche 5, pas dessinés ; ils ne sont pas dans les DXF.
-- **Atelier de découpe** : aucun n’est confirmé pour un particulier, ni les formats qu’accepte Oceanz.
+- **Atelier de découpe** : aucun n’est confirmé pour un particulier, et aucun ne chiffre en ligne : le bois reste estimé. Les formats qu’accepte Oceanz ne sont pas confirmés non plus.
+- **Pièces imprimées** : Sculpteo lisse au plus 200 × 250 × 450 mm (`LISSAGE_MAX_MM`) ; chaque pièce au contact des croquettes doit y tenir.
 - **Cuve** : sortie de 140 mm, hauteur de 438 mm, anses et couvercle percé sont à confirmer par le fabricant, avec le prix et une déclaration écrite.
 - **Façade** : la longueur du bouton et du voyant dans le corps est estimée.
 - **Cordons** : ceux de `composants.json` sont trop courts jusqu’au bouton (environ 70 cm), au capteur de niveau (environ 1,20 m) et au capteur du bidon (environ 80 cm).
@@ -67,7 +69,7 @@ freecadcmd modele/generer.py
 
 Sous macOS : `/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd modele/generer.py`.
 
-Les livrables vont dans `docs-site/static/distributeur/` : **commite-les**. Régénère aussi après un changement de `prix.csv`, de `composants/composants.json`, du devis des cartes (`commanderCartes.json`) ou de la carte. La CI (`.github/workflows/modele.yml`) relance le script et les tests, et échoue si un livrable ne correspond plus.
+Les livrables vont dans `docs-site/static/distributeur/` : **commite-les**. Régénère aussi après un changement de `prix.csv`, de `devis.json`, de `composants/composants.json`, du devis des cartes (`commanderCartes.json`) ou de la carte. La CI (`.github/workflows/modele.yml`) relance le script et les tests, et échoue si un livrable ne correspond plus.
 
 ## Tests
 
