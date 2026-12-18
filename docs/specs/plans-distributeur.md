@@ -114,6 +114,7 @@ Ces contrôles trouvent une erreur de dessin. Seul `banc-essai` prouvera que les
 | --- | --- | --- | --- | --- |
 | choix-doseur | Place des gamelles | Arc de cercle devant le module, dos au mur, 36° au plus entre deux gamelles, dans un demi-tour | Autour du bec, sur environ 260°, module en îlot | #1, #5 |
 | choix-doseur | Alimentation | Câble de 1,50 m du bloc secteur, seul | Rallonge 18 V et passe-câble en plus, jusqu’à 2 m de la prise | #1, #3 |
+| choix-doseur | Matière des pièces imprimées | PA12 alimentaire poli de Sculpteo, repli Oceanz | PETG approuvé contact alimentaire de Fillamentum, repli Nanovia, imprimé à la maison sur une Sovol SV08 | #1, #4 |
 
 L’eau « dans un bloc séparé » venait du premier grilling, avant toute version : elle passe dans le meuble, dans son propre compartiment.
 
