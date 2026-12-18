@@ -10,8 +10,8 @@ import Part
 from distributeur import sources
 from distributeur.dosage import ESTIMEES
 from distributeur.modele import Modele
-from distributeur.piece import PA12, Piece
-from parametres import IMPRESSION_MAX_MM, LISSAGE_MAX_MM
+from distributeur.piece import PETG, Piece
+from parametres import IMPRESSION_MAX_MM
 
 
 def cotes_mm(piece: Piece) -> tuple[float, float, float]:
@@ -20,17 +20,8 @@ def cotes_mm(piece: Piece) -> tuple[float, float, float]:
     return tuple(max(axe) - min(axe) for axe in zip(*((q.x, q.y, q.z) for q in points)))
 
 
-def _tient(piece: Piece, maxi_mm: tuple[float, float, float]) -> bool:
-    return all(cote <= maxi for cote, maxi in zip(sorted(cotes_mm(piece)), sorted(maxi_mm)))
-
-
 def tient_dans_la_machine(piece: Piece) -> bool:
-    return _tient(piece, IMPRESSION_MAX_MM)
-
-
-def se_polit(piece: Piece) -> bool:
-    """Une pièce au contact des croquettes doit pouvoir être polie."""
-    return _tient(piece, LISSAGE_MAX_MM)
+    return all(cote <= maxi for cote, maxi in zip(sorted(cotes_mm(piece)), sorted(IMPRESSION_MAX_MM)))
 
 
 POINTS_PAR_FACE = 10
@@ -74,7 +65,7 @@ def fiche_impression(modele: Modele) -> dict:
             continue
         pieces.append({
             "designation": piece.designation,
-            "alimentaire": piece.materiau == PA12,
+            "alimentaire": piece.materiau == PETG,
             # Au millimètre supérieur, sauf un dixième : le même résultat sous macOS et Linux.
             "cotes_mm": [math.ceil(c - 0.1) for c in cotes_mm(piece)],
             "volume_cm3": round(piece.locale.Volume / 1000),

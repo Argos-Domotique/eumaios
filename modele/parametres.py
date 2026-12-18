@@ -33,7 +33,7 @@ class Dosage:
 
     # Bec : un col debout qui tourne sur l’axe, puis un tube en pente
     bec_col: float = 36               # rayon intérieur
-    bec_coude: float = 481            # hauteur où le tube quitte l’axe ; le bec se polit (250 mm)
+    bec_coude: float = 481            # hauteur où le tube quitte l’axe
     bec_portee: float = 222           # de l’axe au centre de la sortie
     bec_pente: float = 45
     denture_module: float = 2
@@ -191,14 +191,14 @@ CROQUETTES_KG_PAR_LITRE = 0.35        # docs/dev/recherches/doseurs-et-croquette
 # Les masses des pièces sont estimées : l’îlot doit tenir 20 % de plus que la
 # poussée du chien.
 MARGE_MASSES = 1.2
-# Impression (docs/dev/recherches/composants-et-matieres.md) : la paroi vient de
-# Sculpteo ; la taille est la plus petite de Sculpteo (310 × 310 × 590) et
-# d’Oceanz, le repli (300 × 300 × 600).
+# Impression, à la maison sur une Sovol SV08 (350 × 350 × 345 mm) : le bec y tient
+# entier. La paroi minimale reste celle des fabricants (composants-et-matieres.md).
 PAROI_MIN_MM = 1.5
-IMPRESSION_MAX_MM = (300, 300, 590)
-# Une pièce au contact des croquettes est polie : Sculpteo refuse de lisser plus grand
-# (son configurateur, le 18 décembre 2026).
-LISSAGE_MAX_MM = (200, 250, 450)
+IMPRESSION_MAX_MM = (350, 350, 345)
+# Le temps et le courant d’une impression, estimés : du PETG à environ 12 cm³ par
+# heure, plateau chauffé compris, autour de 200 W en moyenne.
+IMPRESSION_CM3_PAR_HEURE = 12
+IMPRESSION_KW = 0.2
 CAPTEUR_POIDS_MAX_G = 1000            # SEN-HX711-01, 1 kg
 LEST_MAX_KG = 15                      # spec plans-distributeur
 # Le distributeur complet, cartes comprises (spec plans-distributeur) : un repère, pas un plafond.

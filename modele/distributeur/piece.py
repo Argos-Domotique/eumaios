@@ -14,8 +14,8 @@ BOULEAU = "Contreplaqué de bouleau verni"
 CINTRABLE = "Contreplaqué cintrable peint"
 PEINT = "Contreplaqué peint"
 PLASTIQUE = "Plastique alimentaire"
-PA12 = "PA12 alimentaire bleu"
-PA12_ORDINAIRE = "PA12 ordinaire"  # imprimé aussi, jamais au contact des croquettes
+PETG = "PETG alimentaire"
+PETG_ORDINAIRE = "PETG"  # la même bobine, jamais au contact des croquettes
 SILICONE = "Silicone alimentaire"
 INOX = "Inox"
 CAOUTCHOUC = "Caoutchouc"
@@ -23,11 +23,11 @@ ACIER = "Acier"
 COMPOSANT = "Composant du commerce"
 CIRCUIT = "Carte électronique"
 DENSITES_G_CM3 = {
-    BOULEAU: 0.68, CINTRABLE: 0.50, PEINT: 0.50, PLASTIQUE: 0.95, PA12: 1.01,
-    PA12_ORDINAIRE: 1.01,
+    BOULEAU: 0.68, CINTRABLE: 0.50, PEINT: 0.50, PLASTIQUE: 0.95, PETG: 1.27,
+    PETG_ORDINAIRE: 1.27,
     SILICONE: 1.15, INOX: 7.9, CAOUTCHOUC: 1.2, ACIER: 7.85, COMPOSANT: 1.4, CIRCUIT: 1.85,
 }
-IMPRIMES = (PA12, PA12_ORDINAIRE)
+IMPRIMES = (PETG, PETG_ORDINAIRE)
 
 
 @dataclass(frozen=True)

@@ -64,7 +64,7 @@
         "reservoir_plein": true,
         "bidon_plein": false,
         "masse_kg": 78,
-        "poussee_max_sans_lest_n": 252,
+        "poussee_max_sans_lest_n": 253,
         "poussee_max_n": 290,
         "chien_max_kg": 72
       },
@@ -74,7 +74,7 @@
         "masse_kg": 74,
         "poussee_max_sans_lest_n": 238,
         "poussee_max_n": 275,
-        "chien_max_kg": 68
+        "chien_max_kg": 69
       },
       {
         "reservoir_plein": false,
@@ -87,13 +87,13 @@
     ]
   },
   "bloc_de_dosage": {
-    "masse_kg": 1.9,
+    "masse_kg": 2.0,
     "poche_g": 53,
     "pesee_g": {
-      "pieces": 186,
+      "pieces": 204,
       "croquettes": 250,
       "choc": 175,
-      "total": 610,
+      "total": 628,
       "limite": 1000
     },
     "impression": {
@@ -241,12 +241,12 @@
       "total_cm3": 438,
       "total_estime_cm3": 445,
       "prix_eur": [
-        206,
-        657
+        17,
+        19
       ],
       "prix_estime_eur": [
-        209,
-        668
+        17,
+        19
       ]
     }
   }

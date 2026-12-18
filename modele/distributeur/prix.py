@@ -1,9 +1,9 @@
 """La table de prix, tenue à la main (modele/prix.csv). Portée de thyra (modele/porte/prix.py).
 
 Elle porte ce que composants/composants.json ne porte pas : la quincaillerie, le bois,
-les finitions, les outils et leurs livraisons. Une ligne par article :
+le filament, les finitions, les outils et leurs livraisons. Une ligne par article :
 
-    mesure           comment le besoin se compte : u (à la pièce) ou m²
+    mesure           comment le besoin se compte : u (à la pièce), m², kg ou kWh
     conditionnement  combien de mesures dans une unité d’achat (10 vis par lot)
     prix_eur         une unité d’achat, TTC ; prix_max_eur : le haut d’une fourchette
     statut           relevé (lu chez le vendeur à cette date), devis, ou estimé
@@ -23,7 +23,7 @@ from pathlib import Path
 PRIX = Path(__file__).resolve().parents[1] / "prix.csv"
 COLONNES = ["reference", "article", "vendeur", "mesure", "conditionnement", "unite_achat", "prix_eur",
             "prix_max_eur", "statut", "date", "lien", "note"]
-MESURES = ("u", "m²")
+MESURES = ("u", "m²", "kg", "kWh")
 RELEVE, DEVIS, ESTIME = "relevé", "devis", "estimé"
 
 
@@ -63,7 +63,7 @@ def _article(n: int, ligne: dict[str, str]) -> Article:
     prix, conditionnement = _nombre(ligne["prix_eur"]), _nombre(ligne["conditionnement"])
     prix_max = _nombre(ligne["prix_max_eur"]) if ligne["prix_max_eur"] else prix
     exiger(bool(ligne["reference"] and ligne["article"] and ligne["vendeur"] and ligne["unite_achat"]), "champ vide")
-    exiger(ligne["mesure"] in MESURES, f"mesure « {ligne['mesure']} » (u ou m²)")
+    exiger(ligne["mesure"] in MESURES, f"mesure « {ligne['mesure']} » ({', '.join(MESURES)})")
     exiger(conditionnement > 0, "conditionnement")
     exiger(prix > 0, f"prix « {ligne['prix_eur']} »")
     exiger(ligne["statut"] in (RELEVE, DEVIS, ESTIME), f"statut « {ligne['statut']} »")

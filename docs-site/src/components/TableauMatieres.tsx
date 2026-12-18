@@ -1,12 +1,7 @@
 import type {ReactNode} from 'react';
 
-import {donnees, fourchette, imprimees, matieres, type Composant} from './donneesComposants';
-import {euros} from './formats';
+import {fourchette, imprimees, matieres, type Composant} from './donneesComposants';
 import styles from './tableauComposants.module.css';
-
-/** Les tarifs d’impression au cm³, pour les citer dans le texte de la page. */
-export const tarifBas = euros(donnees.impression.tarifMinEurCm3);
-export const tarifHaut = euros(donnees.impression.tarifMaxEurCm3);
 
 /** Les matières au contact des croquettes : ce que le fabricant déclare, ce qui reste à confirmer. */
 export function TableauMatieres(): ReactNode {

@@ -516,10 +516,10 @@ def _notes(c: Contexte, cle: str) -> list[str]:
         "10-pesee": ["Support : la traverse porte les deux berceaux et la plaque, collés debout sur elle. Contreplaqué de "
                     "bouleau conseillé : ces pièces sont minces. Palettes du doseur : découpées au cutter dans une plaque de "
                      "silicone alimentaire."],
-        "11-doseur": ["PA12 alimentaire bleu pour ce qui touche les croquettes ; l’entraîneur et les loquets en PA12 "
-                      "ordinaire. Le fichier STL fait foi ; ces cotes servent à vérifier la pièce reçue."],
-        "12-bec": ["PA12 alimentaire bleu pour le bac, l’entonnoir et le bec ; le reste en PA12 ordinaire. Le fichier STL fait "
-                   "foi ; ces cotes servent à vérifier la pièce reçue."],
+        "11-doseur": ["Toutes en PETG approuvé contact alimentaire, de la même bobine. Le fichier STL fait foi ; ces "
+                      "cotes servent à vérifier la pièce imprimée."],
+        "12-bec": ["Toutes en PETG approuvé contact alimentaire, de la même bobine. Le fichier STL fait foi ; ces cotes "
+                   "servent à vérifier la pièce imprimée."],
     }[cle]
 
 

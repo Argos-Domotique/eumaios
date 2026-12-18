@@ -16,7 +16,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 1190.55 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 31422 >>
+<< /Length 31384 >>
 stream
 0 g 0 G 1 J 1 j
 1.42 w 0 G [] 0 d 42.52 28.35 m 1162.2 28.35 l 1162.2 813.54 l 42.52 813.54 l s
@@ -452,7 +452,7 @@ BT /F1 5.1 Tf 1 0 0 1 938.27 669.43 Tm (Trou de vis) Tj ET
 BT /F1 5.1 Tf 1 0 0 1 1034.65 669.43 Tm (Ø 4) Tj ET
 0.28 w 0 G [] 0 d 833.39 666.6 m 1150.87 666.6 l S
 BT /F2 7.37 Tf 1 0 0 1 53.86 138.9 Tm (Notes) Tj ET
-BT /F1 5.67 Tf 1 0 0 1 53.86 126.14 Tm (PA12 alimentaire bleu pour ce qui touche les croquettes ; l’entraîneur et les loquets en PA12 ordinaire. Le fichier STL fait foi ; ces cotes servent à vérifier la pièce reçue.) Tj ET
+BT /F1 5.67 Tf 1 0 0 1 53.86 126.14 Tm (Toutes en PETG approuvé contact alimentaire, de la même bobine. Le fichier STL fait foi ; ces cotes servent à vérifier la pièce imprimée.) Tj ET
 endstream
 endobj
 xref
@@ -467,5 +467,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-31937
+31899
 %%EOF

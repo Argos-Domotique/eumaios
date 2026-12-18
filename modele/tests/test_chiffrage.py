@@ -4,20 +4,21 @@ import csv
 import datetime
 import io
 import json
+import math
 import re
+from collections import Counter
 from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
-from distributeur import sources
 from distributeur.chiffrage import (
     BLOC, COMPLET, IMPRESSION, LIVRAISONS, OUTILLAGE, PieceSansAchat, chiffrer, csv_chiffrage, json_chiffrage,
 )
 from distributeur.dosage import GROUPE
 from distributeur.modele import construire
 from distributeur.prix import DEVIS, ESTIME, RELEVE, TablePrixInvalide, lire_prix, table_versionnee
-from parametres import PARAMETRES, REPERE_EUR
+from parametres import IMPRESSION_CM3_PAR_HEURE, IMPRESSION_KW, PARAMETRES, REPERE_EUR
 
 DEPOT = Path(__file__).resolve().parents[2]
 COMPOSANTS = json.loads((DEPOT / "composants/composants.json").read_text("utf-8"))
@@ -56,7 +57,7 @@ def _ligne(chiffrage, reference):
     ("https://exemple.fr/vis", "http://exemple.fr", "lien"),
     ("https://exemple.fr/vis", "", "lien"),
     ("4,44;;", "4,44;3;", "prix haut"),
-    (";u;", ";kg;", "mesure"),
+    (";u;", ";l;", "mesure"),
 ])
 def test_une_ligne_de_prix_invalide_est_refusee(avant, apres, message):
     assert lire_prix(ENTETE + LIGNE)["VIS"].prix == 4.44
@@ -98,13 +99,19 @@ def test_la_table_de_prix_ne_garde_pas_d_article_inutile(complet, bloc):
     assert set(table_versionnee()) <= utiles
 
 
+def test_chaque_ligne_a_son_propre_repere(complet, bloc):
+    for c in (complet, bloc):
+        repetes = [r for r, n in Counter(l.reference for l in c.lignes).items() if n > 1]
+        assert repetes == []
+
+
 def test_chaque_vendeur_a_sa_livraison(complet, bloc):
     for c in (complet, bloc):
         livres = {l.vendeur for l in c.lignes if l.categorie == LIVRAISONS}
         achats = {l.vendeur for l in c.lignes if l.categorie not in (LIVRAISONS, OUTILLAGE)}
         assert livres <= achats
-        # Retiré en magasin ; port compris dans le devis ; sur devis avec la cuve.
-        assert achats - livres == {"Brico Dépôt"} | ({"JLCPCB", "Fût INOX"} if c is complet else set())
+        # Retiré en magasin ; le courant ne se livre pas ; port compris dans le devis ; sur devis avec la cuve.
+        assert achats - livres == {"Brico Dépôt", "Fournisseur d’électricité"} | ({"JLCPCB", "Fût INOX"} if c is complet else set())
 
 
 # --- Les prix ------------------------------------------------------------------------
@@ -185,16 +192,26 @@ def test_la_carte_est_au_prix_du_devis(complet, bloc):
     assert not [l for l in bloc.lignes if l.reference == "CARTE"]
 
 
-def test_une_piece_imprimee_sans_devis_s_estime_au_volume_dessine(modele):
-    sans_devis = chiffrer(modele, table_versionnee(), COMPLET, devis={})
-    lignes = [l for l in sans_devis.lignes if l.categorie == IMPRESSION]
-    assert {d for l in lignes for d in l.pieces} == {p.designation for p in modele.pieces if p.imprimee}
-    assert all(l.statut == ESTIME for l in lignes)
-    bas, haut = sources.tarif_impression()
-    cm3 = sum(l.besoin for l in lignes)
-    assert cm3 == sum(round(p.locale.Volume / 1000) for p in modele.pieces if p.imprimee)
-    assert sans_devis.sous_totaux[IMPRESSION] == pytest.approx((cm3 * bas, cm3 * haut), abs=0.2)
-    assert _ligne(sans_devis, "LIVRAISON-SCULPTEO").statut == ESTIME
+@pytest.mark.parametrize("portee", [COMPLET, BLOC])
+def test_les_pieces_imprimees_s_impriment_a_la_maison_au_poids_de_filament(modele, portee):
+    c = chiffrer(modele, table_versionnee(), portee)
+    lignes = [l for l in c.lignes if l.categorie == IMPRESSION]
+    imprimees = [p for p in (modele.pieces if portee == COMPLET else modele.groupe(GROUPE)) if p.imprimee]
+    assert {d for l in lignes for d in l.pieces} == {p.designation for p in imprimees}
+    filament = _ligne(c, "FILAMENT-PETG-ALIMENTAIRE")
+    kg = sum(p.masse_kg for p in imprimees)
+    assert filament.besoin == pytest.approx(kg, abs=0.01)
+    assert filament.quantite_achat == math.ceil(filament.besoin * 1.15)  # bobines entières, supports compris
+    cm3 = sum(p.locale.Volume for p in imprimees) / 1000
+    courant = _ligne(c, "ELECTRICITE")
+    assert courant.besoin == pytest.approx(cm3 / IMPRESSION_CM3_PAR_HEURE * IMPRESSION_KW, abs=0.01)
+    assert not [l for l in c.lignes if "Sculpteo" in l.vendeur]
+
+
+def test_l_imprimante_est_un_outil(complet):
+    imprimante = _ligne(complet, "OUTIL-IMPRIMANTE-3D")
+    assert imprimante.categorie == OUTILLAGE and "Sovol SV08" in imprimante.article
+    assert imprimante not in complet.achats
 
 
 def test_la_livraison_offerte_depend_du_panier(complet, bloc):
@@ -218,7 +235,7 @@ def test_les_pages_disent_ce_qu_elles_doivent():
     page = (DEPOT / "docs/distributeur/liste-des-pieces.mdx").read_text("utf-8")
     assert not re.search(r"À venir", page)
     assert re.search(r"ni construit ni essayé", page)
-    for attendu in ("<ListePieces", "<TotauxPieces", "<DevisFabricants", "pieces-distributeur.csv",
+    for attendu in ("<ListePieces", "<TotauxPieces", "pieces-distributeur.csv",
                     "pieces-bloc-de-dosage.csv"):
         assert attendu in page
     catalogue = (DEPOT / "docs/distributeur/catalogue-de-quincaillerie.mdx").read_text("utf-8")

@@ -83,14 +83,9 @@ def test_la_page_lit_la_fiche_et_dit_que_rien_n_est_construit():
 
 
 def test_la_page_du_doseur_suit_les_plans():
-    """Plus de gamelles en arc, dos au mur ; la demande à Sculpteo donne la taille de la plus longue pièce
-    (ses volumes sont vérifiés dans composants/verifier.test.mjs)."""
+    """Plus de gamelles en arc, dos au mur ; plus de demande à un imprimeur."""
     page = (DEPOT / "docs" / "distributeur" / "choix-du-doseur.mdx").read_text("utf-8")
-    assert not re.search(r"arc de cercle|dos au mur|demi-tour|36°", page)
-    impression = json.loads((PUBLIES / "fiche.json").read_text("utf-8"))["bloc_de_dosage"]["impression"]
-    alimentaires = [p for p in impression["pieces"] if p["alimentaire"]]
-    plus_grand = max(alimentaires, key=lambda p: max(p["cotes_mm"]))["cotes_mm"]
-    assert " x ".join(str(c) for c in sorted(plus_grand)) in page
+    assert not re.search(r"arc de cercle|dos au mur|demi-tour|36°|Sculpteo :", page)
 
 
 def test_la_racine_de_tests_est_declaree_et_lancee_par_la_ci():

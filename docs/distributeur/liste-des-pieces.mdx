@@ -3,7 +3,7 @@ sidebar_position: 4
 title: Liste des pièces chiffrée
 ---
 
-import ListePieces, {DevisFabricants, TotauxPieces} from '@site/src/components/ListePieces';
+import ListePieces, {TotauxPieces} from '@site/src/components/ListePieces';
 
 # Liste des pièces chiffrée
 
@@ -21,26 +21,25 @@ Le distributeur n’a été ni construit ni essayé. Les pièces peuvent changer
 
 - **Le distributeur complet** comprend les cartes électroniques. Le prix de la cuve en inox manque : elle se fait sur devis. À titre de repère, les cuves à entonnoir au prix publié coûtent [370 à 399 €](./choix-du-doseur.mdx), hors livraison et hors découpe.
 - **Le bloc de dosage seul** réunit le doseur, la pesée et le bec. Pour le faire tourner, il faut en plus la carte, son alimentation et ses cordons, comptés dans le distributeur complet.
-- **Les outils** sont à part, hors des totaux.
+- **Les outils** sont à part, hors des totaux. Parmi eux, l’imprimante 3D, une Sovol SV08 de 423 à 599 €.
 
 ### Pourquoi le repère est dépassé
 
-Le repère de 1 200 € était une première idée du budget, pas un plafond. Quatre postes l’emportent :
+Le repère de 1 200 € était une première idée du budget, pas un plafond. Trois postes l’emportent :
 
 - **La découpe du bois.** Un atelier demande un minimum par commande, même pour peu de pièces.
-- **L’impression 3D.** C’est le premier poste, d’après le [devis de Sculpteo](#les-devis-des-fabricants). Le plastique au contact des croquettes est lissé pour rester conforme, et ce lissage double presque son prix. Le bec et le carter du doseur coûtent à eux deux plus de la moitié de l’impression.
 - **Les cartes électroniques.** Le fabricant en assemble deux au moins.
 - **Les livraisons.** Les articles viennent de nombreux vendeurs.
 
-Pour payer moins, on peut couper soi-même les panneaux droits, demander un devis à Oceanz, l’autre fabricant de PA12 alimentaire, ou alléger le bec et le carter. Le bois attend encore son devis.
+Pour payer moins, on peut couper soi-même les panneaux droits.
 
-## Les devis des fabricants
+## Les pièces imprimées
 
-Les fichiers ont été déposés chez le fabricant, et le prix lu juste avant de payer. Rien n’a été commandé ni payé. Chaque devis remplace l’estimation dans les listes ci-dessous.
+Elles s’impriment **à la maison**, sur une imprimante dont le plateau mesure au moins 350 × 350 mm : le bec fait 324 mm de long. Nous retenons la Sovol SV08, 350 × 350 × 345 mm. Elle est ouverte, ce qui suffit pour le PETG.
 
-<DevisFabricants />
+Toutes les pièces sortent d’**une seule bobine** de PETG approuvé contact alimentaire : elles pèsent environ 560 g. La liste compte le filament, le courant de l’imprimante et la livraison du filament, soit une quarantaine d’euros. Sculpteo demandait 1 524,05 € TTC pour les mêmes fichiers, le 18 décembre 2026. Rien n’a été commandé ni payé.
 
-Sculpteo a d’abord refusé de lisser le bec : 251 mm de haut, pour 250 mm au plus. Il a été raccourci de 3 mm dans le modèle, puis déposé à nouveau.
+**Avant d’imprimer**, il faut la déclaration de conformité du filament : la demande est prête sur la page [Choix du doseur](./choix-du-doseur.mdx#la-demande-à-envoyer-à-fillamentum). Une pièce imprimée garde de fines stries entre ses couches : elle se lave souvent et se réimprime dès qu’elle s’use.
 
 **Le bois reste estimé.** Aucun atelier trouvé ne chiffre en ligne la découpe de nos fichiers. Les ateliers répondent sous 24 à 48 heures à une demande envoyée par formulaire ou par courriel, avec le fichier [decoupe-bois.zip](pathname:///distributeur/fabrication/decoupe-bois.zip). Cette demande reste à faire.
 
@@ -63,6 +62,7 @@ Sculpteo a d’abord refusé de lisser le bec : 251 mm de haut, pour 250 mm au p
 
 - **Relevé** : lu sur le site du vendeur, à la date indiquée. Il a pu changer depuis.
 - **Devis** : calculé par le fabricant pour nos fichiers, avant paiement.
+- **Le filament** est compté au poids des pièces, en bobines entières, avec 15 % pour les supports. Le temps d’impression, donc le courant, est estimé à 12 cm³ par heure et 200 W.
 - **Estimé** : aucun prix public trouvé. C’est notre ordre de grandeur, souvent une fourchette.
 - **Sans prix** : la ligne est surlignée et le total dit « partiel ». Elle n’est jamais comptée à zéro.
 - **Les vis** s’achètent par lots entiers. Le repère d’une ligne mène à sa fiche du [catalogue de quincaillerie](./catalogue-de-quincaillerie.mdx).

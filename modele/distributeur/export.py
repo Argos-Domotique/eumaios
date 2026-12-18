@@ -19,7 +19,7 @@ import MeshPart
 
 from distributeur.modele import Modele
 from distributeur.piece import (
-    ACIER, BOULEAU, CAOUTCHOUC, CINTRABLE, CIRCUIT, COMPOSANT, INOX, PA12, PA12_ORDINAIRE, PEINT, PLASTIQUE,
+    ACIER, BOULEAU, CAOUTCHOUC, CINTRABLE, CIRCUIT, COMPOSANT, INOX, PEINT, PETG, PETG_ORDINAIRE, PLASTIQUE,
     SILICONE, Piece,
 )
 
@@ -47,8 +47,8 @@ MATERIAUX = {
     CINTRABLE: Rendu((0.62, 0.58, 0.49), 0.0, 0.60),
     PEINT: Rendu((0.55, 0.51, 0.43), 0.0, 0.65),
     PLASTIQUE: Rendu((0.55, 0.68, 0.74), 0.0, 0.35),
-    PA12: Rendu((0.03, 0.16, 0.50), 0.0, 0.55),
-    PA12_ORDINAIRE: Rendu((0.75, 0.74, 0.70), 0.0, 0.60),
+    PETG: Rendu((0.03, 0.16, 0.50), 0.0, 0.55),
+    PETG_ORDINAIRE: Rendu((0.75, 0.74, 0.70), 0.0, 0.60),
     SILICONE: Rendu((0.80, 0.30, 0.16), 0.0, 0.70),
     INOX: Rendu((0.70, 0.70, 0.72), 0.9, 0.25),
     CAOUTCHOUC: Rendu((0.03, 0.03, 0.03), 0.0, 0.90),

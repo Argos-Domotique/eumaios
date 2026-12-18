@@ -1171,6 +1171,6 @@
 <text x="1034.65" y="198.48" font-size="5.1" fill="#000">Ø 4</text>
 <polyline points="833.39,201.32 1150.87,201.32" stroke="#000" stroke-width="0.28"/>
 <text x="53.86" y="702.99" font-size="7.37" fill="#000" font-weight="bold">Notes</text>
-<text x="53.86" y="715.75" font-size="5.67" fill="#000">PA12 alimentaire bleu pour le bac, l’entonnoir et le bec ; le reste en PA12 ordinaire. Le fichier STL fait foi ; ces cotes servent à vérifier la pièce reçue.</text>
+<text x="53.86" y="715.75" font-size="5.67" fill="#000">Toutes en PETG approuvé contact alimentaire, de la même bobine. Le fichier STL fait foi ; ces cotes servent à vérifier la pièce imprimée.</text>
 </g>
 </svg>

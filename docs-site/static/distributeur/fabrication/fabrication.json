@@ -414,7 +414,7 @@
    "nom": "Loquet arrière du doseur",
    "piece": "Loquet arrière du doseur",
    "famille": "impression",
-   "materiau": "PA12 ordinaire",
+   "materiau": "PETG",
    "quantite": 1,
    "cotes_mm": [
     40.0,
@@ -428,7 +428,7 @@
    "nom": "Loquet gauche du doseur",
    "piece": "Loquet gauche du doseur",
    "famille": "impression",
-   "materiau": "PA12 ordinaire",
+   "materiau": "PETG",
    "quantite": 1,
    "cotes_mm": [
     30.0,
@@ -442,7 +442,7 @@
    "nom": "Carter du doseur",
    "piece": "Carter du doseur",
    "famille": "impression",
-   "materiau": "PA12 alimentaire bleu",
+   "materiau": "PETG alimentaire",
    "quantite": 1,
    "cotes_mm": [
     147.0,
@@ -456,7 +456,7 @@
    "nom": "Couvercle du carter",
    "piece": "Couvercle du carter",
    "famille": "impression",
-   "materiau": "PA12 alimentaire bleu",
+   "materiau": "PETG alimentaire",
    "quantite": 1,
    "cotes_mm": [
     13.5,
@@ -470,7 +470,7 @@
    "nom": "Roue du doseur",
    "piece": "Roue du doseur",
    "famille": "impression",
-   "materiau": "PA12 alimentaire bleu",
+   "materiau": "PETG alimentaire",
    "quantite": 1,
    "cotes_mm": [
     96.0,
@@ -498,7 +498,7 @@
    "nom": "Entraîneur du doseur",
    "piece": "Entraîneur du doseur",
    "famille": "impression",
-   "materiau": "PA12 ordinaire",
+   "materiau": "PETG",
    "quantite": 1,
    "cotes_mm": [
     32.5,
@@ -512,7 +512,7 @@
    "nom": "Bac de la pesée",
    "piece": "Bac de la pesée",
    "famille": "impression",
-   "materiau": "PA12 alimentaire bleu",
+   "materiau": "PETG alimentaire",
    "quantite": 1,
    "cotes_mm": [
     148.0,
@@ -610,7 +610,7 @@
    "nom": "Palonnier de bascule",
    "piece": "Palonnier de bascule",
    "famille": "impression",
-   "materiau": "PA12 ordinaire",
+   "materiau": "PETG",
    "quantite": 1,
    "cotes_mm": [
     10.0,
@@ -624,7 +624,7 @@
    "nom": "Entonnoir du bec",
    "piece": "Entonnoir du bec",
    "famille": "impression",
-   "materiau": "PA12 alimentaire bleu",
+   "materiau": "PETG alimentaire",
    "quantite": 1,
    "cotes_mm": [
     123.0,
@@ -638,7 +638,7 @@
    "nom": "Bec",
    "piece": "Bec",
    "famille": "impression",
-   "materiau": "PA12 alimentaire bleu",
+   "materiau": "PETG alimentaire",
    "quantite": 1,
    "cotes_mm": [
     100.0,
@@ -652,7 +652,7 @@
    "nom": "Pignon du bec",
    "piece": "Pignon du bec",
    "famille": "impression",
-   "materiau": "PA12 ordinaire",
+   "materiau": "PETG",
    "quantite": 1,
    "cotes_mm": [
     99.9,
@@ -666,7 +666,7 @@
    "nom": "Taquet du bec",
    "piece": "Taquet du bec",
    "famille": "impression",
-   "materiau": "PA12 ordinaire",
+   "materiau": "PETG",
    "quantite": 3,
    "cotes_mm": [
     12.0,

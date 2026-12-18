@@ -23,7 +23,7 @@ import Part
 
 from distributeur import sources
 from distributeur.piece import (
-    ACIER, COMPOSANT, PA12, PA12_ORDINAIRE, PEINT, SILICONE, Collecte, Fixation, Piece, boite, cylindre, cylindre_x,
+    ACIER, COMPOSANT, PEINT, PETG, PETG_ORDINAIRE, SILICONE, Collecte, Fixation, Piece, boite, cylindre, cylindre_x,
     cylindre_y, tronc,
 )
 from parametres import CROQUETTES_KG_PAR_LITRE, Parametres
@@ -453,9 +453,9 @@ def _joues(b: _Bloc, p: Parametres) -> None:
     forme = forme.cut(boite(-l - 2, l + 2, -d.carter_sortie - 3, d.carter_sortie + 3, 0, tablette))
     b.poser("Châssis", "Tablette du doseur", PEINT, f"Contreplaqué de {d.tablette_epaisseur:g} mm", forme)
     b.poser("Châssis", "Butée du doseur", PEINT, "Tasseau de 8 × 8 mm", boite(-57, 57, -65.5, -57.5, tablette, tablette + 8))
-    b.poser("Châssis", "Loquet arrière du doseur", PA12_ORDINAIRE, "40 × 8 × 4 mm",
+    b.poser("Châssis", "Loquet arrière du doseur", PETG_ORDINAIRE, "40 × 8 × 4 mm",
             boite(-20, 20, 57.5, 65.5, tablette, tablette + 4))
-    b.poser("Châssis", "Loquet gauche du doseur", PA12_ORDINAIRE, "30 × 10 × 4 mm",
+    b.poser("Châssis", "Loquet gauche du doseur", PETG_ORDINAIRE, "30 × 10 × 4 mm",
             boite(-d.joue_gauche + 0.5, -l - 15.5, -5, 5, tablette, tablette + 4))
     for designation, x, y in (("Loquet arrière du doseur", 14, 61.5), ("Loquet gauche du doseur", -82, 0)):
         b.visser("Châssis", f"Vis du {designation[0].lower()}{designation[1:]}", 4, 12, [_v(x, y, tablette + 4)], -Z,
@@ -466,9 +466,9 @@ def _doseur(b: _Bloc, p: Parametres) -> None:
     S, d, z = "Doseur", p.dosage, p.dosage.doseur_axe
     r, l = carter_retenu()
     r_roue, m, nombre = roue_retenue()
-    b.poser(S, "Carter du doseur", PA12, f"Intérieur Ø {2 * r:g} × {2 * l:g} mm, avec sa trémie", carter(p))
-    b.poser(S, "Couvercle du carter", PA12, f"Ø {2 * (r + d.carter_paroi):g} mm, deux clips", couvercle_carter(p))
-    b.poser(S, "Roue du doseur", PA12, f"Ø {2 * r_roue:g} × {2 * m:g} mm, {nombre} fentes", roue(p))
+    b.poser(S, "Carter du doseur", PETG, f"Intérieur Ø {2 * r:g} × {2 * l:g} mm, avec sa trémie", carter(p))
+    b.poser(S, "Couvercle du carter", PETG, f"Ø {2 * (r + d.carter_paroi):g} mm, deux clips", couvercle_carter(p))
+    b.poser(S, "Roue du doseur", PETG, f"Ø {2 * r_roue:g} × {2 * m:g} mm, {nombre} fentes", roue(p))
     b.poser(S, "Palettes souples", SILICONE,
             f"{nombre} palettes de {d.palette[0]:g} × {d.palette[1]:g} × {d.palette_epaisseur:g} mm", palettes(p))
 
@@ -491,7 +491,7 @@ def _doseur(b: _Bloc, p: Parametres) -> None:
               for a in (math.radians(g) for g in (0, 180, 240, 300))]
     b.visser(S, "Vis du moteur du doseur", 3, 8, places, X, ("Joue droite", "Moteur du doseur"))
     entraineur = cylindre_x(9, l + 15.5, d.joue_droite - 0.5, 0, z).fuse(_hexagone(10.5, l + 3, l + 15.5, z))
-    b.poser(S, "Entraîneur du doseur", PA12_ORDINAIRE, "Six pans de 10,5 mm, sur l’axe du moteur",
+    b.poser(S, "Entraîneur du doseur", PETG_ORDINAIRE, "Six pans de 10,5 mm, sur l’axe du moteur",
             entraineur.cut(cylindre_x(d_axe / 2, face - l_axe, face, 0, z)))
 
     # Le contact « doseur en place » : le même microrupteur que pour la bascule.
@@ -513,7 +513,7 @@ def _visser_contact(b, sous_groupe, contact, designation, support, x, sens, y, z
 def _pesee(b: _Bloc, p: Parametres) -> None:
     S, d, z = "Pesée", p.dosage, p.dosage.pesee_axe
     bas, t = dessus_platine(p), d.tole
-    b.poser(S, "Bac de la pesée", PA12,
+    b.poser(S, "Bac de la pesée", PETG,
             f"{d.bac_longueur:g} × {d.bac_largeur:g} × {d.bac_hauteur:g} mm, fond rond", bac(p))
 
     # Le capteur est une poutre : fixé à gauche à la platine, il porte tout à droite.
@@ -551,7 +551,7 @@ def _pesee(b: _Bloc, p: Parametres) -> None:
     b.poser(S, "Moteur de bascule", COMPOSANT, f"{l_s:g} × {e_s:g} × {h_s:g} mm",
             servo.forme.transformGeometry(matrice), sources.masse_g("moteur-bascule"))
     palonnier = cylindre_x(10, x0 - 1, x0 + 4, 0, z).fuse(boite(x0 - 6, x0 - 1, -1.4, 1.4, z - 7.5, z + 7.5))
-    b.poser(S, "Palonnier de bascule", PA12_ORDINAIRE, "Languette de 2,8 × 15 mm", palonnier.cut(
+    b.poser(S, "Palonnier de bascule", PETG_ORDINAIRE, "Languette de 2,8 × 15 mm", palonnier.cut(
         cylindre_x(2.9, x0, x0 + 10, 0, z)))
     xp = x0 + servo.pattes + PATTES_EPAISSEUR
     b.visser(S, "Vis du moteur de bascule", 4, 14, [_v(xp, a, z + c) for a, c in servo.trous], -X,
@@ -591,11 +591,11 @@ def taquets(p: Parametres, ouverts: bool = False) -> Part.Shape:
 def _bec(b: _Bloc, p: Parametres) -> None:
     S, d = "Bec", p.dosage
     z, bas, y = dessus_fond(p), dessus_platine(p), -entraxe(p)
-    b.poser(S, "Entonnoir du bec", PA12, f"Sortie Ø {2 * d.entonnoir_sortie:g} mm, posé sur la platine", entonnoir(p))
-    b.poser(S, "Bec", PA12, f"Tube de {diametre_bec():g} mm de diamètre intérieur, couronne de {d.denture_dents} dents",
+    b.poser(S, "Entonnoir du bec", PETG, f"Sortie Ø {2 * d.entonnoir_sortie:g} mm, posé sur la platine", entonnoir(p))
+    b.poser(S, "Bec", PETG, f"Tube de {diametre_bec():g} mm de diamètre intérieur, couronne de {d.denture_dents} dents",
             bec(p))
-    b.poser(S, "Pignon du bec", PA12_ORDINAIRE, f"{d.denture_dents} dents, module {d.denture_module:g}", pignon(p))
-    b.poser(S, "Taquet du bec", PA12_ORDINAIRE, "3 pattes de 29 × 12 × 4 mm", taquets(p))
+    b.poser(S, "Pignon du bec", PETG_ORDINAIRE, f"{d.denture_dents} dents, module {d.denture_module:g}", pignon(p))
+    b.poser(S, "Taquet du bec", PETG_ORDINAIRE, "3 pattes de 29 × 12 × 4 mm", taquets(p))
     places = []
     for a in ANGLES_TAQUETS:
         angle = math.radians(a)

@@ -39,7 +39,7 @@ Spec : [`docs/specs/choix-doseur.md`](specs/choix-doseur.md). Sources : `docs/de
 - **Pesée basculante, 250 g au plus par versement** ; ± 5 g par portion, l’écart étant reporté sur le repas suivant. Cela précise l’[ADR 0001](adr/0001-une-seule-pesee-et-un-bec-pivotant.md) : une portion de plus de 250 g demande plusieurs versements avant de passer à la gamelle suivante.
 - ~~**Gamelles en arc de cercle devant le module**, dos au mur~~, remplacé par l’îlot de `plans-distributeur` (ci-dessous). Le bec reste mû par un servomoteur.
 - **Bloc secteur hors du module**, 18 V et 60 W (calcul sur la page « Choix du doseur et des composants ») : jamais de 230 V à l’intérieur. **Batterie au plomb 12 V 7 Ah** rechargée par la carte, pour au moins 24 heures. ~~Piles à changer~~ : écartées, la recharge doit être automatique.
-- **Matières au contact des croquettes** : PA12 alimentaire de Sculpteo (repli Oceanz) pour la roue, son carter, le bac de la pesée et le bec ; silicone de Persicaner pour les palettes. Aucune commande avant d’avoir reçu leurs déclarations.
+- **Matières au contact des croquettes** : ~~PA12 alimentaire de Sculpteo (repli Oceanz)~~ PETG Premium de Fillamentum (repli Nanovia), imprimé à la maison sur une Sovol SV08, pour la roue, son carter, le bac de la pesée et le bec, depuis `plans-distributeur` : le devis de Sculpteo (1 524,05 € TTC, 18 décembre 2026) était trop cher. Silicone de Persicaner pour les palettes. Aucune impression ni commande avant d’avoir reçu leurs déclarations.
 - **Budget** : un repère de 350 € pour le doseur, la pesée, le bec, les moteurs, les capteurs et la batterie. Ce n’est pas le coût du distributeur entier. Le total estimé le dépasse : 478 à 971 €, surtout à cause des pièces imprimées.
 
 ## Décidé le 15 décembre 2026 (grilling de `carte-electronique`)
@@ -114,7 +114,7 @@ Ces 10 animaux ensemble boivent environ 6 à 8 L par jour : le bidon de 10 L se 
 
 - **La preuve du doseur** : aucune source ne montre une roue à palettes souples avec des croquettes de 20 mm (`banc-essai`).
 - **Des croquettes de tailles différentes**, du chat au grand chien, dans un même doseur (`banc-essai`).
-- **Le contact de plusieurs jours avec le PA12 imprimé** : les fabricants n’ont essayé qu’un contact court. À demander à Sculpteo avant toute commande ; la demande est prête sur la page « Choix du doseur et des composants ».
+- **Le contact de plusieurs jours avec le PETG imprimé** : la déclaration d’un filament ne couvre pas la pièce imprimée, dont les stries entre couches retiennent la graisse. À demander à Fillamentum avant d’imprimer ; la demande est prête sur la page « Choix du doseur et des composants ».
 - **Le prix des pièces imprimées** : à réduire au dessin, puis à confirmer par un devis (`plans-distributeur`).
 - **La stabilité de l’îlot sans fixation** : calculée sur des poids estimés, à refaire quand les pièces seront dessinées (`plans-distributeur`), puis à éprouver. Glissement non étudié.
 - **Le réservoir** : le prix de la cuve en inox, son adaptation et sa déclaration écrite sont à demander au fabricant (`plans-distributeur`).

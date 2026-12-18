@@ -8,10 +8,10 @@ import pytest
 
 from distributeur import dosage, sources
 from distributeur.dosage import bac, bec, interieur_bac, pignon, sortie_bec, taquets
-from distributeur.impression import cotes_mm, fiche_impression, part_mince, se_polit, tient_dans_la_machine
+from distributeur.impression import fiche_impression, part_mince, tient_dans_la_machine
 from distributeur.corps import rayon_reservoir
 from distributeur.modele import bloc_seul, construire
-from distributeur.piece import PA12, boite, cylindre
+from distributeur.piece import boite, cylindre
 from distributeur.socle import angles_gamelles
 from parametres import CAPTEUR_POIDS_MAX_G, CROQUETTES_KG_PAR_LITRE, PARAMETRES, PAROI_MIN_MM
 
@@ -274,14 +274,6 @@ def test_chaque_piece_imprimee_respecte_la_paroi_et_la_taille_du_fabricant(model
     for piece in imprimees:
         assert tient_dans_la_machine(piece), piece.nom
         assert part_mince(piece, PAROI_MIN_MM) < 0.03, piece.nom
-
-
-def test_chaque_piece_au_contact_des_croquettes_se_polit(modele):
-    # Le bec, refusé au polissage par Sculpteo le 18 décembre 2026 : 251 mm de haut pour 250.
-    alimentaires = [p for p in modele.pieces if p.imprimee and p.materiau == PA12]
-    assert "Bec" in {p.designation for p in alimentaires}
-    for piece in alimentaires:
-        assert se_polit(piece), (piece.nom, [round(c, 1) for c in cotes_mm(piece)])
 
 
 def test_une_paroi_trop_mince_est_trouvee(modele):

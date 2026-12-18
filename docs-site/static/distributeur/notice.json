@@ -266,7 +266,7 @@
        "quantite": 1,
        "du_bloc": true,
        "references": [
-        "IMPRESSION-LOQUET-ARRIERE-DU-DOSEUR"
+        "FILAMENT-PETG-ALIMENTAIRE"
        ]
       },
       {
@@ -275,7 +275,7 @@
        "quantite": 1,
        "du_bloc": true,
        "references": [
-        "IMPRESSION-LOQUET-GAUCHE-DU-DOSEUR"
+        "FILAMENT-PETG-ALIMENTAIRE"
        ]
       }
      ],
@@ -357,7 +357,7 @@
        "quantite": 1,
        "du_bloc": true,
        "references": [
-        "IMPRESSION-PALONNIER-DE-BASCULE"
+        "FILAMENT-PETG-ALIMENTAIRE"
        ]
       }
      ],
@@ -519,7 +519,7 @@
        "quantite": 1,
        "du_bloc": true,
        "references": [
-        "IMPRESSION-ENTONNOIR-DU-BEC"
+        "FILAMENT-PETG-ALIMENTAIRE"
        ]
       }
      ],
@@ -546,7 +546,7 @@
        "quantite": 1,
        "du_bloc": true,
        "references": [
-        "IMPRESSION-BAC-DE-LA-PESEE"
+        "FILAMENT-PETG-ALIMENTAIRE"
        ]
       }
      ],
@@ -615,7 +615,7 @@
        "quantite": 1,
        "du_bloc": true,
        "references": [
-        "IMPRESSION-ENTRAINEUR-DU-DOSEUR"
+        "FILAMENT-PETG-ALIMENTAIRE"
        ]
       }
      ],
@@ -683,7 +683,7 @@
        "quantite": 1,
        "du_bloc": true,
        "references": [
-        "IMPRESSION-ROUE-DU-DOSEUR"
+        "FILAMENT-PETG-ALIMENTAIRE"
        ]
       },
       {
@@ -719,7 +719,7 @@
        "quantite": 1,
        "du_bloc": true,
        "references": [
-        "IMPRESSION-CARTER-DU-DOSEUR"
+        "FILAMENT-PETG-ALIMENTAIRE"
        ]
       },
       {
@@ -728,7 +728,7 @@
        "quantite": 1,
        "du_bloc": true,
        "references": [
-        "IMPRESSION-COUVERCLE-DU-CARTER"
+        "FILAMENT-PETG-ALIMENTAIRE"
        ]
       }
      ],
@@ -827,7 +827,7 @@
        "quantite": 1,
        "du_bloc": true,
        "references": [
-        "IMPRESSION-PIGNON-DU-BEC"
+        "FILAMENT-PETG-ALIMENTAIRE"
        ]
       }
      ],
@@ -856,7 +856,7 @@
        "quantite": 1,
        "du_bloc": true,
        "references": [
-        "IMPRESSION-BEC"
+        "FILAMENT-PETG-ALIMENTAIRE"
        ]
       },
       {
@@ -865,7 +865,7 @@
        "quantite": 3,
        "du_bloc": true,
        "references": [
-        "IMPRESSION-TAQUET-DU-BEC"
+        "FILAMENT-PETG-ALIMENTAIRE"
        ]
       }
      ],

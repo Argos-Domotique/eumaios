@@ -6,11 +6,10 @@ D’où vient chaque ligne :
 - **composants.json** : moteurs, capteurs, alimentation, socle, achats en plus de la
   carte, livraisons. Relus (sources.py), jamais recopiés dans prix.csv.
 - **le devis des cartes**, relevé chez JLCPCB (sources.devis_cartes).
-- **devis.json** : les devis des fabricants (devis.py). Une pièce imprimée chiffrée y
-  prend le prix du devis ; ses frais et sa livraison font une ligne de Livraisons.
-- **prix.csv** : quincaillerie, bois, finitions, outils (prix.py).
+- **prix.csv** : quincaillerie, bois, filament, finitions, outils (prix.py).
 - **le modèle** : il donne les quantités. Une pièce achetée est rangée dans COMPOSANTS
-  ou ARTICLES, une pièce de bois dans _bois ; une pièce imprimée se compte au cm³.
+  ou ARTICLES, une pièce de bois dans _bois ; une pièce imprimée, à la maison, se compte
+  au poids de filament et au courant de l’imprimante.
   Une pièce qu’aucune règle ne range est refusée.
 
 Un prix est une fourchette (bas, haut), les deux égaux quand il est relevé. Une ligne sans
@@ -31,12 +30,11 @@ from dataclasses import dataclass, field
 from functools import cached_property
 
 from distributeur import assemblage, dosage, sources
-from distributeur.devis import Devis, devis_versionnes
 from distributeur.fabrication import BOIS, CUVE, Element, elements
 from distributeur.modele import Modele
 from distributeur.piece import BOULEAU, CINTRABLE, Piece
 from distributeur.prix import DEVIS, ESTIME, RELEVE, Article
-from parametres import REPERE_EUR
+from parametres import IMPRESSION_CM3_PAR_HEURE, IMPRESSION_KW, REPERE_EUR
 
 COMPLET, BLOC = "distributeur", "bloc"
 
@@ -126,6 +124,7 @@ OUTILS = {
     "OUTIL-METRE": "mesurer", "OUTIL-NIVEAU": "mettre le distributeur d’aplomb",
     "OUTIL-SANGLES": "serrer la peau du corps pendant le collage",
     "OUTIL-MULTIMETRE": "contrôler les branchements",
+    "OUTIL-IMPRIMANTE-3D": "imprimer les pièces en plastique",
 }
 LIVRAISONS_A_LA_MAIN = ("VIS-EXPRESS", "SUPERMAGNETE", "THOMANN", "A-CHOISIR", "ATELIER", "GREEN-BATI", "ZOOPLUS",
                         "PEARL", "PROFICHEMIE")
@@ -223,8 +222,8 @@ class _Besoin:
 
 
 class _Devis:
-    def __init__(self, modele: Modele, prix: dict[str, Article], portee: str, devis: dict[str, Devis]):
-        self.prix, self.complet, self.devis = prix, portee == COMPLET, devis
+    def __init__(self, modele: Modele, prix: dict[str, Article], portee: str):
+        self.prix, self.complet = prix, portee == COMPLET
         self.pieces = list(modele.pieces) if self.complet else modele.groupe(dosage.GROUPE)
         self.noms = list(dict.fromkeys(p.designation for p in self.pieces))
         self.modele = modele
@@ -278,40 +277,15 @@ class _Devis:
                       c["prixNote"], CUVE)]
 
     def imprimees(self) -> list[Ligne]:
-        """Au prix du devis ; une pièce qu’il ne chiffre pas reste estimée au cm³."""
-        bas, haut = sources.tarif_impression()
-        vendeur = sources.composant("roue")  # le même fabricant pour toutes
-        devis = self.devis.get("impression")
-        volumes: dict[str, tuple[str, float]] = {}
-        for p in self.pieces:
-            if p.imprimee:
-                volumes[p.designation] = p.materiau, round(p.locale.Volume / 1000)
-        lignes = []
-        for nom, (materiau, cm3) in volumes.items():
-            if devis and nom in devis.pieces:
-                c = devis.pieces[nom]
-                lignes.append(Ligne(IMPRESSION, f"IMPRESSION-{_cle(nom)}", nom, c.matiere, devis.fabricant,
-                                    c.quantite, "u", c.quantite, "pièce", round(c.prix_unitaire, 2),
-                                    round(c.prix_unitaire, 2), DEVIS, devis.date, devis.lien, devis.note, (nom,)))
-            else:
-                lignes.append(Ligne(IMPRESSION, f"IMPRESSION-{_cle(nom)}", nom, materiau, vendeur["vendeur"], cm3,
-                                    "cm³", cm3, "cm³", bas, haut, ESTIME, vendeur["date"], vendeur["lien"], "", (nom,)))
-        return lignes
-
-    def devis_utiles(self, achats: list[Ligne]) -> list[Devis]:
-        """Les devis dont la liste achète au moins une pièce."""
-        return [d for d in self.devis.values()
-                if any(l.statut == DEVIS and l.vendeur == d.fabricant and set(l.pieces) & set(d.pieces) for l in achats)]
-
-    def frais_des_devis(self, achats: list[Ligne]) -> list[Ligne]:
-        """Les frais et la livraison d’un devis : ils remplacent la livraison estimée du même vendeur."""
-        lignes = []
-        for d in self.devis_utiles(achats):
-            frais = round(sum(f.prix_eur for f in d.frais), 2)
-            lignes.append(Ligne(LIVRAISONS, f"LIVRAISON-{_cle(d.fabricant)}", d.fabricant,
-                                ", ".join(f.nom for f in d.frais), d.fabricant, 1, "u", 1, "envoi", frais, frais,
-                                DEVIS, d.date, d.lien, d.note))
-        return lignes
+        """Imprimées à la maison : une bobine de filament pour toutes, et le courant de l’imprimante."""
+        imprimees = [p for p in self.pieces if p.imprimee]
+        if not imprimees:
+            return []
+        noms = tuple(dict.fromkeys(p.designation for p in imprimees))
+        kg = sum(p.masse_kg for p in imprimees)
+        kwh = sum(p.locale.Volume for p in imprimees) / 1000 / IMPRESSION_CM3_PAR_HEURE * IMPRESSION_KW
+        return [self._au_prix(IMPRESSION, "FILAMENT-PETG-ALIMENTAIRE", "Toutes les pièces imprimées", kg, noms),
+                self._au_prix(IMPRESSION, "ELECTRICITE", "Imprimer les pièces", kwh)]
 
     # --- Au prix de prix.csv ---
 
@@ -368,8 +342,6 @@ class _Devis:
         vendeurs = Counter()
         for l in achats:
             vendeurs[l.vendeur] += l.montant or 0
-        for d in self.devis_utiles(achats):  # sa livraison est dans ses frais
-            del vendeurs[d.fabricant]
         lignes = []
         for c in sources.livraisons():
             if c["vendeur"] not in vendeurs:
@@ -388,14 +360,13 @@ class _Devis:
         return [self._au_prix(OUTILLAGE, reference, usage[:1].upper() + usage[1:], 1) for reference, usage in OUTILS.items()]
 
 
-def chiffrer(modele: Modele, prix: dict[str, Article], portee: str = COMPLET,
-             devis: dict[str, Devis] | None = None) -> Chiffrage:
-    d = _Devis(modele, prix, portee, devis_versionnes() if devis is None else devis)
+def chiffrer(modele: Modele, prix: dict[str, Article], portee: str = COMPLET) -> Chiffrage:
+    d = _Devis(modele, prix, portee)
     achats = d.composants() + d.carte() + d.cuve() + d.imprimees() + d.a_la_main()
     oubliees = [n for n in d.noms if n not in {p for l in achats for p in l.pieces}]
     if oubliees:
         raise PieceSansAchat(f"sans ligne d’achat : {', '.join(oubliees)} (chiffrage.COMPOSANTS ou ARTICLES)")
-    lignes = achats + d.livraisons(achats) + d.frais_des_devis(achats) + d.outils()
+    lignes = achats + d.livraisons(achats) + d.outils()
     return Chiffrage(portee, tuple(sorted(lignes, key=lambda l: CATEGORIES.index(l.categorie))))
 
 
@@ -447,14 +418,7 @@ def _donnees(c: Chiffrage) -> dict:
     }
 
 
-def _devis_publies(devis: dict[str, Devis]) -> list[dict]:
-    return [{"poste": d.poste, "fabricant": d.fabricant, "date": d.date, "lien": d.lien, "total_eur": d.total,
-             "pieces": len(d.pieces), "frais": [{"nom": f.nom, "prix_eur": f.prix_eur} for f in d.frais],
-             "ne_couvre_pas": list(d.ne_couvre_pas)} for d in devis.values()]
-
-
-def json_chiffrage(complet: Chiffrage, bloc: Chiffrage, devis: dict[str, Devis] | None = None) -> str:
+def json_chiffrage(complet: Chiffrage, bloc: Chiffrage) -> str:
     """Ce que lit la page « Liste des pièces chiffrée »."""
-    return json.dumps({"repere_eur": REPERE_EUR, "distributeur": _donnees(complet), "bloc": _donnees(bloc),
-                       "devis": _devis_publies(devis_versionnes() if devis is None else devis)},
+    return json.dumps({"repere_eur": REPERE_EUR, "distributeur": _donnees(complet), "bloc": _donnees(bloc)},
                       ensure_ascii=False, indent=1) + "\n"
